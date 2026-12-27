@@ -253,8 +253,9 @@ Note: a rude answer in the opener closes Bren's south-face topic for good, so th
   small overseer's shed on the quarry floor near his sledge spot (`WorkSiteManagers/QuarryOverseer_Spot`).
 - **Goat track** — steep but walkable path from the forest edge south-east of the quarry, over the ring's rim onto a
   ledge, then a drop through the gap in the invisible `Quarry/RuinsRing` colliders into a pit on the ring's
-  floor. The drop is **not one-way** (the `DropBlockers` were removed by design on 2026-11-19): the player can climb
-  back out of the pit, or leave through the cleft door's `InsideLatch`. A small group of existing hostile creatures along it.
+  floor. The drop is **one-way** since 2026-12-26: the player slides off ground too steep to walk, so the pit's face can't
+  be climbed back, and the way out is the cleft door's `InsideLatch` (no key or skill needed). The invisible
+  `DropBlockers` stay removed (2026-11-19). A small group of existing hostile creatures along it.
 - **Ring-entry trigger (new setter)** — a trigger volume that sets `WorldFact_SealedPassage_RingEntered` when the player
   enters (reuse an existing fact-setting trigger if one exists; otherwise a small `WorldFactTrigger`).
 - **The new cut** — Company layer dressing past the door: scaffolding, a few left tools, painted survey numbers.
@@ -316,8 +317,8 @@ Scale reference: WardensErrand completion 100 XP, HiddenStash meal ending 100 XP
 
 ## Design Checks
 
-- No soft-lock: the goat track is always open without skill or key; the pit can be climbed back out of (the one-way
-  `DropBlockers` were removed by design on 2026-11-19), and the door opens from inside.
+- No soft-lock: the goat track is always open without skill or key; its drop is one-way (since 2026-12-26), and the door
+  opens from inside with no key or skill, so that latch must always work.
 - The ring can be worn, sold or dropped: a worn ring still shows the ring row; a sold one leaves "brought nothing back".
 - Explored first: entering the ring and taking the ring before accepting sets `RingEntered` / `TokenTaken` anyway. Bren's
   SouthFace then offers "I've been behind that door already. I found him.", which starts the quest (both steps already
@@ -384,3 +385,5 @@ Scale reference: WardensErrand completion 100 XP, HiddenStash meal ending 100 XP
       sculpt captured, NavMesh rebaked, `Shape_GoatTrackDrop` trigger over the pit
 - [x] 2026-11-19 (`0e871d8`): `DropBlockers` removed by design — the drop is no longer one-way, so
       the `Tools/World/Check Goat Track Drop` tool and its tests were deleted.
+- [x] 2026-12-26 (spec-player-steep-slope-slide): the player slides off steep ground, so the drop is one-way again,
+      without `DropBlockers`.

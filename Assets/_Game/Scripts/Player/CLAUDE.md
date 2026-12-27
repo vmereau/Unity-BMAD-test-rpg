@@ -7,7 +7,7 @@
 
 | File | Read when |
 |------|-----------|
-| `PLAYER_STATES.md` | Touching `PlayerPotionDrinker`, `PlayerSneak`, `PlayerCrouchBody` / `CrouchRules`, `PlayerSwimming` / `SwimRules`, `PlayerMovementStamina` / `PlayerFallDamage` / `MovementStaminaRules`, `PlayerStance`, or the unconscious flow in `PlayerHealth` |
+| `PLAYER_STATES.md` | Touching `PlayerPotionDrinker`, `PlayerSneak`, `PlayerCrouchBody` / `CrouchRules`, `PlayerSwimming` / `SwimRules`, `SlopeSlide` / `SlopeRules`, `PlayerMovementStamina` / `PlayerFallDamage` / `MovementStaminaRules`, `PlayerStance`, or the unconscious flow in `PlayerHealth` |
 | `CAMERA.md` | Touching `CameraController`, `CameraRigMath`, `DialogueCamera` or the `CinemachineCamera` setup on the Player prefab |
 
 ---
@@ -31,6 +31,7 @@
 | Bow aim | `CanAim()` / `IsAiming` | `PlayerCombat` → `SetAiming(bool)` / `PlayBowFire()`. R is blocked while aiming (`PLAYER_STATES.md` → Bow aim) |
 | Sneak  | `CanSneak()` / `IsSneaking` | `PlayerSneak` → `SetSneaking(bool)` / `ExitSneakToSprint()`; `IsUnderLowRoof` (`PlayerCrouchBody`) also closes standing up, sprint, jump and dodge |
 | Swim   | `IsSwimming` (blocks attack, block, aim, R, dodge, jump, sneak) | `PlayerSwimming` → `SetSwimming(bool)` |
+| Slide (steep ground) | `IsSliding` (blocks jump, dodge and execute, mutes footsteps; not part of `IsBusy`) | `PlayerController` → `SetSliding(bool)` from `SlopeSlide` (`PLAYER_STATES.md` → Steep slopes) |
 | Drink potion | `CanDrink()` / `IsDrinking` (not part of `IsBusy`) | `PlayerPotionDrinker` → `SetDrinking(bool)` (`PLAYER_STATES.md` → Drinking) |
 | Execute (F) | `CanExecute()` (no drawn weapon needed) / `IsExecuting` (part of `IsBusy`); `CanContinueExecute` keeps a running stomp alive (ignores `IsExecuting`) | `PlayerExecution` → `SetExecuting(bool)` (exits sneak; flow: `Scripts/Combat/EXECUTE.md`) |
 | Sit (seat prompt) | `IsSeated` (part of `IsBusy`) / `SeatedStateHash` | `PlayerSeating` → `SetSeated(bool, hash)` (exits sneak; `PLAYER_STATES.md` → Seated) |
@@ -44,7 +45,7 @@
 - `CanBlock()`, `CanJump()` and `CanDodge()` allow an attack in progress — block / jump / dodge cancel the swing (`PlayerCombat.CancelAttack()`, see `Scripts/Combat/PLAYER_COMBO.md`).
 - `IsInCombat` defaults to `false` — weapon is sheathed on game start.
 
-Per-state detail (Bow aim, Drinking, Sneak, Swimming, aggro movement costs & fall damage, Stance, Unconscious): `PLAYER_STATES.md`.
+Per-state detail (Bow aim, Drinking, Sneak, Swimming, Steep slopes, aggro movement costs & fall damage, Stance, Unconscious): `PLAYER_STATES.md`.
 
 ### IsAirborne is Coyote-Smoothed, Not Raw `!isGrounded`
 
@@ -55,6 +56,7 @@ Consequences:
 - **Wedged in a hollow prop:** many pack props have a non-convex shell collider. Inside one, the `CharacterController`'s overlap recovery pushes the player back every frame and no direction works. `PlayerController.ReleaseWhenWedged` remembers where he last stood clear: held 0.25 s, recovery goes off while he walks back that way (never inward, where a hollow would shut him in), and if that fails he is put back there (`PlayerWedgeTests`, on the real rack).
 - **`PlayerController.ApplyGravity()` intentionally still uses raw `_characterController.isGrounded`** — gravity must engage on the actual physical ungrounding, otherwise real falls feel floaty for ~100 ms. Only the *gameplay* airborne concept (action gating + animation) gets the grace window; physics stays raw.
 - **Active jumps must call `_stateManager.NotifyJumpStarted()`** — coyote time should only forgive *passive* ungroundings (slopes, ledges). When the player jumps on purpose, `PlayerController.ApplyJump()` calls `NotifyJumpStarted()` right after setting `_verticalVelocity = jumpForce`, which expires the coyote window so `IsAirborne` becomes true on the very next frame. Without this call, the rising/fall animation is delayed by the full `_coyoteTime` window. Any future system that programmatically launches the player upward (knockback, ability, etc.) should do the same.
+- **Raw `isGrounded` is true on any slope, cliffs included:** to know whether he stands, also check `!IsSliding`.
 - **Coyote-jump is still enabled** — `CanJump()` is evaluated *before* `NotifyJumpStarted()` is called, so the player can still jump for `_coyoteTime` seconds after walking off a ledge. If you ever want strict no-coyote-jump, change `CanJump()` alone to query raw `isGrounded`.
 - Tuning: raise `_coyoteTime` if flicker persists on a specific slope; lower it if mid-jump actions or late ledge jumps become possible due to the grace.
 

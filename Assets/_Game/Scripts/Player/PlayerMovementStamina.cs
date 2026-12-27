@@ -101,7 +101,7 @@ namespace Game.Player
         private bool IsPayingToRun(bool sprintHeld) =>
             sprintHeld && !_exhausted && _staminaSystem != null && _stateManager.IsAggroed
             && _stateManager.CanMove() && !_stateManager.IsSwimming && !_stateManager.IsSneaking
-            && !_stateManager.IsAiming && !_stateManager.IsDrinking && !_stateManager.IsDodging
+            && !_stateManager.IsAiming && !_stateManager.IsDrinking && !_stateManager.IsDodging && !_stateManager.IsSliding
             && (_controller == null || !_controller.IsDriven)
             && _input.Player.Move.ReadValue<Vector2>().sqrMagnitude > MOVE_INPUT_THRESHOLD_SQR;
 

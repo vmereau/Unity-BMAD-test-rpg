@@ -72,6 +72,7 @@ namespace Game.Player
             float normX = Mathf.Clamp(localVelocity.x / _config.runSpeed, -1f, 1f);
             float normZ = Mathf.Clamp(localVelocity.z / _config.runSpeed, -1f, 1f);
 
+            if (_stateManager.IsSliding) normX = normZ = 0f; // carried down a steep slope: no running legs
             Bridge.SetMovement(normX, normZ);
             Bridge.SetGrounded(!_stateManager.IsAirborne);
             Bridge.SetRising(_characterController.velocity.y > RISING_VELOCITY_THRESHOLD);

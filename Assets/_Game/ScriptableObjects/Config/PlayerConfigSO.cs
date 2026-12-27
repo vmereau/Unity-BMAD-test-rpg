@@ -27,6 +27,19 @@ namespace Game.Player
         [Header("Jump")]
         [SerializeField] public float jumpForce = 5f;
 
+        [Header("Steep slopes")]
+        [Tooltip("Seconds on ground over the CharacterController's slope limit before he slides: short steep bumps are walked over. " +
+                 "None after a jump.")]
+        [Min(0f)] [SerializeField] public float slideDelay = 0.15f;
+        [Tooltip("Speed (m/s) a slide starts at, down the slope. Steeper ground speeds it up.")]
+        [Min(0.5f)] [SerializeField] public float slideMinSpeed = 1f;
+        [Tooltip("Top speed (m/s) of a slide along the slope (a press of 1 m/s straight down comes on top).")]
+        [Min(0.5f)] [SerializeField] public float slideMaxSpeed = 10f;
+        [Tooltip("How fast (m/s) the player can steer sideways during a slide. Never uphill.")]
+        [Min(0f)] [SerializeField] public float slideSteerSpeed = 1.5f;
+        [Tooltip("Seconds of a slide that gets nowhere before he counts as standing and can jump out of the pocket that holds him.")]
+        [Min(0.05f)] [SerializeField] public float slideHeldTime = 0.3f;
+
         [Header("Swimming")]
         [Min(0f)] [SerializeField] public float swimSpeed = 2f;
         [Tooltip("Sprint swim speed. The Swim Locomotion blend tree sits at swimSpeed / runSpeed and swimSprintSpeed / runSpeed — update the controller if you change them.")]
@@ -68,6 +81,8 @@ namespace Game.Player
             // exit < enter <= float, or floating would end the swim and restart it every frame.
             swimEnterDepth = Mathf.Min(swimEnterDepth, swimFloatDepth);
             swimExitDepth = Mathf.Min(swimExitDepth, swimEnterDepth - 0.05f);
+            slideMaxSpeed = Mathf.Max(slideMaxSpeed, slideMinSpeed);
+            slideHeldTime = Mathf.Max(slideHeldTime, 0.2f / slideMinSpeed); // or a slow slide would count as held
         }
     }
 }

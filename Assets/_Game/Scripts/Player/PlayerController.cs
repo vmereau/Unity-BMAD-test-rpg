@@ -10,6 +10,7 @@ namespace Game.Player
     /// configurable via PlayerConfigSO.
     /// Uses the new Input System via the generated InputSystem_Actions wrapper.
     /// Manual gravity is applied each frame — CharacterController does not apply it automatically.
+    /// Ground steeper than the controller's slope limit is slid down (SlopeSlide), never jumped from.
     /// </summary>
     [RequireComponent(typeof(CharacterController))]
     public class PlayerController : MonoBehaviour
@@ -31,11 +32,13 @@ namespace Game.Player
         private Camera _mainCamera;
         private InputSystem_Actions _input;
         private float _verticalVelocity;
+        private readonly SlopeSlide _slope = new();
 
         /// <summary>Teleports (save load) drop any fall speed accumulated while the region was gone.</summary>
         public void ResetVerticalVelocity()
         {
             _verticalVelocity = GROUNDED_VELOCITY;
+            EndSlide();
             if (_fallDamage != null) _fallDamage.ResetFall(); // a teleport is never a fall
         }
 
@@ -125,6 +128,7 @@ namespace Game.Player
 
         private void OnDisable()
         {
+            EndSlide();
             if (_input == null) return;  // Guard: OnDisable may fire before OnEnable
             _input.Player.Disable();
             _input.Dispose();
@@ -140,38 +144,53 @@ namespace Game.Player
 
             // Yield control to DodgeController during dodge
             if (_stateManager != null && _stateManager.IsDodging)
+            {
+                _slope.AddTimeOffFeet(Time.deltaTime); // or rolls chained across a cliff would never slide
                 return;
+            }
 
             // Seated (PlayerSeating) or on a ladder (PlayerClimbing): that component places the body — no gravity, no move.
             if (_stateManager != null && (_stateManager.IsSeated || _stateManager.IsClimbing))
+            {
+                EndSlide();
                 return;
+            }
 
             if (IsSwimming)
             {
+                _slope.Reset();
                 ApplySwimHeight();
             }
             else
             {
                 ApplyJump();
-                ApplyGravity();
+                ApplyGravity(Time.deltaTime);
             }
             ApplyMovement(driven);
+            _stateManager?.SetSliding(_slope.IsSliding);
+        }
+
+        private void EndSlide()
+        {
+            _slope.Reset();
+            _stateManager?.SetSliding(false);
         }
 
         private void ApplyJump()
         {
-            bool canJump = _stateManager != null ? _stateManager.CanJump() : _characterController.isGrounded;
+            bool canJump = _stateManager != null ? _stateManager.CanJump() : _characterController.isGrounded && !_slope.IsSliding;
             if (canJump && _input.Player.Jump.WasPressedThisFrame())
             {
                 // Aggroed: the jump costs stamina, refused (nothing spent) when short.
                 if (_movementStamina != null && !_movementStamina.TryPayJump()) return;
                 _verticalVelocity = _config.jumpForce;
+                _slope.NotifyJump();
                 _stateManager?.NotifyJumpStarted();
                 GameLog.Info(TAG, $"Jump triggered. Vertical velocity set to {_verticalVelocity}");
             }
         }
 
-        private void ApplyGravity()
+        private void ApplyGravity(float deltaTime)
         {
             if (_characterController.isGrounded && _verticalVelocity <= 0f)
             {
@@ -179,7 +198,7 @@ namespace Game.Player
             }
             else
             {
-                _verticalVelocity += GRAVITY * Time.deltaTime;
+                _verticalVelocity += GRAVITY * deltaTime;
             }
         }
 
@@ -300,10 +319,29 @@ namespace Game.Player
             else
                 currentSpeed = isSprinting && !driven ? _config.runSpeed : _config.walkSpeed;
             if (driven && Time.deltaTime > 0f) currentSpeed = Mathf.Min(currentSpeed, _driveStep / Time.deltaTime); // no overshoot
-            Vector3 velocity = moveDir * (currentSpeed * hitStopFactor) + Vector3.up * _verticalVelocity;
-            _characterController.Move(velocity * Time.deltaTime);
+            MoveBody(moveDir * (currentSpeed * hitStopFactor), Time.deltaTime);
             ReleaseWhenWedged(moveDir, currentSpeed * hitStopFactor > 0f, Time.deltaTime);
         }
+
+        /// <summary>The frame's Move: his walk plus gravity, or the slide down ground too steep to stand on.</summary>
+        private void MoveBody(Vector3 walk, float deltaTime)
+        {
+            Vector3 velocity = walk + Vector3.up * _verticalVelocity;
+            if (_slope.IsSliding)
+            {
+                if (_characterController.isGrounded && _verticalVelocity <= 0f)
+                {
+                    velocity = _slope.Velocity(walk, _config);
+                    _verticalVelocity = velocity.y; // where the slope ends he falls on at that speed
+                }
+                else velocity = _slope.AirVelocity(walk, _config) + Vector3.up * _verticalVelocity;
+            }
+            _slope.BeginMove(_characterController.slopeLimit);
+            _characterController.Move(velocity * deltaTime);
+            _slope.EndMove(!IsSwimming && _characterController.isGrounded, velocity, transform.position, deltaTime, _config);
+        }
+
+        private void OnControllerColliderHit(ControllerColliderHit hit) => _slope.AddContact(hit.normal, hit.point, hit.collider);
 
         /// <summary>
         /// A mesh collider that isn't convex is a hollow shell (the pack props' hulls, rocks): once pushed into it, the
@@ -319,8 +357,8 @@ namespace Game.Player
             {
                 _heldAt = from;
                 _heldFor = 0f;
-                // On the ground only: a spot in the air would drop him back in.
-                if (_characterController.isGrounded && !IsInsideShell(_characterController.skinWidth)) _clearSpot = from;
+                // On ground that holds him only: a spot in the air, or on a cliff, would drop him back in.
+                if (_characterController.isGrounded && !_slope.IsSliding && !IsInsideShell(_characterController.skinWidth)) _clearSpot = from;
             }
             else if (walks) _heldFor += deltaTime;
             if (_characterController.enableOverlapRecovery && _heldFor < WEDGED_SECONDS) return;
@@ -339,6 +377,7 @@ namespace Game.Player
                 transform.position = _clearSpot.Value;
                 _characterController.enabled = true;
                 _characterController.enableOverlapRecovery = true;
+                _slope.Reset();
                 GameLog.Info(TAG, $"Wedged in a hollow collider at {from}: put back at {_clearSpot.Value}, where he last stood clear.");
                 return;
             }

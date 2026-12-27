@@ -65,6 +65,14 @@ namespace Game.Player
         }
 
         /// <summary>
+        /// Sliding down ground too steep to stand on (<c>SlopeSlide</c>, written by <c>PlayerController</c> every frame it moves
+        /// him): no jump, dodge or execution. Not airborne: the controller is grounded on any slope.
+        /// </summary>
+        public bool IsSliding { get; private set; }
+
+        public void SetSliding(bool value) => IsSliding = value;
+
+        /// <summary>
         /// True when the player cannot perform any action (dead, staggered / knocked down, cursor unlocked, or a dialogue
         /// closed this frame).
         /// </summary>
@@ -127,7 +135,7 @@ namespace Game.Player
         /// True when the player may keep an execute going: not dead, incapacitated, held, airborne or swimming (the align
         /// slide can leave a ledge), cursor locked. Unlike <see cref="IsBusy"/> it ignores <see cref="IsExecuting"/> itself.
         /// </summary>
-        public bool CanContinueExecute => !IsDead && !IsIncapacitated && !IsScriptedHold && !IsAirborne && !IsSwimming
+        public bool CanContinueExecute => !IsDead && !IsIncapacitated && !IsScriptedHold && !IsAirborne && !IsSliding && !IsSwimming
                                           && CursorManager.IsLocked;
 
         /// <summary>
@@ -141,8 +149,8 @@ namespace Game.Player
         /// <summary>True from death until a save is loaded. Blocks every action through IsBusy.</summary>
         public bool IsDead { get; private set; }
 
-        /// <summary>Footsteps muted while the body moves without walking (roll, attack lunge, stagger / knockdown, death).</summary>
-        public bool SuppressFootsteps => IsDead || IsDodging || IsAttacking || IsIncapacitated || IsSwimming || IsExecuting || IsClimbing;
+        /// <summary>Footsteps muted while the body moves without walking (roll, attack lunge, stagger / knockdown, slide down a steep slope, death).</summary>
+        public bool SuppressFootsteps => IsDead || IsDodging || IsAttacking || IsIncapacitated || IsSwimming || IsExecuting || IsClimbing || IsSliding;
 
         /// <summary>
         /// Stance reaction (spec-player-stance-stagger-knockdown), written by <c>PlayerStance</c> through
@@ -586,7 +594,7 @@ namespace Game.Player
         public bool CanAttack() => !IsSwimming && !IsDrinking && !IsBusy && !IsAirborne && !IsBlocking && !IsDodging && !IsSwitchingWeapon && IsInCombat;
 
         /// <summary>True when F may start an execute stomp (weapon drawn or not, idle enough to commit to the clip).</summary>
-        public bool CanExecute() => !IsDrinking && EvaluateCanExecute(IsBusy, IsAirborne, IsSwimming, IsAttacking, IsBlocking,
+        public bool CanExecute() => !IsDrinking && !IsSliding && EvaluateCanExecute(IsBusy, IsAirborne, IsSwimming, IsAttacking, IsBlocking,
             IsAiming, IsDodging, IsSwitchingWeapon);
 
         /// <summary>Pure execute gate (tested in ExecuteTests). No drawn weapon needed (spec-npc-interaction-prompt-unify).</summary>
@@ -648,13 +656,13 @@ namespace Game.Player
             !isBusy && !isAirborne && !isDodging && !isAttacking && !isBlocking && !isSwitchingWeapon && isInCombat;
 
         /// <summary>True when the player is allowed to dodge (state gates only; stamina not checked here).</summary>
-        public bool CanDodge() => !IsUnderLowRoof && !IsSwimming && !IsDrinking && !IsBusy && !IsAirborne && !IsBlocking && !IsDodging;
+        public bool CanDodge() => !IsSliding && !IsUnderLowRoof && !IsSwimming && !IsDrinking && !IsBusy && !IsAirborne && !IsBlocking && !IsDodging;
 
         /// <summary>
         /// True when the player is allowed to jump (state gates only; isGrounded not checked here). Allowed during an attack
         /// (jump-cancel): PlayerCombat cancels the swing once airborne.
         /// </summary>
-        public bool CanJump() => Time.frameCount != _climbEndFrame && !StoodUpThisFrame && !IsUnderLowRoof && !IsSwimming && !IsDrinking && EvaluateCanJump(IsBusy, IsAirborne, IsDodging, IsBlocking);
+        public bool CanJump() => Time.frameCount != _climbEndFrame && !StoodUpThisFrame && !IsSliding && !IsUnderLowRoof && !IsSwimming && !IsDrinking && EvaluateCanJump(IsBusy, IsAirborne, IsDodging, IsBlocking);
 
         /// <summary>Pure jump gate (tested in PlayerStateManagerTests). Attacking is deliberately not an input (jump-cancel).</summary>
         public static bool EvaluateCanJump(bool isBusy, bool isAirborne, bool isDodging, bool isBlocking) =>

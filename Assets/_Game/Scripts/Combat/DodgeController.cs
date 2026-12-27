@@ -133,6 +133,7 @@ namespace Game.Combat
             if (_stateManager.IsSwimming) return;
             if (_stateManager.IsUnderLowRoof) return; // crouched where there is no room to roll (PlayerCrouchBody)
             if (_stateManager.IsDrinking) return; // committed to the potion (spec-potion-drink-animation)
+            if (_stateManager.IsSliding) return; // carried down a slope too steep to stand on (SlopeSlide)
 
             if (_stateManager.IsAirborne)
             {

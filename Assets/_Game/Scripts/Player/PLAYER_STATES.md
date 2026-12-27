@@ -1,6 +1,6 @@
-# Player States — seated, climbing, aim, drinking, sneak, swimming, aggro movement, stance, unconscious
+# Player States — seated, climbing, aim, drinking, sneak, swimming, steep slopes, aggro movement, stance, unconscious
 
-> Read when touching `PlayerSeating`, `PlayerClimbing`, `PlayerSneak`, `PlayerSwimming` / `SwimRules`, `PlayerMovementStamina` / `PlayerFallDamage`,
+> Read when touching `PlayerSeating`, `PlayerClimbing`, `PlayerSneak`, `PlayerSwimming` / `SwimRules`, `SlopeSlide` / `SlopeRules`, `PlayerMovementStamina` / `PlayerFallDamage`,
 > `PlayerStance`, `PlayerPotionDrinker`, the player side of bow aim, or the unconscious flow in `PlayerHealth`.
 > Gate table and `IsBusy` rules: `CLAUDE.md` in this folder.
 
@@ -106,6 +106,21 @@ crouched by what fits (`FitToPlace`, called by `PlayerSaveAdapter` before the co
 - **Stance reactions:** the driver sends `IsSwimming && !IsIncapacitated`, so a stagger / knockdown clip isn't cut by the
   held bool. `CameraController` limits look-up to `_swimPitchMin` while swimming (the surface is invisible from below).
 - Water surface and basin recipe: `Prefabs/CLAUDE.md` → Water volumes.
+
+---
+
+## Steep slopes — SlopeSlide (spec-player-steep-slope-slide)
+
+- `PlayerController.MoveBody` hands `SlopeSlide` the contacts of its Move. Ground over the controller's `slopeLimit` slides him
+  down after `slideDelay`; landing on it from a jump or a roll slides at once. Tuning: `PlayerConfigSO` → Steep slopes.
+- **Contact normals lie at edges** (stair nose, ledge): a short ray just past the contact finds walkable ground there.
+  Several steep contacts are summed: two faces that hold him count as standing.
+- **The slide's Move never leans into the face:** PhysX ignores such a Move, and he would hang there. It goes along the face
+  plus a small press straight down.
+- Input steers sideways only. Held in place for `slideHeldTime`, he stands again and can jump out.
+- He is grounded while sliding, so fall damage works as before (a grounded frame ends the fall).
+- Swimming, seat, ladder, teleport and disabling the controller end the slide. There is no slide clip: legs stand still.
+- `OnControllerColliderHit` isn't sent in EditMode unless `runInEditMode` is true on the component.
 
 ---
 
