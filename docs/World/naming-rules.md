@@ -97,6 +97,9 @@ Seven names already follow the rules and stay, and the doctor keeps his given na
 The valley and its camp are **Altenau** ("Altenau Camp", "The Valley of Altenau"), before 2026-12-27 *Alderath*, an invented *-ath* name. It is a real
 German place name and easy to say.
 
+The camp's districts (`Areas/area-001/camp-districts.md`) are what people say, plain words for what is there: **Kettle Yard** (before: Player's Zone), **Pitside**
+(before: Mafia Zone), **Wretches' Corner**, **the Warren**, **East Court**. The player never reads the old ones; scene roots and object paths keep them.
+
 ## Renaming somebody later
 
 - **Text the player reads:** dialogue, quests, items, documents, glossary, factions, `NPC_*.asset` `entityName`, `QuestSO.giver`, and the scene's

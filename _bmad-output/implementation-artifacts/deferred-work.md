@@ -3147,3 +3147,12 @@ The *Combat readability* idea (`docs/IDEAS.md`, archived) was cut to the NPC swi
 
 - **NPCs kick a guard they stand behind:** `EntityCombatTactics` and `EntityBrain` read the player's `IsGuarding` without his facing, so a
   Trained or Expert fighter behind him may still choose the guard-breaking kick though a combo would land. Tuning, not a fault.
+
+## From spec-camp-district-names-marks-post (2026-12-27)
+
+- **A sign's name can show over the canteen's alley fence:** the fence's collider is lower than its boards, so nothing blocks the look (people's names do the same there).
+- **Options → Interface → Focus names** also hides the signs' names, but its description only speaks of people and creatures. Player text: the user's word first.
+- **At night** only the marks near a light can be seen; the names still show on the dark ones. Lanterns by the ways in belong to step 2 or 3 of the districts.
+- **The interaction prompt can cover a sign's name** when a door stands right beside the mark (East Court gateway).
+- **Not watched in Play:** the arrival escort passing the signpost (2.5 m from its nearest point, off the NavMesh, no rebake).
+- **Hobb's three new lines** are ticked Voiced but not recorded.

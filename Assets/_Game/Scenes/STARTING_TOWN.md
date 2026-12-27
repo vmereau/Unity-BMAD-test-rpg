@@ -46,7 +46,7 @@ Stefan (`WorkSiteManagers/QuarryWorker`) stands at `QuarryWorker_Spot` on the qu
 
 Hand-owned root outside the builders: Rocco, two routine spots, and `BrannsStash` inside the gang house.
 
-- Rocco watches the chest 06:00–18:00, then stands at the Mafia Zone gang fire 18:00–06:00.
+- Rocco watches the chest 06:00–18:00, then stands at the gang fire in Pitside 18:00–06:00.
 - Chest stock is five bread/two apples/25 gold coins, owned and persistent, with no lock. Food and gold are in its
   quest-take allowlist.
 - Recheck these placements if the gang house moves; do not run a builder to author this quest.
@@ -74,7 +74,15 @@ child `Shape` box on Ignore Raycast), placed at its `docs/World/Areas/area-001/s
 ground − 4 m to ground + 12 m, landmarks up to their height + 6 (the fort tower, the Tooth); `Found_WretchesPerch` only
 around the perch (y 4–10) so the shelves below don't count. Two moved off their point: `Found_Lake` stands on the shore
 east of the fight pit (67, 30; the lake point is mid-water) and the boxes are wide for open places (quarry 50 m, lake
-shore 14 × 24, hut 6). A moved site: move its trigger with it. Not on Core, no save data of its own (the fact is saved).
+shore 14 × 24, hut 6). The five camp districts (`Found_KettleYard`, `_WretchesCorner`, `_Warren`, `_EastCourt`,
+`_Pitside`) are boxes over the whole district, kept off one another. A moved site: move its trigger with it. Not on Core, no save data of its own (the fact is saved).
+
+### CampMarks (spec-camp-district-names-marks-post)
+
+Tool-owned root, rebuilt whole by `Tools/World/Place Area 1 Camp Marks`: ten painted marks, two ways into each district,
+and `Signpost` at the stage's north-east corner (0.6, 27.2; seven boards, a capsule on the pole). `SignNames` on the root shows the name of
+the mark or board the player looks at. Moving a hut that carries a mark, or the stage: change `camp-marks.json` and
+run the tool again (`Editor/World/CLAUDE.md` → Camp marks). A new district: also a glossary place and its trigger.
 
 ---
 

@@ -1,0 +1,34 @@
+{
+  "_about": "Camp district marks and the signpost (spec-camp-district-names-marks-post). Tools/World/Place Area 1 Camp Marks rebuilds the scene root CampMarks from this file. A mark is painted where the line from eye to aim (x, y, z) meets the object named in on; if something else stands in the way, the run refuses. Only the ways into a district are marked, never each hut. The signpost boards point at target (x, z), the way in to take from the square; height is the middle of the board over the ground, lean its tilt in degrees; a board without a district has its own name. Looking at a mark or a board shows its name in the game (SignNames).",
+  "districts": [
+    {"id": "kettle-yard", "name": "Kettle Yard", "mark": "Kettle"},
+    {"id": "wretches-corner", "name": "Wretches' Corner", "mark": "Stroke"},
+    {"id": "warren", "name": "The Warren", "mark": "Ladder"},
+    {"id": "east-court", "name": "East Court", "mark": "Wheel"},
+    {"id": "pitside", "name": "Pitside", "mark": "Scraped"}
+  ],
+  "marks": [
+    {"id": "kettle-square", "district": "kettle-yard", "size": 0.8, "on": "worker-hut-03", "eye": [3.9, 2.2, 28], "aim": [3.9, 2.1, 33.3]},
+    {"id": "kettle-ramp", "district": "kettle-yard", "size": 0.8, "on": "worker-hut-04", "eye": [12.4, 2.2, 31], "aim": [12.4, 2.1, 35.5]},
+    {"id": "wretches-gate", "district": "wretches-corner", "size": 0.8, "on": "Hovel_4", "eye": [-31.06, 2.2, 36.96], "aim": [-24.86, 2.0, 35.46]},
+    {"id": "wretches-square", "district": "wretches-corner", "size": 0.8, "on": "worker-hut-02 (4)", "eye": [-11.85, 2.2, 36], "aim": [-11.85, 2.1, 39.9]},
+    {"id": "warren-canteen", "district": "warren", "size": 0.8, "on": "worker-hut-02 (6)", "eye": [-19.5, 2.2, 13.5], "aim": [-22.8, 2.1, 12.0]},
+    {"id": "warren-gate", "district": "warren", "size": 0.8, "on": "worker-hut-02 (11)", "eye": [-31.4, 2.2, 29.57], "aim": [-32.55, 2.1, 25.97]},
+    {"id": "east-court-gateway", "district": "east-court", "size": 0.8, "on": "SM_Wall_A (3)", "eye": [4, 2.4, 21], "aim": [8.9, 2.45, 22.6]},
+    {"id": "east-court-north", "district": "east-court", "size": 0.8, "on": "TwinHut", "eye": [17.9, 2.2, 33.98], "aim": [18.9, 2.1, 29.68]},
+    {"id": "pitside-north", "district": "pitside", "size": 0.8, "on": "KetchRoom", "eye": [29.97, 2.08, 34], "aim": [29.97, 1.98, 30.2]},
+    {"id": "pitside-pit", "district": "pitside", "size": 0.8, "on": "TwinHut", "eye": [45, 2.9, 28.55], "aim": [40.4, 2.8, 28.55]}
+  ],
+  "post": {
+    "x": 0.6, "z": 27.2, "height": 3.6, "radius": 0.09, "boardHeight": 0.28,
+    "boards": [
+      {"mark": "Ladder", "height": 3.4, "length": 1.05, "target": [-22, 14.3], "lean": 1.5},
+      {"mark": "Fish", "name": "Docks", "height": 3.4, "length": 1.0, "target": [13.5, 35], "lean": -2},
+      {"mark": "Stroke", "height": 3.07, "length": 1.05, "target": [-8.5, 36.5], "lean": -1.5},
+      {"mark": "Wheel", "height": 3.07, "length": 1.0, "target": [9, 19.9], "lean": 2},
+      {"mark": "Kettle", "height": 2.74, "length": 1.05, "target": [5.5, 39], "lean": 2},
+      {"mark": "Cup", "name": "The Short Measure", "height": 2.74, "length": 0.95, "target": [3, 10], "lean": -1},
+      {"mark": "Scraped", "height": 2.41, "length": 1.0, "target": [34.7, 19.9], "lean": -3.5}
+    ]
+  }
+}

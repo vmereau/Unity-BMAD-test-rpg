@@ -55,6 +55,5 @@ Every line is checked in the scene before it goes in (route walked, hours, what 
 
 - **Dialogue:** 35 lines send the player somewhere. The ones to change say "by the fire", "the Corner", "the gang's tent" or "down there" with nothing else
   (Marten, Gerrit, Hobb, Aldo). Hobb's are recorded.
-- **Glossary:** *My hut* (names the Player's Zone), *Walter*, *Pascal*, *Ansel*, *Night guard*, *Wretches' perch*. New place entries: Kettle Yard, Wretches' Corner, the Warren,
-  East Court, Pitside, canteen, The Short Measure, garrison, timber yard, sick house, Company store.
+- **Glossary:** *Walter*, *Pascal*, *Ansel*, *Night guard*, *Wretches' perch*. New place entries (the five districts and *My hut* are done): canteen, The Short Measure, garrison, timber yard, sick house, Company store.
 - **Quest template and commands:** `QUEST_SPEC_TEMPLATE.md`, `/quests:design` and `/quests:audit` get the rules above, so new quests follow them.

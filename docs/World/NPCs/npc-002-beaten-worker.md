@@ -4,7 +4,7 @@
 > type: npc
 > name: Fabien
 > status: draft
-> location: area-001 — Player's Zone (recovers near campfire after event-001)
+> location: area-001 — Kettle Yard (recovers near campfire after event-001)
 > faction: none
 > role: social-informant (secretly a thief, Aldo's accomplice)
 > personality: tired, gentle, observant
@@ -76,7 +76,7 @@ He is **not a quest giver** — he points toward quests (the stash) and toward a
 | Condition | Change |
 |-----------|--------|
 | event-001 not complete | Not yet met. Not accessible. |
-| event-001 complete | Found recovering in player's zone. First conversation available. |
+| event-001 complete | Found recovering in Kettle Yard. First conversation available. |
 | quest-001 started | Grateful: "If you come across something to eat, I'd be grateful." |
 | quest-001 success | Touched: "Thank you. Truly." |
 | quest-001 caught | Worried for the player, not amused. |

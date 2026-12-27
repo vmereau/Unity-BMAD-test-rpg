@@ -57,6 +57,7 @@
 > The farm behind the fort hill (tithe barn, working yard, manager's house with its garden, fields in harvest; one doc for the
 > four: captures, prompts, build brief, verdicts, as built): `FARM_CONCEPTS.md`; its models and prefabs' pipeline:
 > `Prefabs/World/Farm/CLAUDE.md`.
+> The camp districts' painted marks (`Marks/`: `T_Tally_*`, `M_Tally_*`): `Editor/World/CLAUDE.md` → Camp marks.
 
 ---
 

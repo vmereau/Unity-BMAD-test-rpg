@@ -16,6 +16,8 @@ MonoBehaviour:
   nameRange: 8
   scanRadius: 0.5
   scanInterval: 0.2
+  signNameRange: 14
+  signAimRadius: 0.15
   outlineColor: {r: 1, g: 0.85, b: 0.45, a: 1}
   illegalOutlineColor: {r: 1, g: 0.25, b: 0.2, a: 1}
   outlineRenderingLayer:

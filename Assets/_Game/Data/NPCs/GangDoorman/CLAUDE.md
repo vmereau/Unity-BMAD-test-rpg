@@ -15,7 +15,7 @@
 | **Nickname / Known As** | Ketch; "the door" in Rocco's dock tally |
 | **Profession** | Rocco's doorman: keeps the gang house deck, the hidden door behind the nets and the basement |
 | **Faction / Affiliation** | Rocco's Crew (`Faction_Gang`, combat and service faction since spec-faction-9, like Rocco) |
-| **Location** | Gang house deck by the hidden door 06–21; gang basement 02–03 (count with the Dock Guard); sleeps in a Mafia zone hut (`worker-hut-28`) |
+| **Location** | Gang house deck by the hidden door 06–21; gang basement 02–03 (count with the Dock Guard); sleeps in a Pitside hut (`worker-hut-28`) |
 | **Age** | Early 30s |
 | **Fighting tier** | Trained (`CombatStyle_Trained`), combo up to 3 — `Data/NPCs/CLAUDE.md` → Fighting tier |
 

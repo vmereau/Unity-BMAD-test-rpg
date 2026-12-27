@@ -96,6 +96,7 @@ holding the characters `SlateFonts.EnsureHeadingFont` lists; a new character: ad
 `Tools/UI/Complete Slate Heading Font`): the Slate & Bone heading face, always
 in capitals. `BarlowCondensed-SemiBold SDF Shadow.mat` (made by `HudSlateLayoutBuilder.EnsureShadowMaterial`: the same
 atlas with a black 85 % underlay) is for heading text over the open world (`EntityUI` names).
+`BarlowCondensed-SemiBold SDF Sign.mat` (made by `CampMarksPlacer`: the same look with TMP's Overlay shader, so nothing cuts it) is for the camp signs' names (`SignNames`).
 
 `SourceSans3-Regular.ttf` (+ `SourceSans3-OFL.txt`) → `SourceSans3-Regular SDF.asset`: the body face of every Slate &
 Bone screen and the HUD (UX DESIGN.md → Typography). A **static** atlas (2048², sampling 90, so play never rewrites the

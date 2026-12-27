@@ -21,6 +21,7 @@
 | `Capture Area 1 Camp Clutter Hand Edits` | `CampClutterScatter` | `camp-clutter-edits.json`: pieces moved, deleted or added by hand under `CampGroundClutter` |
 | `Build Camp Decal Textures` | `CampDecalTextures` | `Art/Environment/Camp/Decals/`: the four decal texture sets (every run) and, when missing, their `M_Decal_*` materials (see **Camp decals**) |
 | `Place Area 1 Camp Decals` | `CampDecalPlacer` (+ `CampDecalRules`) | The scene root `CampGroundDecals`: draped decal meshes from the `decals` block of `camp-ground.json` |
+| `Place Area 1 Camp Marks` | `CampMarksPlacer` (+ `CampMarksRules`) | The scene root `CampMarks`: district marks, signpost and sign names from `docs/World/Areas/area-001/camp-marks.json` (see **Camp marks**) |
 | `Build Area 1 Camp Edge` | `Area1BlockoutBuilder` (+ `PalisadeMesh`, `PalisadeKit`, `BrokenStretchBuilder`, `BrokenStretchLayout`) | `Area1_Blockout/CampEdge` only, and the wall meshes in `Art/Environment/Camp/Generated/Palisade.asset` |
 | `Build Area 1 Palisade Foot` | `PalisadeFootBuilder` (+ `PalisadeFootRules`) | The scene root `PalisadeFoot`, replaced whole, and its meshes in `Art/Environment/Camp/Generated/PalisadeFoot.asset`, from `docs/World/Areas/area-001/palisade-foot.json` (see **Palisade feet**); after Camp Edge and Sites, then rebake |
 | `Build Palisade Bank Rocks Prefab`, `Place Area 1 Palisade Bank Rocks` | `PalisadeRocksBuilder` | `Prefabs/World/PalisadeBanks/PalisadeBankRocks.prefab` from `palisade-rocks.json`, then the hand-owned `Environment/Rocks/PalisadeBanks` when missing; rebake |
@@ -489,6 +490,25 @@ cell, recipes, anchors, areas; the file's `_about` explains each).
 - Tests: `Tests/EditMode/CampClutterRulesTests`, `CampClutterEditsTests`. Captures with the refs' light:
   `CampGroundCapture.CaptureViews(folder, suffix, "G1", ...)` (poses G1–G6 of `GROUND_CONCEPTS.md`).
 
+### Camp marks
+
+`spec-camp-district-names-marks-post`: a limewash mark at every way into a camp district and the signpost on the square.
+Design: `docs/World/Areas/area-001/camp-districts.md`. Textures: `python Tools/World/build_tally_marks.py
+Assets/_Game/Art/Environment/Camp/Marks` (Pillow, seeded); one alpha-tested `M_Tally_*` each, made when missing. Tests:
+`Tests/EditMode/CampMarksTests`.
+
+- **A mark is a line of sight:** `eye` (where somebody arrives) to `aim` (the wall), `on` the painted object's name. The
+  tool drapes a thin mesh on the drawn boards it hits (finest LOD, no collider needed), so it follows log curves and
+  overlaps. The whole run is refused, and nothing changes, when a mark is hidden behind something else, looks at nothing, or
+  covers less than 85 % of its size (a window or a doorway: pick another spot).
+- **Only the ways in are marked, never every hut** (the user's word). Not a URP decal, for the reason under Camp decals.
+- **Data only:** hand changes under the root are lost; the meshes live in the scene: save it after a run. Moving a marked
+  hut leaves its paint in the air until the next run. Bakes ignore the root; the pole stands where the NavMesh already stops.
+- **Names:** the run fills `SignNames` (`Scripts/World/`) with each mark and board. A board without a district (cup,
+  fish) needs a `name` in the file.
+- A capture or bake can add a `UniversalAdditionalLightData` to a light in the open scene: look at the scene's diff
+  before saving, and take out only the ones that weren't committed.
+
 ### Camp decals
 
 `spec-area-1-camp-ground-decals`, routes from `spec-area-1-camp-decal-routes`: wet cart ruts on the two cart ways out
@@ -641,6 +661,8 @@ Each build tool replaces only the roots it owns; anything else in the scene is h
   never replaced by Camp Edge or Sites (see **Camp clutter**).
 - **`CampGroundDecals`** (a scene root outside `Area1_Blockout`) belongs to `Place Area 1 Camp Decals`, which
   replaces it whole on every run (see **Camp decals**).
+- **`CampMarks`** (a scene root outside `Area1_Blockout`) belongs to `Place Area 1 Camp Marks`, which replaces it whole
+  on every run (see **Camp marks**).
 - **Camp Edge** replaces only `Area1_Blockout/CampEdge` (`outer-fence*`, `hill-palisade`, `inner-fence-*`,
   `dock-fence-*`, `compound-fence-*`, `shore-rail`, `ramp-rail`).
 - **Sites** replaces `Quarry`, `Fort`, `RampGate`, `Docks`, `BridgeRails`, `Barricades`, `HuntersFire`, the camp

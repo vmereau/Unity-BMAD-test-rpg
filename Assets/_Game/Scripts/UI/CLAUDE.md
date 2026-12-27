@@ -37,7 +37,7 @@ maps `StatPolarity` to moss / danger / grey / bone). Layout: `Editor/UI/HubTabsS
 
 - `UICanvas` (nested in `Player.prefab`) is **Screen Space - Overlay with a `CanvasScaler`**: Scale With Screen Size,
   reference **1920×1080**, match **Expand** (spec-ui-scale-text-size-hud-scale; the MainMenu canvases too). Layouts are
-  authored in 1080p pixels and keep their proportions at 720p / 1440p / 4K. World Space only for diegetic UI (`EntityUI`).
+  authored in 1080p pixels and keep their proportions at 720p / 1440p / 4K. World Space only for diegetic UI (`EntityUI`, the camp signs' `SignNames`).
   Set up by `Editor/UI/UiScaleSetup` (`Tools/UI/Apply UI Scale Setup`, idempotent).
 - Frequently changing elements get their **own nested Canvas** (e.g. `InteractionPrompt`) so they don't
   rebuild the whole `UICanvas`.

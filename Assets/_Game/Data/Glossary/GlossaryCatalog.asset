@@ -51,6 +51,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 329401818f700654fbfde2602d730fff, type: 2}
   _places:
   - {fileID: 11400000, guid: cfa6b4aaaff8ca84fa8856a8740b20df, type: 2}
+  - {fileID: 11400000, guid: ff981d161f8a2ba49b02446bed72b9d5, type: 2}
+  - {fileID: 11400000, guid: d0ead7f70a86f6748acafb5dc024525b, type: 2}
+  - {fileID: 11400000, guid: 47e1999e836c23147ad311bc1e4f92d2, type: 2}
+  - {fileID: 11400000, guid: 318236c5bf27b2945a57df76eb0bdeed, type: 2}
+  - {fileID: 11400000, guid: e3144718b8138394b88ffdcfc2a29c0f, type: 2}
   - {fileID: 11400000, guid: b95e0fbab3a2998448c81405730273f4, type: 2}
   - {fileID: 11400000, guid: 6e5b0b1ae9e808140ad442b799dcf387, type: 2}
   - {fileID: 11400000, guid: 25fc868023db953488f8daefbf058b58, type: 2}

@@ -540,7 +540,7 @@ Scale reference: SealedPassage endings 150 XP, WardensErrand completion 100 XP.
   worker-path "secure food reserves" quest can use Vogel as its way in (deal) or face a new lock (report).
 - **Follow-up needed: Vogel takes the fall → gang revenge (to design, own spec/quest).** Reporting Vogel
   cuts the gang's grain supply, and nothing in the world reacts to that yet. Planned direction: some time
-  after `ElapsedFact_FarmReeve_Shortfall_ReportedGuard_12h` (Vogel gone), gang members from the Mafia Zone
+  after `ElapsedFact_FarmReeve_Shortfall_ReportedGuard_12h` (Vogel gone), gang members from Pitside
   jump the player at night, e.g. on the lakeside or fields path. This could be a beating that leaves the
   player knocked out and robbed (existing knockout + loot flow) rather than a fight to the death. Rocco
   should know about it ("you cost us a supplier") and may offer a way to settle the debt, which turns the

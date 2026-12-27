@@ -4,7 +4,7 @@
 > type: npc
 > name: Ketch
 > status: draft
-> location: area-001 — gang house deck by the hidden door (06–21); gang basement (02–03); sleeps in a Mafia zone hut (`worker-hut-28`)
+> location: area-001 — gang house deck by the hidden door (06–21); gang basement (02–03); sleeps in a Pitside hut (`worker-hut-28`)
 > faction: Rocco's gang (none / `Faction_Neutral`)
 > role: accomplice / gatekeeper (SmugglersTunnel "the door")
 > personality: slow to speak, literal, loyal for pay
@@ -28,7 +28,7 @@ Guard's coin for the tunnel the same way he takes Rocco's: without thinking abou
 
 Stands on the gang house deck by the hidden door (behind the drying nets) from 06 to 21 and turns the curious away
 to Rocco. From 02 to 03 he is in the basement settling the count with the Dock Guard (the smuggling meeting).
-Sleeps in `worker-hut-28` in the Mafia zone. Carries `Key_GangTunnel` and `Key_GangBasement`, lootable after a knockout.
+Sleeps in `worker-hut-28` in Pitside. Carries `Key_GangTunnel` and `Key_GangBasement`, lootable after a knockout.
 
 ---
 

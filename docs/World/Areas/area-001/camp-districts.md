@@ -1,6 +1,6 @@
 # Camp districts: names, looks and landmarks
 
-> **Status: proposal, 2026-12-27. Nothing is built or renamed yet.** Goal: a player with no marker knows which part of the camp they are in,
+> **Status, 2026-12-27: build step 1 is in the game (names, marks at the ways in, signpost, glossary, Hobb's directions). Steps 2 to 4 are a proposal.** Goal: a player with no marker knows which part of the camp they are in,
 > and can find a part from its description. The quest texts in [quest-directions.md](quest-directions.md) use the names and landmarks of this page.
 
 ![Camp plan](camp-districts-map.jpg)
@@ -13,8 +13,8 @@ The tents outside the arrival gate (box F on the plan) are a placeholder: they a
   same board roofs. Their shapes differ, but from the lanes you see the same brown wall.
 - **"By the fire" says nothing.** The worker half has five fires that look alike. The fire of the Wretches'
   Corner is **14 m** from the player's own.
-- **Nothing shows the names.** No sign, no mark. The valley map draws the camp as an empty shape with one word in it: *Fort*.
-- **Some names are our working names.** The glossary tells the player that their hut is in the *Player's Zone*. *Mafia Zone* must never reach the player.
+- **Nothing showed the names** before step 1. The valley map draws the camp as an empty shape with one word in it: *Fort*.
+- **Some names are our working names.** *Player's Zone* and *Mafia Zone* must never reach the player.
 
 What works already: the buildings with **slate roofs** (Company side, canteen, warehouse, gang house) stand out, and so do the fort and the arrival towers.
 
@@ -23,18 +23,18 @@ What works already: the buildings with **slate roofs** (Company side, canteen, w
 1. **A landmark above the roofs**, seen from the lanes around it.
 2. **Its own material value** (light or dark, so it also works in greyscale: `ART_DIRECTION.md` → Readable values).
 3. **A thing at its fire**, so that no two fires look the same.
-4. **The Company's tally mark** at each way in and on the door posts. The Company counts its men by district and brushes the mark on with
+4. **The Company's tally mark** at each way in, on nothing else (not on every hut: the user's word, 2026-12-27). Looking at one shows the district's name. The Company counts its men by district and brushes the mark on with
    limewash: plain shapes, since most workers can't read. It explains itself, and it costs very little to make.
 
 ## The worker half
 
 | | District | Where | Landmark above the roofs | Walls and roofs | At the fire | Tally mark |
 |---|---|---|---|---|---|---|
-| **A** | **Kettle Yard** (was *Player's Zone*) | North of the square, beside the warehouse ramp | Washing lines high between the huts | Mid brown, pale sackcloth patches on the roofs | The big iron **kettle** on its tripod | One ring |
+| **A** | **Kettle Yard** (was *Player's Zone*) | North of the square, beside the warehouse ramp | Washing lines high between the huts | Mid brown, pale sackcloth patches on the roofs | The big iron **kettle** on its tripod | A kettle |
 | **B** | **Wretches' Corner** | Just inside the arrival gate, on the left, under the rock | The plank **shelf** with rooms cut in the rock | The palest: bare grey boards, never treated | Two bare logs and a **water barrel** | One stroke, crossed out |
 | **C** | **The Warren** | Behind the canteen, against the west wall | Huts on **stilts**, plank bridges, the lookout | Damp and dark: moss on the roofs, green-grey boards | An **ox skull** on a post, straw heap beside it | A ladder |
 | **D** | **East Court** | East of the square, through the gap in the log wall | A **cartwheel** on a pole over the gateway, with the lantern | Roofs of rough **bark**; big stacks of firewood | The chopping block and **woodpile** | A wheel |
-| **E** | **Pitside** (was *Mafia Zone*) | East end, between the East Court and the fight pit | The boss's **slate-roofed house** on its rubble base | The darkest: planks painted with **tar** | An iron **spit** and proper benches | None: the mark is scraped off |
+| **E** | **Pitside** (was *Mafia Zone*) | East end, between the East Court and the fight pit | The boss's **slate-roofed house** on its rubble base | The darkest: planks painted with **tar** | An iron **spit** and proper benches | Scraped off: only the patch is left |
 
 The five wall values run from pale (B) to nearly black (E), so two neighbours never look the same.
 
@@ -58,8 +58,8 @@ These buildings are large and few, so each only needs **one trade sign** hanging
 
 ## Two helpers in the world
 
-- **A post on the square** with one carved board per direction, each with its mark (kettle, stroke, ladder, wheel, cup, fish). It teaches the marks on day one: Hobb
-  can point at it during the arrival.
+- **A post on the square** (built, at the stage's north-east corner) with one board per direction, each with its mark (kettle, stroke, ladder, wheel, the scraped patch, and
+  cup and fish for The Short Measure and the docks). Looking at a board shows where it leads. Hobb sends the player to it ("How do I find my way around the camp?").
 - **The camp on a map.** The valley map stays as it is. A second map, *Plan of the camp*, shows the districts, the marks and the main buildings. It is drawn by the
   same script (`Tools/UI/build_map_art.py`) and needs no new code. It could hang in the canteen and be sold by the storekeeper.
 
@@ -73,7 +73,7 @@ These buildings are large and few, so each only needs **one trade sign** hanging
 
 ## Build order
 
-1. **Names, marks and the post** (small): most of the help for the least work. The quest texts can follow at once.
+1. **Names, marks and the post: done** (`spec-camp-district-names-marks-post`; data `camp-marks.json`, tool `Tools/World/Place Area 1 Camp Marks`). The quest texts can follow at once.
 2. **Wall values:** one material variant for each district on the pieces that already stand. No hut moves, so no NavMesh bake for this step.
 3. **Landmarks and fire props:** washing lines, cartwheel, ox skull, trade signs.
 4. **The camp map.**
