@@ -305,6 +305,8 @@ interrupt cleanup (hitbox and `IsAttacking` stay on).
   `Tools/Characters/Build Crowd Clips`**, which removes only `Crowd_` states (the dialogue builder removes only `Gesture_`
   ones: never give one the other's prefix). Played through `EntityBrain.PlayCrowdClip` → `HumanoidAIAnimationDriver`,
   which keeps the dialogue gesture player from cutting a crowd clip short.
+- **Standing idles** (spec-npc-standing-idles, NPCs only): **UpperBody** `Idle_<clip>`, one per clip of `Animations/Idles/`, built like the
+  crowd clips by `Tools/Characters/Build Idle Clips` (removes only `Idle_` states) and played the same way.
 - **Turns in place** (spec-dialogue-turn-in-place, NPCs only): **Base** `Turn_<clip>`, one state per clip of
   `Animations/Turning/`, **no tag**, no incoming transition (`HumanoidAnimationBridge.PlayTurn` crossfades to it: the player
   shares the controller and must never enter one). Motion = 1D tree on `TurnAmount`: the clip's copy that steps on the spot

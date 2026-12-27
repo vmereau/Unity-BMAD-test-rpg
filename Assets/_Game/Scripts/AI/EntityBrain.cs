@@ -3260,7 +3260,7 @@ namespace Game.AI
         /// approach): on arrival the NPC lies down in it. Null = no sleep.
         /// </summary>
         public void SetRoutineTarget(Transform spot, IReadOnlyList<Transform> route, bool snap, Game.World.Bed bed) =>
-            SetRoutineTarget(spot, route, snap, bed, NpcActivity.Stand, default, null);
+            SendRoutineTarget(spot, route, snap, bed, NpcActivity.Stand, default, null, null, false);
 
         private void SetRoutineTargetCore(Transform spot, IReadOnlyList<Transform> route, bool snap, Game.World.Bed bed)
         {

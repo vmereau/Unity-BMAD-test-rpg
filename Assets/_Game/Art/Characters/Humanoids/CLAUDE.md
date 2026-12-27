@@ -47,6 +47,16 @@ so a clip with a jump or a step reads as arms over a standing man.
 
 ---
 
+## Idle clips (`Animations/Idles/`)
+
+What an NPC does now and then while it stands with nothing to do (spec-npc-standing-idles): `look around`, `stretch arms`, `stretch neck`
+(Mixamo "Looking Around", "Arm Stretching", "Neck Stretching", 2026-12-27), same download settings and avatar as the gestures, arms only
+like the crowd's. `Tools/Characters/Build Idle Clips` (`Editor/Characters/IdleClipBuilder.cs`) imports them and writes the `Idle_<clip>`
+states; a new one also needs its line in `NpcActivityCatalog.idleClips` (`needsHands` when the arms work: not played with a torch, shield or
+weapon in hand). A clip lasts less than the shortest pause between two (tested).
+
+---
+
 ## Activity clips (`Animations/Activities/`)
 
 Routine work and sitting loops (spec-npc-activities-seats), Mixamo, same download settings as the gestures, avatar copied
@@ -58,6 +68,16 @@ Shipped (2026-12-20): `work chop wood` (a two-hand sword slash standing in for a
 upright`, `sit talking 1..3`; `Transitions/`: `sit stand to sit` (the player sitting down) and `open door` (push
 with the right hand; the builder adds a mirrored `open door left`) are one-shots; `sit to stand` is still unused. Sit clips: hips 0.57 m
 over the root, seat surface ≈ 0.47 m over it, so a seat's `SitAnchor` is the seat top − 0.47 m.
+
+**`work reap scythe.anim` is baked, not downloaded** (spec-pim-reaps-the-strips): `Tools/Characters/Bake Reaping Clip`
+(`Editor/Characters/ReapClipBaker.cs`), then `Build Activity Clips`. Mixamo's "Harvesting" (`Activities/Sources/harvesting.fbx`; the builder
+reads only the top folder) walks a metre a loop and holds its shaft like a sword, so only its turn of the body is used: the feet stay planted, the
+scythe swings on a drawn path and both hands hold its grips. The baker also writes `Tool_Scythe` with its pose in the hand and the catalog's
+Reap entry. Its numbers are at the top of the file; its report says how far each arm reaches (over 100 % = a hand off its grip). The model is
+`quest props/ScytheHeld.fbx`, whose blade is laid at `HELD_SLOPE` = the baker's `SLOPE`: change both.
+
+**Looking at a baked clip in edit mode:** `SampleAnimation` + `Camera.Render` several times in one call draws the skinned body one sample
+late, while a held prop is up to date, so hands look off their grips. Draw `SkinnedMeshRenderer.BakeMesh` copies instead.
 
 ---
 

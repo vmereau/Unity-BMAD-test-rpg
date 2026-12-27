@@ -50,6 +50,7 @@ namespace Tests.EditMode
             Assert.AreEqual(0, (int)NpcWorkKind.Chop);
             Assert.AreEqual(1, (int)NpcWorkKind.Mine);
             Assert.AreEqual(2, (int)NpcWorkKind.Harvest);
+            Assert.AreEqual(3, (int)NpcWorkKind.Reap);
         }
 
         // --- Rules ---
@@ -177,18 +178,84 @@ namespace Tests.EditMode
             var baseStates = controller.layers[0].stateMachine.states.Select(c => c.state.name).ToHashSet();
             var upperStates = controller.layers[1].stateMachine.states.Select(c => c.state.name).ToHashSet();
 
-            foreach (NpcWorkKind kind in new[] { NpcWorkKind.Chop, NpcWorkKind.Mine, NpcWorkKind.Harvest })
+            foreach (NpcWorkKind kind in new[] { NpcWorkKind.Chop, NpcWorkKind.Mine, NpcWorkKind.Harvest, NpcWorkKind.Reap })
             {
                 Assert.IsTrue(catalog.TryGetWork(kind, out var entry), $"no entry for {kind}");
                 Assert.That(baseStates, Does.Contain(entry.stateName), $"{kind}");
                 if (entry.heldProp != null)
                     Assert.That(entry.heldProp.GetComponentsInChildren<Collider>(true), Is.Empty,
                         $"{entry.heldProp.name}: a held prop must not collide");
+                if (entry.wornProp != null)
+                    Assert.That(entry.wornProp.GetComponentsInChildren<Collider>(true), Is.Empty,
+                        $"{entry.wornProp.name}: a worn prop must not collide");
             }
+            Assert.IsTrue(catalog.TryGetWork(NpcWorkKind.Harvest, out var harvest));
+            Assert.That(harvest.wornProp, Is.Not.Null, "a field worker puts the crop in a basket");
+            Assert.IsTrue(catalog.TryGetWork(NpcWorkKind.Reap, out var reap));
+            Assert.That(reap.heldProp, Is.Not.Null, "a mower holds a scythe");
+            Assert.That(reap.clipFingers, Is.True, "both hands close on the scythe's grips");
             Assert.That(catalog.speakerGestures, Is.Not.Empty);
             Assert.That(catalog.listenerGestures, Is.Not.Empty);
             foreach (string gesture in catalog.speakerGestures.Concat(catalog.listenerGestures))
                 Assert.That(upperStates, Does.Contain(gesture));
+        }
+
+        [Test]
+        public void CatalogAsset_StandingIdles_AreFewShortAndRare()
+        {
+            var catalog = AssetDatabase.LoadAssetAtPath<NpcActivityCatalogSO>(CATALOG_PATH);
+            var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(CONTROLLER_PATH);
+            Assert.That(catalog.idleClips.Length, Is.GreaterThanOrEqualTo(3));
+            foreach (var idle in catalog.idleClips)
+            {
+                AnimatorState state = controller.layers[1].stateMachine.states.Select(c => c.state).FirstOrDefault(s => s.name == idle.stateName);
+                Assert.That(state, Is.Not.Null, idle.stateName);
+                Assert.That(((AnimationClip)state.motion).length, Is.LessThan(catalog.idleInterval.x), $"{idle.stateName}: over before the next one");
+            }
+            Assert.That(catalog.idleClips.Any(c => !c.needsHands), Is.True, "a man with a torch still looks about");
+            Assert.That(catalog.idleInterval.x, Is.GreaterThanOrEqualTo(20f), "now and then, never in a stream");
+        }
+
+        [Test]
+        public void IdlesFor_FullHands_LeavesOutTheOnesThatUseTheArms()
+        {
+            var clips = new[]
+            {
+                new NpcActivityCatalogSO.IdleClip { stateName = "look" },
+                new NpcActivityCatalogSO.IdleClip { stateName = "arms", needsHands = true },
+                new NpcActivityCatalogSO.IdleClip(), null,
+            };
+            var names = new System.Collections.Generic.List<string> { "left over" };
+            NpcActivityRules.IdlesFor(clips, false, names);
+            Assert.That(names, Is.EqualTo(new[] { "look", "arms" }));
+            NpcActivityRules.IdlesFor(clips, true, names);
+            Assert.That(names, Is.EqualTo(new[] { "look" }));
+            NpcActivityRules.IdlesFor(null, false, names);
+            Assert.That(names, Is.Empty);
+        }
+
+        [Test]
+        public void ReapingClip_KeepsTheFeetPlanted()
+        {
+            const string path = "Assets/_Game/Art/Characters/Humanoids/Animations/Activities/work reap scythe.anim";
+            var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(path);
+            Assert.That(clip, Is.Not.Null, path);
+            var body = UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Game/Prefabs/Entities/Humanoids/NPC_base Variant.prefab")
+                .GetComponentInChildren<Animator>(true).gameObject);
+            try
+            {
+                var animator = body.GetComponent<Animator>();
+                Transform left = animator.GetBoneTransform(HumanBodyBones.LeftFoot), right = animator.GetBoneTransform(HumanBodyBones.RightFoot);
+                clip.SampleAnimation(body, 0f);
+                Vector3 leftStart = left.position, rightStart = right.position;
+                for (float t = 0f; t <= clip.length; t += 0.2f)
+                {
+                    clip.SampleAnimation(body, t);
+                    Assert.That(Vector3.Distance(left.position, leftStart), Is.LessThan(0.03f), $"left foot at {t:F1} s");
+                    Assert.That(Vector3.Distance(right.position, rightStart), Is.LessThan(0.03f), $"right foot at {t:F1} s");
+                }
+            }
+            finally { UnityEngine.Object.DestroyImmediate(body); }
         }
 
         [Test]

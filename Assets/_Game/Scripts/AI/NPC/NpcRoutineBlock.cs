@@ -40,6 +40,8 @@ namespace Game.AI
         Mine,
         /// <summary>Picks a field by hand.</summary>
         Harvest,
+        /// <summary>Mows standing corn with a scythe.</summary>
+        Reap,
     }
 
     /// <summary>

@@ -82,4 +82,4 @@ Giver. `Scythe`, or `ScytheWolvesDead` once the wolves are dead; `ScytheReturn`;
 
 | Asset | Path |
 |-------|------|
-| Scene | StartingTown `TitheBarnShortfall/FieldHand_Removal/FieldHand_Pim` (NPC_base Variant instance; wrapper has the `FactRemovedObject`). Routine: 06–21 Stand `Spot_FieldHand_Strips` (wheat field edge), 21–06 Sleep `TitheBarnShortfall/FieldHandBed` (tent camp, west of Hobb's hut) |
+| Scene | StartingTown `TitheBarnShortfall/FieldHand_Removal/FieldHand_Pim` (NPC_base Variant instance; wrapper has the `FactRemovedObject`). Routine: once he has his scythe back (`DialogueFact_FieldHand_Scythe_Returned`) 06–21 Work Reap at `Spot_FieldHand_Reap` (the edge of the standing wheat), before that 06–21 Stand `Spot_FieldHand_Strips` (wheat field edge), 21–06 Sleep `TitheBarnShortfall/FieldHandBed` (tent camp, west of Hobb's hut) |

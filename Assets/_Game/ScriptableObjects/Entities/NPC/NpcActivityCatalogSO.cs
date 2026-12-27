@@ -17,6 +17,8 @@ namespace Game.NPC
     {
         /// <summary>Prefix of every state the activity builder writes (Base layer).</summary>
         public const string STATE_PREFIX = "Activity_";
+        /// <summary>Prefix of every state the idle builder writes (UpperBody layer).</summary>
+        public const string IDLE_PREFIX = "Idle_";
 
         [Serializable]
         public class WorkEntry
@@ -31,6 +33,25 @@ namespace Game.NPC
             public Vector3 propEuler;
             [Tooltip("Right-hand finger pose while working (OneHandGrip for a tool, Relaxed for picking).")]
             public HandPose grip = HandPose.OneHandGrip;
+            [Tooltip("The clip closes both hands itself (a tool held with two hands): grip is not asked for.")]
+            public bool clipFingers;
+            [Tooltip("Thing carried on the body while working (a harvest basket on the thigh): no collider, not an item. None = nothing.")]
+            public GameObject wornProp;
+            [Tooltip("Bone it hangs on.")]
+            public HumanBodyBones wornBone = HumanBodyBones.Hips;
+            [Tooltip("Its pose on that bone, fitted on the work clip.")]
+            public Vector3 wornPosition;
+            public Vector3 wornEuler;
+        }
+
+        /// <summary>A short move of a man who stands with nothing to do.</summary>
+        [Serializable]
+        public class IdleClip
+        {
+            [Tooltip("UpperBody state (Idle_<clip file name>).")]
+            public string stateName;
+            [Tooltip("Uses the arms: not played with a torch, a shield or a weapon in hand.")]
+            public bool needsHands;
         }
 
         /// <summary>One of the things on the table in front of an eater: a bowl, a spoon, bread, a mug.</summary>
@@ -94,6 +115,12 @@ namespace Game.NPC
         [Min(0.05f)] public float gestureBlend = 0.3f;
         [Tooltip("Hook: Base state for two seated NPCs side by side talking (empty = they just sit). Not played yet.")]
         public string sitTalkState = "";
+
+        [Header("Standing idle (Stand blocks)")]
+        [Tooltip("Played now and then, never the same twice running. Built by Tools/Characters/Build Idle Clips.")]
+        public IdleClip[] idleClips = Array.Empty<IdleClip>();
+        [Tooltip("Seconds between two of them (random in this range, each NPC on its own).")]
+        public Vector2 idleInterval = new Vector2(25f, 70f);
 
         [Header("Meals (Eat blocks)")]
         public MealItem[] mealItems = Array.Empty<MealItem>();

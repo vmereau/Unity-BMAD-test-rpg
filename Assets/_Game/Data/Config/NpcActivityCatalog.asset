@@ -19,18 +19,44 @@ MonoBehaviour:
     propPosition: {x: 0, y: 0, z: 0}
     propEuler: {x: 0, y: 0, z: 0}
     grip: 2
+    clipFingers: 0
+    wornProp: {fileID: 0}
+    wornBone: 0
+    wornPosition: {x: 0, y: 0, z: 0}
+    wornEuler: {x: 0, y: 0, z: 0}
   - kind: 1
     stateName: Activity_work pickaxe mining
     heldProp: {fileID: 8732011457583659484, guid: 42e3c7bf783822148a7d3b9bc847676b, type: 3}
     propPosition: {x: 0, y: 0, z: 0}
     propEuler: {x: 0, y: 0, z: 0}
     grip: 2
+    clipFingers: 0
+    wornProp: {fileID: 0}
+    wornBone: 0
+    wornPosition: {x: 0, y: 0, z: 0}
+    wornEuler: {x: 0, y: 0, z: 0}
   - kind: 2
     stateName: Activity_work harvest pick ground
     heldProp: {fileID: 0}
     propPosition: {x: 0, y: 0, z: 0}
     propEuler: {x: 0, y: 0, z: 0}
     grip: 0
+    clipFingers: 0
+    wornProp: {fileID: 5946254824436084867, guid: d12889daf98e3804d9e9a2bcb44e065e, type: 3}
+    wornBone: 0
+    wornPosition: {x: -0.237, y: 0.193, z: 0.3}
+    wornEuler: {x: 13.9, y: 284.9, z: 20.2}
+  - kind: 3
+    stateName: Activity_work reap scythe
+    heldProp: {fileID: 5366501019770704154, guid: d973e0f1fae45fa41955c28d723e7244, type: 3}
+    propPosition: {x: 0, y: 0, z: 0}
+    propEuler: {x: 0, y: 0, z: 0}
+    grip: 2
+    clipFingers: 1
+    wornProp: {fileID: 0}
+    wornBone: 0
+    wornPosition: {x: 0, y: 0, z: 0}
+    wornEuler: {x: 0, y: 0, z: 0}
   activityBlend: 0.4
   settleAngle: 15
   talkGroupRadius: 4
@@ -50,6 +76,14 @@ MonoBehaviour:
   - Gesture_neutral acknowledge
   gestureBlend: 0.3
   sitTalkState: Activity_sit talking 1
+  idleClips:
+  - stateName: Idle_look around
+    needsHands: 0
+  - stateName: Idle_stretch neck
+    needsHands: 0
+  - stateName: Idle_stretch arms
+    needsHands: 1
+  idleInterval: {x: 25, y: 70}
   mealItems:
   - prefab: {fileID: 5480016955126595285, guid: 4c29863b1bc0e714fae35178be9a1cff, type: 3}
     heldPosition: {x: 0, y: 0, z: 0}

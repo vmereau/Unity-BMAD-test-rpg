@@ -6,6 +6,8 @@ Writes, beside Source~:
                foot at the origin, 1.26 m; the bow opens along X.
   Scythe.fbx   Pim's farm scythe: a snath with two grips, a notch cut near the upper one, a long curved blade. Lies flat, the snath along
                X (1.55 m, blade end at +X), the blade in the ground plane toward -Y. Origin under the middle of the snath.
+  ScytheHeld.fbx  The same scythe as a mower holds it (Tool_Scythe): the blade to his left (+Y), the grips to his right, and the blade laid
+               over by HELD_SLOPE (and the lower grip nearer the upper one, within his reach) so that it lies level when the snath comes down to the ground at that slope.
   BeerCrate.fbx  A slatted crate for six bottles, two by three, rope handles at the ends, 0.45 x 0.32 x 0.23 m, origin under its middle. Empty:
                the bottles are the beer item's own mesh, put in by the Unity prefab (places in BOTTLES).
   PlankStack.fbx  Forty fresh planks, eight layers of five on thin sticks, 2.6 x 1.1 x 0.62 m, the planks along X, origin on the ground under its middle.
@@ -58,19 +60,43 @@ def crutch():
     return m
 
 
-def scythe():
+HELD_SLOPE = 50.0  # degrees below level; ReapClipBaker.SLOPE in Unity is the same number
+HELD_HANG = 16.0   # the blade closes this much toward the mower, so that its edge follows the swing
+
+
+def scythe_held():
+    return scythe(True)
+
+
+def scythe(held=False):
+    import math
     m = Mesh()
     z = 0.03
+    side = -1 if held else 1
+    lay = math.radians(HELD_SLOPE) if held else 0.0
+    hang = math.radians(HELD_HANG) if held else 0.0
+
+    def laid(x, y, up):
+        """A point of the blade: turned round the snath's end so that its width goes level."""
+        dx, dz = x - 0.785, up - z
+        dx, y = dx * math.cos(hang) + y * math.sin(hang), y * math.cos(hang) - dx * math.sin(hang)
+        return (0.785 + dx * math.cos(lay) - dz * math.sin(lay), side * y, z + dx * math.sin(lay) + dz * math.cos(lay))
+
+    def face(points):
+        m.face(points[::side], IRON)
+
     # the snath: a slow S, thinner toward the hands; the notch is a short thin stretch
     pts = [(-0.78, 0.05), (-0.6, 0.06), (-0.4, 0.045), (-0.385, 0.044), (-0.365, 0.043), (-0.35, 0.042), (-0.1, 0.01), (0.2, -0.02), (0.5, -0.02), (0.77, 0.02)]
     radii = [0.015, 0.0165, 0.017, 0.012, 0.012, 0.017, 0.0185, 0.0195, 0.0205, 0.021]
+    if held:                                                       # cut short above the upper grip: it would knock his chin
+        pts, radii = [(-0.57, 0.057)] + pts[2:], radii[1:]
     for (a, b, ra, rb) in zip(pts, pts[1:], radii, radii[1:]):
-        m.cylinder((a[0], a[1], z), (b[0], b[1], z), ra, WOOD, sides=8, r_b=rb)
-    for x, y, up in ((-0.5, 0.053, 0.15), (0.02, -0.002, 0.16)):  # grips, standing off the snath, away from the blade
-        m.cylinder((x, y, z), (x - 0.02, y + up, z + 0.035), 0.012, WOOD, sides=7, r_b=0.0145)
-        m.cylinder((x - 0.016, y, z), (x + 0.016, y, z), 0.0235, ROPE, sides=8)
+        m.cylinder((a[0], side * a[1], z), (b[0], side * b[1], z), ra, WOOD, sides=8, r_b=rb)
+    for x, y, up in ((-0.5, 0.053, 0.15), (-0.13 if held else 0.02, 0.012 if held else -0.002, 0.16)):  # grips, standing off the snath, away from the blade
+        m.cylinder((x, side * y, z), (x - 0.02, side * (y + up), z + 0.035), 0.012, WOOD, sides=7, r_b=0.0145)
+        m.cylinder((x - 0.016, side * y, z), (x + 0.016, side * y, z), 0.0235, ROPE, sides=8)
     for x in (0.66, 0.73):  # iron rings that hold the tang
-        m.cylinder((x, 0.004 + (x - 0.66) * 0.14, z), (x + 0.022, 0.006 + (x - 0.66) * 0.14, z), 0.0255, IRON, sides=9)
+        m.cylinder((x, side * (0.004 + (x - 0.66) * 0.14), z), (x + 0.022, side * (0.006 + (x - 0.66) * 0.14), z), 0.0255, IRON, sides=9)
     # the blade: a curved strip with a raised back, from the snath's end toward -Y
     n, length = 12, 0.74
     back, edge = [], []
@@ -83,15 +109,15 @@ def scythe():
         edge.append((0.785 - curve - width, y + 0.012 * t))
     top_b, top_e, low_b = [], [], []
     for (bx, by), (ex, ey) in zip(back, edge):
-        top_b.append(m.v((bx, by, z + 0.008)))
-        low_b.append(m.v((bx, by, z - 0.004)))
-        top_e.append(m.v((ex, ey, z - 0.006)))
+        top_b.append(m.v(laid(bx, by, z + 0.008)))
+        low_b.append(m.v(laid(bx, by, z - 0.004)))
+        top_e.append(m.v(laid(ex, ey, z - 0.006)))
     for i in range(n):
-        m.face([top_b[i], top_e[i], top_e[i + 1], top_b[i + 1]], IRON)
-        m.face([low_b[i], low_b[i + 1], top_e[i + 1], top_e[i]], IRON)
-        m.face([top_b[i], top_b[i + 1], low_b[i + 1], low_b[i]], IRON)
-    m.face([top_b[0], low_b[0], top_e[0]], IRON)
-    m.face([top_b[n], top_e[n], low_b[n]], IRON)
+        face([top_b[i], top_e[i], top_e[i + 1], top_b[i + 1]])
+        face([low_b[i], low_b[i + 1], top_e[i + 1], top_e[i]])
+        face([top_b[i], top_b[i + 1], low_b[i + 1], low_b[i]])
+    face([top_b[0], low_b[0], top_e[0]])
+    face([top_b[n], top_e[n], low_b[n]])
     return m
 
 
@@ -186,7 +212,7 @@ def wats_purse():
     return m
 
 
-BUILDERS = {"Crutch": crutch, "Scythe": scythe, "BeerCrate": beer_crate, "PlankStack": plank_stack, "WatsPurse": wats_purse}
+BUILDERS = {"Crutch": crutch, "Scythe": scythe, "ScytheHeld": scythe_held, "BeerCrate": beer_crate, "PlankStack": plank_stack, "WatsPurse": wats_purse}
 
 
 def main():

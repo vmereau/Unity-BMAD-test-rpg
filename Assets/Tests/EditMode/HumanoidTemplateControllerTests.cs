@@ -158,7 +158,8 @@ namespace Tests.EditMode
             foreach (ChildAnimatorState child in upper.states)
                 Assert.That(UpperBodyStates.Contains(child.state.name)
                             || child.state.name.StartsWith(Game.Dialogue.DialogueGestureSetSO.STATE_PREFIX) // DialogueGestureTests
-                            || child.state.name.StartsWith(Game.World.CrowdSO.STATE_PREFIX), // crowd clips, CrowdDataTests
+                            || child.state.name.StartsWith(Game.World.CrowdSO.STATE_PREFIX) // crowd clips, CrowdDataTests
+                            || child.state.name.StartsWith(Game.NPC.NpcActivityCatalogSO.IDLE_PREFIX), // standing idles, NpcActivityTests
                     $"unexpected UpperBody state '{child.state.name}'");
         }
 

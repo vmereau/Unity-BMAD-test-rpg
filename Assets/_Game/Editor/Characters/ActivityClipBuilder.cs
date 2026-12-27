@@ -173,7 +173,7 @@ namespace Game.Editor.Characters
 
         // An override controller keeps the old state machine in memory: without this the first Play after a build can't reach the
         // new states (NPCs with a meal in hand stood in a broken half pose on their benches).
-        private static void RefreshOverrides(AnimatorController controller)
+        internal static void RefreshOverrides(AnimatorController controller)
         {
             foreach (string guid in AssetDatabase.FindAssets("t:AnimatorOverrideController", new[] { "Assets/_Game" }))
             {

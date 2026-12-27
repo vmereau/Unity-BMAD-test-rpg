@@ -35,6 +35,9 @@ namespace Game.Editor.World
         private const string LOG_MODEL = "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Log_Wide_B.prefab";
         private const string AXE_MODEL = "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Axe_01.prefab";
         private const string AXE_VISUAL = "Assets/_Game/Prefabs/Items/Weapons/Swords/Axe/Axe_Visual.prefab";
+        private const string BASKET_MODEL = "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_WickedBasket_01a.prefab";
+        private const string SHEAF_MATERIAL = "Assets/_Game/Art/Environment/Camp/Materials/M_Camp_Sheaf.mat";
+        private const string WHEAT_MATERIAL = "Assets/_Game/Art/Environment/Camp/Materials/M_Camp_Wheat.mat";
         private const string WOOD_MATERIAL = "Assets/_Game/Art/Environment/Camp/Materials/M_Camp_PoleWood.mat";
         private const string IRON_MATERIAL = "Assets/_Game/Art/Environment/Camp/Materials/M_Camp_Iron.mat";
 
@@ -48,6 +51,8 @@ namespace Game.Editor.World
         /// lowered to this (the log sinks into the ground, the others get shorter).
         /// </summary>
         public const float SEAT_TOP = 0.385f;
+        /// <summary>The lower tier of the East Court's lining over the sunk square's floor: <c>SEAT</c> in build_groundworks.py.</summary>
+        public const float LEDGE = 0.36f;
         /// <summary>Approach point, metres in front of the seat surface's centre (clear of the seat for the NavMesh agent).</summary>
         public const float APPROACH_DISTANCE = 0.65f;
         /// <summary>Approach behind a table bench: the middle of the 0.88 m aisle between two rows of tables set 2.5 m apart.</summary>
@@ -82,13 +87,15 @@ namespace Game.Editor.World
                 BuildKitSeat("Seat_Chair", "Chair", "Chair", seatEvent, SeatSide.Right),
                 BuildKitSeat("Seat_KitStool", "Stool", "Stool", seatEvent, SeatSide.Behind),
                 BuildKitSeat("Seat_Settle", "Settle", "Settle", seatEvent, SeatSide.Front),
+                BuildLedgeSeat("Seat_PitLedge", seatEvent),
             };
             GameObject axe = BuildAxe();
             GameObject pickaxe = BuildPickaxe();
-            BuildCatalog(axe, pickaxe);
+            GameObject basket = BuildHarvestBasket();
+            BuildCatalog(axe, pickaxe, basket);
             BuildMeals();
             AssetDatabase.SaveAssets();
-            return string.Join("; ", report) + $"; tools {axe.name}, {pickaxe.name}; catalog {CATALOG_PATH}";
+            return string.Join("; ", report) + $"; tools {axe.name}, {pickaxe.name}, {basket.name}; catalog {CATALOG_PATH}";
         }
 
         // --- Seats ---
@@ -161,6 +168,71 @@ namespace Game.Editor.World
             targets.arraySize = outline.Count;
             for (int r = 0; r < outline.Count; r++) targets.GetArrayElementAtIndex(r).objectReferenceValue = outline[r];
             hso.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        /// <summary>
+        /// One place on the edge of the East Court's sunk square: two worn boards laid on the lining's lower tier, which is
+        /// <see cref="LEDGE"/> over the floor (build_groundworks.py, SEAT). Root on the floor under the seat, sitter faces +Z.
+        /// No collider of its own: the lining's box carries whoever stands there.
+        /// </summary>
+        private static string BuildLedgeSeat(string name, GameEventSO_SeatRequest seatEvent)
+        {
+            string path = $"{MESH_FOLDER}/PitLedgeBoards_Mesh.asset";
+            var mesh = AssetDatabase.LoadAssetAtPath<Mesh>(path);
+            if (mesh == null)
+            {
+                mesh = new Mesh();
+                AssetDatabase.CreateAsset(mesh, path);
+            }
+            BuildLedgeMesh(mesh);
+            EditorUtility.SetDirty(mesh);
+            var root = new GameObject(name);
+            try
+            {
+                var boards = new GameObject("Boards");
+                boards.transform.SetParent(root.transform, false);
+                boards.AddComponent<MeshFilter>().sharedMesh = mesh;
+                var renderer = boards.AddComponent<MeshRenderer>();
+                renderer.sharedMaterial = Load<Material>($"Assets/_Game/Art/Environment/Camp/Materials/{DistrictWoods.Woods[DistrictWoods.EAST_COURT].board}.mat");
+                AddPlace(root.transform, "", Vector3.zero, Quaternion.identity, SEAT_TOP, 0.7f, seatEvent, "Bench", new Renderer[] { renderer });
+                PrefabUtility.SaveAsPrefabAsset(root, $"{SEAT_FOLDER}/{name}.prefab");
+                return $"{name} (1 place, seat top {SEAT_TOP:F3} m)";
+            }
+            finally { UnityEngine.Object.DestroyImmediate(root); }
+        }
+
+        // The camp's wood holds ten planks per tile in V, 2 m per tile along the grain (U): one board, one plank.
+        private static void BuildLedgeMesh(Mesh mesh)
+        {
+            var vertices = new List<Vector3>();
+            var uvs = new List<Vector2>();
+            var triangles = new List<int>();
+            void Quad(Vector3 a, Vector3 b, Vector3 c, Vector3 d, float u, float length, float v, float wide)   // a-b along the grain, clockwise from outside
+            {
+                int n = vertices.Count;
+                vertices.AddRange(new[] { a, b, c, d });
+                uvs.AddRange(new[] { new Vector2(u, v), new Vector2(u + length, v), new Vector2(u + length, v + wide), new Vector2(u, v + wide) });
+                triangles.AddRange(new[] { n, n + 1, n + 2, n, n + 2, n + 3 });
+            }
+            foreach ((float x0, float x1, float z0, float z1, int plank, float shift) in new[] { (-0.39f, 0.37f, -0.165f, -0.008f, 3, 0.2f), (-0.36f, 0.4f, 0.006f, 0.17f, 7, 0.55f) })
+            {
+                const float low = LEDGE - 0.005f, top = SEAT_TOP;
+                float v = plank * 0.1f + 0.015f, length = (x1 - x0) * 0.5f;
+                Vector3 P(float x, float y, float z) => new Vector3(x, y, z);
+                Quad(P(x1, top, z0), P(x0, top, z0), P(x0, top, z1), P(x1, top, z1), shift, length, v, 0.07f);
+                Quad(P(x1, low, z1), P(x1, top, z1), P(x0, top, z1), P(x0, low, z1), shift, 0.02f, v, 0.07f);
+                Quad(P(x0, low, z0), P(x0, top, z0), P(x1, top, z0), P(x1, low, z0), shift, 0.02f, v, 0.07f);
+                Quad(P(x1, low, z0), P(x1, top, z0), P(x1, top, z1), P(x1, low, z1), shift, 0.02f, v, 0.07f);
+                Quad(P(x0, low, z1), P(x0, top, z1), P(x0, top, z0), P(x0, low, z0), shift, 0.02f, v, 0.07f);
+            }
+            mesh.Clear();
+            mesh.name = "PitLedgeBoards_Mesh";
+            mesh.SetVertices(vertices);
+            mesh.SetUVs(0, uvs);
+            mesh.SetTriangles(triangles, 0);
+            mesh.RecalculateNormals();
+            mesh.RecalculateTangents();
+            mesh.RecalculateBounds();
         }
 
         private static string BuildKitSeat(string name, string model, string nameTag, GameEventSO_SeatRequest seatEvent, SeatSide side)
@@ -268,6 +340,95 @@ namespace Game.Editor.World
                 return PrefabUtility.SaveAsPrefabAsset(root, $"{TOOL_FOLDER}/{name}.prefab");
             }
             finally { UnityEngine.Object.DestroyImmediate(root); }
+        }
+
+        /// <summary>
+        /// The harvest basket's pose on the hips bone, fitted on "work harvest pick ground": it stands on the raised left thigh,
+        /// inside the left hand, where the right hand lets the crop go.
+        /// </summary>
+        public static readonly Vector3 BasketOnHips = new Vector3(-0.237f, 0.193f, 0.3f);
+        public static readonly Vector3 BasketOnHipsEuler = new Vector3(13.9f, 284.9f, 20.2f);
+
+        // The kit's oval basket (long axis X, origin 0.055 m under its rim) with cut wheat in it.
+        private static GameObject BuildHarvestBasket()
+        {
+            string meshPath = $"{MESH_FOLDER}/HarvestCrop_Mesh.asset";
+            Mesh mesh = AssetDatabase.LoadAssetAtPath<Mesh>(meshPath);
+            if (mesh == null)
+            {
+                mesh = new Mesh();
+                AssetDatabase.CreateAsset(mesh, meshPath);
+            }
+            BuildCropMesh(mesh);
+            EditorUtility.SetDirty(mesh);
+            MeshRenderer source = Load<GameObject>(BASKET_MODEL).GetComponentInChildren<MeshRenderer>();
+            var root = new GameObject("Tool_HarvestBasket");
+            try
+            {
+                void Part(string name, Mesh shape, Material[] materials)
+                {
+                    var part = new GameObject(name);
+                    part.transform.SetParent(root.transform, false);
+                    part.AddComponent<MeshFilter>().sharedMesh = shape;
+                    part.AddComponent<MeshRenderer>().sharedMaterials = materials;
+                }
+                Part("Basket", source.GetComponent<MeshFilter>().sharedMesh, source.sharedMaterials);
+                Part("Crop", mesh, new[] { Load<Material>(SHEAF_MATERIAL), Load<Material>(WHEAT_MATERIAL) });
+                return PrefabUtility.SaveAsPrefabAsset(root, $"{TOOL_FOLDER}/{root.name}.prefab");
+            }
+            finally { UnityEngine.Object.DestroyImmediate(root); }
+        }
+
+        // Submesh 0: a low mound of straw that closes the basket. Submesh 1: cards of cut wheat laid along it, their ears over
+        // one end. Card normals point up, or each one lights on its own.
+        private static void BuildCropMesh(Mesh mesh)
+        {
+            var vertices = new List<Vector3>();
+            var normals = new List<Vector3>();
+            var uvs = new List<Vector2>();
+            var straw = new List<int>();
+            var ears = new List<int>();
+            const int sides = 14;
+            vertices.Add(new Vector3(0f, 0.035f, 0f));
+            normals.Add(Vector3.up);
+            uvs.Add(new Vector2(0.5f, 0.7f));
+            for (int i = 0; i <= sides; i++)
+            {
+                float a = i * Mathf.PI * 2f / sides;
+                vertices.Add(new Vector3(Mathf.Cos(a) * 0.165f, 0.005f, Mathf.Sin(a) * 0.11f));
+                normals.Add(Vector3.up);
+                uvs.Add(new Vector2(0.5f + Mathf.Cos(a) * 0.16f, 0.7f + Mathf.Sin(a) * 0.1f));
+                if (i > 0) straw.AddRange(new[] { 0, i + 1, i });
+            }
+            var random = new System.Random(5);
+            float Range(float from, float to) => Mathf.Lerp(from, to, (float)random.NextDouble());
+            for (int i = 0; i < 9; i++)
+            {
+                Quaternion turn = Quaternion.Euler(Range(-35f, 35f), Range(-16f, 16f), Range(4f, 15f)); // roll, fan, ears up
+                Vector3 butt = new Vector3(-0.15f, Range(0.0f, 0.02f), Range(-0.05f, 0.05f));
+                float length = Range(0.3f, 0.37f), half = Range(0.05f, 0.07f), u = Range(0f, 1f);
+                int n = vertices.Count;
+                vertices.Add(butt + turn * new Vector3(0f, 0f, -half));
+                vertices.Add(butt + turn * new Vector3(0f, 0f, half));
+                vertices.Add(butt + turn * new Vector3(length, 0f, half * 1.2f));
+                vertices.Add(butt + turn * new Vector3(length, 0f, -half * 1.2f));
+                uvs.Add(new Vector2(u, 0.6f));
+                uvs.Add(new Vector2(u + 0.16f, 0.6f));
+                uvs.Add(new Vector2(u + 0.16f, 0.965f));
+                uvs.Add(new Vector2(u, 0.965f));
+                for (int k = 0; k < 4; k++) normals.Add(Vector3.up);
+                ears.AddRange(new[] { n, n + 1, n + 2, n, n + 2, n + 3 });
+            }
+            mesh.Clear();
+            mesh.name = "HarvestCrop_Mesh";
+            mesh.SetVertices(vertices);
+            mesh.SetNormals(normals);
+            mesh.SetUVs(0, uvs);
+            mesh.subMeshCount = 2;
+            mesh.SetTriangles(straw, 0);
+            mesh.SetTriangles(ears, 1);
+            mesh.RecalculateBounds();
+            mesh.RecalculateTangents();
         }
 
         // Low-poly pickaxe: an eight-sided ash haft (submesh 0, wood box UV 1 m / tile) and an iron head (submesh 1, every UV
@@ -406,7 +567,7 @@ namespace Game.Editor.World
 
         // --- Catalog ---
 
-        private static void BuildCatalog(GameObject axe, GameObject pickaxe)
+        private static void BuildCatalog(GameObject axe, GameObject pickaxe, GameObject basket)
         {
             var catalog = LoadOrCreate<NpcActivityCatalogSO>(CATALOG_PATH);
             // First fill only: the catalog is hand-tunable data (clips, props, gestures), a rerun must not undo edits.
@@ -426,6 +587,7 @@ namespace Game.Editor.World
                 {
                     kind = NpcWorkKind.Harvest, stateName = "Activity_work harvest pick ground", heldProp = null,
                     grip = HandPose.Relaxed,
+                    wornProp = basket, wornBone = HumanBodyBones.Hips, wornPosition = BasketOnHips, wornEuler = BasketOnHipsEuler,
                 },
             };
             catalog.speakerGestures = new[]

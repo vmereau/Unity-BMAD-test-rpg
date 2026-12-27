@@ -19,6 +19,7 @@ namespace Game.AI
         private bool _warnedSeatTaken;
         private int _routineArrivedFrame = -1; // HandleRoutineArrival reached its end (stopped, facing handled) this frame
         private NpcActivityPerformer _activityPerformer;
+        private bool _routineIdles; // his own routine stands him there: he may stretch or look about (not a crowd's, arena's or story's spot)
 
         /// <summary>Sitting on a seat (routine Sit / Eat block).</summary>
         public bool IsSeated => _seatedIn != null;
@@ -30,8 +31,14 @@ namespace Game.AI
         /// without one, which end the activity.
         /// </summary>
         public void SetRoutineTarget(Transform spot, IReadOnlyList<Transform> route, bool snap, Bed bed,
-            NpcActivity activity, NpcWorkKind workKind, Seat seat, IReadOnlyList<Seat> otherSeats = null)
+            NpcActivity activity, NpcWorkKind workKind, Seat seat, IReadOnlyList<Seat> otherSeats = null) =>
+            SendRoutineTarget(spot, route, snap, bed, activity, workKind, seat, otherSeats, true);
+
+        private void SendRoutineTarget(Transform spot, IReadOnlyList<Transform> route, bool snap, Bed bed,
+            NpcActivity activity, NpcWorkKind workKind, Seat seat, IReadOnlyList<Seat> otherSeats, bool idles)
         {
+            _routineIdles = idles && activity == NpcActivity.Stand;
+            if (_routineIdles && _activityPerformer == null) TryGetComponent(out _activityPerformer);
             _routineActivity = activity;
             _routineWorkKind = workKind;
             Seat newSeat = NpcActivityRules.UsesSeat(activity) && seat != null && seat.IsUsable ? seat : null;
@@ -152,6 +159,7 @@ namespace Game.AI
                 if (NpcActivityRules.CanWork(_activityPerformer.IsWorking, turning, error, _activityPerformer.SettleAngle))
                     mode = NpcActivityMode.Work;
             }
+            else if (arrived && _routineIdles && (_animationDriver == null || !_animationDriver.IsTurning)) mode = NpcActivityMode.Idle;
             Vector3 spot = _routineSpot != null ? _routineSpot.position : _idleOrigin;
             _activityPerformer.Tick(mode, _routineWorkKind, _seatedIn != null ? _seatedIn.SitStateHash : 0, spot);
         }

@@ -89,6 +89,15 @@ namespace Game.AI
             return candidates[index];
         }
 
+        /// <summary>The idle clips a man can play now: with something in his hands, only those that leave the arms down.</summary>
+        public static void IdlesFor(IReadOnlyList<Game.NPC.NpcActivityCatalogSO.IdleClip> clips, bool handsFull, List<string> into)
+        {
+            into.Clear();
+            if (clips == null) return;
+            foreach (Game.NPC.NpcActivityCatalogSO.IdleClip clip in clips)
+                if (clip != null && !string.IsNullOrEmpty(clip.stateName) && !(handsFull && clip.needsHands)) into.Add(clip.stateName);
+        }
+
         /// <summary>Flat direction from <paramref name="self"/> to the middle of <paramref name="others"/>; zero when none.</summary>
         public static Vector3 FacingToGroup(Vector3 self, IReadOnlyList<Vector3> others)
         {

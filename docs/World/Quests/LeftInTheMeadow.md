@@ -255,11 +255,12 @@ Checked for dead ends:
 
 ## Prerequisites
 
-- **`Item_PimsScythe`**: quest item with an icon and a world model. The project only has a war scythe (`SM_WarScythe`, a
+- **`Item_PimsScythe`** (shown as "Worker's Scythe": it can be found before the quest, so it names nobody): quest item with an icon and a world model. The project only has a war scythe (`SM_WarScythe`, a
   weapon with a straight blade): look at it first, a farm scythe may have to be made.
 - **The spot:** in the straw on the wolves' side of `OldBeech` (73, −134). The wolves lie at (81.8, −126.6) and (83.4, −130.6)
   and notice a walking player from about x = 77. Set it in Play, so that sneaking works and walking upright is a risk.
 - **Visible in the straw:** the scythe must show from the drag mark's side, handle up against the trunk if it's lost in the grass.
+- Once Pim has his scythe back he mows the standing wheat with it by day, at `Spot_FieldHand_Reap` (playtest 2026-12-26, note 4).
 - Everything else exists: both men, their routines, the meadow and the wolves. No new system.
 - **Voice:** all new lines play as subtitles until recorded.
 

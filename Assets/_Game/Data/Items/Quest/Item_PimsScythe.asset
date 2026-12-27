@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Item_PimsScythe
   m_EditorClassIdentifier: Game::Game.Inventory.ItemSO
   itemId: ec26f124cb384b0fba4952dc1b5efbd5
-  itemName: Pim's Scythe
-  description: A Company scythe, with a notch cut in the handle. Pim dropped it in the wolves' meadow and ran.
+  itemName: Worker's Scythe
+  description: A Company scythe, with a notch cut in the handle. It probably belongs to one of the workers in the fields.
   icon: {fileID: 21300000, guid: b6e7fd1cf7a4de04ea2c6b1bf1eba28c, type: 3}
   maxStacks: 1
   worldItemPrefab: {fileID: 1668089567301756310, guid: f13fa0e75a86d0c4eb4ab120f2529096, type: 3}

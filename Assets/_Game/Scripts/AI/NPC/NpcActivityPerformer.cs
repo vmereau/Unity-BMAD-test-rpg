@@ -15,6 +15,8 @@ namespace Game.AI
         Sit,
         Talk,
         Eat,
+        /// <summary>Stands with nothing to do: now and then he stretches or looks about.</summary>
+        Idle,
     }
 
     /// <summary>
@@ -49,6 +51,8 @@ namespace Game.AI
         private int _playingHash;
         private GameObject _prop;
         private GameObject _propSource;
+        private GameObject _worn;
+        private GameObject _wornSource;
         private bool _warnedCatalog;
         private readonly HashSet<string> _warnedStates = new HashSet<string>();
         private readonly HashSet<NpcWorkKind> _warnedKinds = new HashSet<NpcWorkKind>();
@@ -67,6 +71,9 @@ namespace Game.AI
         private Vector3 _talkSpot;
         private float _nextGestureTime;
         private string _lastGesture;
+        private float _nextIdleTime;
+        private string _lastIdle;
+        private readonly List<string> _idleNames = new List<string>();
         private readonly List<NpcActivityPerformer> _group = new List<NpcActivityPerformer>();
         private readonly List<Vector3> _partnerPositions = new List<Vector3>();
 
@@ -112,6 +119,7 @@ namespace Game.AI
             if (mode != _mode && IsSeated(mode) && IsSeated(_mode)) EndMeal();
             else if (mode != _mode) Stop();
             if (mode == NpcActivityMode.Eat && _mode != NpcActivityMode.Eat) StartMeal();
+            if (mode == NpcActivityMode.Idle && _mode != NpcActivityMode.Idle) _nextIdleTime = Time.time + NextIdlePause() * Random.value;
             _mode = mode;
             switch (mode)
             {
@@ -119,6 +127,7 @@ namespace Game.AI
                 case NpcActivityMode.Sit: TickSit(sitStateHash); break;
                 case NpcActivityMode.Talk: TickTalk(talkSpot); break;
                 case NpcActivityMode.Eat: TickEat(sitStateHash); break;
+                case NpcActivityMode.Idle: TickIdle(); break;
             }
         }
 
@@ -142,6 +151,7 @@ namespace Game.AI
             if (_playingHash != 0 && _driver != null) _driver.SetActivity(0, 0f);
             _playingHash = 0;
             RemoveProp();
+            RemoveWorn();
             EndMeal();
             Talkers.Remove(this);
             _group.Clear();
@@ -163,7 +173,10 @@ namespace Game.AI
             }
             if (!Play(entry.stateName)) return;
             HoldProp(entry);
-            if (_prop != null && _handPoses != null) _handPoses.RequestHeldToolGrip(entry.grip);
+            WearProp(entry);
+            if (_prop == null || _handPoses == null) return;
+            if (entry.clipFingers) _handPoses.RequestClipFingers();
+            else _handPoses.RequestHeldToolGrip(entry.grip);
         }
 
         private void TickSit(int stateHash) => Play(stateHash, "seat clip");
@@ -203,6 +216,27 @@ namespace Game.AI
             _prop.transform.SetLocalPositionAndRotation(entry.propPosition, Quaternion.Euler(entry.propEuler));
             _propSource = entry.heldProp;
             foreach (Collider collider in _prop.GetComponentsInChildren<Collider>(true)) Destroy(collider); // a prop, not a weapon
+        }
+
+        private void WearProp(NpcActivityCatalogSO.WorkEntry entry)
+        {
+            if (_worn != null && _wornSource == entry.wornProp) return;
+            RemoveWorn();
+            if (entry.wornProp == null || _animator == null || !_animator.isHuman) return;
+            Transform bone = _animator.GetBoneTransform(entry.wornBone);
+            if (bone == null) return;
+            _worn = Instantiate(entry.wornProp, bone);
+            _worn.name = entry.wornProp.name;
+            _worn.transform.SetLocalPositionAndRotation(entry.wornPosition, Quaternion.Euler(entry.wornEuler));
+            _wornSource = entry.wornProp;
+            foreach (Collider collider in _worn.GetComponentsInChildren<Collider>(true)) Destroy(collider);
+        }
+
+        private void RemoveWorn()
+        {
+            if (_worn != null) Destroy(_worn);
+            _worn = null;
+            _wornSource = null;
         }
 
         private void RemoveProp()
@@ -342,6 +376,21 @@ namespace Game.AI
             }
             for (int i = 0; i < _dishes.Length; i++)
                 if (_dishes[i] != null) PutDown(i, false);
+        }
+
+        // --- Standing idle ---
+
+        private float NextIdlePause() =>
+            _catalog == null ? 0f : Random.Range(Mathf.Max(5f, _catalog.idleInterval.x), Mathf.Max(5f, _catalog.idleInterval.y));
+
+        private void TickIdle()
+        {
+            if (_catalog == null || _brain == null || Time.time < _nextIdleTime) return;
+            _nextIdleTime = Time.time + NextIdlePause();
+            bool handsFull = _equipment != null && (_equipment.TorchInHand || _equipment.ShieldInHand || _equipment.WeaponInHand);
+            NpcActivityRules.IdlesFor(_catalog.idleClips, handsFull, _idleNames);
+            string idle = NpcActivityRules.PickGesture(_idleNames, _lastIdle, Random.value);
+            if (idle != null && _brain.PlayCrowdClip(Animator.StringToHash(idle), _catalog.gestureBlend)) _lastIdle = idle;
         }
 
         // --- Silent talk ---
