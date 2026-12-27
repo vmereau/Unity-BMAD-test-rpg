@@ -169,6 +169,18 @@ def cmd_check():
         ok, why = line_clear(x, z, float(ground(x, z)) + s["eye"], tx, tz, ty, clear)
         note = f" (assumes {clear:g} m cleared)" if clear != DEFAULT_CLEAR else ""
         print(f"{s['id']} [{s['status']}] ({x}, {z}) -> {s['to']}: {'clear' if ok else 'BLOCKED by ' + why}{note}")
+    if sp.get("hidden"):
+        print("== Hidden points (no vista or overlook may see them)")
+    for h in sp.get("hidden", []):
+        seen = []
+        for v in sp["vistas"] + sp.get("overlooks", []):
+            oy = float(v["y"]) if "y" in v else float(ground(v["x"], v["z"])) + v["eye"]
+            # The lookout beside a hidden place looks down into it: 100 m keeps it out.
+            if v["status"] != "rejected" and math.hypot(v["x"] - h["x"], v["z"] - h["z"]) > 100 \
+                    and line_clear(v["x"], v["z"], oy, h["x"], h["z"], h["y"], v.get("clear", DEFAULT_CLEAR))[0]:
+                seen.append(f"{v['id']} {v['name']}")
+        buried = h["y"] < float(ground(h["x"], h["z"]))
+        print(f"{h['name']} [{h['status']}]: {'SEEN from ' + ', '.join(seen) if seen else 'hidden'}{' (under the ground: not built yet)' if buried else ''}")
     print("== Landmarks: seen from how many targets")
     for lm in sp["landmarks"]:
         lx, lz, ly = lm["x"], lm["z"], _point_y(lm)

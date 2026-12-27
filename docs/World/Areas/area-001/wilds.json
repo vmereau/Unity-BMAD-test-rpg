@@ -901,5 +901,72 @@
         ]
       }
     ]
+  },
+  "hollow": {
+    "_about": "Hidden plateaus cut into the mountain wall, applied after valley.json's shapes (Area1HollowRules; Tools/World/halt_plan.py holds the same formulas and tests them: change both together). face: rock raised to 'rim' over this outline, back to the old ground within face_run m. outline: the level floor cut at 'floor', its back rising to the old ground within back_run m. A path is a walk graded through 'heights' (one per point), half m either side, its sides back to the ground within side_run m. Order: face, floor, paths, apron, stream. stream: line_of names its line in layout.json, one bed height and one water depth per point. lanes: strips without trees, so a view or the next stone pile shows. A field that can't be read leaves the hollow out with one warning.",
+    "wild-halt": {
+      "face": [[-73, -356], [-67, -351.5], [-58, -350], [-47, -351], [-42, -354], [-37, -351], [-31, -354], [-29, -362], [-34, -372], [-66, -372], [-74, -365]],
+      "rim": 26,
+      "face_run": 1.5,
+      "floor": 22,
+      "outline": [[-69, -366], [-61, -362], [-50, -359.5], [-42, -358], [-35, -357.5], [-32, -363], [-32, -376], [-42, -381], [-63, -381], [-69, -375]],
+      "back_run": 3,
+      "apron": {
+        "_about": "The stony ramp from the stream up to the pool: ground filled or cut to it.",
+        "line": [[-50, -335], [-46, -343], [-42.5, -350]],
+        "heights": [6.0, 8.6, 12.0],
+        "half": 3,
+        "side_run": 4
+      },
+      "paths": [
+        {
+          "id": "pool",
+          "line": [[-42.5, -350], [-42.5, -354.5]],
+          "heights": [12, 12],
+          "half": 3,
+          "side_run": 1.2
+        },
+        {
+          "id": "steps",
+          "line": [[-43, -353.5], [-50, -354.5], [-58, -357], [-65, -361], [-65, -367]],
+          "heights": [12, 14.6, 18.6, 22, 22],
+          "half": 1.3,
+          "side_run": 1.2
+        },
+        {
+          "id": "lookout-way",
+          "line": [[-67, -369], [-73, -366.5], [-81, -365.5], [-88.5, -364], [-95, -361.4], [-99, -360.4], [-103.5, -360]],
+          "heights": [22.0, 24.83, 28.33, 31.66, 34.71, 36.5, 36.5],
+          "half": 1.7,
+          "side_run": 1.2
+        },
+        {
+          "id": "lookout",
+          "line": [[-107.75, -360], [-106.25, -360]],
+          "heights": [48, 48],
+          "half": 2.5,
+          "side_run": 1.2
+        }
+      ],
+      "stream": {
+        "_about": "From the plateau's spring over the rim's notch into the pool, down the apron and through the firs to the gravel where it sinks. Its line is in layout.json; one bed height per point.",
+        "line_of": "wild-halt-stream",
+        "bed": [21.8, 21.7, 21.6, 11.8, 11.6, 8.2, 5.7, 5.6, 5.5, 5.4, 5.3, 5.2],
+        "depth": [0.12, 0.12, 0.12, 0.5, 0.5, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12],
+        "width": 2.4,
+        "bank": 2,
+        "tree_free": 2,
+        "water_width": 1.6,
+        "max_cut": 6
+      },
+      "lanes": [
+        {"_about": "Tree-free lanes for the black-firs region: the stone piles (the points of wild-halt-trail) must show one from the next.", "id": "stone piles", "half": 2.8, "line_of": "wild-halt-trail"},
+        {"_about": "Sightline S22: the fall seen from the last bend of the stream.", "id": "fall view", "half": 2.8, "line": [[-59, -328], [-42.2, -356.5]]},
+        {"_about": "A view of the lookout (V7): only where its firs stand higher than the line.", "id": "lookout, fort tower", "half": 2.8, "line": [[-56.8, -206], [-45.0, -170]]},
+        {"_about": "A view of the lookout (V7): only where its firs stand higher than the line.", "id": "lookout, watchtower", "half": 2.8, "line": [[-153.7, -240], [-198.5, -126]]},
+        {"_about": "A view of the lookout (V7): only where its firs stand higher than the line.", "id": "lookout, Tooth", "half": 2.8, "line": [[-59.6, -306], [-35.2, -279]]},
+        {"_about": "A view of the lookout (V7): only where its firs stand higher than the line.", "id": "lookout, ruins", "half": 2.8, "line": [[-79.0, -298], [-67.0, -272]]}
+      ]
+    }
   }
 }

@@ -473,7 +473,14 @@ South of the quarry road, x 62..200, z −170..14 (`wilds` zone). Shapes and num
   clamp → (−120, −180) → glade → (40, −190) → (62, −146), the meadow. Massing under `Area1_Blockout/BlackFirs`: charcoal
   clamp (−135, −85, y 17; smoke to 40 m, seen from the whole wood road; red glow at night), its hut and billets, dark glade
   (−20, −222, tree-free 14 m), signs along the path. Keep clear: the three smoke lanes south of the wood road
-  (x −154..−120), the bandits' camp (−110, 28), 14 m. The firs high on the southern wall are reached only by jumping up rock.
+  (x −154..−120), the bandits' camp (−110, 28), 14 m. The firs high on the southern wall can't be reached.
+- **The Halt** (terrain and massing, spec-area-1-design-the-halt; root `Area1_Blockout/Halt`, `hollow.wild-halt` in `wilds.json`): the Free
+  Workers' hidden camp in the southern wall. Five stone piles from the glade (−20, −236) to the stream (−101, −284), stream up to
+  the pool (−42.5, −352, y 12), barred door (−46.5, −354), steps in a cleft, plateau y 22 (−69..−32, −381..−358) with four huts, thirteen
+  beds, workbench, store and spring, fire (−57, −365) lit at night only. A stepped way and an 11.5 m ladder (foot (−102.3, −360), y 36.5) lead to
+  the lookout (−107, −360, y 48). Lost man's place: (6, −258), y 12.6.
+  **Keep:** the door is the only way in (no roof, crate or boulder near the rim or the gully that gives a foothold); nothing that burns at the lookout or
+  higher than the rim (y 26): no vista sees the fire today; the lanes of `hollow.lanes` tree-free. The leaf is out of the bake, so agents' paths go through the shut door.
 - **Old Beeches, the north bank and the NW plateau** (terrain run and Sites, spec-area-1-design-old-beeches; look:
   `Art/Environment/Wilds/OLD_BEECHES_CONCEPTS.md`). Tall bare beech over a leaf floor, fir from y 25 up. High loop (1.8 m, 764 m, no
   jump, 191 s): hunting camp → split beech (−120, 262) → watchtower (−334, 218, y 40.5) → river scarp → hunter's fire → wilderness
@@ -491,7 +498,8 @@ South of the quarry road, x 62..200, z −170..14 (`wilds` zone). Shapes and num
   capsules for rats near the hollow, the brood mother in the cave's alcove at (137.5, −117.5)).
   Spiders: one by the collapse field at (138.3, −107.2), one by the pool at (143.6, −113.4), one outside the mouth at (114, −113). Nothing moves them when
   the data changes.
-- **Keep:** no enemy within 25 m of the quarry road; the scarp face can be jump-climbed (terrain never blocks), so the
+- **Keep:** no enemy within 25 m of the quarry road; the scarp face can't be climbed, but the cave mouth's
+  boulders can (jumps to y 17), and the scarp's top is walked to from about (112, −77), so the
   ledge drop and the jump to the stub are the only one-way steps (the room is left by its floor breach); knoll 2 ends about a metre east of the farm's edge (x 44).
 - `RuinsRing`'s north wall runs along z ≈ −118.6, so test the ring from outside it.
 - The `Bandit` root's `waypoint 1`–`5` children are the child `bandit`'s route: one all-day Patrol block in its
@@ -502,12 +510,24 @@ South of the quarry road, x 62..200, z −170..14 (`wilds` zone). Shapes and num
 
 ---
 
+## Valley relief (spec-area-1-reshape-valley)
+
+Shapes and numbers: `valley.json` (`Editor/World/CLAUDE.md` → Valley shapes). The wall has spurs and side valleys, the floor climbs about 15 m from
+the river, nine ridges and low folds break the views. Built sites, roads, water and the goat track stand on the ground they had.
+
+- **Terraces round the quarry:** four shelves south (y 15, 25, 34, 40), four east (y 11, 21, 31, 40), two in the goat gully (y 12, 21), with 11
+  tree-free clearings. Trails: `wild-quarry-woods-path` (from the fir path to the quarry floor), `wild-quarry-heights-path` (from the quarry
+  road round the north side), `wild-goat-gully-path`, and the spur `wild-quarry-lookout-path`. Lookouts over the pit: (220, −129) and (268, −80).
+- **Keep:** the terraces are open to all, up to y 44.7. The flat top behind the quarry (y 56), the rim over Ruins 2 and Ruins 2 are reached by the goat
+  track only: no prop or rock with a flat top on the rock's west face above y 40.
+- The old watchtower sees the west pass over the ridge `pass, north`: keep that ridge's west end low.
+
 ## Quarry and Ruins 2
 
 `Area1TerrainBuilder.Cliffs` raises one rock mass along the quarry's south and east edges and around Ruins 2, up to
-y 56. Its outer face is steep all the way round, which stops walking and agents. `PlayerController` has no slope slide
-and allows jumps on steep ground, so a player holding jump can still climb any cliff: `Quarry/RuinsRing` (invisible
-colliders on `Ignore Raycast`) and the seal's `Cap` are what stop that (`Editor/World/CLAUDE.md` → Climbability).
+y 56. Its outer face is steep all the way round, which stops walking, agents and jumps (`SlopeSlide`,
+`Editor/World/CLAUDE.md` → Climbability). `Quarry/RuinsRing` (invisible colliders on `Ignore Raycast`) and the seal's
+`Cap` stay from before the slide; whether they are still needed wasn't checked.
 
 **Ways in:**
 
@@ -518,10 +538,10 @@ colliders on `Ignore Raycast`) and the seal's `Cap` are what stop that (`Editor/
   drop due west across the ring gap into a pit at y 31 (`drops: [7]` in the layout), and on through a cut to the pad at
   (277, −158). Graded by `Tools/World/Grade Area 1 Goat Track` (`Editor/World/CLAUDE.md` → Grading tools).
 
-**The drop is not one-way:** the player can climb back out of the pit or leave through the cleft door's `InsideLatch`.
-The hand-placed `SealedPassage/GoatTrack/DropBlockers` that made it one-way were removed by design; if a one-way drop is
-wanted again, restore vertical boxes (lip across the ring gap, walls on the pit's sides) and prove it with a
-`CharacterController` jump-climb run (git history: `GoatTrackDropCheck` / `Tools/World/Check Goat Track Drop`).
+**The drop is one-way since the slope slide** (2026-12-26): the pit's face can't be climbed back, so the player leaves
+through the cleft door's `InsideLatch`. The hand-placed `SealedPassage/GoatTrack/DropBlockers` stay removed by design.
+Under the drop a berm's crest is too steep to stand on: the player slides into the hollow behind it and walks out round
+its south end, about (284, −161).
 
 - The terrain tool keeps trees 3 m off the track, and Sites' `BuildRuinsRing` splits whichever ring wall it crosses
   (today `Wall_1_A` / `Wall_1_B`, a 7.8 m gap along the east wall, z −144.3 to −152, 5 m square to the track; Sites logs

@@ -1,0 +1,260 @@
+{
+ "_about": "The valley's large shapes: the mountain wall's outline, the floor's climb, the ridges, the plateaus round the quarry, the mass behind it, small folds. Read by Area1ValleyRules (terrain tool). Metres, world x/z and y. Built ground keeps its exact height: see keep.",
+ "keep": {
+  "_about": "Ground that never moves. rects: x, z, width, depth (camp, farm, ruins, wood camp, hunting camp, quarry road and cave, the goat track's shelf where its spiders live). lines and points: layout.json ids with the half width or radius kept. pads: the quarry's two floors. track: the goat track. easy: ground kept level round what is built later (the Halt) or what sits in a hollow (the dark glade). trodden: relief is gentler beside these.",
+  "rects": [
+   [0, 0, 150, 170],
+   [-2, -99, 100, 110],
+   [149, 166, 85, 60],
+   [-224, -8, 95, 85],
+   [32, 222, 40, 40],
+   [131, -78, 138, 185],
+   [319, -150, 16, 18]
+  ],
+  "lines": {
+   "wood-road": 5,
+   "wild-stream": 5,
+   "wilderness-trail": 5,
+   "wild-stream-beeches": 5
+  },
+  "points": {
+   "wild-watchtower": 14,
+   "wild-split-beech": 14,
+   "wild-back-valley": 24,
+   "wild-charcoal-clamp": 14,
+   "hunter-fire": 10,
+   "wild-knoll-beeches-1": 14,
+   "wild-knoll-beeches-2": 14,
+   "wild-knoll-beeches-3": 14
+  },
+  "pads": [
+   "quarry",
+   "zone-4"
+  ],
+  "pads_road": "quarry-road",
+  "track": "path-goat-track",
+  "easy_rect": [-55, -362, 95, 50],
+  "easy_lines": [
+   "wild-halt-stream",
+   "wild-halt-trail"
+  ],
+  "easy_point": "wild-dark-glade",
+  "trodden": [
+   "wild-fir-path",
+   "wild-high-loop"
+  ]
+ },
+ "outline": {
+  "_about": "How far the wall comes in (+) or goes out (-) at each bearing: degrees counter-clockwise from east, seen from the origin. wobble: spacing and height of its noise.",
+  "pull": [
+   [0, 0],
+   [14, 5],
+   [26, 50],
+   [40, 92],
+   [52, 60],
+   [63, 5],
+   [74, -28],
+   [84, 20],
+   [93, 38],
+   [103, 0],
+   [112, -34],
+   [122, 5],
+   [138, 0],
+   [148, -22],
+   [164, -20],
+   [170, 0],
+   [190, 0],
+   [203, 40],
+   [215, 60],
+   [226, 105],
+   [238, 62],
+   [248, 5],
+   [256, 8],
+   [263, 0],
+   [275, 0],
+   [284, 38],
+   [293, 22],
+   [303, 60],
+   [316, 70],
+   [330, 30],
+   [345, 10],
+   [360, 0]
+  ],
+  "seeds": [3, 6],
+  "wobble": [
+   [26, 9.6],
+   [11, 5]
+  ]
+ },
+ "floor": {
+  "_about": "The floor climbs by rise from 60 m off the water over the next 230 m.",
+  "rise": 15,
+  "start": 60,
+  "run": 230
+ },
+ "ridges": [
+  {
+   "id": "Halt ridge",
+   "line": [
+    [44, -395],
+    [18, -338],
+    [-16, -311],
+    [-50, -293],
+    [-72, -274]
+   ],
+   "heights": [82, 30],
+   "crest": 5,
+   "reach": 30
+  },
+  {
+   "id": "quarry spur",
+   "line": [
+    [186, -250],
+    [140, -262],
+    [78, -250]
+   ],
+   "heights": [30, 16],
+   "crest": 7,
+   "reach": 44
+  },
+  {
+   "id": "Black Firs spur",
+   "line": [
+    [-345, -250],
+    [-270, -232],
+    [-205, -214],
+    [-168, -222]
+   ],
+   "heights": [70, 18],
+   "crest": 8,
+   "reach": 48
+  },
+  {
+   "id": "clamp spur",
+   "line": [
+    [-232, -355],
+    [-212, -318],
+    [-176, -292]
+   ],
+   "heights": [60, 20],
+   "crest": 7,
+   "reach": 40
+  },
+  {
+   "id": "hunting ridge",
+   "line": [
+    [66, 392],
+    [84, 310],
+    [78, 268]
+   ],
+   "heights": [64, 20],
+   "crest": 6,
+   "reach": 42
+  },
+  {
+   "id": "north spur",
+   "line": [
+    [-205, 362],
+    [-196, 318],
+    [-168, 286]
+   ],
+   "heights": [60, 17],
+   "crest": 7,
+   "reach": 40
+  },
+  {
+   "id": "pass, north",
+   "_about": "Low and short on its west end: the watchtower (V4) must see the west pass over it.",
+   "line": [
+    [-350, 172],
+    [-330, 166],
+    [-308, 157]
+   ],
+   "heights": [30, 15],
+   "crest": 6,
+   "reach": 30
+  },
+  {
+   "id": "pass, south",
+   "line": [
+    [-362, 14],
+    [-312, 30],
+    [-272, 52]
+   ],
+   "heights": [50, 12],
+   "crest": 6,
+   "reach": 34
+  },
+  {
+   "id": "ruins spur",
+   "line": [
+    [330, 300],
+    [262, 268],
+    [196, 258]
+   ],
+   "heights": [78, 22],
+   "crest": 8,
+   "reach": 50
+  }
+ ],
+ "plateaus": {
+  "_about": "Level shelves round the quarry, low to high, so that its pit is dug into high ground: outline, height, and the steepness of the rock step below each. clearings: x, z, radius kept free of trees. trails: layout lines kept free of trees and painted as trodden earth.",
+  "steps": [
+   {"id": "south 1", "height": 15, "line": [[116, -184], [150, -178], [200, -180], [214, -196], [208, -218], [178, -226], [140, -218], [112, -206]]},
+   {"id": "south 2", "height": 25, "line": [[122, -236], [160, -236], [184, -226], [212, -222], [222, -240], [220, -300], [180, -306], [142, -296], [118, -262]]},
+   {"id": "south 3", "height": 34, "line": [[202, -246], [214, -224], [244, -214], [262, -240], [262, -300], [226, -302], [206, -280]]},
+   {"id": "south 4", "height": 40, "line": [[203, -121], [226, -121], [230, -150], [236, -180], [238, -214], [222, -226], [208, -212], [200, -180]]},
+   {"id": "east 1", "height": 11, "line": [[216, -26], [236, -4], [268, 10], [300, 10], [310, -6], [308, -34], [270, -40], [232, -40]]},
+   {"id": "east 2", "height": 21, "line": [[246, -30], [262, -16], [292, -14], [309, -26], [311, -60], [290, -70], [250, -50]]},
+   {"id": "east 3", "height": 31, "line": [[258, -42], [284, -36], [308, -44], [312, -66], [308, -86], [284, -82], [260, -60]]},
+   {"id": "east 4", "height": 40, "line": [[254, -50], [270, -47], [290, -60], [306, -72], [300, -88], [290, -100], [276, -106], [264, -94], [264, -66]]},
+   {"id": "gully 1", "height": 12, "line": [[336, 14], [352, 18], [366, 6], [364, -22], [346, -26], [334, -12]]},
+   {"id": "gully 2", "height": 21, "line": [[340, -28], [362, -24], [372, -44], [362, -64], [346, -60], [340, -44]]}
+  ],
+  "scarp": 1.6,
+  "clearings": [[168, -200, 13], [164, -256, 12], [230, -258, 14], [216, -186, 11], [221, -141, 10], [276, -4, 11], [292, -26, 9], [300, -52, 8], [280, -76, 11], [349, 0, 10], [354, -44, 9]],
+  "trails": ["wild-quarry-woods-path", "wild-quarry-heights-path", "wild-goat-gully-path", "wild-quarry-lookout-path"]
+ },
+ "quarry_shoulder": {
+  "_about": "The mountain mass behind the quarry and Ruins 2. rim: height where it starts, 24 m behind the pads; bench: height of each step; face: how much steeper its sides climb from 14 m in, so that no ledge can be jumped; the goat track runs through it in a ravine.",
+  "outline": [
+   [214, -122],
+   [216, -170],
+   [226, -214],
+   [240, -256],
+   [250, -304],
+   [262, -420],
+   [500, -420],
+   [500, -40],
+   [362, -40],
+   [348, -52],
+   [345, -86],
+   [309, -86],
+   [306, -70],
+   [288, -62],
+   [262, -88]
+  ],
+  "rim": 54,
+  "bench": 11,
+  "ravine": 62,
+  "face": 1.2
+ },
+ "folds": {
+  "_about": "Winding crests and gullies: height and spacing.",
+  "height": 3.4,
+  "spacing": 21
+ },
+ "paths": {
+  "_about": "Lines graded to a smooth profile over the new ground: half width in metres; steepest in degrees. Graded in this order, a later one over an earlier one: a side path stands before the path it leaves.",
+  "half": {
+   "wild-quarry-lookout-path": 2.0,
+   "wild-fir-path": 2.5,
+   "wild-high-loop": 2.0,
+   "arrival-road": 4.0,
+   "wild-quarry-woods-path": 2.0,
+   "wild-quarry-heights-path": 2.0,
+   "wild-goat-gully-path": 2.0
+  },
+  "steepest": 25
+ }
+}

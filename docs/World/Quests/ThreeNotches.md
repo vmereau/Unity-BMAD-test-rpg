@@ -1,7 +1,7 @@
 # Quest Spec — ThreeNotches
 
 > Template version: 1.1
-> Status: `ready` (approved by Valentin, 2026-12-24). The camp's site is designed later, and this quest can't be built before it
+> Status: `ready` (approved by Valentin, 2026-12-24). The camp's site stands as massing since 2026-12-26 (`spec-area-1-design-the-halt`), so this quest can be built; its final look comes with `/world:build-site`
 > Spec path: `docs/World/Quests/ThreeNotches.md`
 > Design with `/quests:design`, build with `/quests:implement ThreeNotches`, check with `/quests:audit ThreeNotches`.
 > Path: stage 3 of the free worker path (`docs/World/Areas/area-001/free-worker-path.md`). It follows `ShutTheDoor`.
@@ -27,17 +27,16 @@ the wild can follow. At the camp, their leader asks for the player's word. **Giv
 | | |
 |---|---|
 | Name | **The Halt**. The first explorers named it: they slept there when the mountains could only be crossed on foot |
-| Where | Hidden, off the beaten path: **a small plateau up in the rocks**, beside a stream that comes down the mountain (Valentin, 2026-12-24). Proposed: the southern mountain wall, past the dark glade, which nothing uses today |
+| Where | Hidden, off the beaten path: **a small plateau up in the rocks**, beside a stream that comes down the mountain (Valentin, 2026-12-24). Built as massing on 2026-12-26 in the southern mountain wall, past the dark glade: fire (−57, −365), door (−46.5, −354), lookout (−107, −360) (`Scenes/STARTING_TOWN.md` → The Halt) |
 | Way in | Up along the stream, into the rocks. A door of logs closes a cleft there, behind cut branches, barred from inside. Steps climb from it to the plateau |
 | What's there | Explorers' stone huts, half fallen and roofed again with branches, a fire that can't be seen from below, the stream, a workbench, a store, a free bed |
 | Who | Rowan, Nye, and nine others without a role yet |
 | Why the Company never found it | It came by its own road, so it never learned the old foot way |
 
 - **Found early**, the door is barred and nobody answers a knock. Nobody stands outside before this quest. It can't be lockpicked.
-- From the glade there's no path. **Small piles of old stones**, knee high, about every 30 m, lead to the stream: the explorers' marks. Then the stream shows the way up.
-- South of the glade the ground is flat (y 5 to 7) up to z −340, then the wall rises. There's no stream and no plateau there today: both have to be
-  shaped, and the stream needs a way out through the firs. The area is designed later, in its own pass
-  (`/world:design-area`, then `/world:build-site`).
+- From the glade there's no path. **Small piles of old stones**, knee high, one every 21 to 25 m (five), lead to the stream: the explorers' marks. Then the stream shows the way up.
+- The stream comes down through the firs to the last pile, where it sinks into gravel. Up it: the fall, the pool and the door, then steps to the plateau (y 22). All of it
+  stands as massing since 2026-12-26. Its final look comes with `/world:build-site`.
 
 ## The marks
 
@@ -50,7 +49,7 @@ who sees one thinks the wood camp left it.
 | 2 | The half-felled fir with the axe left in it | (−132, −118) |
 | 3 | The root of the fallen fir | 262 m along the fir path |
 | 4 | The south side of the dark glade | (−20, −236) |
-| 5 | Where the piles of stones reach the stream | set with the area's design |
+| 5 | Where the piles of stones reach the stream | (−101, −284) |
 
 They can be hung in any order, by day or night. Each shows a prompt ("Hang a mark") only while the player carries marks.
 
@@ -408,7 +407,7 @@ rewards:
 
 1. The night after "I'll help you." → Hobb's hut after nine → "I'll do it." → quest starts.
 2. Marten, at the timber yard by day → five marks → step 1 done.
-3. Wood road, up to the smoke, fir path, glade, piles of stones, stream → five marks → step 2 done, 100 XP. About 390 m from the wood gate to the glade, then the unbuilt part.
+3. Wood road, up to the smoke, fir path, glade, piles of stones, stream → five marks → step 2 done, 100 XP. About 390 m from the wood gate to the glade, then about 95 m of stone piles and 100 m up the stream to the door.
 4. After nine, Nye → the door opens → step 3 done.
 5. Rowan → questions → "What do you want from me?" → the cost → the word → completed.
 6. "Where do we start?" → stage 4 opens.
@@ -430,8 +429,8 @@ Checked for dead ends:
 ## Prerequisites and checks before building
 
 - **`ShutTheDoor`** and what it needs. `Faction_Rebels` gets Rowan as its authority, and the two relations above in `FactionCatalog`.
-- **The Halt**: a new area (stream, small plateau, rock cleft, door, huts, fire, beds), designed and built with the world commands. Check that the plateau stays out of sight from below and
-  that the fire can't be seen from the vista points.
+- **The Halt** stands as massing (stream, plateau, cleft, door, huts, fire, thirteen beds, lookout), checked: hidden from below and from the vista points. Still missing: its people, the door's fact,
+  the marks, the lookout's find.
 - **The piles of stones** from the glade to the stream, and the two wolves near the fir path (existing wolf prefab). The firs have no creature today.
 - **A spot to press that takes an item and sets a fact** (new, small): one per mark, showing the mark once hung.
 - **An object shown by a fact** (new, already needed by earlier quests of the path): Nye outside his door, Wat at the Halt.
@@ -445,7 +444,7 @@ Checked for dead ends:
 
 ## Open points
 
-- **The area** of the Halt, designed later.
+- **The Halt's final look** (`/world:build-site`), before or after the quest.
 - **How hard the Company's reaction is.** Proposed: it only turns its back on the player. Harder versions would be a search at the gates or guards who throw him out, but stage 4 needs him inside the camp.
 - **A Free Worker's outfit** as a reward, like the runner's armour.
 - **What Voss does with his suspicion** ("one day I'll have his name") belongs to the design of what the Company knows.

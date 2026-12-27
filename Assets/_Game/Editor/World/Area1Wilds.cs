@@ -877,7 +877,7 @@ namespace Game.Editor.World
         /// (a material, the bridge's model, a pack prefab) is named in one error and replaced by the graybox or left out.
         /// A stream narrow enough to step over (<see cref="Area1WildsRules.Stream.StepOver"/>) is its water and bed only.
         /// </summary>
-        private static void BuildStream(Area1WildsRules.Stream st, IReadOnlyDictionary<string, JObject> features, Terrain terrain,
+        internal static void BuildStream(Area1WildsRules.Stream st, IReadOnlyDictionary<string, JObject> features, Terrain terrain,
             Material timber, Material stone, Material water, GameObject rockLow, Transform root, bool shoreAtLake = false)
         {
             var missing = new List<string>();

@@ -19,21 +19,21 @@ namespace Game.Editor.World
     {
         private const string TAG = "[Area1SitesBuilder]";
 
-        private const string BLOCKOUT_ROOT = "Area1_Blockout";
+        internal const string BLOCKOUT_ROOT = "Area1_Blockout";
         private const string QUARRY = "Quarry";
         private const string CLEFT_FEATURE = "quarry-cleft";
         private const string RUINS2_FEATURE = "zone-4";
         private const string BLOCKER_LAYER = "Ignore Raycast";
-        private const string TIMBER = "Assets/_Game/Art/Materials/Blockout_Timber.mat";
-        private const string STONE = "Assets/_Game/Art/Materials/Blockout_Stone.mat";
+        internal const string TIMBER = "Assets/_Game/Art/Materials/Blockout_Timber.mat";
+        internal const string STONE = "Assets/_Game/Art/Materials/Blockout_Stone.mat";
         private const string CAVE_ROCK = "Assets/_Game/Art/Materials/Blockout_CaveRock.mat";
         private const string ANCIENT = "Assets/_Game/Art/Materials/Blockout_Ancient.mat";
-        private const string WATER = "Assets/_Game/Art/Materials/Blockout_Water.mat";
+        internal const string WATER = "Assets/_Game/Art/Materials/Blockout_Water.mat";
         private const string FACT = "Assets/_Game/Data/Facts/WorldFact_QuarryPassageOpened.asset";
         private const string UNLATCHED_FACT = "Assets/_Game/Data/Facts/WorldFact_SealedPassage_Unlatched.asset";
         private const string FACT_EVENT = "Assets/_Game/Data/Events/OnWorldFactChanged.asset";
-        private const string GLOW = "Assets/_Game/Art/Materials/Blockout_FireGlow.mat";
-        private const string DAY_NIGHT = "Assets/_Game/Data/Config/DayNightConfig.asset";
+        internal const string GLOW = "Assets/_Game/Art/Materials/Blockout_FireGlow.mat";
+        internal const string DAY_NIGHT = "Assets/_Game/Data/Config/DayNightConfig.asset";
         private const string ROCK_TALL = "Assets/Hivemind/HDRP/TheMessengerMountain/Art/Prefabs/SM_Rock_06.prefab";
         private const string ROCK_LOW = "Assets/Hivemind/HDRP/TheMessengerMountain/Art/Prefabs/SM_Rock_07.prefab";
 
@@ -155,7 +155,7 @@ namespace Game.Editor.World
 
         private const string FARM = "Farm";
         private const string CROP = "Assets/_Game/Art/Materials/Blockout_Crop.mat";
-        private const string CANVAS = "Assets/_Game/Art/Materials/Blockout_Canvas.mat";
+        internal const string CANVAS = "Assets/_Game/Art/Materials/Blockout_Canvas.mat";
         private const string FLAG = "Assets/_Game/Art/Materials/Blockout_CompanyFlag.mat";
         private const string FARM_WELL_FEATURE = "farm-well";
         private const string FIELD_PREFIX = "field-";
@@ -549,6 +549,16 @@ namespace Game.Editor.World
             Area1RemoteSites.BuildHuntingCamp(Area1BlockoutBuilder.Position(features[HUNTING_FEATURE]), terrain, timber, stone, glow, dayNight, NewRoot(root.transform, HUNTING_CAMP));
             Area1BlackFirs.Build(features, terrain, timber, stone, glow, dayNight, NewRoot(root.transform, Area1BlackFirs.ROOT));
             Area1OldBeeches.Build(features, terrain, stone, NewRoot(root.transform, Area1OldBeeches.ROOT));
+            var hollowWarnings = new List<string>();
+            Area1HollowRules halt = Area1HollowRules.Load(features, hollowWarnings).FirstOrDefault(h => h.Id == Area1Halt.SITE);
+            foreach (string warning in hollowWarnings) GameLog.Warn(TAG, $"{Area1WildsRules.FILE}: {warning}.");
+            if (halt == null)
+            {
+                if (hollowWarnings.Count == 0 && root.transform.Find(Area1Halt.ROOT) != null)
+                    GameLog.Warn(TAG, $"{Area1WildsRules.FILE} has no hollow '{Area1Halt.SITE}' any more: the camp under '{Area1Halt.ROOT}' is left standing, delete it by hand.");
+            }
+            else if (Area1Halt.CanBuild(halt, terrain, out string haltProblem)) Area1Halt.Build(features, halt, terrain, NewRoot(root.transform, Area1Halt.ROOT), !applyEdits);
+            else GameLog.Error(TAG, $"The Halt is not rebuilt: {haltProblem}.");
             // The Quarry Road Wilds: the cave under the scarp and the sites' massing, from wilds.json. Without that file the
             // old box cave is built where the layout puts it.
             var wildsWarnings = new List<string>();

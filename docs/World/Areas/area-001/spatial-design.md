@@ -41,15 +41,20 @@ palisades or buildings (limits: see the script's header). Confirm every vista wi
 | NW plateau (over the hunting grounds) | 35 – 41 | (−340..−150, 170..260), forested |
 | NE ruins ridge | 35 (lip) – 55 (back) | The ruins at (127, 146); rises east towards the wall |
 | SW highland (over the wood camp) | 25 – 49 | (−370..−100, −170..−60), forested |
-| SE quarry massif | 25 (floor) – 56 (rim) | Steep outer face, goat-track notch at 50 |
+| SE quarry massif | 25 (floor) – 56 (rim) | Joined to the mountains since 2026-12-26; terraces y 11 – 40 south and east of the pit, goat-track notch at 50 |
+| The Halt | 22 (plateau), 48 (lookout) | Hidden shelf in the southern wall, behind its own ridge |
 | Mountain wall | 100 – 220 | Cliff. Seals the valley |
+
+**Reshaped 2026-12-26** (`spec-area-1-reshape-valley`, `valley.json`): a wall with spurs and side valleys, a floor that climbs to it, nine ridges, folds,
+and terraces round the quarry. Two spots 50–250 m apart see each other 29 % of the time without trees (50 % before); ground under 5° outside the camp
+is 21 % (56 % before). Every target a viewpoint saw is still seen. Findings 2 and 3 below describe the ground before it.
 
 **Findings**
 
 1. **Two landmarks carry the valley, and they work.** The fort tower (L1) is seen from the camp square, the player's
    hut, the docks, the arrival gate, the pit, the lake and the farm. The ruins on their ridge (L2) are seen from
    10 of 13 test spots, the west pass included. Keep both silhouettes clear in every site pass.
-2. **Height costs nothing yet.** Every highland is in the same walkable region as the camp (surface slope under the
+2. **Height cost nothing before the reshape.** Now the quarry's top takes the goat track and the Halt its door; the rest is still a walk. Every highland is in the same walkable region as the camp (surface slope under the
    player's 45° limit): the ruins ridge, the plateaus and the quarry are reached by walking up a long rise. No view
    is earned yet.
 3. **The forest hides the far highlands.** The NW plateau and the SW highland are 35–49 m high but 300–400 m away:
@@ -119,6 +124,7 @@ How the general level-design ideas apply to this valley. Each pass checks its si
 | L11 | Old beech | (73, −134), top ≈ 24 | exists | Secondary. One huge bare beech over the pale straw of the wolf meadow; seen from the quarry road's side (80, −98) and the farm; it marks the wolves' ground |
 | L12 | Charcoal smoke | (−135, −85), to y 40 | exists (placeholder clamp) | Secondary. A thin pale smoke over the Black Firs: the wood road's landmark from x −120 to −180, and the wood camp's; a red glow at night |
 | L13 | Split beech | (−120, 262), top 27 (its open wood aimed at, 14) | exists | Local. A giant split by lightning, both halves standing: the first thing the high loop comes to |
+| L14 | The Halt's fall | (−42, −356.5), y 12 → 22 | exists (massing) | Local. White water in the rock at the head of the firs' stream: seen from its last bend, it says the way goes on |
 
 **L3 waterfall:** the layout already says the river "rises as a spring or waterfall in the eastern mountains". A fall
 about 30 m high on the wall face is in line with the arrival road all the way, visible from the square, the docks and
@@ -195,6 +201,11 @@ cave (up the stream into the chamber, the ancient slot and its chimney ramp), th
 tithe barn and the arrival gate; the lake is hidden by the forest north of the road and the cave mouth lies under the
 scarp's crest. Marker: a cairn and a cache on top. Built by `spec-area-1-design-quarry-road-wilds`.
 
+### V7 — The Halt's lookout · exists (massing)
+
+(−107, −360), y 48. Earned by joining the Free Workers: through the barred door, up a stepped way and an 11.5 m ladder. Reveals the fort tower, the ruins, the
+old watchtower, the Tooth and the charcoal smoke. Marker: a stone seat with a small find. **Never a light there: the fort tower sees it.**
+
 ### Rejected — SW highland (V5)
 
 Measured at its best spot (−362, −122), y 49: it sees only the fort tower and the ruins over the forest, even raised
@@ -245,6 +256,8 @@ Full list with coordinates in `spatial.json` (`sightlines`). Checked by `area_vi
 | S17 | Meadow hilltop (103, −138) → fort tower | clear (lane in `wilds.json` → `wood`) | The Company watches the wolves' ground too |
 | S18 | Wood road (−140, 5) → charcoal smoke | clear (three `low` lanes: only standing trees felled) | The wood road had no landmark at all |
 | S19 | Wood camp (−224, −8) → charcoal smoke | clear | The camp sees who works beyond the line |
+| S20, S21 | Arrival road (−300, 92) and (−160, 85.5) → old watchtower | clear | The arrival road had no landmark by day before the fort is revealed |
+| S22 | Last bend of the Halt's stream (−59, −328) → the Halt's fall | clear (lane in `wilds.json` → `hollow`) | The way up shows before the door does |
 
 ---
 
@@ -262,7 +275,8 @@ The camp is a stack. Each layer has its owners and its ways between layers.
 | Fort | 10 | fort, outcrop, hoist rim frames | fort ramp + cart gate, ruin-pillar foot entrance, the dungeon and the keep's ladders, hoists (later) |
 | Tower | 14.5 – 24.8 (top 26.6) | the keep's guardroom, upper room, watch room, roof | ladders from the undercroft; two doors onto the wall-walks |
 | Under the scarp | 7.6 – 20 | spider cave: stream tunnel, chamber, pool gallery and alcove (floor 9), ancient side room (12), ancient slot (13), chimney ramp to the scarp top (20) | the stream bed in, the 4 m drop from the slot (one-way), the jump from the slot to the door stub (one-way, 1 m down), the room's floor breach into the pool gallery (one-way), the chimney ramp out |
-| Highlands | 25 – 56 | ruins lip, quarry plateau, NW plateau, SW highland | today: anywhere (finding 2) |
+| The Halt | 12 – 48 | pool, plateau, lookout | the barred door, a ladder; down off the rim |
+| Highlands | 11 – 56 | ruins lip, quarry terraces and top, NW plateau, SW highland | trails; the quarry's top by the goat track only |
 
 Rules for later passes:
 - **One hard way up, one fast way down** per highland and per Company height (fort, quarry lookout, ruins).
@@ -291,6 +305,9 @@ Rules for later passes:
   ring the player discovers: hunting grounds → NW plateau (V4) → back along the river; ruins ridge (V1) → ridge path
   east → river source (L3) → across to the quarry plateau (V2) → down the quarry road. Each link is a ridge path or a
   crossing found by looking from a vista.
+- **Quarry terraces (built 2026-12-26):** fir path → woods path up the shelves south of the pit → lookout over it → quarry floor; quarry road → heights path round the
+  north side → east shelves and their lookout; a third trail in the goat gully. Eleven clearings on the way, empty today: places for finds.
+- **The Halt (massing 2026-12-26):** dark glade → five stone piles → stream → barred door → plateau → lookout. A dead end on purpose, with a fast way down: off the rim beside the fall, 10 m into the pool's gully.
 - **Fir loop (built 2026-12-22):** wood camp → charcoal clamp → dark glade → wolf meadow, 446 m, 111 s walking, no jump. It
   joins the wood road's dead end to the quarry road wilds through the darkest place of the valley.
 
@@ -341,6 +358,8 @@ levels in `wilds.json` and `layout.json`), each ready for `/world:build-site <si
   and snares are final): `hunting-camp` (32, 222), its fire lit at night; `old-watchtower` (−334, 218), cleared 24 m round, top
   20 m, platform 12 m, must stay in S8, S20 and S21; `back-valley` (−296, 304), cleared 15 m round and left empty, after the
   elite's spec; `hunters-fire` (−24, 109).
+- **The Halt queue** (massing 2026-12-26, `spec-area-1-design-the-halt`; terrain, stream and paths are final): `the-halt`. Must stay hidden from every vista, its fire below the rim. The plateau lies
+  in the wall's shade all day and reads very dark: its look needs light of its own that no vista sees. The 75 m back wall is stretched texture until rock covers it.
 - `lake-shore` (built 2026-12-10, `spec-area-1-wilds-lake-shore`, `Art/Environment/Wilds/LAKE_SHORE_CONCEPTS.md` →
   As built): the stream's inlet, the fishing cove on a gravel shelf at (109.6, 11.4), the stele point (headland to
   3.4 m at (120.5, 10.2)) with the stone row L10, broken banks with two beaches and a knoll. The cove's middle shows

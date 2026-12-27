@@ -11,6 +11,8 @@
 | Menu (`Tools/World/...`) | Class | Writes |
 |--------------------------|-------|--------|
 | `Build Area 1 Terrain` | `Area1TerrainBuilder` (+ `Area1TerrainMath`, `Area1TerrainSculpt`) | `StartingTownTerrain.asset`: sculpt, paint, forest |
+| `Dry Run Area 1 Valley` | `Area1TerrainBuilder` (+ `Area1ValleyRules`, `Area1HollowRules`) | `Temp/valley-before.raw`, `valley-after.raw`, `hollows-after.raw` for the planners; the terrain is unchanged (see **Valley shapes**) |
+| `Place Area 1 Halt` | `Area1Halt` | `Area1_Blockout/Halt` alone, the Free Workers' camp as massing; Sites calls the same builder. Rebake afterwards |
 | `Capture Area 1 Terrain Sculpt` | `Area1TerrainSculpt` | `docs/World/Areas/area-001/terrain-sculpt.bin` |
 | `Paint Area 1 Camp Ground` | `CampGroundPainter` (+ `CampGroundRules`, `CampGroundEdits`) | Live terrain: the 8-layer set, paint and grass in the zones of `camp-ground.json`, and `camp-ground-edits.bin` (see **Camp ground**); also run at the end of every terrain build |
 | `Capture Area 1 Camp Ground Hand Edits` | `CampGroundPainter` | `docs/World/Areas/area-001/camp-ground-edits.bin`: hand paint and grass changes in the zones |
@@ -89,6 +91,9 @@ its meshes float over or sink into the new ground.
 - Moving a paint-only `path-*` / road line (`company-road`, `delivery-road`, `path-sledge`, `path-timberworks`,
   `path-garrison`, `path-farm`…) needs a terrain run, then Camp Edge and Sites. These lines never reach `CarveRoads`.
 - Rebake after a run if a render mesh changed.
+- **A Sites run today loses hand work** (found 2026-12-26, not run since): the bed anchors in `WorkshopYard/Pieces/Hut_0..3/FloorBed`
+  go, and the hurdle removed from `RampGate/FieldsGate/Pieces` comes back. Move or capture them first. After a change to the valley's
+  data alone, run Terrain, put the objects on moved ground back down, `Place Area 1 Halt`, rebake.
 
 ---
 
@@ -125,6 +130,33 @@ so ground can sit below y = 0. The sculpt, paint and forest come from `Tools/Wor
   stores the old pit as a hand edit and the next build cancels the new one.
 - Tree-free rectangles and field paint (`compound`, `zone-3`, `farm`, `field-*`) and the checks on them are listed per
   site in `Scenes/STARTING_TOWN.md`.
+
+### Valley shapes (`valley.json`)
+
+`spec-area-1-reshape-valley`. The wall's outline, the rising floor, nine ridges, the quarry's shoulder, the terraces round it with their
+clearings and trails, the folds, and the paths graded over all that. `Area1ValleyRules` reads and applies them (pure, tested by
+`Area1ValleyRulesTests`) after the base sculpt and the wilds shapes, before the hollows.
+
+- **Same formulas in two languages.** `Area1ValleyRules` and `Tools/World/valley_plan.py`, `Area1HollowRules` and
+  `Tools/World/halt_plan.py`: change both together. The planners print the largest difference (0.00001 m and 0.0004 m).
+- **To change a shape:** edit the data → `Dry Run Area 1 Valley` →
+  `python Tools/World/valley_plan.py --before Temp/valley-before.raw --after Temp/valley-after.raw` (parts side by side with
+  `--only open|views|walk`) → `Build Area 1 Terrain` → rebake → `area_views.py check`.
+- **Capture hand sculpts and paint before editing `layout.json`, `valley.json` or `wilds.json`.** A capture stores every difference from the
+  ground the data gives, so one made after the edit stores the edit's inverse and the next build cancels it.
+- `keep` lists the ground that never moves (built sites, goat track, roads, water). A new site needs its own entry before a shape comes near.
+- **Broken data:** a part that can't be read is left out with one warning naming it. Without the file or its `keep`, nothing is shaped.
+  Dry run and capture refuse while a part is missing.
+- `paths.half` is graded in order, a later path over an earlier one: a side path stands before the path it leaves.
+- Low flat ledges on a rock face are jump routes: `quarry_shoulder.face` steepens it. Prove a closed place with the body search in **Climbability**,
+  and **start only from ground that can be walked to**: a start on a ridge top gave a false way up.
+- Never read the terrain asset from Python while Unity saves it. `EditorApplication.delayCall` doesn't fire in an idle background editor.
+
+**Hollows** (`hollow` block of `wilds.json`): a plateau cut into the wall with its rim, face, stony apron, walks, stream and tree-free lanes. One stands,
+`wild-halt` (`Scenes/STARTING_TOWN.md` → The Halt). They are cut last, so `halt_plan.py` needs ground without them once built:
+`--ground Temp/valley-after.raw --compare Temp/hollows-after.raw`. A hollow that can't be read is left out with one warning, a bad
+stream alone; `lanes` and `stream` must both be there (an empty `lanes` list is fine). The camp's own places (fire, huts, bench, store) are constants of `Area1Halt`, not data: move
+the plateau, and move them too (`Area1HaltTests` holds every hut's corner on it).
 
 ### Wilds (quarry road)
 
@@ -612,7 +644,7 @@ Each build tool replaces only the roots it owns; anything else in the scene is h
   `dock-fence-*`, `compound-fence-*`, `shore-rail`, `ramp-rail`).
 - **Sites** replaces `Quarry`, `Fort`, `RampGate`, `Docks`, `BridgeRails`, `Barricades`, `HuntersFire`, the camp
   interior roots, `TimberYard`, `WorkshopYard`, `Garrison`, `ShortMeasure`, `Farm`, `CampCentre`, `Walkways`, the remote-site roots
-  (`Ruins`, `QuarryDressing`, `Ruins2Dressing`, `WoodCamp`, `HuntingCamp`, `Cave`, `Wilds`) and — only when not hand-owned —
+  (`Ruins`, `QuarryDressing`, `Ruins2Dressing`, `WoodCamp`, `HuntingCamp`, `Cave`, `Wilds`, `BlackFirs`, `OldBeeches`, `Halt`) and — only when not hand-owned —
   `TentCamp`.
 - `Warehouse` is a Sites root whose content is an **instance of the generated warehouse prefab**
   (`Area1SitesBuilder.NewRoot(parent, name, prefab)`), plus `HoistGoods` and `CellarGoods` (the cellar's casks,
@@ -669,6 +701,8 @@ Each build tool replaces only the roots it owns; anything else in the scene is h
 - `Area1_Blockout/FightPit/Ring` is **hand-owned** too (placed by `Place Area 1 Fight Pit`, left as it stands by a rerun).
 - Hand-owned roots outside the builders (`WorkSiteManagers`, `SealedPassage`, `HiddenStashQuest`, `RestrictedAreas`,
   `NpcPatrolRoutes`, `NpcRoutineSpots`, `ArrivalSequence`, enemies) are never authored by running a builder.
+- **Ask before you replace:** a builder that can refuse gets a `CanBuild` called before the old root goes (`Area1Halt`, `Area1Wilds.MouthIsInAFace`): there is no undo.
+  A command that places one root alone also puts its saved hand edits back (`Area1HandEdits.Apply`), and a scan (`applyEdits` off) writes no asset.
 - **Keep `GameObject.Find` out of the builders:** `Run` takes its root, and anything a builder writes outside that root
   would be changed by every scan.
 
@@ -865,14 +899,15 @@ Ruins 2) from its per-point `heights`.
 
 ## Climbability
 
-- **A terrain face is never one-way on its own:** a `CharacterController` counts terrain contacts as ground at any
-  steepness, so holding jump walks up even the 16 m, ~86° goat-track pit face (measured: y 31 → 71). Only vertical box
-  faces stop it.
-- `PlayerController` has no slope slide and allows jumps on steep ground, so a player holding jump can still climb any
-  cliff. **No new invisible walls** (the user's rule, 2026-12-17): close a place with something visible, or leave it open
-  and let a restricted area guard it. `Quarry/RuinsRing`, the seals of `Quarry/CleftBlocker` and `PassBlocker` are older.
+- **Ground over 45° stops the player** (since 2026-12-26, `SlopeSlide`): he slides off it and can't jump from it, however he
+  holds jump. A terrain face can be one-way on its own. NPCs aren't concerned: the NavMesh decides for them.
+- **What still gets him up is footholds:** boulders, ledges and roofs with a top under 45°, within a jump (about 1.2 m up)
+  of each other. Look for them when a place must stay closed (the cave mouth's boulders lead to y 17).
+- **No new invisible walls** (the user's rule, 2026-12-17): close a place with a steep face or something visible, or leave it
+  open and let a restricted area guard it. `Quarry/RuinsRing`, the seals of `Quarry/CleftBlocker` and `PassBlocker` are older.
 - Don't prove a player can't climb with a heightmap flood fill or slope checks: they gave a false pass here. Prove it with
-  a `CharacterController` jump-climb run.
+  the real `PlayerController` body (pattern: `SlopeSlideTests`), searching from every spot it reaches by walks and jumps. A
+  bare `CharacterController` still climbs.
 - Ground slope, not path grade, decides what the player can climb, so check reachability against surface slope.
 
 ---

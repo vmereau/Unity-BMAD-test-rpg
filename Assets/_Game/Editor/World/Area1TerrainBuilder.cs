@@ -188,6 +188,10 @@ namespace Game.Editor.World
             public (Vector2 center, float radius)[] Clearings;
             public Area1WildsRules Wilds;       // optional: null when wilds.json is absent or unusable
             public Area1TerrainSculpt BaseSculpt; // optional: the frozen sculpt under the wilds
+            public Area1ValleyRules Valley;       // never null; a part that can't be read is left out
+            public bool ValleyLeftOut;            // ... and then a capture would store its missing shape as a hand edit
+            public List<Area1HollowRules> Hollows = new List<Area1HollowRules>();   // hidden plateaus cut into the wall (wilds.json), after the valley
+            public bool HollowLeftOut;            // one can't be read: a capture would store its missing cut as a hand edit
         }
 
         [MenuItem("Tools/World/Build Area 1 Terrain")]
@@ -287,7 +291,7 @@ namespace Game.Editor.World
 
             if (rerun && HeightHash(data.GetHeights(0, 0, HEIGHT_RES, HEIGHT_RES)) != sculpt.BuiltHash)
             {
-                GameLog.Error(TAG, "The terrain has hand edits that aren't captured. Run Tools/World/Capture Area 1 Terrain Sculpt first; nothing changed.");
+                GameLog.Error(TAG, "The terrain has hand edits that aren't captured. Run Tools/World/Capture Area 1 Terrain Sculpt first, with the terrain's data files (layout.json, valley.json, wilds.json) as they were at the last build: a capture stores every difference from them as a hand edit. Nothing changed.");
                 return;
             }
 
@@ -357,7 +361,7 @@ namespace Game.Editor.World
                 return x >= 0 && z >= 0 && x < n && z < n && !holes[z, x];
             }
             Area1WoodPlanter.Plant(terrain, woods, woodCovers, p => roadDistance[Grid(p).y, Grid(p).x],
-                p => layout.Wilds.InStream(p) || Hole(p) || layout.Pads.Any(pad => Math.RectDistance(p, Position(layout.Features[pad.id]), Size(layout.Features[pad.id])) < 1f)
+                p => layout.Wilds.InStream(p) || layout.Valley.OnTrail(p) || layout.Hollows.Any(h => h.Bare(p)) || Hole(p) || layout.Pads.Any(pad => Math.RectDistance(p, Position(layout.Features[pad.id]), Size(layout.Features[pad.id])) < 1f)
                     || (camp != null && camp.Zones.Any(zone => p.x > zone.Min.x && p.x < zone.Max.x && p.y > zone.Min.y && p.y < zone.Max.y)));
 
             EditorUtility.SetDirty(data);
@@ -403,6 +407,12 @@ namespace Game.Editor.World
                 return;
             }
 
+            if (layout.HollowLeftOut || layout.ValleyLeftOut)
+            {
+                GameLog.Error(TAG, $"{(!layout.ValleyLeftOut ? Area1WildsRules.FILE : !layout.HollowLeftOut ? Area1ValleyRules.FILE : Area1WildsRules.FILE + " and " + Area1ValleyRules.FILE)} has a part that can't be read (see the warning above): fix it first; nothing changed.");
+                return;
+            }
+
             float[,] normalized = terrain.terrainData.GetHeights(0, 0, HEIGHT_RES, HEIGHT_RES);
             var live = new float[HEIGHT_RES, HEIGHT_RES];
             for (int z = 0; z < HEIGHT_RES; z++)
@@ -413,6 +423,32 @@ namespace Game.Editor.World
             sculpt.BuiltHash = HeightHash(normalized);
             sculpt.Save();
             GameLog.Info(TAG, $"Captured {sculpt.Width} x {sculpt.Depth} samples to {Area1TerrainSculpt.FILE}.");
+        }
+
+        public const string DRY_RUN_BEFORE = "Temp/valley-before.raw", DRY_RUN_AFTER = "Temp/valley-after.raw", DRY_RUN_HOLLOWS = "Temp/hollows-after.raw";
+
+        /// <summary>
+        /// Writes the heights of a terrain run before the valley's shapes, after them, and with the hollows cut in (what the run
+        /// gives), as raw floats in metres for <c>Tools/World/valley_plan.py --before … --after …</c> and
+        /// <c>halt_plan.py --ground … --compare …</c>. Changes nothing in the project.
+        /// </summary>
+        [MenuItem("Tools/World/Dry Run Area 1 Valley")]
+        public static void DryRunValley()
+        {
+            TerrainData source = AssetDatabase.LoadAssetAtPath<TerrainData>(SOURCE_ASSET);
+            if (source == null || source.heightmapResolution != OLD_HEIGHT_RES) { GameLog.Error(TAG, $"Dry run: {SOURCE_ASSET} missing or wrong size."); return; }
+            if (!TryLoadLayout(out Layout layout, out string problem) || !TryLoadUnderlay(layout, out problem)) { GameLog.Error(TAG, $"Dry run: {problem}."); return; }
+            if (!Area1TerrainSculpt.TryLoad(out Area1TerrainSculpt sculpt)) { GameLog.Error(TAG, $"Dry run: {Area1TerrainSculpt.FILE} is missing or broken."); return; }
+            if (layout.ForestLeftOut || layout.ValleyLeftOut || layout.HollowLeftOut) { GameLog.Error(TAG, "Dry run: part of the data can't be read (see the warning above); nothing written."); return; }
+            float[,] all = SculptHeights(layout, source, out _, out _, out float[,] before, out float[,] after);
+            foreach ((float[,] heights, string file) in new[] { (before, DRY_RUN_BEFORE), (after, DRY_RUN_AFTER), (all, DRY_RUN_HOLLOWS) })
+            {
+                sculpt.Apply(heights);
+                var bytes = new byte[heights.Length * sizeof(float)];
+                Buffer.BlockCopy(heights, 0, bytes, 0, bytes.Length);
+                File.WriteAllBytes(Area1TerrainSculpt.PathOf(file), bytes);
+            }
+            GameLog.Info(TAG, $"Dry run: {DRY_RUN_BEFORE}, {DRY_RUN_AFTER} and {DRY_RUN_HOLLOWS} written; the terrain is unchanged.");
         }
 
         /// <summary>The source terrain's holes at their old world positions; everywhere else stays solid.</summary>
@@ -443,7 +479,11 @@ namespace Game.Editor.World
             return hash;
         }
 
-        private static float[,] SculptHeights(Layout layout, TerrainData source, out float[,] roadDistance, out float[,] protect)
+        private static float[,] SculptHeights(Layout layout, TerrainData source, out float[,] roadDistance, out float[,] protect) =>
+            SculptHeights(layout, source, out roadDistance, out protect, out _, out _);
+
+        private static float[,] SculptHeights(Layout layout, TerrainData source, out float[,] roadDistance, out float[,] protect, out float[,] beforeValley,
+            out float[,] afterValley)
         {
             float[,] old = source.GetHeights(0, 0, OLD_HEIGHT_RES, OLD_HEIGHT_RES);
             float oldScale = source.size.y;
@@ -476,6 +516,15 @@ namespace Game.Editor.World
             // The frozen sculpt flattens the ground the wilds stand on, so it goes under them; later hand edits go over.
             layout.BaseSculpt?.Apply(heights);
             AddWilds(layout, heights, roadDistance, protect);
+            // The valley's large shapes, over everything but the ground that is built on; hand edits go over them.
+            beforeValley = (float[,])heights.Clone();
+            layout.Valley.Apply(heights);
+            // The hidden plateaus last: they are cut into the wall as the valley's shapes leave it.
+            afterValley = (float[,])heights.Clone();   // a copy even without a hollow: the dry run puts the hand edits on each
+            foreach (Area1HollowRules hollow in layout.Hollows)
+                for (int z = 0; z < HEIGHT_RES; z++)
+                    for (int x = 0; x < HEIGHT_RES; x++)
+                        heights[z, x] = hollow.Height(World(x, z), heights[z, x]);
             return heights;
         }
 
@@ -573,9 +622,9 @@ namespace Game.Editor.World
         }
 
         /// <summary>
-        /// What goes on between the generated ground and the hand sculpt: the frozen base sculpt and the wilds' rules.
-        /// False only for a broken base sculpt (its edits would be lost). Unreadable wilds numbers log one error and the
-        /// valley builds without those shapes.
+        /// What goes on between the generated ground and the hand sculpt: the frozen base sculpt, the wilds' rules and the valley's.
+        /// False for a broken base sculpt (its edits would be lost). Unreadable wilds numbers log one error and the valley builds
+        /// without those shapes; an unreadable part of the valley's or a hollow is left out with one warning.
         /// </summary>
         private static bool TryLoadUnderlay(Layout layout, out string problem)
         {
@@ -587,11 +636,21 @@ namespace Game.Editor.World
                 return false;
             }
 
+            var valleyWarnings = new List<string>();
+            layout.Valley = Area1ValleyRules.Load(layout.Features, valleyWarnings);
+            foreach (string warning in valleyWarnings) GameLog.Warn(TAG, $"{warning}.");
+            layout.ValleyLeftOut = valleyWarnings.Count > 0;
+
             var warnings = new List<string>();
             if (!Area1WildsRules.TryLoad(out layout.Wilds, out string wildsProblem, warnings) || layout.Wilds == null)
                 GameLog.Error(TAG, $"{wildsProblem ?? Area1WildsRules.FILE + " not found"}; the terrain is built without the Quarry Road Wilds shapes.");
             foreach (string warning in warnings) GameLog.Warn(TAG, $"Wilds: {warning}; skipped.");
             layout.ForestLeftOut = layout.Wilds == null || warnings.Any(w => w.StartsWith("wood"));
+
+            var hollowWarnings = new List<string>();
+            layout.Hollows = Area1HollowRules.Load(layout.Features, hollowWarnings);
+            foreach (string warning in hollowWarnings) GameLog.Warn(TAG, $"{Area1WildsRules.FILE}: {warning}.");
+            layout.HollowLeftOut = hollowWarnings.Count > 0;
             return true;
         }
 
@@ -886,6 +945,11 @@ namespace Game.Editor.World
                     }
 
                     PaintLines(layout, w, p, false);
+                    foreach ((Vector2[] points, float halfWidth) in layout.Valley.Trails)
+                    {
+                        float worn = Math.LineBlend(p, points, halfWidth, PAINT_EDGE);
+                        if (worn > 0f) Math.BlendLayer(w, (int)Layer.Trodden, worn);
+                    }
 
                     if (layout.Wilds != null)
                     {
@@ -911,6 +975,14 @@ namespace Game.Editor.World
                         (float soil, float loose) = Area1WoodRegions.Wall(woods, p, height, slope);
                         if (soil > 0f) Math.BlendLayer(w, (int)Layer.Trodden, soil * dry);
                         if (loose > 0f) Math.BlendLayer(w, (int)Layer.Stony, loose * dry);
+                    }
+
+                    foreach (Area1HollowRules hollow in layout.Hollows)
+                    {
+                        (float trodden, float stony, float wet) floor = hollow.Paint(p);
+                        if (floor.trodden > 0f) Math.BlendLayer(w, (int)Layer.Trodden, floor.trodden * (1f - rock));
+                        if (floor.wet > 0f) Math.BlendLayer(w, (int)Layer.WetMud, floor.wet * (1f - rock));
+                        if (floor.stony > 0f) Math.BlendLayer(w, (int)Layer.Stony, floor.stony);
                     }
 
                     float total = w.Sum();
@@ -1023,6 +1095,8 @@ namespace Game.Editor.World
                 if (Vector2.Distance(p, center) < radius) return false;
 
             if (layout.Wilds != null && layout.Wilds.TreeFree(p)) return false;
+            if (layout.Valley.TreeFree(p)) return false;
+            foreach (Area1HollowRules hollow in layout.Hollows) if (hollow.TreeFree(p)) return false;
 
             return Vector2.Distance(p, layout.Fire) >= 7f;
         }

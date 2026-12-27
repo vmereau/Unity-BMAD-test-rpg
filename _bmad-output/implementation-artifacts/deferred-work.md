@@ -420,7 +420,7 @@ Each ships as its own quick-dev spec, on top of the camp layout and cast:
 - **`Tree prefab at index N is missing` on every terrain build** — `StartingTownTerrain_Source.asset` still lists the old tree prototypes, and loading it logs three errors. The live terrain's prototypes are intact. Clear the source asset's `treePrototypes`.
 - **Hand-built bridge and barricades need a recheck** (resolved in spec-area-1-blockout-camp-sites) — `Area1_Blockout/CampBridge`, `CampDock`, `CompanyCliff` and the root `SM_Barricade_*` were added by hand on 2026-11-05. The bridge's beams and `SM_bigRockA_a1 (18)` block wading through the ford, so the bridge is now the crossing. A NavMesh corner at (28.5, 55.4) runs into a barricade's collider. Decide whether the bridge replaces the ford, and rebake after any change.
 - **Set `WorldFact_QuarryPassageOpened` from quest-002** -- `SetWorldEvent` still has no callers, so the cleft stays sealed until quest-002 is designed. Tabled pending the ruins lore.
-- **The player can jump up any steep slope** -- `PlayerController` has no slope slide and `CanJump` passes on steep ground, so holding jump climbs cliffs. A capsule with the real jump values reached y 153 on the east mountain wall, which walking can't climb. Ruins 2 has an invisible `RuinsRing` for this; the mountain ring and the `PassBlocker` flanks don't. Slide on slopes over the limit, or refuse jumps there.
+- ~~**The player can jump up any steep slope** -- `PlayerController` has no slope slide and `CanJump` passes on steep ground, so holding jump climbs cliffs. A capsule with the real jump values reached y 153 on the east mountain wall, which walking can't climb. Ruins 2 has an invisible `RuinsRing` for this; the mountain ring and the `PassBlocker` flanks don't. Slide on slopes over the limit, or refuse jumps there.~~ -- resolved by spec-player-steep-slope-slide (2026-12-26): he slides off ground over 45° and can't jump from it; `RuinsRing` stays (whether it is still needed was not checked).
 - **`fence-break` isn't checked against the fence** — moved off `outer-fence-3` or within 4 m of a corner, the gap goes missing or moves while `BrokenStretch` stays. The current position is fine.
 - **Remove `outcrop-edge` when the fort wall exists** (done in spec-area-1-blockout-camp-sites) — an invisible stopgap in `Area1_Blockout/CampEdge`; the sites spec's curtain wall replaces it.
 - **Magenta tree: cause found and fixed** — `SM_MountainTree_*` and `SM_LeafTree_*` had HDRP materials (`InternalErrorShader`). Valentin reimported the packs as URP on 2026-11-04 and they now render. The forest uses beech instead; see the spec.
@@ -2128,8 +2128,9 @@ Split out of the combat-feel request; run them in this order, each as its own `g
 
 - **Road safety not play-tested.** No detection run was made along the quarry road; the nearest real enemy is the
   mouth spider, 77 m away. Test once wolves and rats are real prefabs.
-- **The scarp face can be jump-climbed** (6 s at z −100). If the chimney must be the only way up, add collider caps
-  (`Climbability`).
+- ~~**The scarp face can be jump-climbed** (6 s at z −100). If the chimney must be the only way up, add collider caps
+  (`Climbability`).~~ -- the face resolved by spec-player-steep-slope-slide (2026-12-26). The boulders of the cave mouth are still footholds
+  (jumps reach y 17), and the scarp's top can be walked to from about (112, −77).
 - **Knoll 2 spills west** to x ≈ 45 (up to 4.7 m), a metre short of the farm's edge: shrink its radius in `wilds.json`
   if the farm grows east.
 - **Chimney opening:** jagged hole edge and flat curb tops show on the scarp top; the cave has no light or look volume.
@@ -3006,9 +3007,9 @@ The *Combat readability* idea (`docs/IDEAS.md`, archived) was cut to the NPC swi
 
 ## Felling and Black Firs (spec-area-1-design-felling-black-firs, 2026-12-22)
 
-- **Climbing the mountain wall.** A player who keeps jumping climbs any bare rock face, up to the wall's firs (y 90). The
+- ~~**Climbing the mountain wall.** A player who keeps jumping climbs any bare rock face, up to the wall's firs (y 90). The
   whole valley has it (`Editor/World/CLAUDE.md`, Climbability). A slope slide in `PlayerController` would close it without
-  invisible walls; it would touch the fight pit, the goat track and the cliffs of every site.
+  invisible walls; it would touch the fight pit, the goat track and the cliffs of every site.~~ -- resolved by spec-player-steep-slope-slide (2026-12-26).
 - **Rock streaks.** The mountain wall's rock still repeats in vertical streaks outside the Black Firs' stretch (west wall behind
   the wood camp): each region's spec treats its own.
 - **Camp paint drift.** 145 paint cells of the camp's window changed with the terrain run (rock for mud or grass on steep
@@ -3126,3 +3127,12 @@ The *Combat readability* idea (`docs/IDEAS.md`, archived) was cut to the NPC swi
 - **`FactStock` doesn't check that its owner is alive:** with Keel dead when the player joins the Company, the bow, 50 arrows and Flamberge
   land on his body and can be looted for free. Aldric's lockpicks (`Cook_LockpickStock`) have the same gap. Skip the stock, still setting the
   done fact, when the inventory's owner is dead.
+
+## Valley reshape and the Halt (spec-area-1-reshape-valley, spec-area-1-design-the-halt, 2026-12-26)
+
+- **A Sites run loses hand work:** the Stoneworks huts' eight bed anchors (`WorkshopYard/Pieces/Hut_0..3/FloorBed`) go and a removed hurdle comes back
+  (`RampGate/FieldsGate/Pieces/Hurdle`). Save both as hand edits or make the builder keep them before the next run.
+- **The quarry has no light at night**, so its two lookouts show nothing after dark; its eleven clearings are empty.
+- **The Halt's plateau is in the wall's shade all day** and reads very dark: for its site pass, with rock over the back wall's stretched texture.
+- ***Sealed Passage* was not played through on the new ground:** the goat track itself moved 0 m, and its walk was tested.
+- **Two old viewpoint lines are now cut by ground as well as trees** (the west pass from V2, V3 and V6; the wood camp from V6): felling trees won't open them.

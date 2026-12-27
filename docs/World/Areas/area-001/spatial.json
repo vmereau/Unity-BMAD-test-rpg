@@ -1,7 +1,7 @@
 {
   "version": 1,
   "doc": "docs/World/Areas/area-001/spatial-design.md",
-  "notes": "Data for Tools/World/area_views.py. x/z are world coordinates. 'y' is an absolute height; 'eye' and 'above' are metres above the ground at that point. status: exists | planned | candidate | rejected. 'clear' (vistas) is the radius in metres of the tree clearing the vista assumes around the viewer (default 8). 'clear' on a sightline is the same, measured from its 'from' end.",
+  "notes": "Data for Tools/World/area_views.py. x/z are world coordinates. 'y' is an absolute height; 'eye' and 'above' are metres above the ground at that point. status: exists | planned | candidate | rejected. 'clear' (vistas) is the radius in metres of the tree clearing the vista assumes around the viewer (default 8). 'clear' on a sightline is the same, measured from its 'from' end. hidden: points no vista or overlook may see (absolute y); 'check' lists every one that does.",
   "landmarks": [
     {
       "id": "L1",
@@ -119,6 +119,15 @@
       "above": 14,
       "tier": "local",
       "status": "exists"
+    },
+    {
+      "id": "L14",
+      "name": "The Halt's fall",
+      "x": -42.2,
+      "z": -356.5,
+      "y": 20.5,
+      "tier": "local",
+      "status": "exists"
     }
   ],
   "vistas": [
@@ -188,7 +197,8 @@
         "Ruins arch and tower",
         "Lake",
         "Docks",
-        "Gang house"
+        "Gang house",
+        "West pass"
       ],
       "clear": 30
     },
@@ -221,6 +231,24 @@
         "Arrival gate"
       ],
       "note": "The lake is hidden by the forest north of the road and the cave mouth lies under the scarp's crest: neither is a target."
+    },
+    {
+      "id": "V7",
+      "name": "The Halt's lookout",
+      "x": -107,
+      "z": -358.5,
+      "y": 49.7,
+      "status": "exists",
+      "order": "after the word",
+      "clear": 12,
+      "reveals": [
+        "Fort tower",
+        "Ruins arch and tower",
+        "Old watchtower, NW plateau",
+        "The Tooth",
+        "Charcoal smoke"
+      ],
+      "note": "A ledge reached by an 11.5 m ladder (massing built 2026-12-26). Seen from the fort tower too, so no light may burn there."
     }
   ],
   "overlooks": [
@@ -672,6 +700,47 @@
       "to": "Old watchtower, NW plateau",
       "status": "exists",
       "why": "On the arrival road, which shows no landmark by day before (-83, 65): the tower over the old beeches, before the fort is revealed."
+    },
+    {
+      "id": "S22",
+      "from": [
+        -59,
+        -328
+      ],
+      "eye": 1.7,
+      "to": "The Halt's fall",
+      "status": "exists",
+      "why": "Up the stream: white water in the rock says the way goes on, before the door shows."
+    }
+  ],
+  "hidden": [
+    {
+      "name": "The Halt's fire",
+      "x": -57,
+      "z": -365,
+      "y": 23.5,
+      "status": "exists"
+    },
+    {
+      "name": "The top of the Halt's flame and its glow",
+      "x": -57,
+      "z": -365,
+      "y": 25.4,
+      "status": "exists"
+    },
+    {
+      "name": "The Halt's firelight on the rock",
+      "x": -57,
+      "z": -380,
+      "y": 33,
+      "status": "exists"
+    },
+    {
+      "name": "A man on the Halt's rim",
+      "x": -56,
+      "z": -352,
+      "y": 27.7,
+      "status": "exists"
     }
   ]
 }

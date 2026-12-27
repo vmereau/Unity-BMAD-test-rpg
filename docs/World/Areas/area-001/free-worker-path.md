@@ -158,8 +158,8 @@ Why it works as the introduction: the player finds out by himself what the Compa
 
 - Hobb sends the player to the Free Workers' camp. On the way, the player hangs five marks through the firs, for the men who will follow.
 - Marten, the carpenter, carved them. He's the first Free Worker the player gets to know.
-- The camp, **the Halt**, is an old explorers' resting place, hidden on a small plateau up in the rocks, by a stream (Valentin, 2026-12-24). Its area is
-  designed later. **Rowan** leads its eleven men.
+- The camp, **the Halt**, is an old explorers' resting place, hidden on a small plateau up in the rocks, by a stream (Valentin, 2026-12-24). It stands as
+  massing since 2026-12-26. **Rowan** leads its eleven men.
 - He says what it costs, then asks for the player's word. A runner can answer that he's more use with Voss, and nothing closes.
 - Once the word is given, the Company turns its back on the player within half a day. Nobody attacks him or explains why.
 - If the player saved Wat and gave him his crutches, Wat follows the marks and gets there two days later.

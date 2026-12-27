@@ -33,8 +33,9 @@ namespace Game.Editor.World
         /// <summary>
         /// Colliders, mesh and outline for the ladder's height and skin. Without a skin only the colliders follow, and a
         /// mesh made for an earlier skin is hidden. <paramref name="halfWidth"/> is used only without a skin.
+        /// Without <paramref name="save"/> (a hand-edit scan) no asset is written: a saved mesh is used as it is, a new one stays in memory.
         /// </summary>
-        internal static void Fit(Ladder ladder, float halfWidth = 0.3f)
+        internal static void Fit(Ladder ladder, float halfWidth = 0.3f, bool save = true)
         {
             LadderSkinSO skin = ladder.Skin;
             FitColliders(ladder, skin != null ? skin.HalfWidth : halfWidth);
@@ -54,7 +55,7 @@ namespace Game.Editor.World
                 visual.GetComponent<NavMeshModifier>().ignoreFromBuild = true; // rungs and stringers would cut the floor behind it
             }
             visual.gameObject.SetActive(true);
-            visual.GetComponent<MeshFilter>().sharedMesh = MeshFor(skin, ladder.Height);
+            visual.GetComponent<MeshFilter>().sharedMesh = MeshFor(skin, ladder.Height, save);
             var renderer = visual.GetComponent<MeshRenderer>();
             renderer.sharedMaterials = new[] { skin.Stringer.material, skin.Rung.material };
             Outline(ladder.gameObject, renderer);
@@ -94,8 +95,12 @@ namespace Game.Editor.World
         internal static string MeshName(LadderSkinSO skin, float height) =>
             $"Ladder_{skin.name.Replace("LadderSkin_", "")}_{Mathf.RoundToInt(height * 1000f)}";
 
-        private static Mesh MeshFor(LadderSkinSO skin, float height) =>
-            CampClothMesh.Save(Build(skin, height), MeshName(skin, height));
+        private static Mesh MeshFor(LadderSkinSO skin, float height, bool save)
+        {
+            if (save) return CampClothMesh.Save(Build(skin, height), MeshName(skin, height));
+            var saved = AssetDatabase.LoadAssetAtPath<Mesh>(CampClothMesh.FOLDER + MeshName(skin, height) + ".asset");
+            return saved != null ? saved : Build(skin, height);
+        }
 
         /// <summary>The ladder in its own space: floor at y 0, rungs along x at z 0. Submesh 0 the stringers, 1 the rungs.</summary>
         public static Mesh Build(LadderSkinSO skin, float height)

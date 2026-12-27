@@ -76,7 +76,7 @@
 | WhatHarlTook | What Harl Took (`WhatHarlTook`) | npc-001 | area-001 (Wretches' Corner) | worker | implemented |
 | BetterWorkBetterFood | Lighter Work (`BetterWorkBetterFood`) | npc-001 | area-001 (camp, garrison, under the keep) | worker | implemented |
 | ShutTheDoor | Shut the Door (`ShutTheDoor`) | npc-001 / npc-005 | area-001 (Hobb's hut) | worker | implemented |
-| ThreeNotches | Three Notches (`ThreeNotches`) | npc-001 / npc-005 | area-001 (firs, the Free Workers' camp) | worker | ready (its area isn't designed yet) |
+| ThreeNotches | Three Notches (`ThreeNotches`) | npc-001 / npc-005 | area-001 (firs, the Free Workers' camp) | worker | ready (its area stands as massing) |
 | WardensErrand | The Warden's Errand | npc-006 (Voss) | area-001 + work sites | neutral | implemented |
 
 ---
