@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2e7cea596a82b34baf0cc82ee4968cf, type: 3}
+  m_Name: Recipe_RoastedRatMeat
+  m_EditorClassIdentifier: Game::Game.Crafting.RecipeSO
+  ingredients:
+  - {fileID: 11400000, guid: bd4aeb17bccd44f4fb63d72f1de239cf, type: 2}
+  output: {fileID: 11400000, guid: 3c8a932b8d8e6c544ab0cbdb78182b0c, type: 2}
+  knownFact: {fileID: 11400000, guid: 0d64aef5e44c1ce40af5b861190f96f5, type: 2}

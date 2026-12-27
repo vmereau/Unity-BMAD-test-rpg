@@ -38,6 +38,15 @@ Built as a copy of the spider variant (still an `Entity_base` variant), spider m
   gate; data in `Data/Items/monsters/fantasy_wolf/`). The variant also carries the spider's old item overrides — write the
   list through `SerializedObject`, never by YAML. `EntityHealth._blood` = `Blood_Human`.
 
+### Monster_GiantRat Variant (spec-giant-rat-monster)
+
+Copy of the wolf variant with the pack's giant rat, `CreatureVisual` scale 0.6 (body about 1.1 m long, 0.36 m tall), agent r 0.3, h 0.6.
+- `BodyBlocker` = `BoxCollider` (0.34, 0.9, 1.0) + `LivingBodyBlocker`: see the checklist below.
+- Clip `Art/Characters/Monsters/GiantRat/Animations/giantRat_bite.anim` (0.83 s), hitbox on 0.27–0.47 s, Pierce.
+- `EnemyType_GiantRat`: level 1, 20 HP, 6 damage (`_bmad-output/balance.md`): about 3 HP a bite on a new player.
+- Loot: `Item_RawRatMeat` ×1 (`Data/Items/monsters/giant_rat/`), roasted with `Recipe_RoastedRatMeat`.
+- Placed: `/Enemies/ShoreRats` (five), each with its own `KilledFact`.
+
 **Spider `HitBox` values** (sized to the skinned-mesh bounds, legs included): `BoxCollider`,
 `isTrigger = true`, center `(0, 0.293, -0.064)`, size `(1.73, 0.498, 1.43)`.
 
@@ -58,9 +67,12 @@ Checklist when creating a new monster prefab (as a variant of `Entity_base`):
 - [ ] Hurtbox is a **trigger**, on **CharacterHitbox (Layer 7)**; root stays on **Characters (Layer 6)**
 - [ ] `EntityHealth` component is on the root GO or any ancestor of the hurtbox GO
 - [ ] No `Rigidbody` needed for hit detection
-- [ ] Something physical blocks the player: ragdoll bone colliders (spider) or a `BodyBlocker` capsule (wolf)
+- [ ] Something physical blocks the player: ragdoll bone colliders (spider) or a `BodyBlocker` (wolf, rat). It must stand
+      well over the player's 0.3 m step: a lower one slides under the player on a slope and lifts them out of the bite's reach. If it is taller than
+      the body, add `LivingBodyBlocker` (off at zero health), or the corpse is an unseen wall
 - [ ] Every rest slot (`Resting`, `GoToRest`, `GoBackUp`) mapped in its override to one of its own clips — the
-      `EntityBase.controller` originals are the **wolf's** clips (`GiantRat` / `GiantViper` overrides are unused and unmapped)
+      `EntityBase.controller` originals are the **wolf's** clips (`GiantViper` override is unused and unmapped)
+- [ ] Copied from another monster? Reset what was that one's: NavMesh area mask (the wolf may walk `Burrow`), loot, rest
 - [ ] Attack recipe below applied (attacker, receiver, `Hitbox_<id>`, clip events)
 - [ ] Hit effects (spec-combat-hit-effects): `EntityHealth._blood` overrides `Blood_Human` from `Entity_base` when the creature
       bleeds another colour (spider: `Blood_SpiderIchor`, `Data/VFX/`); each `Hitbox_<id>`'s `WeaponHitbox._damageType` set

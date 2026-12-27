@@ -28,20 +28,20 @@ MonoBehaviour:
   _warningEngageTime: 3
   _warningTurnSpeed: 540
   _viewAngle: 110
-  _eyeHeight: 1.6
+  _eyeHeight: 0.35
   _proximityRadius: 2
   _walkHearingRadius: 4
   _runHearingRadius: 9
   _awarenessFillTime: 1
   _loseSightTime: 2
   _searchDuration: 6
-  _engageStoppingDistance: 1.2
+  _engageStoppingDistance: 0.85
   _baseSpeed: 2
   _engageSpeed: 4.5
   _xpOnKill: -1
   _waypointArrivalThreshold: 0.5
   _patrolWaitTime: 1.5
-  _attackRange: 1.5
+  _attackRange: 1
   _attackCooldown: 1.5
   _comboHitsMin: 1
   _comboHitsMax: 1
@@ -56,4 +56,5 @@ MonoBehaviour:
   _attackStanceDamage: 10
   _attackCanKnockDown: 0
   _animatorOverride: {fileID: 22100000, guid: 4b093b0b81150854aa1237f8e24f14ad, type: 2}
+  _combatStyle: {fileID: 0}
   _idleWanderRadius: 5

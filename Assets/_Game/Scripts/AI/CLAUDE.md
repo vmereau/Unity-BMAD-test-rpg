@@ -40,6 +40,7 @@
 | `EntityPotionDrinker` | Tactical potion drinking. Decision in `CombatTacticsRules` (`CombatTacticsDrinkTests`), timing in `Game.Combat.DrinkTimeline` (`DrinkTimelineTests`) — `COMBAT.md` → Potions. |
 | `EntityRecovery` + `RecoveryRules` | NPC post-fight healing (eat / drink given or carried items after a fight or a knockout). Plan pure + tested (`RecoveryRulesTests`) — `COMBAT.md` → Post-fight recovery. |
 | `EntityStance` | Hidden stance meter (`IStanceTarget`) — stagger / knockdown, `COMBAT.md` → Stance. |
+| `LivingBodyBlocker` | On a small monster's `BodyBlocker` (rat): its solid collider is on only while `EntityHealth` is above zero. Why: `Prefabs/Entities/Monsters/CLAUDE.md`. |
 | `MonsterRest` + `MonsterRestRules` | Opt-in monster rest (wolf): lies at its scene spot while Idle, held get-up when it leaves Idle — see **Monster rest**. Rules pure + tested (`MonsterRestRulesTests`). |
 | `EntityPresence` (`Game.World`) | Base `IInteractable` for every entity — see **EntityPresence loot** below. |
 | `NPC/` | `NPCPresence`, memory / dialogue graph components, routines, sleep, toll gates, `NpcApproachTalk` (walks up once and opens a topic) — `NPC/CLAUDE.md`. |
