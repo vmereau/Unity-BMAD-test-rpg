@@ -27,9 +27,12 @@ namespace Game.Dialogue
         [Tooltip("Gold the player pays the NPC when picking this choice (coins go into the NPC's inventory). 0 = free. " +
                  "The button shows the cost and is disabled while the player can't afford it.")]
         [Min(0)] public int goldCost;
-        [Tooltip("Item the player hands over when picking this choice (one unit, removed from the player's inventory). " +
+        [Tooltip("Item the player hands over when picking this choice (removed from the player's inventory). " +
                  "Null = none. The button names the item and is disabled while the player doesn't have it.")]
         public Game.Inventory.ItemSO requiredItem;
+        [Tooltip("How many of the requiredItem he hands over at once (e.g. three hares). 0 or 1 = one. All or nothing. " +
+                 "Several = from the bag only: a worn copy doesn't count.")]
+        [Min(0)] public int requiredCount;
         [Tooltip("The requiredItem moves into the NPC's inventory (lootable back) instead of being consumed. Off for " +
                  "hand-ins that should vanish (e.g. the Warden's notices).")]
         public bool giveToNpc;
@@ -50,6 +53,9 @@ namespace Game.Dialogue
                  "then nothing of the choice applies. Gate the choice with memory conditions so a refusal stays a safety " +
                  "net. Not applied on teaching choices.")]
         public Game.Factions.FactionAct[] factionActs = System.Array.Empty<Game.Factions.FactionAct>();
+
+        /// <summary>Units of <see cref="requiredItem"/> handed over: never under 1.</summary>
+        public int RequiredCount => Mathf.Max(1, requiredCount);
 
         public bool HasFactionActs => factionActs != null && factionActs.Length > 0;
 

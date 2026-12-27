@@ -564,9 +564,9 @@ namespace Game.World
             if (choice.requiredItem == null && choice.requiredCategory != GiveItemCategory.None)
                 return OpenGiveWindow(choice, node);
             // Item first: a missing item must not cost the player gold.
-            if (choice.requiredItem != null && !HasChoiceItem(choice.requiredItem))
+            if (choice.requiredItem != null && !HasChoiceItem(choice.requiredItem, choice.RequiredCount))
             {
-                GameLog.Warn(TAG, $"Choice '{choice.text}' needs {choice.requiredItem.itemName} — the player doesn't have it");
+                GameLog.Warn(TAG, $"Choice '{choice.text}' needs {choice.RequiredCount}x {choice.requiredItem.itemName} — the player doesn't have it");
                 return false;
             }
             // Gold checked before a worn item is unequipped: a refused choice leaves the equipment alone. The cost includes
@@ -716,7 +716,7 @@ namespace Game.World
         public bool HasChoiceGoods(ChoiceOption choice)
         {
             if (choice == null) return false;
-            if (choice.requiredItem != null) return HasChoiceItem(choice.requiredItem);
+            if (choice.requiredItem != null) return HasChoiceItem(choice.requiredItem, choice.RequiredCount);
             return HasChoiceCategory(choice.requiredCategory);
         }
 
@@ -776,9 +776,9 @@ namespace Game.World
         /// <summary>True when the player has at least <paramref name="amount"/> gold (a ChoiceOption.goldCost).</summary>
         public bool CanAffordGold(int amount) => amount <= 0 || (_goldSystem != null && _goldSystem.Gold >= amount);
 
-        /// <summary>True when the player holds at least one <paramref name="item"/> (a ChoiceOption.requiredItem).</summary>
-        public bool HasChoiceItem(ItemSO item) =>
-            item == null || ChoiceItemRules.Locate(BagCount(item), IsWorn(item)) != ChoiceItemSource.None;
+        /// <summary>True when the player holds <paramref name="count"/> of <paramref name="item"/> (a ChoiceOption.requiredItem).</summary>
+        public bool HasChoiceItem(ItemSO item, int count = 1) =>
+            item == null || ChoiceItemRules.Holds(BagCount(item), IsWorn(item), count);
 
         private int BagCount(ItemSO item) => _playerInventory != null ? _playerInventory.CountOf(item) : 0;
         private bool IsWorn(ItemSO item) => _playerEquipment != null && _playerEquipment.IsEquipped(item);
@@ -804,7 +804,15 @@ namespace Game.World
                     return false;
                 }
             }
-            if (choice.giveToNpc ? GiveItemToNpc(item) : TakeChoiceItem(item)) return true;
+            // Several units: SelectChoice checked they are all in the bag; what moved before a refusal goes back.
+            int moved = 0;
+            while (moved < choice.RequiredCount && (choice.giveToNpc ? GiveItemToNpc(item) : TakeChoiceItem(item))) moved++;
+            if (moved == choice.RequiredCount) return true;
+            for (; moved > 0; moved--)
+            {
+                if (choice.giveToNpc && _currentNPCInventory != null) _currentNPCInventory.TryConsume(item);
+                _playerInventory.ReturnItem(item);
+            }
             if (unequipped) _playerEquipment.Equip(item);
             return false;
         }

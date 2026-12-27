@@ -69,6 +69,8 @@ Drives NPC dialogue flow (start nodes, choices) using the NPC's memory/graph com
   `GiveItemToNpc`), and raises `ChoiceOption.signal` on `OnDialogueSignal`.
 - A worn requiredItem counts as held (`_playerEquipment`, wired on `Player.prefab`): when no unit is loose in the bag
   it is unequipped first, after the gold check (`ChoiceItemRules.Locate`, `ChoiceItemRulesTests`).
+- `requiredCount` (0 or 1 = one): several units go at once, all from the bag, all or nothing (`ChoiceItemRules.Holds`); the row reads
+  "Give 3 Hare".
 - A `ChoiceOption.requiredCategory` choice instead opens `_giveItemUI` (`SelectChoice` returns false, nothing
   applied); `CompleteGiveChoice(choice, node, item)` re-checks the item, pays the gold, moves one unit into the NPC's
   `InventorySystem` and runs the shared choice tail (`ApplyChoice`: seen, fact, `extraFacts`, signal, next node; chain end →

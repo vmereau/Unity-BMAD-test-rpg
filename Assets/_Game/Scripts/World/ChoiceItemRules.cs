@@ -13,5 +13,9 @@ namespace Game.World
             bagCount > 0 ? ChoiceItemSource.Bag
             : equipped ? ChoiceItemSource.Equipped
             : ChoiceItemSource.None;
+
+        /// <summary>True when the player can hand over <paramref name="wanted"/> units: several must all be loose in the bag.</summary>
+        public static bool Holds(int bagCount, bool equipped, int wanted) =>
+            wanted > 1 ? bagCount >= wanted : Locate(bagCount, equipped) != ChoiceItemSource.None;
     }
 }

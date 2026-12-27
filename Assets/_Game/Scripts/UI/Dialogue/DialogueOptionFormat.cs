@@ -117,7 +117,8 @@ namespace Game.UI
         public static string ChoiceGoodsName(ChoiceOption choice)
         {
             if (choice == null || choice.hideGoodsLabel) return null;
-            if (choice.requiredItem != null) return choice.requiredItem.itemName;
+            if (choice.requiredItem != null)
+                return choice.RequiredCount > 1 ? $"{choice.RequiredCount} {choice.requiredItem.itemName}" : choice.requiredItem.itemName;
             string label = Game.Inventory.GiveItemRules.Label(choice.requiredCategory);
             return string.IsNullOrEmpty(label) ? null : label;
         }
