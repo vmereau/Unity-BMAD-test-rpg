@@ -29,7 +29,7 @@ public class NpcHeadAppearanceTests
         ("KitchenHand/NPC_KitchenHand", "TobTalking"),
         // spec-npc-talking-heads-batch-2: every other painted / portrait head moved to its talking one; the site leads and
         // sandbox NPCs wear the head of the man they shared a painted one with.
-        ("FarmReeve/NPC_FarmReeve", "WarehouseGuardTalking"), ("LeadHunter/NPC_LeadHunter", "DockGuardTalking"),
+        ("FarmReeve/NPC_FarmReeve", "WarehouseGuardTalking"), ("LeadHunter/NPC_LeadHunter", "CorvinTalking"),
         ("QuarryOverseer/NPC_QuarryOverseer", "BanditTalking"), ("TimberBoss/NPC_TimberBoss", "GuardRightTalking"),
         ("SandboxMark/NPC_SandboxMark", "BlacksmithTalking"), ("SandboxMerchant/NPC_SandboxMerchant", "BlacksmithTalking"),
         ("SandboxTrainer/NPC_SandboxTrainer", "BlacksmithTalking"),
@@ -67,6 +67,7 @@ public class NpcHeadAppearanceTests
         ("CampGuard/NPC_CompanyGuard_Sergeant", "GuardCTalking"), ("CampGuard/NPC_CompanyGuard_FortRoad", "DockGuardTalking"),
         ("CampGuard/NPC_CompanyGuard_Watchman", "GuardDTalking"), ("CampGuard/NPC_CompanyGuard_CompanyYard", "GuardLeftTalking"),
         ("Innkeeper/NPC_Innkeeper", "InnkeeperTalking"), ("Doctor/NPC_Doctor", "DoctorTalking"),
+        ("HunterSkinner/NPC_HunterSkinner", "WorkerETalking"), ("HunterFletcher/NPC_HunterFletcher", "WorkerBTalking"),
     };
 
     private GameObject _root;

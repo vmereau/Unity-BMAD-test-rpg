@@ -95,6 +95,7 @@ namespace Game.Editor.NPCs
                 Need<SkinToneSO>(Tone(man), missing);
                 Need<NpcVoiceSO>(Voice(man), missing);
                 foreach ((string item, _, _) in man.Carries) if (Item(item) == null) missing.Add($"{item} in {ITEMS}");
+                if (man.Wears != null && Item(man.Wears) == null) missing.Add($"{man.Wears} in {ITEMS}");
             }
             if (missing.Count > 0) return $"REFUSED, nothing was made. Missing: {string.Join(", ", missing.Distinct())}.";
 
@@ -148,6 +149,12 @@ namespace Game.Editor.NPCs
                     SerializedProperty kit = fresh.FindProperty("_startingEquipment");
                     kit.arraySize++;
                     kit.GetArrayElementAtIndex(kit.arraySize - 1).objectReferenceValue = Item(KITE_SHIELD);
+                }
+                if (man.Wears != null)
+                {
+                    SerializedProperty kit = fresh.FindProperty("_startingEquipment");
+                    kit.arraySize = 1;
+                    kit.GetArrayElementAtIndex(0).objectReferenceValue = Item(man.Wears);
                 }
                 fresh.ApplyModifiedPropertiesWithoutUndo();
                 EnsureFolder(man.AssetPath);

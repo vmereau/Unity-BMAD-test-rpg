@@ -196,11 +196,11 @@ its source: exported and baked, never assigned. `/characters:portrait-face` and 
 An NPC without a face of their own borrows one of the talking heads listed here.
 
 Shipped: `TamTalking` (NPC_BeatenWorker), `WardenTalking`, `TentMateTalking`, `StorekeeperTalking` from their Meshy
-sources; `Cook`, `Blacksmith` (+ the sandbox NPCs), `Brann` (NPC_StashOwner), `Harl` (NPC_RacketGuard), `DockGuard` (+ LeadHunter),
+sources; `Cook`, `Blacksmith` (+ the sandbox NPCs), `Brann` (NPC_StashOwner), `Harl` (NPC_RacketGuard), `DockGuard`,
 `GuardLeft`, `GuardRight` (+ TimberBoss), `WarehouseGuard` (+ FarmReeve), `Bandit` (+ QuarryOverseer), `Tob` (NPC_KitchenHand) + `Talking` from the
 head they wore. Since spec-camp-worker-roster also `EbbTalking` and `SilasTalking` (portrait sources `ebb` / `silas`) and the generic
 `WorkerA..DTalking` / `GuardA..BTalking` (painted sources with deforms, guards branded), worn by the camp work gangs and guards
-(cast in `Data/NPCs/CampWorker/CLAUDE.md`, `CampGuard/CLAUDE.md`), and `JeanTalking`, `GormTalking`, `CassiusTalking` (portrait sources) for the pit's fighters. For the camp cast: `InnkeeperTalking`, `DoctorTalking`, the generic `WorkerE..GTalking` and `GuardC..DTalking` (portrait sources; baked by `Tools/NPCs/1. Bake Camp Cast Heads`). The older heads stay as shape and colour source, and to go back (`_head` on the NPC): they share a closed
+(cast in `Data/NPCs/CampWorker/CLAUDE.md`, `CampGuard/CLAUDE.md`), and `JeanTalking`, `GormTalking`, `CassiusTalking` (portrait sources) for the pit's fighters. `CorvinTalking` (NPC_LeadHunter, portrait source `corvin`, 2026-12-26). For the camp cast: `InnkeeperTalking`, `DoctorTalking`, the generic `WorkerE..GTalking` (E, B also worn by the two hunters) and `GuardC..DTalking` (portrait sources; baked by `Tools/NPCs/1. Bake Camp Cast Heads`). The older heads stay as shape and colour source, and to go back (`_head` on the NPC): they share a closed
 mesh with a painted mouth and lids, so they can't talk. This is **another base head** (MakeHuman, CC0: mouth interior, teeth, tongue, eyeballs) on the same neck ring.
 
 1. Config `configs/heads/<npc>talking.json`: `"extends": "tamtalking.json"`, `name` (`<Npc>Talking`, the `<Name>` below), `base_config` = the NPC's *meshy* config

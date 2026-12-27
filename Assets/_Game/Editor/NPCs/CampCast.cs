@@ -51,6 +51,8 @@ namespace Game.Editor.NPCs
             public int Purse;
             public bool Torch;
             public (string item, int count, bool deep)[] Carries;
+            /// <summary>What he wears instead of his trade's clothes; null = those.</summary>
+            public string Wears;
             public Block[] Day;
 
             public string AssetPath => $"{NPCS}/{Folder}/NPC_{Name}.asset";
@@ -116,6 +118,11 @@ namespace Game.Editor.NPCs
             ["Spot_Innkeeper_Bar"] = new Place(-20.64f, 0.85f, -18f, 90f),               // the model's barkeep anchor
             ["Spot_CompanyGuard_Watchman_Yard"] = new Place(-20f, 0.24f, -38f, 45f),
             ["Spot_CompanyGuard_CompanyYard_Yard"] = new Place(-18.6f, 0.19f, -36.6f, -135f),
+            // The hunting camp, at the marks of its pieces (HuntingCampBuilder): the skinning table, a stretched hide, the arrow bench, the block.
+            ["Spot_HunterSkinner_Table"] = new Place(39.9f, 7.92f, 220.74f, 192f),
+            ["Spot_HunterSkinner_Hide"] = new Place(27.66f, 6.72f, 231.7f, 340f),
+            ["Spot_HunterFletcher_Bench"] = new Place(37.06f, 7.36f, 224.51f, 120f),
+            ["Spot_HunterFletcher_ChoppingBlock"] = new Place(41.7f, 8.38f, 218.35f, 0f),
             ["Spot_Garrison_Watchman"] = new Place(-11.5f, 5.51f, -31.6f, 90f, true),
             ["Spot_Garrison_Sergeant"] = new Place(-12.3f, 0.28f, -31.55f, -90f, true),
         };
@@ -163,6 +170,8 @@ namespace Game.Editor.NPCs
             ["SideEntranceBunk"] = new BedPlace("/Camp/Garrison/GuardBed_SideEntrance", -23.35f, 0.77f, -43.16f),
             ["KeepersBed"] = new BedPlace(TAVERN + "/KeeperRoom/Bed_Good_Rust_0", -26.7f, 4.05f, -27.6f),
             ["BunkhouseDoor"] = new BedPlace("/Camp/EastCourt/Interior/Bunkhouse/Bed_WorkerPallet_4", 10.9f, 0.47f, 15.32f),
+            ["HuntersLodge1"] = new BedPlace("/Camp/HuntingCamp/HunterBed_1", 39.9f, 7.04f, 231.32f),
+            ["HuntersLodge2"] = new BedPlace("/Camp/HuntingCamp/HunterBed_2", 38.55f, 6.99f, 232.66f),
             ["DoctorsBed"] = new BedPlace(SICK + "/DoctorsBed/Bed_Good_0", -44.5f, 0.85f, -13.06f),
         };
 
@@ -229,6 +238,16 @@ namespace Game.Editor.NPCs
             As(Named("Ansel", "Ansel", "Workers", "Olive", "Male3_Philip", 6, new[] { ("Item_WorkersSandwich", 1, false) },
                 Sleep(22, 7, "BunkhouseDoor"), Work(7, 12, NpcWorkKind.Chop, "Spot_Ansel_ChoppingBlock"), Sit("Noon", 12, 13, "/Camp/EastCourt/Seats/Seat_Fire_Ansel"),
                 Work(13, 19, NpcWorkKind.Chop, "Spot_Ansel_ChoppingBlock"), Sit("Fire", 19, 22, "/Camp/EastCourt/Seats/Seat_Fire_Ansel")), "Ansel", "Ansel", "WorkerC"),
+
+            // Corvin Ash's two men at the hunting camp (spec-company-hunting-camp).
+            Hunter("HunterSkinner", "WorkerE", "Deep", "Male2_Sawyer", 9, new[] { ("Item_SaltPork", 1, false), ("Item_BoneDice", 1, false) },
+                Sleep(22, 5, "HuntersLodge1"), Stand("Hides", 5, 8, "Spot_HunterSkinner_Hide"), Stand("Skinning", 8, 12, "Spot_HunterSkinner_Table"),
+                Sit("Noon", 12, 13, "/Camp/HuntingCamp/FireSeat_1/Seat_A"), Stand("Skinning", 13, 18, "Spot_HunterSkinner_Table"),
+                Sit("Fire", 18, 22, "/Camp/HuntingCamp/FireSeat_1/Seat_A")),
+            Hunter("HunterFletcher", "WorkerB", "Weathered", "Male1_Wyatt", 12, new[] { ("Item_Bread", 1, false), ("Item_ClayPipe", 1, false) },
+                Sleep(23, 6, "HuntersLodge2"), Work(6, 9, NpcWorkKind.Chop, "Spot_HunterFletcher_ChoppingBlock"), Stand("Arrows", 9, 12, "Spot_HunterFletcher_Bench"),
+                Sit("Noon", 12, 13, "/Camp/HuntingCamp/FireSeat_0/Seat_A"), Stand("Arrows", 13, 18, "Spot_HunterFletcher_Bench"),
+                Sit("Fire", 18, 23, "/Camp/HuntingCamp/FireSeat_0/Seat_A")),
         };
 
         /// <summary>The Company's areas a Neutral man of the cast works in: he must be one of the owners, or he is put out of his own room.</summary>
@@ -246,6 +265,15 @@ namespace Game.Editor.NPCs
             Name = name, DisplayName = "Worker", Trade = Trade.Worker, Folder = "CampWorker", Group = "Workers", Head = head, Tone = tone, Voice = voice,
             Purse = purse, Carries = carries, Day = day,
         };
+
+        private static Member Hunter(string name, string head, string tone, string voice, int purse, (string, int, bool)[] carries, params Block[] day)
+        {
+            Member man = Worker(name, head, tone, voice, purse, carries, day);
+            man.DisplayName = "Hunter";
+            man.Folder = name;
+            man.Wears = "Armor_CompanyHunterClothes";
+            return man;
+        }
 
         private static Member Guard(string name, string head, string tone, string voice, bool shield, int purse, bool torch, (string, int, bool)[] carries, params Block[] day) => new Member
         {

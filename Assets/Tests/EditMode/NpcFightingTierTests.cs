@@ -60,6 +60,7 @@ public class NpcFightingTierTests
         ("CampGuard/NPC_CompanyGuard_Sergeant", "Trained", 3), ("CampGuard/NPC_CompanyGuard_FortRoad", "Trained", 3),
         ("CampGuard/NPC_CompanyGuard_Watchman", "Trained", 3), ("CampGuard/NPC_CompanyGuard_CompanyYard", "Trained", 3),
         ("Innkeeper/NPC_Innkeeper", "Untrained", 2), ("Doctor/NPC_Doctor", "Untrained", 2),
+        ("HunterSkinner/NPC_HunterSkinner", "Untrained", 2), ("HunterFletcher/NPC_HunterFletcher", "Untrained", 2),
     };
 
     [Test]

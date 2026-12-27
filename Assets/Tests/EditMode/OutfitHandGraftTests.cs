@@ -13,7 +13,7 @@ namespace Tests.EditMode
     {
         private const float WRIST_X = 0.72f;   // metres, rest pose: the grafted hands start here
 
-        private static readonly string[] Outfits = { "CompanyWorker_baked", "CompanyGrunt_baked", "LeatherArmor_baked" };
+        private static readonly string[] Outfits = { "CompanyWorker_baked", "CompanyHunter_baked", "CompanyGrunt_baked", "LeatherArmor_baked" };
 
         [TestCaseSource(nameof(Outfits))]
         public void Outfit_HasNoLoosePiecePastTheWrist(string outfit)

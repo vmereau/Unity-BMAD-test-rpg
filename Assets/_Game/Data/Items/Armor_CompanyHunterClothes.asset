@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de73bc04aa74f70428f8f5bfc8180de1, type: 3}
+  m_Name: Armor_CompanyHunterClothes
+  m_EditorClassIdentifier: Game::Game.Inventory.ArmorSO
+  itemId: fcca3f4db3ae4995adaf21931199aaf3
+  itemName: Hunter's Clothes
+  description: A deerskin jerkin with a fur yoke over green wool, and boots wrapped to the calf. The Company's hunters wear them out all winter.
+  icon: {fileID: 21300000, guid: 08276aa581bdd1b4cbd401e27fd3a79a, type: 3}
+  maxStacks: 1
+  worldItemPrefab: {fileID: 2817745803290766970, guid: db1094d7bf85c33419a45c66731b10e3, type: 3}
+  buyValue: 30
+  sellValue: 15
+  isIngredient: 0
+  isCraftingMaterial: 0
+  isQuestItem: 0
+  isTradeGood: 0
+  document: {fileID: 0}
+  equipVisualPrefab: {fileID: 5733870967955097191, guid: 3c6ab5a42909cee46ae3405d5cf54563, type: 3}
+  strengthBonus: 0
+  dexterityBonus: 0
+  enduranceBonus: 0
+  intelligenceBonus: 0
+  defense:
+    slash: 5
+    blunt: 5
+    pierce: 5
+  offhandArmPose: 0
+  slot: 2

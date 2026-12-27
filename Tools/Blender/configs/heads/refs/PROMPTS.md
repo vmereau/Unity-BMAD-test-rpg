@@ -51,3 +51,4 @@ crop to match.
 - Retouched after generation (same size, landmarks unchanged): `workere_*` are about one stop darker (hair and eyes are never toned,
   so from a normal exposure his brows came out grey on Tone_Deep); on `workerf_front` (sunburnt nose) and `innkeeper_front` (folds beside the nose) the red is pulled back toward the
   cheeks' hue (too red for the skin test: it stayed as untoned red patches).
+- `corvin` (Corvin Ash, 2026-12-26) `{FACE}`: Late 30s, long lean weathered face, hollow cheeks, high sharp cheekbones, long narrow chin, straight low sandy-brown brows, narrow grey-green eyes with deep crow's feet, long thin nose slightly bent to the right, thin wide lips, short cropped sandy-brown hair receding at the temples, short trimmed sandy beard lighter at the chin, small old scar on the bridge of the nose.

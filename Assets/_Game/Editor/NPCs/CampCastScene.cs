@@ -283,7 +283,7 @@ namespace Game.Editor.NPCs
         }
 
         /// <summary>The kit's beds come with their points; a floor bed gets them here, on the first side a man can reach.</summary>
-        private static void SettleBed(string key, Bed bed, List<string> report, List<string> warnings)
+        internal static void SettleBed(string key, Bed bed, List<string> report, List<string> warnings)
         {
             if (!bed.IsNpcBed)
             {

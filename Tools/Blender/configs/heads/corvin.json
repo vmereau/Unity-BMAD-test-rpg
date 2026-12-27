@@ -1,0 +1,52 @@
+{
+    "name": "Corvin",
+    "preview_tone": "#B08A66",
+    "note": "Corvin Ash (lead hunter), late 30s: long lean weathered face, hollow cheeks, high cheekbones, straight low sandy brows, narrow grey-green eyes with crow's feet, long thin nose slightly bent, short trimmed sandy beard, very short sandy-brown hair -- portrait face (spec-npc-portrait-faces): face shape + detail from refs/, paint = scalp / side hair only",
+    "deforms": [],
+    "paint": [
+        {
+            "op": "tint",
+            "color": [
+                0.33,
+                0.25,
+                0.17
+            ],
+            "strength": 1.0,
+            "contrast": 0.9,
+            "hairline": {
+                "z_front": 1.765,
+                "z_temple": 1.745,
+                "z_back": 1.6,
+                "soft": 0.01
+            }
+        },
+        {
+            "op": "tint",
+            "color": [
+                0.34,
+                0.26,
+                0.18
+            ],
+            "strength": 1.0,
+            "contrast": 0.9,
+            "mirror_x": true,
+            "ellipsoid": {
+                "center": [
+                    0.072,
+                    -0.045,
+                    1.68
+                ],
+                "radius": [
+                    0.03,
+                    0.045,
+                    0.08
+                ],
+                "inner": 0.35
+            },
+            "note": "sideburn running down into the beard, behind the side projection"
+        }
+    ],
+    "portrait": {
+        "landmarks": "Tools/Blender/configs/heads/refs/corvin_landmarks.json"
+    }
+}

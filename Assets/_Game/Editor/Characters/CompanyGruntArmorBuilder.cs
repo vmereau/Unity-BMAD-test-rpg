@@ -64,7 +64,7 @@ namespace Game.Editor.Characters
         /// <paramref name="isSkin"/> and <paramref name="wristScale"/> go to <see cref="OutfitHandGraft.Graft"/>.
         /// </summary>
         internal static Mesh BakeOutfit(string model, string bakedName, string bakedPath, out string[] names,
-            out SkinnedMeshRenderer target, Func<Vector2, bool> isSkin = null, float wristScale = 1f)
+            out SkinnedMeshRenderer target, Func<Vector2, bool> isSkin = null, float wristScale = 1f, float collarTop = 1.63f)
         {
             AssetDatabase.ImportAsset(model, ImportAssetOptions.ForceUpdate);
             var importer = (ModelImporter)AssetImporter.GetAtPath(model);
@@ -90,7 +90,7 @@ namespace Game.Editor.Characters
             SkinnedNeckBaker.RepairNeckUV(mesh,1.48f,1.62f,.17f);
             var uvReport = SkinnedNeckValidator.ValidateNeckUV(mesh,1.48f,1.62f,.17f);
             if (!uvReport.IsValid) { UnityEngine.Object.DestroyImmediate(mesh); throw new InvalidOperationException(string.Join("; ", uvReport.Errors)); }
-            if (mesh.bounds.min.y < -.03f || mesh.bounds.max.y < 1.5f || mesh.bounds.max.y > 1.63f)
+            if (mesh.bounds.min.y < -.03f || mesh.bounds.max.y < 1.5f || mesh.bounds.max.y > collarTop)
             { UnityEngine.Object.DestroyImmediate(mesh); throw new InvalidOperationException("Company outfit extent is outside canonical feet/collar limits."); }
             try
             {

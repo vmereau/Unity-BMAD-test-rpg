@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
+  m_Name: Text_HunterSkinner_Work_Hides
+  m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
+  text: Down to the camp, once they've been scraped and dried. The good ones are supposed to end up as boots. I've been here two years and I've never been given a pair.
+  nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 1
+  _id: 56d89b6ac755a4b478e0b6c8fa4f9317

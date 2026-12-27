@@ -209,3 +209,9 @@ Preview gotcha: after sampling an animation in an isolated edit-mode scene, set
 `SkinnedMeshRenderer.forceMatrixRecalculationPerRender = true` on every renderer before rendering.
 Without this, skin matrices can stay stale while bone transforms move, producing misleading
 pose captures. `Tools/Blender/verify_company_grunt.cs` includes this setting.
+
+### Company hunter clothes (`Armor_CompanyHunterClothes`, spec-company-hunting-camp)
+
+Tripo model fitted like the grunt armor: `Tools/Blender/fit_company_hunter.py` → `models/Company/Hunter clothes/` →
+`Editor/Characters/CompanyHunterClothesBuilder`. It has a tall collar, so `CompanyGruntArmorBuilder` takes a `collarTop`. Poses:
+`Tools/Blender/verify_company_hunter.cs`. Worn by Corvin Ash and his two men; not sold or found anywhere.

@@ -128,7 +128,7 @@ not a code change.
 
 ## Camp cast (made by commands)
 
-Six workers, four guards, the innkeeper and the doctor come from one table, `Editor/NPCs/CampCast.cs` (their small talk and the storekeeper's and
+Six workers, two hunters, four guards, the innkeeper and the doctor come from one table, `Editor/NPCs/CampCast.cs` (their small talk and the storekeeper's and
 the smith's: `CampCastDialogues.cs`). Order, outside Play: `Tools/NPCs/1. Bake Camp Cast Heads` →
 `2. Create Camp Cast Assets` → `3. Settle Camp Cast` (scene; needs the interiors, the rebuilt canteen and a baked NavMesh).
 

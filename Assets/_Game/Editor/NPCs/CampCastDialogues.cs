@@ -181,6 +181,28 @@ namespace Game.Editor.NPCs
                     new Line("That the trees don't fall where they should. I looked at their axes and there's nothing wrong with them. I'd know, I put the edge on. So it isn't the steel, whatever it is.", DialogueMood.Explain)),
                 new Choice("Bye", "I'll leave you to it.",
                     new Line("Mind the sparks on your way out.", DialogueMood.Neutral))),
+            new Topic("HunterSkinner", "HunterSkinner", "Work", null, "What are you working on?",
+                new[]
+                {
+                    new Line("Hides, mostly. Whatever the others shoot ends up on this table, and I take the skin off it before it stiffens. Deer today. Deer most days.", DialogueMood.Neutral),
+                },
+                new Choice("Hides", "Where do the hides go?",
+                    new Line("Down to the camp, once they've been scraped and dried. The good ones are supposed to end up as boots. I've been here two years and I've never been given a pair.", DialogueMood.Explain)),
+                new Choice("Corvin", "What's Corvin like to work for?",
+                    new Line("He's fair. He tells you once how he wants a thing done, and then he leaves you to do it. I worked in the quarry before this. Nobody left you alone there for a minute.", DialogueMood.Warm)),
+                new Choice("Bye", "I'll let you work.",
+                    new Line("Mind your sleeve on the table, it's wet.", DialogueMood.Neutral))),
+            new Topic("HunterFletcher", "HunterFletcher", "Arrows", null, "Do you make the arrows here?",
+                new[]
+                {
+                    new Line("I mend them. The storekeeper counts every arrow that goes out and every one that comes back, so when one breaks I put a new shaft on it and we call it the same arrow.", DialogueMood.Neutral),
+                },
+                new Choice("Count", "Why does he count them?",
+                    new Line("The Company pays for the heads, and somebody down there decided that hunters steal them. So we get forty arrows a month and we account for all forty.", DialogueMood.Explain)),
+                new Choice("Hunting", "Do you hunt as well?",
+                    new Line("Deer, when Corvin takes me along. I'm a fair shot if the thing stands still. Wolves and bears I leave to him, he doesn't shake.", DialogueMood.Neutral)),
+                new Choice("Bye", "Good luck with it.",
+                    new Line("Thanks. Thirty-one left to do this month.", DialogueMood.Neutral))),
         };
     }
 }
