@@ -28,20 +28,20 @@ MonoBehaviour:
   _warningEngageTime: 3
   _warningTurnSpeed: 540
   _viewAngle: 110
-  _eyeHeight: 0.35
+  _eyeHeight: 0.52
   _proximityRadius: 2
   _walkHearingRadius: 4
   _runHearingRadius: 9
   _awarenessFillTime: 1
   _loseSightTime: 2
   _searchDuration: 6
-  _engageStoppingDistance: 0.85
+  _engageStoppingDistance: 1.15
   _baseSpeed: 2
   _engageSpeed: 4.5
   _xpOnKill: -1
   _waypointArrivalThreshold: 0.5
   _patrolWaitTime: 1.5
-  _attackRange: 1
+  _attackRange: 1.32
   _attackCooldown: 1.5
   _comboHitsMin: 1
   _comboHitsMax: 1

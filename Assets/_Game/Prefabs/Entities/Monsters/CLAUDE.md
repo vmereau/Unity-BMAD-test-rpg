@@ -40,9 +40,9 @@ Built as a copy of the spider variant (still an `Entity_base` variant), spider m
 
 ### Monster_GiantRat Variant (spec-giant-rat-monster)
 
-Copy of the wolf variant with the pack's giant rat, `CreatureVisual` scale 0.6 (body about 1.1 m long, 0.36 m tall), agent r 0.3, h 0.6.
-- `BodyBlocker` = `BoxCollider` (0.34, 0.9, 1.0) + `LivingBodyBlocker`: see the checklist below.
-- Clip `Art/Characters/Monsters/GiantRat/Animations/giantRat_bite.anim` (0.83 s), hitbox on 0.27–0.47 s, Pierce.
+Copy of the wolf variant with the pack's giant rat, `CreatureVisual` scale **0.9** (dog-sized, back at a man's knee: `spec-giant-rat-size`), agent r 0.42, h 0.9.
+- `BodyBlocker` = `BoxCollider` (0.5, 0.95, 1.5) + `LivingBodyBlocker`: see the checklist below.
+- Clip `Art/Characters/Monsters/GiantRat/Animations/giantRat_bite.anim` (0.83 s), hitbox on 0.27–0.47 s, Pierce; the snout reaches 0.82 m, so `AttackRange` 1.32, `EngageStoppingDistance` 1.15, `EyeHeight` 0.52. Change the scale: change these too.
 - `EnemyType_GiantRat`: level 1, 20 HP, 6 damage (`_bmad-output/balance.md`): about 3 HP a bite on a new player.
 - Loot: `Item_RawRatMeat` ×1 (`Data/Items/monsters/giant_rat/`), roasted with `Recipe_RoastedRatMeat`.
 - Placed: `/Enemies/ShoreRats` (five), each with its own `KilledFact`.
