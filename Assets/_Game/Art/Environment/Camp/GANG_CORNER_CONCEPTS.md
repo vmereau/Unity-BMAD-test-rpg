@@ -410,6 +410,8 @@ moves south); the broken jar on the debt post (G4, G8), left out unless the user
 
 ## As built (2026-12-20)
 
+> **Changed 2026-12-27** (`spec-camp-district-landmarks`): a joint of meat hangs on the gang fire's spit in place of the pot; 48,224 triangles.
+
 Built captures: `Art/Artworks/Starting area/Camp/Gang corner/built/` (G0 top-down, G1 to G7 by day, G1, G5, G6 and G8
 at 23:00 in Play). Pipeline and contract: `Prefabs/World/GangCorner/CLAUDE.md`. 17 pieces, 46,312 triangles since the stair was removed (46,932 as first built).
 

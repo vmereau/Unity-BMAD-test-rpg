@@ -59,6 +59,8 @@ LANTERN_POLE = (9.95, 21.5, 225.0)   # at the gateway's inner edge, its arm towa
 FIRE = (16.8, 19.7)
 SEATS = ((17.1, 21.6), (18.7, 19.3), (16.2, 17.9))
 STOOL = (15.05, 20.6)
+FIREWOOD = (19.15, 19.42, 101.9)     # behind Seat_B, along it: on ground the seat already closes
+WHEEL_POLE = 5.5                     # the lantern pole's top, over every roof from the square (camp-districts.md)
 WOODPILE = (11.93, 15.6, 90.0)       # against the bunkhouse's east wall
 BLOCK = (13.6, 16.6)
 BARREL_SHED = (15.6, 12.3)
@@ -536,13 +538,13 @@ class Court:
         for i in range(4):
             a = rng.uniform(0.0, math.pi)
             y.log((-0.24 * math.cos(a), 0.06 + i * 0.02, -0.24 * math.sin(a)), (0.24 * math.cos(a), 0.09 + i * 0.03, 0.24 * math.sin(a)), 0.04, TAR, sides=6, rings=2, wobble=0.0)
-        for i in range(3):   # the tripod
+        gone = Mesh(rng)     # the tripod, chain and pot that stood here: still drawn from the random stream, so the rest stays as it was
+        for i in range(3):
             a = 2.0 * math.pi * i / 3 + 0.4
-            y.log((0.62 * math.cos(a), -0.05, 0.62 * math.sin(a)), (-0.03 * math.cos(a), 1.42, -0.03 * math.sin(a)), 0.016, TAR, sides=5, rings=2, wobble=0.0)
-        y.log((0.0, 0.84, 0.0), (0.0, 1.34, 0.0), 0.007, TAR, sides=4, rings=2, wobble=0.0)   # the chain
-        self.put("SM_MetalKitPot_02a", (0.0, 0.5, 0.0), 0.0, 1.0)
+            gone.log((0.62 * math.cos(a), -0.05, 0.62 * math.sin(a)), (-0.03 * math.cos(a), 1.42, -0.03 * math.sin(a)), 0.016, TAR, sides=5, rings=2, wobble=0.0)
+        gone.log((0.0, 0.84, 0.0), (0.0, 1.34, 0.0), 0.007, TAR, sides=4, rings=2, wobble=0.0)
         self.collider("FireRing", (-0.62, 0.0, -0.62), (0.62, 0.25, 0.62), block=0.2)
-        self._piece["lights"].append({"name": "YardFire", "position": [0.0, 1.5, 0.0]})   # over the pot: lower, the stones and the pot shadow the whole yard
+        self._piece["lights"].append({"name": "YardFire", "position": [0.0, 1.5, 0.0]})   # high: lower, the stones shadow the whole yard
         self.end_piece()
         for i, (sx, sz) in enumerate(SEATS):   # log seats, each turned to face the fire
             yaw = math.degrees(math.atan2(sx - FIRE[0], sz - FIRE[1]))
@@ -556,15 +558,63 @@ class Court:
         self.collider("Stool", (-0.17, 0.0, -0.17), (0.17, 0.42, 0.17), block=0.1)
         self.end_piece()
 
+    def wheel(self, m, centre, axis, up, radius):
+        """A cartwheel: `axis` along its hub, `up` a direction in its plane. Two slots only, FRAME and ROPE, so a mesh's materials don't change."""
+        n = norm(axis)
+        w = norm(cross(n, up))
+        u = cross(w, n)
+        at = lambda a, r, d=0.0: tuple(centre[i] + r * (u[i] * math.cos(a) + w[i] * math.sin(a)) + d * n[i] for i in range(3))
+        m.log(at(0.0, 0.0, -0.11), at(0.0, 0.0, 0.11), 0.085, FRAME, sides=10, rings=2, wobble=0.0)     # the hub
+        for k in range(16):                                                                             # the rim
+            a, b = 2.0 * math.pi * k / 16, 2.0 * math.pi * (k + 1.12) / 16
+            m.log(at(a, radius), at(b, radius), 0.042, FRAME, sides=6, rings=2, wobble=0.0)
+        for k in range(8):                                                                              # the spokes
+            a = 2.0 * math.pi * k / 8
+            m.log(at(a, 0.06), at(a, radius), 0.026, FRAME, sides=5, rings=2, wobble=0.0)
+
+    def firewood(self):
+        """Split logs stacked behind the log seat, a cartwheel standing on them against two stakes: the one thing no other fire has."""
+        rng = self.rng
+        kept = rng.getstate()
+        y = self.piece("Firewood", *FIREWOOD)["Yard"]
+        length, x, top = 1.2, -0.6, 0.0
+        while x < length * 0.5 - 0.06:
+            r = rng.uniform(0.055, 0.075)
+            hgt = 0.0
+            for _ in range(4):
+                rr = r * rng.uniform(0.9, 1.08)
+                dz = rng.uniform(-0.01, 0.01)
+                y.log((x + rr, hgt + rr, -0.17 + dz), (x + rr, hgt + rr, 0.05 + dz), rr, FRAME, sides=6, rings=2, wobble=0.0)
+                hgt += rr * 1.75
+            top = max(top, hgt)
+            x += r * 2.0
+        for sx in (-1, 1):
+            y.log((sx * 0.3, -0.35, 0.075), (sx * 0.3, 1.3, 0.095), 0.025, FRAME, sides=6, rings=3, wobble=0.004)
+            for k in range(2):
+                y.box((sx * 0.3 - 0.05, 1.12 + k * 0.03, -0.04), (sx * 0.3 + 0.05, 1.142 + k * 0.03, 0.125), 0, ROPE)
+        self.wheel(y, (0.02, top + 0.48, 0.02), (0.0, -0.05, 1.0), (0.0, 1.0, 0.0), 0.46)
+        self.collider("Firewood", (-length * 0.5, 0.0, -0.18), (length * 0.5, top, 0.09), block=0.1)
+        self.collider("Wheel", (-0.48, top, -0.06), (0.48, top + 0.96, 0.1))
+        self.end_piece()
+        rng.setstate(kept)
+
     def lantern_pole(self):
         y = self.piece("LanternPole", *LANTERN_POLE)["Yard"]
-        y.log((0.0, -0.5, 0.0), (0.03, 3.1, 0.0), 0.06, FRAME, sides=8, rings=7, wobble=0.012)
+        Mesh(self.rng).log((0.0, -0.5, 0.0), (0.03, 3.1, 0.0), 0.06, FRAME, sides=8, rings=7, wobble=0.012)     # the old pole's share of the random stream
         y.log((0.02, 2.88, -0.08), (0.02, 2.94, 0.68), 0.032, FRAME, sides=6, rings=3, wobble=0.004)   # the arm
         y.log((0.02, 2.4, 0.05), (0.02, 2.9, 0.45), 0.025, FRAME, sides=5, rings=2, wobble=0.0)         # its brace
         for k in range(3):
             y.box((-0.07, 2.84 + k * 0.03, -0.07), (0.1, 2.862 + k * 0.03, 0.07), 0, ROPE)
         self._piece["lanterns"].append({"name": "Lantern", "position": [0.02, 2.87, 0.6], "out": [0.0, 0.0, 1.0]})
-        self.collider("Pole", (-0.07, 0.0, -0.07), (0.07, 3.1, 0.07), block=0.15)
+        self.collider("Pole", (-0.07, 0.0, -0.07), (0.07, WHEEL_POLE, 0.07), block=0.15)
+        kept = self.rng.getstate()
+        y.log((0.0, -0.5, 0.0), (0.03, WHEEL_POLE, 0.0), 0.07, FRAME, sides=8, rings=9, wobble=0.012)
+        lean = math.radians(54.0)                                   # the wheel shows its face to the square, west of the pole
+        face = (0.707 * math.sin(lean), math.cos(lean), 0.707 * math.sin(lean))
+        self.wheel(y, (0.03, WHEEL_POLE - 0.02, 0.0), face, (0.707, 0.0, -0.707), 0.68)
+        for k in range(3):
+            y.box((-0.06, WHEEL_POLE - 0.27 + k * 0.03, -0.09), (0.12, WHEEL_POLE - 0.248 + k * 0.03, 0.09), 0, ROPE)
+        self.rng.setstate(kept)
         self.end_piece()
 
     def wood(self):
@@ -682,6 +732,7 @@ class Court:
         self.long_hut()
         self.shed()
         self.fire()
+        self.firewood()
         self.lantern_pole()
         self.wood()
         self.water()

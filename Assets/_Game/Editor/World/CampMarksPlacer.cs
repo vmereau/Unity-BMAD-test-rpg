@@ -16,8 +16,8 @@ using Rules = Game.Editor.World.CampMarksRules;
 namespace Game.Editor.World
 {
     /// <summary>
-    /// Paints the camp districts' marks and builds the signpost on the square (spec-camp-district-names-marks-post) under
-    /// the scene root <see cref="ROOT"/>, from <see cref="CampMarksRules.DATA_FILE"/>. A mark is a thin mesh draped on the
+    /// Paints the camp districts' marks and builds the signpost on the square (spec-camp-district-names-marks-post) and the
+    /// landmarks (<see cref="CampLandmarks"/>) under the scene root <see cref="ROOT"/>, from <see cref="CampMarksRules.DATA_FILE"/>. A mark is a thin mesh draped on the
     /// boards its <c>eye</c> looks at, not a URP decal (that renderer feature took the user's GPU down). Data only: every run
     /// rebuilds the root, hand changes are lost.
     /// </summary>
@@ -82,6 +82,7 @@ namespace Game.Editor.World
             List<GameObject> old = scene.GetRootGameObjects().Where(g => g.name == ROOT || g.name.StartsWith(ROOT + " (")).ToList();
             if (old.Count > 1) { problem = $"There are {old.Count} objects named {ROOT}: keep one"; return false; }
             if (!TryMaterials(out Dictionary<string, Material> paint, out problem)) return false;
+            if (!CampLandmarks.TryLoad(data, out CampLandmarks.Kit kit, out problem)) return false;
             Material signText = SignTextMaterial(shadow);
             if (signText == null) { problem = $"the shader {SIGN_SHADER} is missing"; return false; }
 
@@ -108,6 +109,7 @@ namespace Game.Editor.World
                             });
                     }
                 }
+                CampLandmarks.Build(data, kit, terrain, walls, root.transform, signs, problems);
                 BuildPost(data, terrain, postWood, boardWood, paint, root.transform, signs);
                 BuildNames(root, config, font, signText, signs);
             }
@@ -126,14 +128,14 @@ namespace Game.Editor.World
             if (old.Count == 1) DestroyRoot(old[0]);
 
             EditorSceneManager.MarkSceneDirty(scene);
-            GameLog.Info(TAG, $"{data.marks.Length} marks painted and a signpost with {data.post.boards.Length} boards built. Hand changes under {ROOT} are replaced on every run: edit {Rules.DATA_FILE} instead. Save the scene.");
+            GameLog.Info(TAG, $"{data.marks.Length} marks painted and a signpost with {data.post.boards.Length} boards built, with {data.poles.Length} poles, {data.lines.Length} washing lines, {data.tradeSigns.Length} trade signs and {data.props.Length} props. Hand changes under {ROOT} are replaced on every run: edit {Rules.DATA_FILE} instead. Save the scene.");
             problem = null;
             return true;
         }
 
         // ---- Paint ----------------------------------------------------------
 
-        private readonly struct Painted
+        internal readonly struct Painted
         {
             public readonly Transform Owner;
             public readonly Mesh Mesh;
@@ -166,7 +168,7 @@ namespace Game.Editor.World
             return walls;
         }
 
-        private static bool Hit(List<Painted> walls, Ray ray, float reach, out RaycastHit hit, out Transform owner)
+        internal static bool Hit(List<Painted> walls, Ray ray, float reach, out RaycastHit hit, out Transform owner)
         {
             // Unity's own picking test: it also reads meshes that are not Read/Write enabled, and needs no collider.
             _rayMesh ??= (RayMesh)typeof(HandleUtility).GetMethod("IntersectRayMesh", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public)
@@ -185,7 +187,7 @@ namespace Game.Editor.World
             return owner != null;
         }
 
-        private static bool Belongs(Transform t, string name)
+        internal static bool Belongs(Transform t, string name)
         {
             for (; t != null; t = t.parent)
                 if (t.name == name) return true;
@@ -436,7 +438,10 @@ namespace Game.Editor.World
             return mesh;
         }
 
-        private static GameObject Drawn(string name, Transform parent, Vector3 at, Quaternion rotation, Mesh mesh, Material material, bool shadows)
+        private static GameObject Drawn(string name, Transform parent, Vector3 at, Quaternion rotation, Mesh mesh, Material material, bool shadows) =>
+            Drawn(name, parent, at, rotation, mesh, new[] { material }, shadows);
+
+        internal static GameObject Drawn(string name, Transform parent, Vector3 at, Quaternion rotation, Mesh mesh, Material[] materials, bool shadows)
         {
             var go = new GameObject(name);
             go.transform.SetParent(parent, false);
@@ -444,10 +449,10 @@ namespace Game.Editor.World
             GameObjectUtility.SetStaticEditorFlags(go, StaticEditorFlags.BatchingStatic | StaticEditorFlags.OccludeeStatic);
             go.AddComponent<MeshFilter>().sharedMesh = mesh;
             var renderer = go.AddComponent<MeshRenderer>();
-            renderer.sharedMaterial = material;
+            renderer.sharedMaterials = materials;
             renderer.shadowCastingMode = shadows ? ShadowCastingMode.On : ShadowCastingMode.Off;
             renderer.motionVectorGenerationMode = MotionVectorGenerationMode.ForceNoMotion;
-            if (shadows) return go;   // the signpost's wood is seen from everywhere on the square
+            if (shadows) return go;   // the signpost and the landmarks are seen from everywhere in the camp
 
             var lod = go.AddComponent<LODGroup>();
             lod.fadeMode = LODFadeMode.None;

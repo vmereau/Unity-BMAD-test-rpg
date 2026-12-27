@@ -12,7 +12,7 @@ namespace Game.World
         public float scanRadius = 0.5f;
         public float scanInterval = 0.2f;
 
-        [Header("Sign names (camp marks, signpost)")]
+        [Header("Sign names (camp marks, signpost, trade signs)")]
         [Tooltip("A sign further than this from the camera shows no name.")]
         [Min(0f)] public float signNameRange = 14f;
         [Tooltip("How far past a sign's edge the screen centre may be and still count as looking at it (m).")]

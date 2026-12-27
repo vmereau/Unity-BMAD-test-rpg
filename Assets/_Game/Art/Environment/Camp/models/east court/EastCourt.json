@@ -28,12 +28,13 @@
   "LongHut_Marks": 6,
   "SleepingShed_Yard": 900,
   "SleepingShed_Roof": 700,
-  "Fire_Yard": 316,
+  "Fire_Yard": 256,
   "Seat_A_Yard": 68,
   "Seat_B_Yard": 68,
   "Seat_C_Yard": 68,
   "Stool_Yard": 32,
-  "LanternPole_Yard": 192,
+  "Firewood_Yard": 1316,
+  "LanternPole_Yard": 744,
   "Woodpile_Yard": 1240,
   "ChoppingBlock_Yard": 116,
   "Barrel_Shed_Yard": 440,
@@ -49,7 +50,7 @@
   "Hut15_Canvas_Yard": 24,
   "Hut14_Bark_Bark": 804
  },
- "total": 20408,
+ "total": 22216,
  "pieces": [
   {
    "name": "Bunkhouse",
@@ -2357,23 +2358,7 @@
      ]
     }
    ],
-   "goods": [
-    {
-     "kit": "SM_MetalKitPot_02a",
-     "position": [
-      0.0,
-      0.5,
-      0.0
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "scale": 1.0,
-     "solid": false
-    }
-   ],
+   "goods": [],
    "meshes": [
     {
      "object": "Fire_Yard",
@@ -2623,6 +2608,84 @@
    ]
   },
   {
+   "name": "Firewood",
+   "position": [
+    3.15,
+    0.0,
+    1.42
+   ],
+   "yaw": 101.9,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Firewood",
+     "centre": [
+      0.0,
+      0.2566,
+      -0.045
+     ],
+     "size": [
+      1.2,
+      0.5131,
+      0.27
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Wheel",
+     "centre": [
+      0.0,
+      0.9931,
+      0.02
+     ],
+     "size": [
+      0.96,
+      0.96,
+      0.16
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Firewood",
+     "centre": [
+      0.0,
+      0.6,
+      -0.045
+     ],
+     "size": [
+      1.3,
+      1.2,
+      0.37
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "Firewood_Yard",
+     "part": "Yard",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
    "name": "LanternPole",
    "position": [
     -6.05,
@@ -2636,12 +2699,12 @@
      "name": "Pole",
      "centre": [
       0.0,
-      1.55,
+      2.75,
       0.0
      ],
      "size": [
       0.14,
-      3.1,
+      5.5,
       0.14
      ],
      "euler": [
@@ -2656,12 +2719,12 @@
      "name": "Pole",
      "centre": [
       0.0,
-      1.55,
+      2.75,
       0.0
      ],
      "size": [
       0.29,
-      3.1,
+      5.5,
       0.29
      ],
      "euler": [

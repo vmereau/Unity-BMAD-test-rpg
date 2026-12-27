@@ -1,6 +1,6 @@
 # Camp districts: names, looks and landmarks
 
-> **Status, 2026-12-27: build step 1 is in the game (names, marks at the ways in, signpost, glossary, Hobb's directions). Steps 2 to 4 are a proposal.** Goal: a player with no marker knows which part of the camp they are in,
+> **Status, 2026-12-27: build steps 1 and 2 are in the game (names, marks, signpost, landmarks, fire props, trade signs). Steps 3 and 4 are a proposal.** Goal: a player with no marker knows which part of the camp they are in,
 > and can find a part from its description. The quest texts in [quest-directions.md](quest-directions.md) use the names and landmarks of this page.
 
 ![Camp plan](camp-districts-map.jpg)
@@ -11,7 +11,7 @@ The tents outside the arrival gate (box F on the plan) are a placeholder: they a
 
 - **One wood everywhere.** The home huts, the East Court, the Warren, the Shelves and the gang's huts all use the same two wood materials and the
   same board roofs. Their shapes differ, but from the lanes you see the same brown wall.
-- **"By the fire" says nothing.** The worker half has five fires that look alike. The fire of the Wretches'
+- **"By the fire" says nothing.** The worker half has five fires that looked alike before step 2. The fire of the Wretches'
   Corner is **14 m** from the player's own.
 - **Nothing showed the names** before step 1. The valley map draws the camp as an empty shape with one word in it: *Fort*.
 - **Some names are our working names.** *Player's Zone* and *Mafia Zone* must never reach the player.
@@ -30,11 +30,11 @@ What works already: the buildings with **slate roofs** (Company side, canteen, w
 
 | | District | Where | Landmark above the roofs | Walls and roofs | At the fire | Tally mark |
 |---|---|---|---|---|---|---|
-| **A** | **Kettle Yard** (was *Player's Zone*) | North of the square, beside the warehouse ramp | Washing lines high between the huts | Mid brown, pale sackcloth patches on the roofs | The big iron **kettle** on its tripod | A kettle |
-| **B** | **Wretches' Corner** | Just inside the arrival gate, on the left, under the rock | The plank **shelf** with rooms cut in the rock | The palest: bare grey boards, never treated | Two bare logs and a **water barrel** | One stroke, crossed out |
-| **C** | **The Warren** | Behind the canteen, against the west wall | Huts on **stilts**, plank bridges, the lookout | Damp and dark: moss on the roofs, green-grey boards | An **ox skull** on a post, straw heap beside it | A ladder |
-| **D** | **East Court** | East of the square, through the gap in the log wall | A **cartwheel** on a pole over the gateway, with the lantern | Roofs of rough **bark**; big stacks of firewood | The chopping block and **woodpile** | A wheel |
-| **E** | **Pitside** (was *Mafia Zone*) | East end, between the East Court and the fight pit | The boss's **slate-roofed house** on its rubble base | The darkest: planks painted with **tar** | An iron **spit** and proper benches | Scraped off: only the patch is left |
+| **A** | **Kettle Yard** (was *Player's Zone*) | North of the square, beside the warehouse ramp | Two **washing lines** high between the huts: over the way in from the square, and by the water | Mid brown, pale sackcloth patches on the roofs | The big iron **kettle** on its tripod | A kettle |
+| **B** | **Wretches' Corner** | Just inside the arrival gate, on the left, under the rock | The plank **shelf** with rooms cut in the rock; a crooked **pole with pale rags** | The palest: bare grey boards, never treated | Two bare logs and a **water barrel** | One stroke, crossed out |
+| **C** | **The Warren** | Behind the canteen, against the west wall | An **ox skull** on a tall pole at the canteen way in; huts on **stilts**, plank bridges, the lookout | Damp and dark: moss on the roofs, green-grey boards | The **straw heap** | A ladder |
+| **D** | **East Court** | East of the square, through the gap in the log wall | A **cartwheel** on a pole over the gateway, with the lantern | Roofs of rough **bark**; big stacks of firewood | A **cartwheel** standing on a wood stack behind the log seat; no pot | A wheel |
+| **E** | **Pitside** (was *Mafia Zone*) | East end, between the East Court and the fight pit | The boss's **slate-roofed house** on its rubble base | The darkest: planks painted with **tar** | A **joint of meat** on an iron spit, proper benches; no pot | Scraped off: only the patch is left |
 
 The five wall values run from pale (B) to nearly black (E), so two neighbours never look the same.
 
@@ -43,7 +43,7 @@ The five wall values run from pale (B) to nearly black (E), so two neighbours ne
 
 ## The Company half
 
-These buildings are large and few, so each only needs **one trade sign** hanging over its door. They are objects, not writing.
+These buildings are large and few, so each only needs **one trade sign** on its wall (built: tavern, store, forge, sick house). They are objects, not writing; looking at one shows the building's name.
 
 | Building | Where | Sign |
 |---|---|---|
@@ -74,8 +74,9 @@ These buildings are large and few, so each only needs **one trade sign** hanging
 ## Build order
 
 1. **Names, marks and the post: done** (`spec-camp-district-names-marks-post`; data `camp-marks.json`, tool `Tools/World/Place Area 1 Camp Marks`). The quest texts can follow at once.
-2. **Wall values:** one material variant for each district on the pieces that already stand. No hut moves, so no NavMesh bake for this step.
-3. **Landmarks and fire props:** washing lines, cartwheel, ox skull, trade signs.
+2. **Landmarks, fire props and trade signs: done** (`spec-camp-district-landmarks`, same data file and tool; [the plan as approved](camp-landmarks-plan.jpg); moved before the wall values on the
+   user's word).
+3. **Wall values:** one material variant for each district on the pieces that already stand. No hut moves, so no NavMesh bake for this step.
 4. **The camp map.**
 
 Each step ends with captures from the lanes, in colour and in greyscale.

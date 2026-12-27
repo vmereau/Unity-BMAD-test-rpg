@@ -8,7 +8,7 @@ namespace Game.World
 {
     /// <summary>
     /// Shows the name of the painted sign the player looks at, just above it: the marks painted at the ways into a camp
-    /// district and the boards of the signpost (spec-camp-district-names-marks-post). One label for all of them, since only
+    /// district, the boards of the signpost and the trade signs (spec-camp-district-names-marks-post). One label for all of them, since only
     /// one sign is looked at at a time. Not an <c>IInteractable</c>: a sign has no prompt and no outline. The signs and the
     /// label are written by <c>Tools/World/Place Area 1 Camp Marks</c>. Follows the Focus names switch, like entity names.
     /// </summary>

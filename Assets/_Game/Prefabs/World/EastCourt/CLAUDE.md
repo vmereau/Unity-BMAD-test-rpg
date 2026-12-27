@@ -18,8 +18,8 @@ session: `runpy.run_path(path, run_name="east_court_lib")`, then `ns["main"]()`.
 - **One wood.** The library's wood slots are remapped to `M_Camp_HutShell` / `M_Camp_HutShellDark`; parts named
   `Cloth`, `Bark` take `M_Camp_Tarp`,
   `M_Camp_PalisadeLog` (`EastCourtBuilder.PartMaterials`).
-- **Pieces** (`Root/Pieces/<name>`, 22; about 21,000 triangles): `Bunkhouse`, `TwinHut`, `LongHut`,
-  `SleepingShed`, `Fire`, `Seat_A/B/C`, `Stool`, `LanternPole`, `Woodpile`, `ChoppingBlock`, `Barrel_Shed`,
+- **Pieces** (`Root/Pieces/<name>`, 23; about 22,200 triangles): `Bunkhouse`, `TwinHut`, `LongHut`,
+  `SleepingShed`, `Fire`, `Firewood`, `Seat_A/B/C`, `Stool`, `LanternPole`, `Woodpile`, `ChoppingBlock`, `Barrel_Shed`,
   `Barrel_LongHut`, `Gateway`, `Passage`, `Gap_LongTwin_W/E`, `Gap_Bunk_W/E`, `Hut15_Canvas`, `Hut14_Bark`. Each
   carries its meshes, colliders, Not Walkable volumes and lights, built by `GuardPostBuilder.BuildPiece`.
 - **Lights:** the fire, the pole's lantern and `ShedLantern` in the sleeping shed (black at night without it), all `ClockNightLight`.
@@ -27,7 +27,7 @@ session: `runpy.run_path(path, run_name="east_court_lib")`, then `ns["main"]()`.
   shed's three beds are `Bed_FloorPallet` (listed as goods of `SleepingShed`, kit name `Bed_FloorPallet`), the door
   of `worker-hut-13` is `Poor small door`. Never model a door leaf or a bed that looks usable into a piece
   (`EastCourtPrefabTests.NothingAPlayerUses_IsModelled…`). The bunkhouse's and the huts' pallets are plain furniture.
-- **Goods** (`<piece>/Goods`, rebuilt on every place run, out of the bake): the kettle and a bowl (kit props), the
+- **Goods** (`<piece>/Goods`, rebuilt on every place run, out of the bake): a bowl (kit prop), the
   straw on floors (`Clutter_Straw` prefabs at 0.4–0.5: modelled straw read as striped boards) and the floor beds.
 
 ## Place command
@@ -54,7 +54,12 @@ An authoring command on the hand-owned `TentCamp` (it uses `GameObject.Find`); r
 - `Hut15_Canvas` and `Hut14_Bark` stand at their huts' world poses from the script: they don't follow a moved hut.
 - The twin hut's east room opens north, onto the lane: the long hut stands before its south wall.
 - The gateway's clear way is about 2.2 m: `Flag_3`'s pole and the log crate stand in its south part.
-- `YardFire`'s light sits 1.5 m up, over the pot: at fire height the stone ring and the pot shadow the yard.
+- `YardFire`'s light sits 1.5 m up: at fire height the stone ring shadows the yard.
+- **No pot on this fire**: of the five district fires only Kettle Yard's has one (`docs/World/Areas/area-001/camp-districts.md`). Its own thing is `Firewood`, a cartwheel on a
+  wood stack behind `Seat_B` (its Not Walkable box takes 0.35 m more behind the seat at the next bake); the district's landmark is the wheel on `LanternPole` (5.5 m).
+- What the script no longer draws is still drawn into a throwaway `Mesh(self.rng)`, or every later piece changes shape.
+- The landmark change was made by hand in the prefab (`LoadPrefabContents`: collider, new piece, meshes from the FBX), not by a rebuild:
+  the scene's bed anchors and references stay.
 - The clutter anchor on `Fire` uses footprint 0.8: the ring's box collider (0.62 half) rejects pieces nearer.
 - `EveryDoorway_…StandsClear` tests the prefab alone: it does not see a doorway shut in by another piece. Ask the
   NavMesh for a path into every room after a layout change.

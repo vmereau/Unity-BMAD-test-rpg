@@ -262,6 +262,9 @@ alone, T2–T7 with the capture first and T1 second, six calls sent together.
 
 ### As built (2026-12-08, accepted by the user at the second pause with two changes)
 
+> **Changed 2026-12-27** (`spec-camp-district-landmarks`): the fire has no tripod and no kettle, a wood stack with a cartwheel (`Firewood`) stands behind a log
+> seat, the lantern pole is 5.5 m with a cartwheel on top; 23 pieces.
+
 Captures: `Artworks/Starting area/Camp/East court/built/` (T0 top-down, T1–T7 by day, T8 the shed's beds, T1 and T4
 at 23:00 in Play). 22 pieces, about 21,000 triangles. Differences from the artworks and the brief:
 

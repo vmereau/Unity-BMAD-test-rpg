@@ -2,6 +2,7 @@ using System.IO;
 using System.Linq;
 using Game.Editor.World;
 using Game.World;
+using Newtonsoft.Json.Linq;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
@@ -74,6 +75,84 @@ public class CampMarksTests
 
     [Test]
     public void NotJson_IsRefused() => Assert.IsFalse(Rules.TryParse("{ marks", out _, out _));
+
+    // ---- Landmarks (spec-camp-district-landmarks) ----
+
+    [Test]
+    public void Landmarks_TheFileHoldsThePlannedOnes_WithTheirNames()
+    {
+        Rules.Data d = Load();
+        CollectionAssert.AreEquivalent(new[] { "Top_Rags", "Top_OxSkull" }, d.poles.Select(p => p.top).Where(t => !string.IsNullOrEmpty(t)));
+        Assert.AreEqual(2, d.lines.Length, "washing lines");
+        foreach (Rules.Line l in d.lines)
+            Assert.IsTrue(d.poles.Where(p => p.id == l.from || p.id == l.to).All(p => p.district == "kettle-yard"), l.id);
+        CollectionAssert.AreEquivalent(new[] { "Company Store", "The Forge", "The Short Measure", "Sick House" }, d.tradeSigns.Select(t => t.name));
+    }
+
+    // Read before TryLoad, which would put a lost mapping back.
+    [Test, Order(0)]
+    public void SignModel_WearsOnlyCampMaterials()
+    {
+        var model = AssetDatabase.LoadAssetAtPath<GameObject>(CampLandmarks.MODEL);
+        Assert.IsNotNull(model);
+        foreach (MeshRenderer r in model.GetComponentsInChildren<MeshRenderer>())
+            foreach (Material m in r.sharedMaterials)
+                CollectionAssert.Contains(CampLandmarks.Slots.Select(s => s.path).ToArray(), AssetDatabase.GetAssetPath(m), r.name);
+    }
+
+    [Test]
+    public void Landmarks_EveryModelAndMaterialIsThere() =>
+        Assert.IsTrue(CampLandmarks.TryLoad(Load(), out _, out string problem), problem);
+
+    [Test]
+    public void PoleOfAnotherHeightThanItsModel_IsRefused()
+    {
+        Rules.Data d = Load();
+        d.poles[0].height += 1f;
+        Assert.IsFalse(CampLandmarks.TryLoad(d, out _, out string problem));
+        StringAssert.Contains("in its model", problem);
+    }
+
+    [Test]
+    public void PoleModels_StartOverTheHeadroom()
+    {
+        Rules.Data d = Load();
+        Assert.IsTrue(CampLandmarks.TryLoad(d, out CampLandmarks.Kit kit, out string problem), problem);
+        foreach (Rules.Pole p in d.poles)
+        {
+            Assert.GreaterOrEqual(kit.Models[p.model].mesh.bounds.min.y, Rules.HEADROOM, p.id);
+        }
+    }
+
+    [TestCase("\"height\": 4.4, \"sag\": 0.32", "\"height\": 3.2, \"sag\": 0.32", "hangs lower")]
+    [TestCase("\"height\": 4.4, \"sag\": 0.32", "\"height\": 5.4, \"sag\": 0.32", "higher than its poles")]
+    [TestCase("\"to\": \"kettle-square-e\"", "\"to\": \"kettle-square-w\"", "two different poles")]
+    [TestCase("[\"sack\", \"shirt\", \"linen\", \"shirt\"]", "[\"boot\"]", "wash holds")]
+    [TestCase("\"id\": \"warren-skull\"", "\"id\": \"wretches-rags\"", "two landmarks")]
+    [TestCase("\"id\": \"warren-skull\", \"district\": \"warren\"", "\"id\": \"warren-skull\", \"district\": \"moon\"", "unknown district")]
+    [TestCase("\"name\": \"The Forge\", ", "", "needs an id, a name")]
+    [TestCase("\"scale\": 0.72", "\"scale\": 0", "a scale")]
+    public void BadLandmark_IsRefusedWithItsReason(string from, string to, string reason) => BadFile_IsRefusedWithItsReason(from, to, reason);
+
+    [Test]
+    public void NoLandmarks_IsFine()
+    {
+        string json = Json;
+        foreach (string block in new[] { "poles", "lines", "tradeSigns", "props" }) json = json.Replace($"\"{block}\": [", $"\"no_{block}\": [");
+        Assert.IsTrue(Rules.TryParse(json, out Rules.Data d, out string problem), problem);
+        Assert.IsEmpty(d.poles);
+        Assert.IsEmpty(d.tradeSigns);
+    }
+
+    [Test]
+    public void EastCourtAndPitsideFires_HaveNoPot()
+    {
+        foreach (string site in new[] { "east court/EastCourt", "gang corner/GangCorner" })
+        {
+            JToken fire = JObject.Parse(File.ReadAllText($"Assets/_Game/Art/Environment/Camp/models/{site}.json"))["pieces"].Single(p => (string)p["name"] is "Fire" or "GangFire");
+            StringAssert.DoesNotContain("Pot", fire.ToString(), site);
+        }
+    }
 
     // ---- The name of the sign the player looks at ----
 

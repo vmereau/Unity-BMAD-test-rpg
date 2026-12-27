@@ -3152,7 +3152,12 @@ The *Combat readability* idea (`docs/IDEAS.md`, archived) was cut to the NPC swi
 
 - **A sign's name can show over the canteen's alley fence:** the fence's collider is lower than its boards, so nothing blocks the look (people's names do the same there).
 - **Options → Interface → Focus names** also hides the signs' names, but its description only speaks of people and creatures. Player text: the user's word first.
-- **At night** only the marks near a light can be seen; the names still show on the dark ones. Lanterns by the ways in belong to step 2 or 3 of the districts.
+- **At night** only the marks near a light can be seen; the names still show on the dark ones. Lanterns by the ways in belong to the wall values step of the districts.
 - **The interaction prompt can cover a sign's name** when a door stands right beside the mark (East Court gateway).
 - **Not watched in Play:** the arrival escort passing the signpost (2.5 m from its nearest point, off the NavMesh, no rebake).
 - **Hobb's three new lines** are ticked Voiced but not recorded.
+
+## From spec-camp-district-landmarks (2026-12-27)
+
+- **`SignNames.IsHidden` tests only the first collider hit:** when that is the signpost's own pole, a wall behind it hides nothing. Low.
+- **The guard post's yard fire**, outside the log wall, still has a pot on a spit. Nobody is sent there by "the kettle" today.

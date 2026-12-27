@@ -420,7 +420,7 @@ namespace Game.Editor.World
         }
 
         /// <summary>
-        /// The kit props of the court (the kettle, a bowl), each under its piece's <c>Goods</c> child, so it moves with
+        /// The kit props of the court (a bowl), each under its piece's <c>Goods</c> child, so it moves with
         /// the piece. The model's script owns where each stands (<c>goods</c> of a piece, the piece's frame).
         /// </summary>
         private static int BuildGoods(Transform root, JObject parts)

@@ -22,7 +22,7 @@ is the only source of sizes and of each piece's first pose.
   boss's rubble base, benches, pallets, the brazier and its light), `Cellar` (passage, room,
   casks and crates, the always-on lantern), `LandingCasks`, `LongRoom` (hearth and its light, bunks, table),
   `LongRoomPorch` (deck, steps, porch lantern), `CardCorner`, `TallyCorner` (both canvas on their own poles),
-  `KetchRoom`, `TwinHut`, `MarketFront` (counter, awning, lantern), `GangFire` (ring, spit, pot, light), `Bench_North`,
+  `KetchRoom`, `TwinHut`, `MarketFront` (counter, awning, lantern), `GangFire` (ring, spit with a joint of meat, light; no pot: of the district fires only Kettle Yard's has one), `Bench_North`,
   `Bench_South`, `Bench_West`, `LogSeat` (two flat stones each: the seat itself is a good), `DebtPost`, `FirewoodStack`. Each carries its meshes, colliders, walk boxes,
   Not Walkable volumes and lights (`GuardPostBuilder.BuildPiece`).
 - **Two scripts share the cellar.** It lies under the boss's hall, whose floor is whole (the flight up into the hall

@@ -14,7 +14,7 @@
 | `InteractionSystem` | Player-side raycast: reach, occlusion, focus / highlight, theft hook, `Interact()` dispatch → `INTERACTION.md` |
 | `InteractionFocus` | **Static, pure.** Focus-change detection, verb/name, `IsAlive`, layer bits, outline/crosshair colour → `INTERACTION.md` |
 | `InteractionHighlight` | **Opt-in** outline on an interactable root (`Outline` rendering-layer bit) → `INTERACTION.md` |
-| `SignNames` | On the scene root `CampMarks`: the name of the painted mark or signpost board under the crosshair, one world-space label kept the same size on screen; no prompt, not an `IInteractable`. Off with Focus names, a free cursor or a Default-layer collider between; drawn over everything otherwise. Range and aim: `InteractionConfigSO.signNameRange` / `signAimRadius`. Pure pick: `LookedAt` |
+| `SignNames` | On the scene root `CampMarks`: the name of the painted mark, signpost board or trade sign under the crosshair, one world-space label kept the same size on screen; no prompt, not an `IInteractable`. Off with Focus names, a free cursor or a Default-layer collider between; drawn over everything otherwise. Range and aim: `InteractionConfigSO.signNameRange` / `signAimRadius`. Pure pick: `LookedAt` |
 | `InteractableObject` | Generic scene interactable. |
 | `Ownership` | Owner marker on pickups / harvestables / containers / doors; `IsIllegal` drives theft (optional legal-while / legal-until facts) → `INTERACTION.md` |
 | `StolenGoodsTracker` | On `Player.prefab`; records each theft's goods in `StolenGoodsLedger` → `INTERACTION.md` |

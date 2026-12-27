@@ -81,8 +81,13 @@ shore 14 × 24, hut 6). The five camp districts (`Found_KettleYard`, `_WretchesC
 
 Tool-owned root, rebuilt whole by `Tools/World/Place Area 1 Camp Marks`: ten painted marks, two ways into each district,
 and `Signpost` at the stage's north-east corner (0.6, 27.2; seven boards, a capsule on the pole). `SignNames` on the root shows the name of
-the mark or board the player looks at. Moving a hut that carries a mark, or the stage: change `camp-marks.json` and
+the mark, board or trade sign the player looks at. Moving a hut that carries a mark, or the stage: change `camp-marks.json` and
 run the tool again (`Editor/World/CLAUDE.md` → Camp marks). A new district: also a glossary place and its trigger.
+
+**Landmarks** (`spec-camp-district-landmarks`), under the same root: washing lines over Kettle Yard's way in from the square and by its water
+corner (the second on the player's own hut, `worker-player`), the rag pole on `worker-hut-02 (4)` (7 m), the ox skull on `worker-hut-02 (6)` (6 m), a water barrel between the
+two logs of the Wretches' fire, and `TradeSigns` on the Company store, the forge, The Short Measure and the sick house. The East Court's
+wheel is on its own `LanternPole` (5.5 m). Of the five district fires only Kettle Yard's has a pot (the guard post's yard fire, outside the wall, keeps its own).
 
 ---
 

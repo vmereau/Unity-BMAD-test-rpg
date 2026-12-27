@@ -125,7 +125,7 @@ LANDING_CASKS = ((41.2, 16.1), (41.3, 16.95))
 
 # Masonry is baked as it is: a sill or a wall top right under a walked floor would cut that floor if it were Not Walkable
 NOT_WALKABLE = ("Roof", "Furniture", "Yard", "Porch", "Bark", "Rails", "Doors", "Hearth")
-IGNORED = ("Cloth", "Sacks", "Blankets", "Leaf", "Ceiling", "Iron", "Patches", "Marks", "Straw", "Hang", "Rope")
+IGNORED = ("Cloth", "Sacks", "Blankets", "Leaf", "Ceiling", "Iron", "Patches", "Marks", "Straw", "Hang", "Rope", "Meat")
 LISTS = ("walk", "colliders", "notWalkable", "lanterns", "lights", "goods")
 
 
@@ -936,6 +936,38 @@ class Corner(Court):
         self.end_piece()
 
     # -- the gang fire -----------------------------------------------------------------------------
+    MEAT = TAR                                     # the interior kit's meat slot in this script's own build (SiteDressing has it)
+
+    @staticmethod
+    def on_spit(m, x, y, z, rows, mat, sides=12, rough=0.0):
+        """A shape turned on the x axis: rows of (x, radius up, radius across, sag); `rough`: how lumpy, a share of the radius."""
+        base = len(m.verts)
+        for dx, ry, rz, sag in rows:
+            for i in range(sides):
+                a = 2.0 * math.pi * i / sides
+                k = 1.0 + rough * (0.5 * math.sin(2.0 * a + 9.0 * dx) + 0.35 * math.sin(3.0 * a - 17.0 * dx + 1.0) + 0.4 * math.sin(5.0 * a + 41.0 * dx))
+                m.verts.append(to_blender((x + dx, y - sag + k * ry * math.cos(a), z + k * rz * math.sin(a))))
+        for j in range(len(rows) - 1):
+            for i in range(sides):
+                n, a = (i + 1) % sides, 2.0 * math.pi * (i + 0.5) / sides
+                quad = [base + j * sides + i, base + (j + 1) * sides + i, base + (j + 1) * sides + n, base + j * sides + n]
+                uv = [((rows[j + s][0]) * 0.8, 0.3 + 0.2 * (i + t) / sides) for s, t in ((0, 0), (1, 0), (1, 1), (0, 1))]
+                p, out = [m.verts[k] for k in quad], to_blender((0.0, math.cos(a), math.sin(a)))
+                across = cross([p[2][k] - p[0][k] for k in range(3)], [p[3][k] - p[1][k] for k in range(3)])
+                if sum(across[k] * out[k] for k in range(3)) < 0:                                # faces look outward
+                    quad.reverse()
+                    uv.reverse()
+                m.faces.append(quad), m.uvs.append(uv), m.mats.append(mat), m.smooth.append(True)
+
+    def joint(self, m, x, y, z):
+        """A haunch on the spit, its bone sticking out, tied twice."""
+        self.on_spit(m, x, y, z, ((-0.29, 0.012, 0.012, 0.0), (-0.285, 0.075, 0.06, 0.0), (-0.25, 0.108, 0.09, 0.008), (-0.20, 0.128, 0.105, 0.015), (-0.13, 0.140, 0.118, 0.022), (-0.05, 0.142, 0.122, 0.028), (0.02, 0.134, 0.116, 0.028),
+                                 (0.09, 0.115, 0.102, 0.02), (0.16, 0.090, 0.082, 0.008), (0.23, 0.068, 0.060, 0.002), (0.29, 0.052, 0.050, 0.0), (0.34, 0.040, 0.040, 0.0), (0.345, 0.01, 0.01, 0.0)), self.MEAT, sides=16, rough=0.13)
+        self.on_spit(m, x, y, z, ((0.33, 0.024, 0.024, 0.0), (0.43, 0.022, 0.022, 0.0), (0.455, 0.04, 0.03, 0.0), (0.485, 0.036, 0.03, 0.0), (0.50, 0.01, 0.01, 0.0)), PALE, sides=8)
+        for dx, ry, rz, sag in ((-0.16, 0.140, 0.118, 0.020), (0.04, 0.134, 0.117, 0.026)):
+            self.on_spit(m, x, y, z, ((dx - 0.009, ry - 0.012, rz - 0.012, sag), (dx - 0.006, ry + 0.007, rz + 0.007, sag), (dx + 0.006, ry + 0.007, rz + 0.007, sag),
+                                     (dx + 0.009, ry - 0.012, rz - 0.012, sag)), TAR)
+
     def gang_fire(self):
         fx, fz = FIRE
         g = self.g.at(fx, fz) - 0.02
@@ -955,8 +987,8 @@ class Corner(Court):
                 y.log((fx + s * 0.98, g + 1.1, fz), (fx + s * 0.98, g + 1.3, fz + t * 0.09), 0.025, FRAME, sides=5, rings=2, wobble=0.0)
             self.collider("Spit_%d" % (s > 0), (fx + s * 1.0 - 0.05, g, fz - 0.05), (fx + s * 1.0 + 0.05, g + 1.2, fz + 0.05))
         self.parts["Iron"].log((fx - 1.12, g + 1.17, fz), (fx + 1.12, g + 1.17, fz), 0.014, IRON, sides=5, rings=2, wobble=0.0)
-        y.log((fx, g + 0.8, fz), (fx, g + 1.16, fz), 0.008, TAR, sides=4, rings=2, wobble=0.0)   # the pot's chain
-        self._piece["goods"].append({"kit": "SM_MetalKitPot_02a", "position": [fx, g + 0.48, fz], "euler": [0.0, 0.0, 0.0], "scale": 1.0, "solid": False})
+        Mesh(rng).log((fx, g + 0.8, fz), (fx, g + 1.16, fz), 0.008, TAR, sides=4, rings=2, wobble=0.0)   # the old pot's chain: its share of the random stream
+        self.joint(self.parts["Meat"], fx - 0.05, g + 1.155, fz)
         self.collider("FireRing", (fx - 0.9, g, fz - 0.9), (fx + 0.9, g + 0.3, fz + 0.9), block=0.2)
         self.light("GangFire", fx, g + 1.5, fz)
         bx, bz, lift, facing = BRANN_SPOT

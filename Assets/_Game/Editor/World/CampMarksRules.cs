@@ -7,7 +7,9 @@ namespace Game.Editor.World
 {
     /// <summary>
     /// The data of <c>camp-marks.json</c> (spec-camp-district-names-marks-post): which mark each camp district has, where
-    /// the marks are painted, and the boards of the signpost on the square. No scene access: see <see cref="CampMarksPlacer"/>.
+    /// the marks are painted, and the boards of the signpost on the square; and the landmarks (spec-camp-district-landmarks):
+    /// poles over the roofs, washing lines, trade signs and props. No scene access: see <see cref="CampMarksPlacer"/> and
+    /// <see cref="CampLandmarks"/>.
     /// </summary>
     public static class CampMarksRules
     {
@@ -15,6 +17,14 @@ namespace Game.Editor.World
 
         /// <summary>Every mark that has a texture (<c>Tools/World/build_tally_marks.py</c>).</summary>
         public static readonly string[] MarkNames = { "Kettle", "Stroke", "Ladder", "Wheel", "Scraped", "Cup", "Fish" };
+
+        /// <summary>What hangs on a washing line, with how wide it is and how far it hangs below the line.</summary>
+        public static readonly IReadOnlyDictionary<string, Vector2> Washing = new Dictionary<string, Vector2>
+        {
+            ["shirt"] = new(0.76f, 0.62f), ["sack"] = new(0.95f, 0.87f), ["linen"] = new(0.62f, 0.78f),
+        };
+
+        public const float HEADROOM = 2.6f;   // nothing hangs lower over a path
 
         [Serializable]
         public class District
@@ -60,12 +70,71 @@ namespace Game.Editor.World
             public Board[] boards;
         }
 
+        /// <summary>A pole lashed to a hut's gable, over head height.</summary>
+        [Serializable]
+        public class Pole
+        {
+            public string id;
+            public string district;
+            public string model;
+            public string on;        // the hut's name, the only one of that name under Area1_Blockout
+            public int end;          // 1: the hut's front gable (+Z), -1: its back
+            public float @out;       // from the hut's middle
+            public float height;     // its tip over the hut's floor: must be its model's
+            public string top;       // the model on its tip, or none
+            public float topYaw;     // the way that model faces: degrees clockwise from north
+        }
+
+        /// <summary>A washing line between two poles.</summary>
+        [Serializable]
+        public class Line
+        {
+            public string id;
+            public string from;      // pole ids
+            public string to;
+            public float height;     // over the first pole's hut floor
+            public float sag;
+            public string[] wash;    // keys of Washing, evenly along the line
+        }
+
+        /// <summary>A trade's sign on a building's wall, where its eye looks: shows its name like a mark.</summary>
+        [Serializable]
+        public class TradeSign
+        {
+            public string id;
+            public string name;
+            public string model;
+            public string on;
+            public float[] eye;
+            public float[] aim;
+
+            public Vector3 Eye => new(eye[0], eye[1], eye[2]);
+            public Vector3 Aim => new(aim[0], aim[1], aim[2]);
+        }
+
+        /// <summary>A kit prop standing on the ground.</summary>
+        [Serializable]
+        public class Prop
+        {
+            public string id;
+            public string district;
+            public string kit;
+            public float x;
+            public float z;
+            public float yaw;
+            public float scale;
+        }
+
         [Serializable]
         public class Data
         {
             public District[] districts;
             public Mark[] marks;
             public Post post;
+            public Pole[] poles;
+            public Line[] lines;
+            public TradeSign[] tradeSigns;
+            public Prop[] props;
         }
 
         public static bool TryParse(string json, out Data data, out string problem)
@@ -94,6 +163,8 @@ namespace Game.Editor.World
             }
             string twice = Twice(d.districts.Select(t => t.id));
             if (twice != null) return $"two districts have the id '{twice}'";
+            twice = Twice(d.districts.Select(t => t.name));
+            if (twice != null) return $"two districts have the name '{twice}'";
             twice = Twice(d.districts.Select(t => t.mark));
             if (twice != null) return $"two districts share the mark '{twice}'";
 
@@ -126,6 +197,45 @@ namespace Game.Editor.World
             if (twice != null) return $"two signpost boards have the mark '{twice}'";
             foreach (District t in d.districts)
                 if (p.boards.All(b => b.mark != t.mark)) return $"the signpost has no board for '{t.id}'";
+            return LandmarkProblem(d);
+        }
+
+        private static string LandmarkProblem(Data d)
+        {
+            // An absent block reads as null: no landmarks of that kind.
+            d.poles ??= Array.Empty<Pole>();
+            d.lines ??= Array.Empty<Line>();
+            d.tradeSigns ??= Array.Empty<TradeSign>();
+            d.props ??= Array.Empty<Prop>();
+
+            string twice = Twice(d.poles.Select(p => p.id).Concat(d.lines.Select(l => l.id)).Concat(d.tradeSigns.Select(s => s.id)).Concat(d.props.Select(p => p.id)));
+            if (twice != null) return $"two landmarks have the id '{twice}'";
+            foreach (Pole p in d.poles)
+            {
+                if (string.IsNullOrWhiteSpace(p.id) || string.IsNullOrWhiteSpace(p.model) || string.IsNullOrWhiteSpace(p.on)) return $"pole '{p.id}': needs an id, a model and the hut it is tied to";
+                if (d.districts.All(t => t.id != p.district)) return $"pole '{p.id}': unknown district '{p.district}'";
+                if (p.end != 1 && p.end != -1) return $"pole '{p.id}': end is 1 (the hut's front) or -1 (its back)";
+                if (!(p.@out > 0f) || !(p.height > HEADROOM && p.height < 12f)) return $"pole '{p.id}': out or height is out of range";
+            }
+            foreach (Line l in d.lines)
+            {
+                Pole from = d.poles.FirstOrDefault(p => p.id == l.from), to = d.poles.FirstOrDefault(p => p.id == l.to);
+                if (string.IsNullOrWhiteSpace(l.id) || from == null || to == null || from == to) return $"line '{l.id}': needs an id and two different poles";
+                if (l.wash == null || l.wash.Length == 0 || l.wash.Any(w => !Washing.ContainsKey(w))) return $"line '{l.id}': wash holds {string.Join(", ", Washing.Keys)}";
+                if (l.height > Mathf.Min(from.height, to.height)) return $"line '{l.id}': higher than its poles";
+                if (!(l.sag >= 0f) || !(l.height - l.sag - l.wash.Max(w => Washing[w].y) >= HEADROOM)) return $"line '{l.id}': its washing hangs lower than {HEADROOM} m";
+            }
+            foreach (TradeSign s in d.tradeSigns)
+            {
+                if (string.IsNullOrWhiteSpace(s.id) || string.IsNullOrWhiteSpace(s.name) || string.IsNullOrWhiteSpace(s.model) || string.IsNullOrWhiteSpace(s.on)) return $"trade sign '{s.id}': needs an id, a name, a model and the object it hangs on";
+                if (!Finite(s.eye, 3) || !Finite(s.aim, 3)) return $"trade sign '{s.id}': eye and aim need three numbers";
+                if (new Vector2(s.Aim.x - s.Eye.x, s.Aim.z - s.Eye.z).magnitude < 0.2f) return $"trade sign '{s.id}': eye and aim are too close";
+            }
+            foreach (Prop p in d.props)
+            {
+                if (string.IsNullOrWhiteSpace(p.id) || string.IsNullOrWhiteSpace(p.kit) || !(p.scale > 0f)) return $"prop '{p.id}': needs an id, a kit prefab and a scale";
+                if (d.districts.All(t => t.id != p.district)) return $"prop '{p.id}': unknown district '{p.district}'";
+            }
             return null;
         }
 

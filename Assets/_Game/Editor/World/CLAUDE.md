@@ -21,7 +21,7 @@
 | `Capture Area 1 Camp Clutter Hand Edits` | `CampClutterScatter` | `camp-clutter-edits.json`: pieces moved, deleted or added by hand under `CampGroundClutter` |
 | `Build Camp Decal Textures` | `CampDecalTextures` | `Art/Environment/Camp/Decals/`: the four decal texture sets (every run) and, when missing, their `M_Decal_*` materials (see **Camp decals**) |
 | `Place Area 1 Camp Decals` | `CampDecalPlacer` (+ `CampDecalRules`) | The scene root `CampGroundDecals`: draped decal meshes from the `decals` block of `camp-ground.json` |
-| `Place Area 1 Camp Marks` | `CampMarksPlacer` (+ `CampMarksRules`) | The scene root `CampMarks`: district marks, signpost and sign names from `docs/World/Areas/area-001/camp-marks.json` (see **Camp marks**) |
+| `Place Area 1 Camp Marks` | `CampMarksPlacer` (+ `CampMarksRules`, `CampLandmarks`) | The scene root `CampMarks`: district marks, signpost, sign names, landmarks and trade signs from `docs/World/Areas/area-001/camp-marks.json` (see **Camp marks**) |
 | `Build Area 1 Camp Edge` | `Area1BlockoutBuilder` (+ `PalisadeMesh`, `PalisadeKit`, `BrokenStretchBuilder`, `BrokenStretchLayout`) | `Area1_Blockout/CampEdge` only, and the wall meshes in `Art/Environment/Camp/Generated/Palisade.asset` |
 | `Build Area 1 Palisade Foot` | `PalisadeFootBuilder` (+ `PalisadeFootRules`) | The scene root `PalisadeFoot`, replaced whole, and its meshes in `Art/Environment/Camp/Generated/PalisadeFoot.asset`, from `docs/World/Areas/area-001/palisade-foot.json` (see **Palisade feet**); after Camp Edge and Sites, then rebake |
 | `Build Palisade Bank Rocks Prefab`, `Place Area 1 Palisade Bank Rocks` | `PalisadeRocksBuilder` | `Prefabs/World/PalisadeBanks/PalisadeBankRocks.prefab` from `palisade-rocks.json`, then the hand-owned `Environment/Rocks/PalisadeBanks` when missing; rebake |
@@ -504,8 +504,15 @@ Assets/_Game/Art/Environment/Camp/Marks` (Pillow, seeded); one alpha-tested `M_T
 - **Only the ways in are marked, never every hut** (the user's word). Not a URP decal, for the reason under Camp decals.
 - **Data only:** hand changes under the root are lost; the meshes live in the scene: save it after a run. Moving a marked
   hut leaves its paint in the air until the next run. Bakes ignore the root; the pole stands where the NavMesh already stops.
-- **Names:** the run fills `SignNames` (`Scripts/World/`) with each mark and board. A board without a district (cup,
+- **Names:** the run fills `SignNames` (`Scripts/World/`) with each mark, board and trade sign. A board without a district (cup,
   fish) needs a `name` in the file.
+- **Landmarks** (`CampLandmarks`, `spec-camp-district-landmarks`), from the same file: `poles`, `lines`, `tradeSigns`, `props`. Shapes:
+  `models/district signs/Source~/build_district_signs.py` (Blender); slots map to existing materials in `CampLandmarks.Slots`.
+  - A pole is lashed to a hut's **gable, its foot over 2.6 m**, never stood at a corner: the NavMesh runs 5 to 25 cm from the
+    corners, so people would walk through it. Its `height` must be its model's: a taller one is made in the script.
+  - Washing stays over 2.6 m, measured on the ground under it, and a prop off the NavMesh; the run is refused otherwise.
+  - Linen, bone and tin use `M_Int_Wax`: the camp's own linen and bone come out dark grey against the sky.
+  - A new landmark: count how many lane points see it before choosing its height (a metre more took the rag pole from 52 to 68 % of the square).
 - A capture or bake can add a `UniversalAdditionalLightData` to a light in the open scene: look at the scene's diff
   before saving, and take out only the ones that weren't committed.
 

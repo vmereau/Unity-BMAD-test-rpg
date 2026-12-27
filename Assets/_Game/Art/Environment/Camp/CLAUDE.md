@@ -73,7 +73,8 @@ Camp/
 
 Custom pieces so far: `worker bed`, `door flap`, `floor bed` (+ `FloorBed_Model.prefab`), `cloth bundle`
 (+ `ClothBundle.prefab`, a separate prop, not part of the bed), `roof pole` (`RoofPole.fbx` 3.7 m along X,
-`RoofLashing.fbx` coil round X with the rope end down −Y), `wooden spade`, `drying shirt` (hangs from its origin
+`RoofLashing.fbx` coil round X with the rope end down −Y), `wooden spade`, `district signs` (landmark poles and their tops, washing, trade signs:
+`Editor/World/CLAUDE.md` → Camp marks), `drying shirt` (hangs from its origin
 down −Y, sleeves along X), `worker hut` (the hut shell, below), `warehouse` (the Area 1 hall with its ramps,
 landing, hoist and rubble: one FBX, a parts file and a ground capture; see `Prefabs/World/Warehouse/CLAUDE.md`),
 `palisade` (a kit, not a wall: six log heads, two posts, a rail and a rope lashing, with `Palisade.json`; the Camp

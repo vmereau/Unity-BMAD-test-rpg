@@ -68,8 +68,9 @@
   "MarketFront_Roof": 504,
   "MarketFront_Sacks": 36,
   "MarketFront_Iron": 12,
-  "GangFire_Yard": 492,
+  "GangFire_Yard": 480,
   "GangFire_Iron": 16,
+  "GangFire_Meat": 592,
   "Bench_North_Yard": 24,
   "Bench_South_Yard": 24,
   "Bench_West_Yard": 24,
@@ -78,7 +79,7 @@
   "DebtPost_Iron": 96,
   "FirewoodStack_Yard": 1168
  },
- "total": 47644,
+ "total": 48224,
  "pieces": [
   {
    "name": "Den",
@@ -5205,7 +5206,7 @@
     {
      "name": "Counter",
      "centre": [
-      0.0,
+      -0.0,
       0.475,
       0.0
      ],
@@ -5241,7 +5242,7 @@
     {
      "name": "Awning",
      "centre": [
-      0.0,
+      -0.0,
       2.28,
       0.34
      ],
@@ -5369,7 +5370,7 @@
     {
      "name": "Counter",
      "centre": [
-      0.0,
+      -0.0,
       0.475,
       0.0
      ],
@@ -5598,23 +5599,7 @@
      ]
     }
    ],
-   "goods": [
-    {
-     "kit": "SM_MetalKitPot_02a",
-     "position": [
-      0.0,
-      0.48,
-      0.0
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "scale": 1.0,
-     "solid": false
-    }
-   ],
+   "goods": [],
    "meshes": [
     {
      "object": "GangFire_Yard",
@@ -5624,6 +5609,11 @@
     {
      "object": "GangFire_Iron",
      "part": "Iron",
+     "nav": "ignore"
+    },
+    {
+     "object": "GangFire_Meat",
+     "part": "Meat",
      "nav": "ignore"
     }
    ]
