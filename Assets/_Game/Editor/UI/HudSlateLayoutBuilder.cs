@@ -56,6 +56,9 @@ namespace Game.Editor
         // Vitals docked in the Inventory tab: under the paper doll (1396,150 496×800), bottom at y 1060.
         private const float DockedVitalsX = 1396f + (496f - VitalsW) * 0.5f, DockedVitalsBottom = 1060f;
 
+        // Compass: square of the clock's height, left of it.
+        private const float CompassSize = 100f, CompassGap = 8f, CompassRadius = 33f;
+
         private static TMP_FontAsset _heading, _body;
         private static Sprite _well, _frame;
 
@@ -111,7 +114,7 @@ namespace Game.Editor
             if (error != null) return "ERROR: " + error;
 
             AssetDatabase.SaveAssets();
-            return "Slate HUD built: vitals, quick bar, prompt, toast cards, bark subtitles, banner, clock, pickpocket meter, " +
+            return "Slate HUD built: vitals, quick bar, prompt, toast cards, bark subtitles, banner, clock, compass, pickpocket meter, " +
                    "witness eye, kick cooldown slot, inventory vitals dock, EntityUI.";
         }
 
@@ -628,6 +631,7 @@ namespace Game.Editor
             SkinBanner(banner.gameObject);
             SkinClock(clock);
             SetHudCorner((RectTransform)clock.transform, new Vector2(1f, 1f));
+            RectTransform compass = BuildCompass(game, (RectTransform)clock.transform);
             SkinMeter(meter);
             SkinEye(eye);
             if (game.Find("Crosshair") is RectTransform cross)
@@ -649,6 +653,7 @@ namespace Game.Editor
             SetHudToggle((RectTransform)banner.transform, HudElement.QuestBanner, raycaster: false);
             SetHudToggle((RectTransform)status.transform, HudElement.StatusIcons, raycaster: true); // hover captions
             SetHudToggle((RectTransform)clock.transform, HudElement.Clock, raycaster: false);
+            SetHudToggle(compass, HudElement.Compass, raycaster: false);
 
             AddMenuPause(root);
             return null;
@@ -855,6 +860,63 @@ namespace Game.Editor
                 var t = Heading(time, 26f, UiSlate.Bone, TextAlignmentOptions.Center);
                 t.characterSpacing = 2f;
             }
+        }
+
+        /// <summary>The compass (spec-hud-compass): the clock's plate, a fixed pointer at the top, N E S W and a tick between each two.</summary>
+        private static RectTransform BuildCompass(RectTransform game, RectTransform clock)
+        {
+            var rt = B.Child(game, "Compass");
+            rt.SetSiblingIndex(clock.GetSiblingIndex() + 1);
+            rt.anchorMin = rt.anchorMax = rt.pivot = Vector2.one;
+            Vector2 clockCorner = clock.anchoredPosition + (Vector2.one - clock.pivot) * clock.sizeDelta; // its top right, from the screen's
+            rt.anchoredPosition = clockCorner - new Vector2(clock.sizeDelta.x + CompassGap, 0f);
+            rt.sizeDelta = new Vector2(CompassSize, CompassSize);
+            var plate = B.Get<Image>(rt);
+            plate.sprite = null;
+            plate.color = UiSlate.WithAlpha(UiSlate.Slate, 0.85f);
+            plate.raycastTarget = false;
+            B.Frame(rt, "Edge", _frame, 0f, 3f, UiSlate.WithAlpha(UiSlate.Bone, 0.5f));
+
+            var pointer = Mark(rt, "Pointer", new Vector2(3f, 9f), UiSlate.Torch);
+            pointer.anchorMin = pointer.anchorMax = pointer.pivot = new Vector2(0.5f, 1f);
+            pointer.anchoredPosition = Vector2.zero;
+
+            const string letters = "NESW";
+            var marks = new RectTransform[letters.Length * 2];
+            for (int i = 0; i < marks.Length; i++)
+            {
+                if (i % 2 == 1) { marks[i] = Mark(rt, $"Tick_{i / 2}", new Vector2(2f, 8f), UiSlate.WithAlpha(UiSlate.Bone, 0.5f)); continue; }
+                string letter = letters[i / 2].ToString();
+                marks[i] = B.Child(rt, letter);
+                marks[i].anchorMin = marks[i].anchorMax = marks[i].pivot = new Vector2(0.5f, 0.5f);
+                marks[i].sizeDelta = new Vector2(24f, 24f);
+                Heading(marks[i], i == 0 ? 24f : 20f, i == 0 ? UiSlate.Torch : UiSlate.Bone, TextAlignmentOptions.Center).text = letter;
+            }
+
+            var ui = B.Get<HudCompassUI>(rt);
+            var so = new SerializedObject(ui);
+            var list = so.FindProperty("_marks");
+            list.arraySize = marks.Length;
+            for (int i = 0; i < marks.Length; i++) list.GetArrayElementAtIndex(i).objectReferenceValue = marks[i];
+            so.FindProperty("_radius").floatValue = CompassRadius;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            ui.Show(0f);
+
+            // It scales round the clock's corner, so the two stay side by side at any HUD scale.
+            SetHudCorner(rt, new Vector2(1f + (clock.sizeDelta.x + CompassGap) / CompassSize, 1f));
+            return rt;
+        }
+
+        private static RectTransform Mark(RectTransform parent, string name, Vector2 size, Color color)
+        {
+            var rt = B.Child(parent, name);
+            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.sizeDelta = size;
+            var image = B.Get<Image>(rt);
+            image.sprite = null;
+            image.color = color;
+            image.raycastTarget = false;
+            return rt;
         }
 
         /// <summary>Slate panel, flat track and fill, tick notches, 18 px labels; colours on the component (it tints at runtime).</summary>

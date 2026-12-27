@@ -13,7 +13,7 @@ namespace Game.UI
     [DisallowMultipleComponent]
     public class HudScaleUI : MonoBehaviour
     {
-        [Tooltip("Point of the group's rect bounds that stays fixed (0,0 bottom-left … 1,1 top-right).")]
+        [Tooltip("Point of the group's rect bounds that stays fixed (0,0 bottom-left … 1,1 top-right). Over 1: a point outside it, for an element that scales round its neighbour's corner.")]
         [SerializeField] private Vector2 _corner = new(0f, 0f);
 
         [Tooltip("Keep the on-screen width of the 100 % layout: contents grow, the column does not widen (toasts keep their lane beside the dialogue band).")]
@@ -72,8 +72,8 @@ namespace Game.UI
                 ? new Bounds(_rect.rect.center, _rect.rect.size)
                 : RectTransformUtility.CalculateRelativeRectTransformBounds(_rect);
             Vector2 cornerLocal = new(
-                Mathf.Lerp(bounds.min.x, bounds.max.x, _corner.x),
-                Mathf.Lerp(bounds.min.y, bounds.max.y, _corner.y));
+                Mathf.LerpUnclamped(bounds.min.x, bounds.max.x, _corner.x),
+                Mathf.LerpUnclamped(bounds.min.y, bounds.max.y, _corner.y));
             _rect.localScale = new Vector3(scale, scale, 1f);
             _rect.anchoredPosition = _homePosition + cornerLocal * (1f - scale);
         }

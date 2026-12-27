@@ -14,6 +14,7 @@ namespace Game.UI
         QuestBanner = 5,
         StatusIcons = 6,
         Clock = 7,
+        Compass = 8,
     }
 
     /// <summary>
@@ -28,7 +29,7 @@ namespace Game.UI
         public static readonly HudElement[] All =
         {
             HudElement.Vitals, HudElement.QuickBar, HudElement.Toasts, HudElement.FocusNames, HudElement.Prompts,
-            HudElement.QuestBanner, HudElement.StatusIcons, HudElement.Clock,
+            HudElement.QuestBanner, HudElement.StatusIcons, HudElement.Clock, HudElement.Compass,
         };
 
         /// <summary>Raised by <see cref="Set"/> with the element and its new state. Subscribers must unsubscribe in OnDisable.</summary>

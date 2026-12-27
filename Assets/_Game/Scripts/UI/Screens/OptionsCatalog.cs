@@ -230,7 +230,7 @@ namespace Game.UI
                     UiScaleSettings.MIN_TEXT_SCALE, UiScaleSettings.MAX_TEXT_SCALE, 0.05f,
                     UiScaleSettings.GetTextScale, UiScaleSettings.SetTextScale, UiScaleSettings.DEFAULT_TEXT_SCALE,
                     OptionPreview.TextSize),
-                Slider("HUD scale", "Size of the bars, the quick bar, the clock and the messages on the right.",
+                Slider("HUD scale", "Size of the bars, the quick bar, the clock, the compass and the messages on the right.",
                     UiScaleSettings.MIN_HUD_SCALE, UiScaleSettings.MAX_HUD_SCALE, 0.05f,
                     UiScaleSettings.GetHudScale, UiScaleSettings.SetHudScale, UiScaleSettings.DEFAULT_HUD_SCALE),
             };
@@ -268,6 +268,7 @@ namespace Game.UI
             HudElement.QuestBanner => "Quest banner",
             HudElement.StatusIcons => "Status icons",
             HudElement.Clock => "Clock",
+            HudElement.Compass => "Compass",
             _ => element.ToString(),
         };
 
@@ -281,6 +282,7 @@ namespace Game.UI
             HudElement.QuestBanner => "The quest's name at the top when a quest starts, is done or fails.",
             HudElement.StatusIcons => "What affects you (a meal, a potion) above the health bar, with the time left.",
             HudElement.Clock => "The time of day, top right.",
+            HudElement.Compass => "Which way you look, beside the clock.",
             _ => string.Empty,
         };
 

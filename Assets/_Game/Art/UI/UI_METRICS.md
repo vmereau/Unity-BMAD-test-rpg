@@ -18,6 +18,7 @@ and the toast stack drops its oldest cards when it outgrows its area (`Scripts/U
 | HUD | Quick bar | 1470, 976, 390×60 | Bottom-right, 6 wells 60×60, gap 6, icon 48, bone key tab 18×18 (Barlow 16), stack count 18 bold |
 | HUD | Interaction prompt | above target, ~223×133 with the execute row | Slate 90 % card, padding 12/18/10/10, key wells 32 (Barlow 20), verb 20, name / reason 18 |
 | HUD | Clock | 1746, 24, 150×100 | Slate 85 %, 1 px bone edge, time Barlow 26 |
+| HUD | Compass | 1638, 24, 100×100 | Same plate, gap 8 to the clock; letters on a 33 px circle, N torch, fixed pointer on the top edge |
 | HUD | Toast cards | 1480, 300, 380×640 | Right edge, max 4 cards, gap 6; heading Barlow 18, lines 18, 3 px bone bar on the right |
 | HUD | Bark subtitles | 460, 530, 1000×420 (bottom edge 950) | Bottom-centre column, max 3; name Barlow 20 torch, line 25, wraps at 964 |
 | HUD | Quest banner | 460, 70, 1000×170 | Label Barlow 22 at top 22, flat bar 240×4 at 60, title Barlow 46 at 72 |
