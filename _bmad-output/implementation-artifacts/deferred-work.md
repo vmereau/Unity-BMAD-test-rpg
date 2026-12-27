@@ -3093,8 +3093,8 @@ The *Combat readability* idea (`docs/IDEAS.md`, archived) was cut to the NPC swi
   cellar**~~ — done 2026-12-23.
 - **The gang house is still the heaviest view** (24.4 ms at noon after its buried lanterns, 26.5 with them): NPCs in view about 3 ms, terrain foliage
   3 ms, point-light shadows 2 ms, sun shadow 1.5 ms. The furnishing costs nothing there; what is left needs a visual choice.
-- **The Short Measure's hatch ladder has no NavMesh at its foot** (`Ladder_Hatch (climb)`, cellar side): NPCs can't climb it, and every load
-  warns. Older than the furnishing pass's last part.
+- ~~**The Short Measure's hatch ladder has no NavMesh at its foot**~~ — done 2026-12-27: the cellar's sacks stood in the shaft's mouth and the bake
+  dropped its floor. They stand between the chest and the crates now. In Play an NPC climbed it from the cellar, and no ladder warns on load.
 - **The garrison's Watchman sees nobody on the ground:** the tower's deck and breastwork hide everything within his 8 m sight range. Kept, as it leaves
   the night way into the garrison open; a longer sight range for a man on a tower would make him a real danger.
 - **Weak spots of the seven new heads:** hard hairline at the temples (Doctor, WorkerF, GuardC), smudged brow (GuardD), dark cheek folds

@@ -856,12 +856,12 @@ class ShortMeasure(Garrison):
             self.cask(furn, -26.42 + k * 0.78, fl + 0.27, z0 + 0.45, 270.0, 0.32, 0.8)
         self.solid("CellarStillage", (-26.85, fl, z0), (-23.6, fl + 0.95, z0 + 0.88), block=0.05)
         for kit, x, y, z, yaw, scale in (("SM_Crate_B_01", -21.02, 0.0, -23.0, 4.0, 1.0), ("SM_Crate_B_01", -21.0, 0.0, -23.68, -7.0, None), ("SM_Crate_A_01", -21.03, 0.6, -23.02, 94.0, 0.62),
-                                         ("SM_Sack_02", -26.38, 0.0, -23.08, 90.0, None), ("SM_Sack_02", -25.75, 0.0, -23.08, 84.0, None), ("SM_Sack_02", -26.08, 0.27, -23.08, 97.0, None), ("SM_Sack_01", -25.1, 0.0, -22.95, 20.0, None),
+                                         ("SM_Sack_02", -23.08, 0.0, -23.08, 90.0, None), ("SM_Sack_02", -22.45, 0.0, -23.08, 84.0, None), ("SM_Sack_02", -22.78, 0.27, -23.08, 97.0, None), ("SM_Sack_01", -21.8, 0.0, -22.95, 20.0, None),
                                          ("Shelf_01", -26.58, 0.0, -25.75, 0.0, None), ("Jug_01", -26.69, 1.3, -25.5, 0.0, 0.5), ("Jug_03", -26.69, 1.3, -26.0, 40.0, 0.5), ("SM_Bottle_01a", -26.69, 0.9, -25.5, 0.0, None), ("SM_Bottle_01a", -26.69, 0.9, -25.62, 0.0, None), ("SM_Bottle_03a", -26.69, 0.9, -25.8, 0.0, None), ("SM_Bottle_01a", -26.69, 0.9, -26.05, 0.0, None),
                                          ("Bucket_01", -23.95, 0.0, -25.0, 30.0, None)):
             self.good(kit, x, fl + y, z, yaw, scale)
         self.solid("CellarCrates", (-21.35, fl, -24.0), (x1, fl + 0.85, -22.7), block=0.05)
-        self.solid("CellarSacks", (-26.8, fl, -23.35), (-24.85, fl + 0.5, z1), block=0.05)
+        self.solid("CellarSacks", (-23.5, fl, -23.35), (-21.55, fl + 0.5, z1), block=0.05)    # clear of the hatch's shaft, or its floor bakes no NavMesh
         self.solid("CellarShelf", (x0, fl, -26.38), (-26.3, fl + 1.7, -25.12), block=0.05)
         self.container("CellarBox", "Container_WorkerBox_A", "roomCellar", -24.05, -22.95, FLOOR + fl, 180.0,
                        (("Item_EmptyBottle", 2), ("Item_TallowCandle", 2), ("Item_Onion", 3)))

@@ -48,7 +48,8 @@
 - Doorways 2.1 × 1 m or more, steps under 0.3 m. Street door, guards' door, yard door and kitchen door are modelled standing open.
 - **Lights:** lanterns and candles (one in each guest room, the dormitory, the keeper's room, the kitchen, the store and the cask room) are `ClockNightLight` (`Lights`; a light may sit in another piece, column `piece`), the two hearths `ClockHearth` (`Hearths`):
   09:00–23:54; the kitchen's fire is the bread oven's, a cooking station. Each hearth has a coal glow (`Glow`, `Blockout_FireGlow`); flames and chimney smoke come from `FireEffectBuilder`.
-- **The hatch ladder** wears `LadderSkin_HutWood`; the model's own rungs are hidden behind it.
+- **The hatch ladder** wears `LadderSkin_HutWood`; the model's own rungs are hidden behind it. Keep the shaft's mouth in the cellar clear
+  (1.2 m, tested): stores there cut its floor off, the bake drops it (under 2 m²), and NPCs lose the ladder.
 - Tests: `Tests/EditMode/ShortMeasurePrefabTests` check the layout as the script wrote it, not hand-moved pieces.
 
 **The place command** settles hand-owned objects. It checks everything first, never saves, never bakes:

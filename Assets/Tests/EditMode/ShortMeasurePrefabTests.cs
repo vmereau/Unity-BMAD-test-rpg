@@ -270,6 +270,8 @@ namespace Tests.EditMode
                     AssertClear(ladder, new Vector3(0f, height + 1f, -0.42f), new Vector3(0.24f, 0.8f, 0.24f), "over the hatch");
                     AssertBodyFits(ladder, new Vector3(0f, height, 0.83f), "where the climb ends");
                 }
+            // Stores in the shaft's mouth leave NPCs no way to the ladder's foot: the bake then drops the shaft's floor.
+            AssertClear(Piece(CELLAR), new Vector3(-7.55f, -1.6f, -2.17f), new Vector3(0.85f, 0.85f, 0.6f), "from the ladder's foot into the cellar");
         }
 
         [Test]
