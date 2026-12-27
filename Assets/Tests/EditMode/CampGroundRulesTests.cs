@@ -98,6 +98,22 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void AZone_KeepsExistingCobble_OnlyWhenItSaysSo()
+        {
+            float[] existing = Existing();
+            existing[Rules.GRASS] = 0.3f;
+            existing[Rules.COBBLE] = 0.7f;
+            Assert.AreEqual(0f, Rules.Weights(Data(), Data().Zones[0], Cell(10f, 10f), existing, 0.5f)[Rules.COBBLE], 1e-4f, "painted over by default");
+            Assert.IsTrue(Rules.TryParse(Json.Replace("\"edge\": 3 }", "\"edge\": 3, \"keepCobble\": true }"), out Rules.Data data, out string problem), problem);
+            float[] w = Rules.Weights(data, data.Zones[0], Cell(10f, 10f), existing, 0.5f);
+            Assert.AreEqual(0.7f, w[Rules.COBBLE], 1e-4f, "under a worn line too");
+            Rules.Cell atWall = Cell(10f, 10f, wall: 0.3f);
+            float[] walked = Rules.Weights(data, data.Zones[0], atWall, existing, 0.5f, keepCobble: false);
+            Assert.AreEqual(0, Rules.GrassCounts(data, atWall, walked, 1f, 0.5f, 0.9f).Sum(), "a worn line clears grass from kept cobbles");
+            Assert.AreEqual(1f, w.Sum(), 1e-4f);
+        }
+
+        [Test]
         public void Waterline_IsWetMud()
         {
             Rules.Data data = Data();

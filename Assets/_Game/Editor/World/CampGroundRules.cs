@@ -45,6 +45,9 @@ namespace Game.Editor.World
 
             /// <summary>False: the ground is painted, but no rule piece (stones, pebbles) is scattered on it. The caps are shared by the whole camp.</summary>
             public bool Clutter;
+
+            /// <summary>True: cobbles already painted there stay as they are, under the lines and spots too (the Company road through the square).</summary>
+            public bool KeepCobble;
         }
 
         public sealed class Line
@@ -124,6 +127,7 @@ namespace Game.Editor.World
                         Ground = GroundOf(z),
                         Edge = (float?)z["edge"] ?? 3f,
                         Clutter = (bool?)z["clutter"] ?? true,
+                        KeepCobble = (bool?)z["keepCobble"] ?? false,
                     };
                     if (zone.Max.x <= zone.Min.x || zone.Max.y <= zone.Min.y) { problem = $"zone '{zone.Id}' is empty"; return false; }
                     if (zone.Edge < MIN_EDGE) { problem = $"zone '{zone.Id}' needs an edge of at least {MIN_EDGE} m"; return false; }
@@ -231,9 +235,10 @@ namespace Game.Editor.World
 
         /// <summary>
         /// The layer weights the camp ground wants at a cell (normalised), keeping <paramref name="existing"/>'s rock: cliffs stay
-        /// cliffs. <paramref name="noise"/> is 0..1 and breaks up edges.
+        /// cliffs, and its cobbles where the zone says so. <paramref name="noise"/> is 0..1 and breaks up edges.
         /// </summary>
-        public static float[] Weights(Data data, Zone zone, Cell cell, float[] existing, float noise)
+        /// <param name="keepCobble">False: as if the zone had no cobbles to keep. The grass is counted on these, so feet wear it off cobbles too.</param>
+        public static float[] Weights(Data data, Zone zone, Cell cell, float[] existing, float noise, bool keepCobble = true)
         {
             var w = new float[LAYER_COUNT];
             w[zone.Ground] = 1f;
@@ -267,14 +272,19 @@ namespace Game.Editor.World
                 if (noise > 0.45f) Math.BlendLayer(w, STONY, wet * Math.Ramp(noise, 0.45f, 0.75f) * 0.7f);
             }
 
-            float rock = existing != null && existing.Length > ROCK ? existing[ROCK] : 0f;
-            if (rock > 0f)
-            {
-                for (int i = 0; i < LAYER_COUNT; i++) w[i] *= 1f - rock;
-                w[ROCK] = rock;
-            }
+            if (zone.KeepCobble && keepCobble) Keep(w, existing, COBBLE);
+            Keep(w, existing, ROCK);
             Normalise(w);
             return w;
+        }
+
+        /// <summary>Gives a layer its existing share back; the others share the rest.</summary>
+        private static void Keep(float[] w, float[] existing, int layer)
+        {
+            float share = existing != null && existing.Length > layer ? existing[layer] : 0f;
+            if (share <= 0f) return;
+            for (int i = 0; i < LAYER_COUNT; i++) w[i] *= 1f - share;
+            w[layer] = share;
         }
 
         /// <summary>Blends the camp ground's weights over the existing ones by the zone share; outside the zones nothing changes.</summary>

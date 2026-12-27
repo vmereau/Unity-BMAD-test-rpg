@@ -213,7 +213,15 @@ namespace Game.Editor.World
             return true;
         }
 
-        internal static void BuildCampCentre(Plan plan, Terrain terrain, Material timber, Material stone, Material flag, Transform root)
+        /// <summary>The warehouse's flag pole and, unless the generated camp square stands (<paramref name="squareStands"/>), the graybox stage and the other flags.</summary>
+        internal static void BuildCampCentre(Plan plan, Terrain terrain, Material timber, Material stone, Material flag, bool squareStands, Transform root)
+        {
+            if (!squareStands) BuildSquare(plan, terrain, timber, stone, flag, root);
+            float warehouseGround = Area1BlockoutBuilder.Ground(terrain, plan.WarehouseCorner);
+            Pole("Flag_Warehouse", plan.WarehouseCorner, Mathf.Max(POLE_HEIGHT, WAREHOUSE_POLE_TOP - warehouseGround), 90f, terrain, timber, flag, root);
+        }
+
+        private static void BuildSquare(Plan plan, Terrain terrain, Material timber, Material stone, Material flag, Transform root)
         {
             Transform stage = Area1Stoneworks.Group("Stage", root, plan.Post, Yaw(plan.Post - plan.InnerGate), terrain); // steps on local -Z, towards the inner gate
             float half = STAGE_SIZE * 0.5f;
@@ -236,8 +244,6 @@ namespace Game.Editor.World
                 Pole($"Flag_{i}", plan.FlagPoles[i], POLE_HEIGHT, i * 50f, terrain, timber, flag, root);
             Pole("Flag_InnerGate_West", plan.InnerGate + GatePoles[0], POLE_HEIGHT, 0f, terrain, timber, flag, root);
             Pole("Flag_InnerGate_East", plan.InnerGate + GatePoles[1], POLE_HEIGHT, 0f, terrain, timber, flag, root);
-            float warehouseGround = Area1BlockoutBuilder.Ground(terrain, plan.WarehouseCorner);
-            Pole("Flag_Warehouse", plan.WarehouseCorner, Mathf.Max(POLE_HEIGHT, WAREHOUSE_POLE_TOP - warehouseGround), 90f, terrain, timber, flag, root);
         }
 
         internal static void BuildTentCamp(Plan plan, GameObject tent, Terrain terrain, Material timber, Material stone, Material canvas, Transform root)

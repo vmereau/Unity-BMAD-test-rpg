@@ -359,7 +359,11 @@ namespace Game.Editor.World
 
                     if (lowProps.Any(b => b.min.x <= p.x && p.x <= b.max.x && b.min.z <= p.y && p.y <= b.max.z)) continue;
                     if (floors.Any(f => Rules.ReachesFloor(f.floor, FloorLocal(f.at, p)))) continue;
-                    int[] n = Rules.GrassCounts(inputs.Rules, c, blended, share, noise, Rules.Hash(ax, az));
+                    // Kept cobbles hide a worn line in the weights: the grass still has to see it.
+                    float[] walked = zone.KeepCobble
+                        ? Rules.Blend(existing, Rules.Weights(inputs.Rules, zone, c, existing, noise, keepCobble: false), share)
+                        : blended;
+                    int[] n = Rules.GrassCounts(inputs.Rules, c, walked, share, noise, Rules.Hash(ax, az));
                     for (int k = 0; k < Rules.GRASS_KINDS; k++) result.Grass[k][z, x] = n[k];
                 }
             }

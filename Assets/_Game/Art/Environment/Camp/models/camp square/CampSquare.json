@@ -1,0 +1,3242 @@
+{
+ "version": 1,
+ "triangles": {
+  "CampSquare_Stage_Deck": 672,
+  "CampSquare_Stage_Under": 164,
+  "CampSquare_Stage_Skirt": 1410,
+  "CampSquare_Stage_Posts": 524,
+  "CampSquare_Stage_Rail": 264,
+  "CampSquare_Stage_Rope": 1248,
+  "CampSquare_Stage_Iron": 1536,
+  "CampSquare_Steps_Steps": 96,
+  "CampSquare_Steps_Beams": 24,
+  "CampSquare_Pillory_Mesh": 456,
+  "CampSquare_Pillory_Iron": 24,
+  "CampSquare_ChainPost_Mesh": 96,
+  "CampSquare_ChainPost_Iron": 844,
+  "CampSquare_StageBanner_Mesh": 144,
+  "CampSquare_StageBanner_Rope": 144,
+  "CampSquare_StageBanner_Banner": 420,
+  "CampSquare_Flag_0_Mesh": 152,
+  "CampSquare_Flag_0_Rope": 144,
+  "CampSquare_Flag_0_Banner": 420,
+  "CampSquare_Flag_1_Mesh": 152,
+  "CampSquare_Flag_1_Rope": 144,
+  "CampSquare_Flag_1_Banner": 418,
+  "CampSquare_Flag_2_Mesh": 152,
+  "CampSquare_Flag_2_Rope": 144,
+  "CampSquare_Flag_2_Banner": 412,
+  "CampSquare_Flag_3_Mesh": 152,
+  "CampSquare_Flag_3_Rope": 144,
+  "CampSquare_Flag_3_Banner": 414,
+  "CampSquare_Flag_4_Mesh": 152,
+  "CampSquare_Flag_4_Rope": 144,
+  "CampSquare_Flag_4_Banner": 418,
+  "CampSquare_Flag_InnerGate_West_Mesh": 152,
+  "CampSquare_Flag_InnerGate_West_Rope": 144,
+  "CampSquare_Flag_InnerGate_West_Banner": 416,
+  "CampSquare_Flag_InnerGate_East_Mesh": 152,
+  "CampSquare_Flag_InnerGate_East_Rope": 144,
+  "CampSquare_Flag_InnerGate_East_Banner": 410,
+  "CampSquare_Gateway_Gateway": 2125,
+  "CampSquare_Gateway_Rope": 768,
+  "CampSquare_Leaf_W_Leaf": 276,
+  "CampSquare_Leaf_W_Iron": 276,
+  "CampSquare_Leaf_E_Leaf": 276,
+  "CampSquare_Leaf_E_Iron": 276,
+  "CampSquare_Fenders_Mesh": 48,
+  "CampSquare_GateTorch_Mesh": 36,
+  "CampSquare_GateTorch_Iron": 108,
+  "CampSquare_DropBar_Mesh": 44,
+  "CampSquare_Shelter_Frame": 376,
+  "CampSquare_Shelter_Roof": 1870,
+  "CampSquare_Shelter_Walls": 358,
+  "CampSquare_Shelter_Bench": 60,
+  "CampSquare_SpearBarrel_Mesh": 218,
+  "CampSquare_SpearBarrel_Iron": 372,
+  "CampSquare_FireBasket_Iron": 486,
+  "CampSquare_Wall_S1_Logs": 320,
+  "CampSquare_Wall_S1_Rope": 576,
+  "CampSquare_Wall_S2_Logs": 320,
+  "CampSquare_Wall_S2_Rope": 576,
+  "CampSquare_Wall_S3_Logs": 240,
+  "CampSquare_Wall_S3_Rope": 576,
+  "CampSquare_Wall_S4_Logs": 192,
+  "CampSquare_Wall_S4_Rope": 192,
+  "CampSquare_Wall_S5_Logs": 256,
+  "CampSquare_Wall_S5_Rope": 576,
+  "CampSquare_Wall_N1_Logs": 272,
+  "CampSquare_Wall_N1_Rope": 576,
+  "CampSquare_Wall_N1_MarkBoard": 96,
+  "CampSquare_Wall_N2_Logs": 256,
+  "CampSquare_Wall_N2_Rope": 576,
+  "CampSquare_Wall_N3_Logs": 272,
+  "CampSquare_Wall_N3_Rope": 576,
+  "CampSquare_Wall_N4_Logs": 256,
+  "CampSquare_Wall_N4_Rope": 576,
+  "CampSquare_Wall_N5_Logs": 256,
+  "CampSquare_Wall_N5_Rope": 576,
+  "CampSquare_CourtPost_S_Mesh": 136,
+  "CampSquare_CourtPost_S_Rope": 192,
+  "CampSquare_CourtPost_N_Mesh": 136,
+  "CampSquare_CourtPost_N_Rope": 192,
+  "CampSquare_CartCover_Sheet": 320,
+  "CampSquare_CartCover_Rope": 576,
+  "CampSquare_CartCover_Mesh": 992,
+  "CampSquare_Crates_Mesh": 744,
+  "CampSquare_Crates_Rope": 288,
+  "CampSquare_Barrels_Mesh": 280,
+  "CampSquare_Barrels_Iron": 576,
+  "CampSquare_Firewood_Mesh": 1028
+ },
+ "total": 34591,
+ "pieces": [
+  {
+   "name": "Stage",
+   "position": [
+    -1.7,
+    0.5071,
+    24.05
+   ],
+   "yaw": 0.0,
+   "meshes": [
+    {
+     "object": "CampSquare_Stage_Deck",
+     "part": "Deck",
+     "nav": "walk"
+    },
+    {
+     "object": "CampSquare_Stage_Under",
+     "part": "Under",
+     "nav": "ignore"
+    },
+    {
+     "object": "CampSquare_Stage_Skirt",
+     "part": "Skirt",
+     "nav": "ignore"
+    },
+    {
+     "object": "CampSquare_Stage_Posts",
+     "part": "Posts",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "CampSquare_Stage_Rail",
+     "part": "Rail",
+     "nav": "ignore"
+    },
+    {
+     "object": "CampSquare_Stage_Rope",
+     "part": "Rope",
+     "nav": "ignore"
+    },
+    {
+     "object": "CampSquare_Stage_Iron",
+     "part": "Iron",
+     "nav": "ignore"
+    }
+   ],
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Post_SW",
+     "centre": [
+      -2.85,
+      1.5679,
+      -2.85
+     ],
+     "size": [
+      0.3,
+      1.15,
+      0.3
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_SE",
+     "centre": [
+      2.85,
+      1.5679,
+      -2.85
+     ],
+     "size": [
+      0.3,
+      1.15,
+      0.3
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_NW",
+     "centre": [
+      -2.85,
+      1.5679,
+      2.85
+     ],
+     "size": [
+      0.3,
+      1.15,
+      0.3
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_NE",
+     "centre": [
+      2.85,
+      1.5679,
+      2.85
+     ],
+     "size": [
+      0.3,
+      1.15,
+      0.3
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rail_E",
+     "centre": [
+      3.09,
+      1.9429,
+      0.0
+     ],
+     "size": [
+      0.13,
+      0.14,
+      6.26
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rail_E_Post",
+     "centre": [
+      3.2,
+      1.0314,
+      0.0
+     ],
+     "size": [
+      0.17,
+      2.063,
+      0.17
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rail_N",
+     "centre": [
+      0.0,
+      1.9429,
+      2.65
+     ],
+     "size": [
+      6.04,
+      0.14,
+      0.13
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rail_N_Post",
+     "centre": [
+      -0.75,
+      1.5529,
+      2.76
+     ],
+     "size": [
+      0.15,
+      1.02,
+      0.15
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Deck",
+     "centre": [
+      0.0,
+      0.3773,
+      0.0
+     ],
+     "size": [
+      6.1,
+      1.3312,
+      6.1
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [
+    {
+     "name": "Basket_SW",
+     "position": [
+      -2.85,
+      2.693,
+      -2.85
+     ]
+    },
+    {
+     "name": "Basket_SE",
+     "position": [
+      2.85,
+      2.693,
+      -2.85
+     ]
+    },
+    {
+     "name": "Basket_NW",
+     "position": [
+      -2.85,
+      2.693,
+      2.85
+     ]
+    },
+    {
+     "name": "Basket_NE",
+     "position": [
+      2.85,
+      2.693,
+      2.85
+     ]
+    }
+   ],
+   "ladders": [],
+   "goods": []
+  },
+  {
+   "name": "Steps",
+   "position": [
+    -1.7,
+    0.489,
+    20.4
+   ],
+   "yaw": 0.0,
+   "meshes": [
+    {
+     "object": "CampSquare_Steps_Steps",
+     "part": "Steps",
+     "nav": "walk"
+    },
+    {
+     "object": "CampSquare_Steps_Beams",
+     "part": "Beams",
+     "nav": "notWalkable"
+    }
+   ],
+   "walk": [
+    {
+     "name": "Steps_Walk",
+     "centre": [
+      0.0,
+      0.4894,
+      0.0289
+     ],
+     "size": [
+      2.2,
+      0.1,
+      1.8376
+     ],
+     "euler": [
+      -35.285,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "ladders": [],
+   "goods": []
+  },
+  {
+   "name": "Pillory",
+   "position": [
+    -1.65,
+    1.55,
+    25.2
+   ],
+   "yaw": 0.0,
+   "meshes": [
+    {
+     "object": "CampSquare_Pillory_Mesh",
+     "part": "Mesh",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "CampSquare_Pillory_Iron",
+     "part": "Iron",
+     "nav": "ignore"
+    }
+   ],
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Pillory",
+     "centre": [
+      0.0,
+      1.365,
+      0.0
+     ],
+     "size": [
+      1.66,
+      0.93,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Foot_W",
+     "centre": [
+      -0.75,
+      0.45,
+      0.0
+     ],
+     "size": [
+      0.15,
+      0.9,
+      0.3
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Foot_E",
+     "centre": [
+      0.75,
+      0.45,
+      0.0
+     ],
+     "size": [
+      0.15,
+      0.9,
+      0.3
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Pillory",
+     "centre": [
+      0.0,
+      1.365,
+      0.0
+     ],
+     "size": [
+      1.96,
+      1.2,
+      0.5
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "ladders": [],
+   "goods": []
+  },
+  {
+   "name": "ChainPost",
+   "position": [
+    -3.9,
+    1.55,
+    24.6
+   ],
+   "yaw": 0.0,
+   "meshes": [
+    {
+     "object": "CampSquare_ChainPost_Mesh",
+     "part": "Mesh",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "CampSquare_ChainPost_Iron",
+     "part": "Iron",
+     "nav": "ignore"
+    }
+   ],
+   "walk": [],
+   "colliders": [
+    {
+     "name": "ChainPost",
+     "centre": [
+      0.0,
+      1.075,
+      0.0
+     ],
+     "size": [
+      0.26,
+      2.15,
+      0.26
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "ChainPost",
+     "centre": [
+      0.0,
+      1.075,
+      0.0
+     ],
+     "size": [
+      0.56,
+      2.15,
+      0.56
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "ladders": [],
+   "goods": []
+  },
+  {
+   "name": "StageBanner",
+   "position": [
+    -1.65,
+    1.55,
+    26.5
+   ],
+   "yaw": 0.0,
+   "meshes": [
+    {
+     "object": "CampSquare_StageBanner_Mesh",
+     "part": "Mesh",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "CampSquare_StageBanner_Rope",
+     "part": "Rope",
+     "nav": "ignore"
+    },
+    {
+     "object": "CampSquare_StageBanner_Banner",
+     "part": "Banner",
+     "nav": "ignore"
+    }
+   ],
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Pole",
+     "centre": [
+      0.0,
+      1.825,
+      0.0
+     ],
+     "size": [
+      0.18,
+      3.65,
+      0.18
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Pole",
+     "centre": [
+      0.0,
+      1.825,
+      0.0
+     ],
+     "size": [
+      0.48,
+      3.65,
+      0.48
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "ladders": [],
+   "goods": []
+  },
+  {
+   "name": "Flag_0",
+   "position": [
+    -5.5,
+    0.052,
+    19.0
+   ],
+   "yaw": 0.0,
+   "meshes": [
+    {
+     "object": "CampSquare_Flag_0_Mesh",
+     "part": "Mesh",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "CampSquare_Flag_0_Rope",
+     "part": "Rope",
+     "nav": "ignore"
+    },
+    {
+     "object": "CampSquare_Flag_0_Banner",
+     "part": "Banner",
+     "nav": "ignore"
+    }
+   ],
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Pole",
+     "centre": [
+      0.0,
+      2.875,
+      0.0
+     ],
+     "size": [
+      0.18,
+      6.35,
+      0.18
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Pole",
+     "centre": [
+      0.0,
+      2.875,
+      0.0
+     ],
+     "size": [
+      0.38,
+      6.35,
+      0.38
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "ladders": [],
+   "goods": []
+  },
+  {
+   "name": "Flag_1",
+   "position": [
+    -5.5,
+    0.539,
+    31.0
+   ],
+   "yaw": 50.0,
+   "meshes": [
+    {
+     "object": "CampSquare_Flag_1_Mesh",
+     "part": "Mesh",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "CampSquare_Flag_1_Rope",
+     "part": "Rope",
+     "nav": "ignore"
+    },
+    {
+     "object": "CampSquare_Flag_1_Banner",
+     "part": "Banner",
+     "nav": "ignore"
+    }
+   ],
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Pole",
+     "centre": [
+      0.0,
+      2.875,
+      0.0
+     ],
+     "size": [
+      0.18,
+      6.35,
+      0.18
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Pole",
+     "centre": [
+      0.0,
+      2.875,
+      0.0
+     ],
+     "size": [
+      0.38,
+      6.35,
+      0.38
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "ladders": [],
+   "goods": []
+  },
+  {
+   "name": "Flag_2",
+   "position": [
+    0.92,
+    0.5269,
+    32.23
+   ],
+   "yaw": 100.0,
+   "meshes": [
+    {
+     "object": "CampSquare_Flag_2_Mesh",
+     "part": "Mesh",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "CampSquare_Flag_2_Rope",
+     "part": "Rope",
+     "nav": "ignore"
+    },
+    {
+     "object": "CampSquare_Flag_2_Banner",
+     "part": "Banner",
+     "nav": "ignore"
+    }
+   ],
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Pole",
+     "centre": [
+      0.0,
+      2.875,
+      0.0
+     ],
+     "size": [
+      0.18,
+      6.35,
+      0.18
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Pole",
+     "centre": [
+      0.0,
+      2.875,
+      0.0
+     ],
+     "size": [
+      0.38,
+      6.35,
+      0.38
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "ladders": [],
+   "goods": []
+  },
+  {
+   "name": "Flag_3",
+   "position": [
+    8.31,
+    0.471,
+    19.29
+   ],
+   "yaw": 150.0,
+   "meshes": [
+    {
+     "object": "CampSquare_Flag_3_Mesh",
+     "part": "Mesh",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "CampSquare_Flag_3_Rope",
+     "part": "Rope",
+     "nav": "ignore"
+    },
+    {
+     "object": "CampSquare_Flag_3_Banner",
+     "part": "Banner",
+     "nav": "ignore"
+    }
+   ],
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Pole",
+     "centre": [
+      0.0,
+      2.875,
+      0.0
+     ],
+     "size": [
+      0.18,
+      6.35,
+      0.18
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Pole",
+     "centre": [
+      0.0,
+      2.875,
+      0.0
+     ],
+     "size": [
+      0.38,
+      6.35,
+      0.38
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "ladders": [],
+   "goods": []
+  },
+  {
+   "name": "Flag_4",
+   "position": [
+    8.5,
+    0.487,
+    25.0
+   ],
+   "yaw": 200.0,
+   "meshes": [
+    {
+     "object": "CampSquare_Flag_4_Mesh",
+     "part": "Mesh",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "CampSquare_Flag_4_Rope",
+     "part": "Rope",
+     "nav": "ignore"
+    },
+    {
+     "object": "CampSquare_Flag_4_Banner",
+     "part": "Banner",
+     "nav": "ignore"
+    }
+   ],
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Pole",
+     "centre": [
+      0.0,
+      2.875,
+      0.0
+     ],
+     "size": [
+      0.18,
+      6.35,
+      0.18
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Pole",
+     "centre": [
+      0.0,
+      2.875,
+      0.0
+     ],
+     "size": [
+      0.38,
+      6.35,
+      0.38
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "ladders": [],
+   "goods": []
+  },
+  {
+   "name": "Flag_InnerGate_West",
+   "position": [
+    -4.8,
+    -0.005,
+    10.2
+   ],
+   "yaw": 0.0,
+   "meshes": [
+    {
+     "object": "CampSquare_Flag_InnerGate_West_Mesh",
+     "part": "Mesh",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "CampSquare_Flag_InnerGate_West_Rope",
+     "part": "Rope",
+     "nav": "ignore"
+    },
+    {
+     "object": "CampSquare_Flag_InnerGate_West_Banner",
+     "part": "Banner",
+     "nav": "ignore"
+    }
+   ],
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Pole",
+     "centre": [
+      0.0,
+      2.875,
+      0.0
+     ],
+     "size": [
+      0.18,
+      6.35,
+      0.18
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Pole",
+     "centre": [
+      0.0,
+      2.875,
+      0.0
+     ],
+     "size": [
+      0.38,
+      6.35,
+      0.38
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "ladders": [],
+   "goods": []
+  },
+  {
+   "name": "Flag_InnerGate_East",
+   "position": [
+    4.0,
+    -0.005,
+    10.2
+   ],
+   "yaw": 0.0,
+   "meshes": [
+    {
+     "object": "CampSquare_Flag_InnerGate_East_Mesh",
+     "part": "Mesh",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "CampSquare_Flag_InnerGate_East_Rope",
+     "part": "Rope",
+     "nav": "ignore"
+    },
+    {
+     "object": "CampSquare_Flag_InnerGate_East_Banner",
+     "part": "Banner",
+     "nav": "ignore"
+    }
+   ],
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Pole",
+     "centre": [
+      0.0,
+      2.875,
+      0.0
+     ],
+     "size": [
+      0.18,
+      6.35,
+      0.18
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Pole",
+     "centre": [
+      0.0,
+      2.875,
+      0.0
+     ],
+     "size": [
+      0.38,
+      6.35,
+      0.38
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "ladders": [],
+   "goods": []
+  },
+  {
+   "name": "Gateway",
+   "position": [
+    0.0,
+    -0.005,
+    9.0
+   ],
+   "yaw": 0.0,
+   "meshes": [
+    {
+     "object": "CampSquare_Gateway_Gateway",
+     "part": "Gateway",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "CampSquare_Gateway_Rope",
+     "part": "Rope",
+     "nav": "ignore"
+    }
+   ],
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Post_W",
+     "centre": [
+      -3.48,
+      2.6275,
+      0.0
+     ],
+     "size": [
+      0.82,
+      5.655,
+      0.54
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_E",
+     "centre": [
+      3.48,
+      2.6275,
+      0.0
+     ],
+     "size": [
+      0.82,
+      5.655,
+      0.54
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Lintel",
+     "centre": [
+      0.0,
+      5.205,
+      0.0
+     ],
+     "size": [
+      7.68,
+      1.4,
+      0.46
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Post_W",
+     "centre": [
+      -3.48,
+      2.6275,
+      0.0
+     ],
+     "size": [
+      1.02,
+      5.655,
+      0.74
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_E",
+     "centre": [
+      3.48,
+      2.6275,
+      0.0
+     ],
+     "size": [
+      1.02,
+      5.655,
+      0.74
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "ladders": [],
+   "goods": []
+  },
+  {
+   "name": "Leaf_W",
+   "position": [
+    -3.4,
+    -0.005,
+    8.65
+   ],
+   "yaw": 95.0,
+   "meshes": [
+    {
+     "object": "CampSquare_Leaf_W_Leaf",
+     "part": "Leaf",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "CampSquare_Leaf_W_Iron",
+     "part": "Iron",
+     "nav": "ignore"
+    }
+   ],
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Leaf",
+     "centre": [
+      1.55,
+      1.9476,
+      -0.03
+     ],
+     "size": [
+      3.1,
+      3.7949,
+      0.14
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Leaf",
+     "centre": [
+      1.55,
+      1.9476,
+      -0.03
+     ],
+     "size": [
+      3.4,
+      3.7949,
+      0.44
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "ladders": [],
+   "goods": []
+  },
+  {
+   "name": "Leaf_E",
+   "position": [
+    3.4,
+    -0.005,
+    8.65
+   ],
+   "yaw": 85.0,
+   "meshes": [
+    {
+     "object": "CampSquare_Leaf_E_Leaf",
+     "part": "Leaf",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "CampSquare_Leaf_E_Iron",
+     "part": "Iron",
+     "nav": "ignore"
+    }
+   ],
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Leaf",
+     "centre": [
+      1.55,
+      1.949,
+      0.03
+     ],
+     "size": [
+      3.1,
+      3.797,
+      0.14
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Leaf",
+     "centre": [
+      1.55,
+      1.949,
+      0.03
+     ],
+     "size": [
+      3.4,
+      3.797,
+      0.44
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "ladders": [],
+   "goods": []
+  },
+  {
+   "name": "Fenders",
+   "position": [
+    0.0,
+    -0.005,
+    9.0
+   ],
+   "yaw": 0.0,
+   "meshes": [
+    {
+     "object": "CampSquare_Fenders_Mesh",
+     "part": "Mesh",
+     "nav": "notWalkable"
+    }
+   ],
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Fender_W0",
+     "centre": [
+      -2.98,
+      0.16,
+      -0.42
+     ],
+     "size": [
+      0.46,
+      0.475,
+      0.42
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fender_W1",
+     "centre": [
+      -3.05,
+      0.1344,
+      0.45
+     ],
+     "size": [
+      0.42,
+      0.399,
+      0.4
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fender_E0",
+     "centre": [
+      2.98,
+      0.16,
+      -0.42
+     ],
+     "size": [
+      0.46,
+      0.475,
+      0.42
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fender_E1",
+     "centre": [
+      3.05,
+      0.1344,
+      0.45
+     ],
+     "size": [
+      0.42,
+      0.399,
+      0.4
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Fender_W0",
+     "centre": [
+      -2.98,
+      0.6,
+      -0.42
+     ],
+     "size": [
+      0.66,
+      1.2,
+      0.62
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fender_W1",
+     "centre": [
+      -3.05,
+      0.6,
+      0.45
+     ],
+     "size": [
+      0.62,
+      1.2,
+      0.6
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fender_E0",
+     "centre": [
+      2.98,
+      0.6,
+      -0.42
+     ],
+     "size": [
+      0.66,
+      1.2,
+      0.62
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fender_E1",
+     "centre": [
+      3.05,
+      0.6,
+      0.45
+     ],
+     "size": [
+      0.62,
+      1.2,
+      0.6
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "ladders": [],
+   "goods": []
+  },
+  {
+   "name": "GateTorch",
+   "position": [
+    -3.35,
+    -0.005,
+    9.0
+   ],
+   "yaw": 0.0,
+   "meshes": [
+    {
+     "object": "CampSquare_GateTorch_Mesh",
+     "part": "Mesh",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "CampSquare_GateTorch_Iron",
+     "part": "Iron",
+     "nav": "ignore"
+    }
+   ],
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [
+    {
+     "name": "Torch",
+     "position": [
+      0.0,
+      3.235,
+      0.56
+     ]
+    }
+   ],
+   "ladders": [],
+   "goods": []
+  },
+  {
+   "name": "DropBar",
+   "position": [
+    -6.8,
+    -0.005,
+    8.2
+   ],
+   "yaw": 0.0,
+   "meshes": [
+    {
+     "object": "CampSquare_DropBar_Mesh",
+     "part": "Mesh",
+     "nav": "notWalkable"
+    }
+   ],
+   "walk": [],
+   "colliders": [
+    {
+     "name": "DropBar",
+     "centre": [
+      0.0,
+      0.255,
+      0.0
+     ],
+     "size": [
+      0.2,
+      0.2,
+      4.8113
+     ],
+     "euler": [
+      -3.933,
+      90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Block",
+     "centre": [
+      1.85,
+      0.14,
+      0.02
+     ],
+     "size": [
+      0.32,
+      0.3,
+      0.32
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "DropBar",
+     "centre": [
+      0.0,
+      0.6,
+      0.0
+     ],
+     "size": [
+      0.45,
+      1.2,
+      5.0613
+     ],
+     "euler": [
+      -3.933,
+      90.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "ladders": [],
+   "goods": []
+  },
+  {
+   "name": "Shelter",
+   "position": [
+    8.4,
+    0.0096,
+    6.6
+   ],
+   "yaw": 0.0,
+   "meshes": [
+    {
+     "object": "CampSquare_Shelter_Frame",
+     "part": "Frame",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "CampSquare_Shelter_Roof",
+     "part": "Roof",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "CampSquare_Shelter_Walls",
+     "part": "Walls",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "CampSquare_Shelter_Bench",
+     "part": "Bench",
+     "nav": "notWalkable"
+    }
+   ],
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Post_SW",
+     "centre": [
+      -1.45,
+      1.1979,
+      -1.15
+     ],
+     "size": [
+      0.17,
+      2.425,
+      0.17
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_SE",
+     "centre": [
+      1.45,
+      1.2328,
+      -1.15
+     ],
+     "size": [
+      0.17,
+      2.3552,
+      0.17
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_NW",
+     "centre": [
+      -1.45,
+      1.7053,
+      1.15
+     ],
+     "size": [
+      0.17,
+      2.7303,
+      0.17
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_NE",
+     "centre": [
+      1.45,
+      1.7122,
+      1.15
+     ],
+     "size": [
+      0.17,
+      2.7165,
+      0.17
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Roof",
+     "centre": [
+      0.0,
+      2.7604,
+      -0.14
+     ],
+     "size": [
+      3.6,
+      0.12,
+      2.9338
+     ],
+     "euler": [
+      -16.011,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Wall_N",
+     "centre": [
+      0.0,
+      1.7122,
+      1.07
+     ],
+     "size": [
+      2.9,
+      2.7165,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Wall_E",
+     "centre": [
+      1.37,
+      1.2818,
+      0.0
+     ],
+     "size": [
+      0.12,
+      2.4371,
+      2.3
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Bench",
+     "centre": [
+      0.02,
+      0.4684,
+      0.79
+     ],
+     "size": [
+      2.45,
+      0.46,
+      0.36
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Post_SW",
+     "centre": [
+      -1.45,
+      1.1979,
+      -1.15
+     ],
+     "size": [
+      0.37,
+      2.425,
+      0.37
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_SE",
+     "centre": [
+      1.45,
+      1.2328,
+      -1.15
+     ],
+     "size": [
+      0.37,
+      2.3552,
+      0.37
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_NW",
+     "centre": [
+      -1.45,
+      1.7053,
+      1.15
+     ],
+     "size": [
+      0.37,
+      2.7303,
+      0.37
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_NE",
+     "centre": [
+      1.45,
+      1.7122,
+      1.15
+     ],
+     "size": [
+      0.37,
+      2.7165,
+      0.37
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Wall_N",
+     "centre": [
+      0.0,
+      1.7122,
+      1.07
+     ],
+     "size": [
+      3.15,
+      2.7165,
+      0.37
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Wall_E",
+     "centre": [
+      1.37,
+      1.2818,
+      0.0
+     ],
+     "size": [
+      0.37,
+      2.4371,
+      2.55
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Bench",
+     "centre": [
+      0.02,
+      0.6,
+      0.79
+     ],
+     "size": [
+      2.65,
+      1.2,
+      0.56
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "ladders": [],
+   "goods": []
+  },
+  {
+   "name": "SpearBarrel",
+   "position": [
+    6.12,
+    -0.005,
+    5.95
+   ],
+   "yaw": 0.0,
+   "meshes": [
+    {
+     "object": "CampSquare_SpearBarrel_Mesh",
+     "part": "Mesh",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "CampSquare_SpearBarrel_Iron",
+     "part": "Iron",
+     "nav": "ignore"
+    }
+   ],
+   "walk": [],
+   "colliders": [
+    {
+     "name": "SpearBarrel",
+     "centre": [
+      0.0,
+      0.4,
+      0.0
+     ],
+     "size": [
+      0.58,
+      0.84,
+      0.58
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "SpearBarrel",
+     "centre": [
+      0.0,
+      0.6,
+      0.0
+     ],
+     "size": [
+      0.83,
+      1.2,
+      0.83
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "ladders": [],
+   "goods": []
+  },
+  {
+   "name": "FireBasket",
+   "position": [
+    5.1,
+    0.0372,
+    7.0
+   ],
+   "yaw": 0.0,
+   "meshes": [
+    {
+     "object": "CampSquare_FireBasket_Iron",
+     "part": "Iron",
+     "nav": "ignore"
+    }
+   ],
+   "walk": [],
+   "colliders": [
+    {
+     "name": "FireBasket",
+     "centre": [
+      0.0,
+      0.64,
+      0.0
+     ],
+     "size": [
+      0.46,
+      1.28,
+      0.46
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "FireBasket",
+     "centre": [
+      0.0,
+      0.64,
+      0.0
+     ],
+     "size": [
+      0.81,
+      1.28,
+      0.81
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [
+    {
+     "name": "Fire",
+     "position": [
+      0.0,
+      1.42,
+      0.0
+     ]
+    }
+   ],
+   "ladders": [],
+   "goods": []
+  },
+  {
+   "name": "Wall_S1",
+   "position": [
+    6.45,
+    0.3757,
+    9.5
+   ],
+   "yaw": -92.121,
+   "meshes": [
+    {
+     "object": "CampSquare_Wall_S1_Logs",
+     "part": "Logs",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "CampSquare_Wall_S1_Rope",
+     "part": "Rope",
+     "nav": "ignore"
+    }
+   ],
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Wall",
+     "centre": [
+      1.3509,
+      1.0692,
+      0.0
+     ],
+     "size": [
+      2.8019,
+      2.9323,
+      0.28
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Wall",
+     "centre": [
+      1.3509,
+      1.0692,
+      0.0
+     ],
+     "size": [
+      3.0519,
+      2.9323,
+      0.53
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "ladders": [],
+   "goods": []
+  },
+  {
+   "name": "Wall_S2",
+   "position": [
+    6.35,
+    0.1788,
+    12.2
+   ],
+   "yaw": -94.086,
+   "meshes": [
+    {
+     "object": "CampSquare_Wall_S2_Logs",
+     "part": "Logs",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "CampSquare_Wall_S2_Rope",
+     "part": "Rope",
+     "nav": "ignore"
+    }
+   ],
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Wall",
+     "centre": [
+      1.4036,
+      1.1946,
+      0.0
+     ],
+     "size": [
+      2.9071,
+      2.8375,
+      0.28
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Wall",
+     "centre": [
+      1.4036,
+      1.1946,
+      0.0
+     ],
+     "size": [
+      3.1571,
+      2.8375,
+      0.53
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "ladders": [],
+   "goods": []
+  },
+  {
+   "name": "Wall_S3",
+   "position": [
+    6.15,
+    0.1546,
+    15.0
+   ],
+   "yaw": -88.409,
+   "meshes": [
+    {
+     "object": "CampSquare_Wall_S3_Logs",
+     "part": "Logs",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "CampSquare_Wall_S3_Rope",
+     "part": "Rope",
+     "nav": "ignore"
+    }
+   ],
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Wall",
+     "centre": [
+      0.9003,
+      1.2896,
+      0.0
+     ],
+     "size": [
+      1.9007,
+      2.9793,
+      0.28
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Wall",
+     "centre": [
+      0.9003,
+      1.2896,
+      0.0
+     ],
+     "size": [
+      2.1507,
+      2.9793,
+      0.53
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "ladders": [],
+   "goods": []
+  },
+  {
+   "name": "Wall_S4",
+   "position": [
+    6.2,
+    0.4008,
+    16.8
+   ],
+   "yaw": -43.025,
+   "meshes": [
+    {
+     "object": "CampSquare_Wall_S4_Logs",
+     "part": "Logs",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "CampSquare_Wall_S4_Rope",
+     "part": "Rope",
+     "nav": "ignore"
+    }
+   ],
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Wall",
+     "centre": [
+      0.513,
+      1.2379,
+      0.0
+     ],
+     "size": [
+      1.1259,
+      2.8757,
+      0.28
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Wall",
+     "centre": [
+      0.513,
+      1.2379,
+      0.0
+     ],
+     "size": [
+      1.3759,
+      2.8757,
+      0.53
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "ladders": [],
+   "goods": []
+  },
+  {
+   "name": "Wall_S5",
+   "position": [
+    6.95,
+    0.4657,
+    17.5
+   ],
+   "yaw": -1.507,
+   "meshes": [
+    {
+     "object": "CampSquare_Wall_S5_Logs",
+     "part": "Logs",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "CampSquare_Wall_S5_Rope",
+     "part": "Rope",
+     "nav": "ignore"
+    }
+   ],
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Wall",
+     "centre": [
+      0.9503,
+      1.2521,
+      0.0
+     ],
+     "size": [
+      2.0007,
+      2.9043,
+      0.28
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Wall",
+     "centre": [
+      0.9503,
+      1.2521,
+      0.0
+     ],
+     "size": [
+      2.2507,
+      2.9043,
+      0.53
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "ladders": [],
+   "goods": []
+  },
+  {
+   "name": "Wall_N1",
+   "position": [
+    8.9,
+    0.471,
+    21.95
+   ],
+   "yaw": -88.603,
+   "meshes": [
+    {
+     "object": "CampSquare_Wall_N1_Logs",
+     "part": "Logs",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "CampSquare_Wall_N1_Rope",
+     "part": "Rope",
+     "nav": "ignore"
+    },
+    {
+     "object": "CampSquare_Wall_N1_MarkBoard",
+     "part": "MarkBoard",
+     "nav": "notWalkable"
+    }
+   ],
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Wall",
+     "centre": [
+      1.0253,
+      1.2585,
+      0.0
+     ],
+     "size": [
+      2.1506,
+      2.917,
+      0.28
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Wall",
+     "centre": [
+      1.0253,
+      1.2585,
+      0.0
+     ],
+     "size": [
+      2.4006,
+      2.917,
+      0.53
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "ladders": [],
+   "goods": []
+  },
+  {
+   "name": "Wall_N2",
+   "position": [
+    8.95,
+    0.4715,
+    24.0
+   ],
+   "yaw": -66.038,
+   "meshes": [
+    {
+     "object": "CampSquare_Wall_N2_Logs",
+     "part": "Logs",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "CampSquare_Wall_N2_Rope",
+     "part": "Rope",
+     "nav": "ignore"
+    }
+   ],
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Wall",
+     "centre": [
+      0.9849,
+      1.2515,
+      0.0
+     ],
+     "size": [
+      2.0698,
+      2.903,
+      0.28
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Wall",
+     "centre": [
+      0.9849,
+      1.2515,
+      0.0
+     ],
+     "size": [
+      2.3198,
+      2.903,
+      0.53
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "ladders": [],
+   "goods": []
+  },
+  {
+   "name": "Wall_N3",
+   "position": [
+    9.75,
+    0.4793,
+    25.8
+   ],
+   "yaw": -54.782,
+   "meshes": [
+    {
+     "object": "CampSquare_Wall_N3_Logs",
+     "part": "Logs",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "CampSquare_Wall_N3_Rope",
+     "part": "Rope",
+     "nav": "ignore"
+    }
+   ],
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Wall",
+     "centre": [
+      1.0404,
+      1.2079,
+      0.0
+     ],
+     "size": [
+      2.1809,
+      2.8316,
+      0.28
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Wall",
+     "centre": [
+      1.0404,
+      1.2079,
+      0.0
+     ],
+     "size": [
+      2.4309,
+      2.8316,
+      0.53
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "ladders": [],
+   "goods": []
+  },
+  {
+   "name": "Wall_N4",
+   "position": [
+    10.95,
+    0.4714,
+    27.5
+   ],
+   "yaw": -48.013,
+   "meshes": [
+    {
+     "object": "CampSquare_Wall_N4_Logs",
+     "part": "Logs",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "CampSquare_Wall_N4_Rope",
+     "part": "Rope",
+     "nav": "ignore"
+    }
+   ],
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Wall",
+     "centre": [
+      1.009,
+      1.2304,
+      0.0
+     ],
+     "size": [
+      2.118,
+      2.8616,
+      0.28
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Wall",
+     "centre": [
+      1.009,
+      1.2304,
+      0.0
+     ],
+     "size": [
+      2.368,
+      2.8616,
+      0.53
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "ladders": [],
+   "goods": []
+  },
+  {
+   "name": "Wall_N5",
+   "position": [
+    12.3,
+    0.471,
+    29.0
+   ],
+   "yaw": -36.87,
+   "meshes": [
+    {
+     "object": "CampSquare_Wall_N5_Logs",
+     "part": "Logs",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "CampSquare_Wall_N5_Rope",
+     "part": "Rope",
+     "nav": "ignore"
+    }
+   ],
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Wall",
+     "centre": [
+      1.0,
+      1.1931,
+      0.0
+     ],
+     "size": [
+      2.1,
+      2.7861,
+      0.28
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Wall",
+     "centre": [
+      1.0,
+      1.1931,
+      0.0
+     ],
+     "size": [
+      2.35,
+      2.7861,
+      0.53
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "ladders": [],
+   "goods": []
+  },
+  {
+   "name": "CourtPost_S",
+   "position": [
+    8.95,
+    0.47,
+    17.75
+   ],
+   "yaw": 0.0,
+   "meshes": [
+    {
+     "object": "CampSquare_CourtPost_S_Mesh",
+     "part": "Mesh",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "CampSquare_CourtPost_S_Rope",
+     "part": "Rope",
+     "nav": "ignore"
+    }
+   ],
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Post",
+     "centre": [
+      0.0,
+      1.615,
+      0.0
+     ],
+     "size": [
+      0.32,
+      3.23,
+      0.32
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Post",
+     "centre": [
+      0.0,
+      1.615,
+      0.0
+     ],
+     "size": [
+      0.42,
+      3.23,
+      0.42
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "ladders": [],
+   "goods": []
+  },
+  {
+   "name": "CourtPost_N",
+   "position": [
+    8.9,
+    0.471,
+    21.8
+   ],
+   "yaw": 0.0,
+   "meshes": [
+    {
+     "object": "CampSquare_CourtPost_N_Mesh",
+     "part": "Mesh",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "CampSquare_CourtPost_N_Rope",
+     "part": "Rope",
+     "nav": "ignore"
+    }
+   ],
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Post",
+     "centre": [
+      0.0,
+      1.6145,
+      0.0
+     ],
+     "size": [
+      0.32,
+      3.229,
+      0.32
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Post",
+     "centre": [
+      0.0,
+      1.6145,
+      0.0
+     ],
+     "size": [
+      0.42,
+      3.229,
+      0.42
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "ladders": [],
+   "goods": []
+  },
+  {
+   "name": "CartCover",
+   "position": [
+    6.93,
+    0.489,
+    24.01
+   ],
+   "yaw": 0.0,
+   "meshes": [
+    {
+     "object": "CampSquare_CartCover_Sheet",
+     "part": "Sheet",
+     "nav": "ignore"
+    },
+    {
+     "object": "CampSquare_CartCover_Rope",
+     "part": "Rope",
+     "nav": "ignore"
+    },
+    {
+     "object": "CampSquare_CartCover_Mesh",
+     "part": "Mesh",
+     "nav": "notWalkable"
+    }
+   ],
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Load",
+     "centre": [
+      0.525,
+      0.986,
+      -0.0
+     ],
+     "size": [
+      1.81,
+      1.11,
+      1.3
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "ladders": [],
+   "goods": []
+  },
+  {
+   "name": "Crates",
+   "position": [
+    8.2,
+    0.4717,
+    22.6
+   ],
+   "yaw": 0.0,
+   "meshes": [
+    {
+     "object": "CampSquare_Crates_Mesh",
+     "part": "Mesh",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "CampSquare_Crates_Rope",
+     "part": "Rope",
+     "nav": "ignore"
+    }
+   ],
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Crate_1",
+     "centre": [
+      0.0,
+      0.3193,
+      -0.32
+     ],
+     "size": [
+      0.66,
+      0.66,
+      0.66
+     ],
+     "euler": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Crate_2",
+     "centre": [
+      0.0,
+      0.2926,
+      0.36
+     ],
+     "size": [
+      0.6,
+      0.6,
+      0.6
+     ],
+     "euler": [
+      0.0,
+      -5.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Crate_3",
+     "centre": [
+      -0.04,
+      0.9291,
+      0.0
+     ],
+     "size": [
+      0.55,
+      0.55,
+      0.55
+     ],
+     "euler": [
+      0.0,
+      14.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Crate_1",
+     "centre": [
+      0.0,
+      0.6,
+      -0.32
+     ],
+     "size": [
+      0.86,
+      1.2,
+      0.86
+     ],
+     "euler": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Crate_2",
+     "centre": [
+      0.0,
+      0.6,
+      0.36
+     ],
+     "size": [
+      0.8,
+      1.2,
+      0.8
+     ],
+     "euler": [
+      0.0,
+      -5.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "ladders": [],
+   "goods": []
+  },
+  {
+   "name": "Barrels",
+   "position": [
+    8.75,
+    0.4882,
+    25.6
+   ],
+   "yaw": 0.0,
+   "meshes": [
+    {
+     "object": "CampSquare_Barrels_Mesh",
+     "part": "Mesh",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "CampSquare_Barrels_Iron",
+     "part": "Iron",
+     "nav": "ignore"
+    }
+   ],
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Barrel_1",
+     "centre": [
+      0.0,
+      0.4294,
+      0.0
+     ],
+     "size": [
+      0.6,
+      0.9,
+      0.6
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Barrel_2",
+     "centre": [
+      -0.45,
+      0.4308,
+      0.6
+     ],
+     "size": [
+      0.6,
+      0.9,
+      0.6
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Barrel_1",
+     "centre": [
+      0.0,
+      0.6,
+      0.0
+     ],
+     "size": [
+      0.85,
+      1.2,
+      0.85
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Barrel_2",
+     "centre": [
+      -0.45,
+      0.6,
+      0.6
+     ],
+     "size": [
+      0.85,
+      1.2,
+      0.85
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "ladders": [],
+   "goods": []
+  },
+  {
+   "name": "Firewood",
+   "position": [
+    7.7,
+    0.471,
+    18.2
+   ],
+   "yaw": 0.0,
+   "meshes": [
+    {
+     "object": "CampSquare_Firewood_Mesh",
+     "part": "Mesh",
+     "nav": "notWalkable"
+    }
+   ],
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Firewood",
+     "centre": [
+      0.0,
+      0.525,
+      0.0
+     ],
+     "size": [
+      1.9,
+      1.05,
+      0.75
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Firewood",
+     "centre": [
+      0.0,
+      0.6,
+      0.0
+     ],
+     "size": [
+      2.15,
+      1.2,
+      1.0
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "ladders": [],
+   "goods": []
+  }
+ ]
+}

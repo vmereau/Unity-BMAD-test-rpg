@@ -587,7 +587,17 @@ namespace Game.Editor.World
                 Area1Wilds.BuildSites(features, wilds, terrain, timber, stone, canvas, water ?? stone, rockLow, NewRoot(root.transform, Area1Wilds.ROOT));
             }
 
-            Area1CampInterior.BuildInnerGate(Area1BlockoutBuilder.Position(features[INNER_GATE_FEATURE]), terrain, timber, stone, NewRoot(root.transform, INNER_GATE));
+            // The stage, the square's flags and the inner gate belong to the generated camp square (hand-owned, CampSquareBuilder) once its prefab exists.
+            bool squareStands = CampSquareBuilder.Stands;
+            if (!squareStands)
+                Area1CampInterior.BuildInnerGate(Area1BlockoutBuilder.Position(features[INNER_GATE_FEATURE]), terrain, timber, stone, NewRoot(root.transform, INNER_GATE));
+            else
+            {
+                Transform oldGate = root.transform.Find(INNER_GATE);
+                if (oldGate != null) Object.DestroyImmediate(oldGate.gameObject);
+                if (applyEdits && root.transform.Find(CampSquareBuilder.ROOT) == null)
+                    GameLog.Warn(TAG, $"No {CampSquareBuilder.ROOT} in the scene: run Tools/World/Place Area 1 Camp Square, or the square has no stage and no inner gate.");
+            }
             // The warehouse root is the generated prefab (WarehouseBuilder); without it, the graybox hall.
             var warehouse = AssetDatabase.LoadAssetAtPath<GameObject>(WarehouseBuilder.PREFAB_PATH);
             Area1CampInterior.BuildWarehouse(Area1BlockoutBuilder.Position(warehouseZone), (float)warehouseZone["w"], (float)warehouseZone["d"], terrain, timber,
@@ -770,7 +780,7 @@ namespace Game.Editor.World
                         new Vector3(gateAt.x, Area1BlockoutBuilder.Ground(terrain, gateAt), gateAt.y), Quaternion.Euler(0f, (float)wildernessGate["yaw"], 0f));
                 }
             }
-            Area1TentCamp.BuildCampCentre(tentCamp, terrain, timber, stone, flag, NewRoot(root.transform, Area1TentCamp.CAMP_CENTRE));
+            Area1TentCamp.BuildCampCentre(tentCamp, terrain, timber, stone, flag, squareStands, NewRoot(root.transform, Area1TentCamp.CAMP_CENTRE));
             if (!workerHandOwned)
                 Area1TentCamp.BuildTentCamp(tentCamp, tent, terrain, timber, stone, canvas, NewRoot(root.transform, Area1TentCamp.TENT_CAMP));
             Transform walkways = NewRoot(root.transform, WALKWAYS);
@@ -786,7 +796,7 @@ namespace Game.Editor.World
             edits.Apply(root.transform, path =>
                 (!workerHandOwned || (path != Area1TentCamp.TENT_CAMP
                     && !path.StartsWith(Area1TentCamp.TENT_CAMP + "/", System.StringComparison.Ordinal)))
-                && Owns(path));
+                && Owns(path) && !(squareStands && CampSquareBuilder.Replaces(path)));
             // A generated prefab's root stands where its parts file says, never where an edit saved for the graybox post put it.
             if (postSeated) GuardPostBuilder.Seat(root.transform.Find(GUARD_POST), postFacts);
             if (fisherySeated) FisheryBuilder.Seat(root.transform.Find(STAGING_YARD), fisheryFacts);

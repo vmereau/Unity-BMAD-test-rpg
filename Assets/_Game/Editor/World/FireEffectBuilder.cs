@@ -29,13 +29,11 @@ namespace Game.Editor.World
         internal const string FLAMES = "Flames", SMOKE = "ChimneySmoke";
         private const string HOME_YARD_FIRE = "/Area1_Blockout/TentCamp/PlayersZone/HomeYardDressing/Fire";
         private const string OUTSKIRTS_FIRE = "/Outskirts/SouthWestCamp/SM_FireCamp_01b";
-        private const string STAGE_TORCHES = "/Camp/CampCentre/StageKit";
         private const string KIT_PARTICLES = "PS_";
         private const float KIT_COALS = 0.15f;
         private const string DAY_NIGHT = "Assets/_Game/Data/Config/DayNightConfig.asset";
         private const float FIRE_CULL = 70f, SMOKE_CULL = 170f;
         private const float HEARTH_RANGE = 5.5f, HEARTH_FIRE = 6f, HEARTH_EMBERS = 2.2f;
-        private const float TORCH_FIRE = 3f, TORCH_RANGE = 6f;
 
         /// <summary>One fire: its light's holder in the prefab, and what burns there.</summary>
         internal sealed class Fire
@@ -102,6 +100,12 @@ namespace Game.Editor.World
             new Fire { Prefab = WORLD + "CampGates/FortGate.prefab", Holder = "Pieces/Torches/Torch_S", Drop = 0.15f, Size = 0.35f },
             new Fire { Prefab = WORLD + "CampGates/ArrivalGate.prefab", Holder = "Pieces/Tower_N/Torch", Drop = 0.24f, Size = 0.5f },
             new Fire { Prefab = WORLD + "CampGates/ArrivalGate.prefab", Holder = "Pieces/Tower_S/Torch", Drop = 0.24f, Size = 0.5f },
+            new Fire { Prefab = WORLD + "CampSquare/CampSquare.prefab", Holder = "Pieces/Stage/Basket_SW", Drop = 0.3f, Size = 0.6f },
+            new Fire { Prefab = WORLD + "CampSquare/CampSquare.prefab", Holder = "Pieces/Stage/Basket_SE", Drop = 0.3f, Size = 0.6f },
+            new Fire { Prefab = WORLD + "CampSquare/CampSquare.prefab", Holder = "Pieces/Stage/Basket_NW", Drop = 0.3f, Size = 0.6f },
+            new Fire { Prefab = WORLD + "CampSquare/CampSquare.prefab", Holder = "Pieces/Stage/Basket_NE", Drop = 0.3f, Size = 0.6f },
+            new Fire { Prefab = WORLD + "CampSquare/CampSquare.prefab", Holder = "Pieces/GateTorch/Torch", Drop = 0.15f, Size = 0.35f },
+            new Fire { Prefab = WORLD + "CampSquare/CampSquare.prefab", Holder = "Pieces/FireBasket/Fire", Drop = 0.3f, Size = 0.7f },
         };
 
         /// <summary>Adds the flames and smoke to every site prefab already built. Safe to rerun.</summary>
@@ -138,12 +142,6 @@ namespace Game.Editor.World
                 EditorSceneManager.MarkSceneDirty(camp.scene);
                 fires++;
             }
-            GameObject stage = GameObject.Find(STAGE_TORCHES);
-            if (stage != null)
-            {
-                foreach (Light light in stage.GetComponentsInChildren<Light>(true)) fires += DressKitTorch(light.transform.parent) ? 1 : 0;
-                EditorSceneManager.MarkSceneDirty(stage.scene);
-            }
             GameLog.Info(TAG, $"{fires} fire(s) dressed.");
         }
 
@@ -165,20 +163,6 @@ namespace Game.Editor.World
             DropFlameCard(light.GetComponentInParent<ClockNightLight>(true));
             Vector3 ring = fire.position + Vector3.up * KIT_COALS;
             Place(prefab, FLAMES, fire, fire.InverseTransformPoint(ring), 0.75f / fire.lossyScale.x, light, 0f, FIRE_CULL);
-        }
-
-        /// <summary>A kit torch on the punishment stage: it burned all day with the kit's particles, and keeps the night's hours now.</summary>
-        private static bool DressKitTorch(Transform torch)
-        {
-            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(FIRE_PREFAB);
-            ParticleSystem[] kit = torch.GetComponentsInChildren<ParticleSystem>(true).Where(p => p.name.StartsWith(KIT_PARTICLES)).ToArray();
-            if (prefab == null || kit.Length == 0) return false;
-            NightFireLight(torch, TORCH_FIRE, TORCH_RANGE);
-            Vector3 head = kit[0].transform.position;
-            foreach (ParticleSystem old in kit) old.gameObject.SetActive(false);
-            if (torch.Find(FLAMES) is Transform stale && stale != null) Object.DestroyImmediate(stale.gameObject);
-            Place(prefab, FLAMES, torch, torch.InverseTransformPoint(head), 0.35f / torch.lossyScale.x, torch.GetComponentInChildren<Light>(true), 0f, FIRE_CULL);
-            return true;
         }
 
         /// <summary>The outskirts camp's kit light burned at full strength by day: it keeps the night's hours like every other fire.</summary>
