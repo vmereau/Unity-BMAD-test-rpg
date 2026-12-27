@@ -67,6 +67,7 @@ like a man who can't afford to lose.
 | Asset | Path |
 |-------|------|
 | Scene | StartingTown `NPCs/Workers/Ebb`; routine 06–19 Stand `Spot_Ebb_Quay`, 19–23 Stand `Spot_Ebb_FightersCorner`, 23–06 Sleep in the east court sleeping shed's west `FloorBed` (NPC approach + anchor added in the scene) (see `Scripts/AI/NPC/CLAUDE.md` → routine cast) |
+| Greeting | "Waiting for something?" has two answers: `Dialogues/QuayWork` by day (`HourWindowFact_Day_06_19`, his quay hours: change both together), `Dialogues/Greeting` in the evening |
 | Training | `Dialogues/Training/`: his only answer while he spars (`ArenaSpar_Area1`, opened by `NPCPresence.BusyTopic`; no memory exposes it) |
 | Arena | `Data/Arena/ArenaFight_Ebb` (rung 1); his "fight" / "not ready" topics read `WorldFact_Arena_SignedUp_Ebb` and `BareHandedFact_Player` |
 | Head | `HeadAppearance_EbbTalking`, Weathered: his own portrait face (`Tools/Blender/configs/heads/ebb.json` + `ebbtalking.json`, refs `ebb_front` / `_side`) |

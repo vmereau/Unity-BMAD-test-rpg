@@ -14,5 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Dialogue.StartDialogueNode
   text: What's the work here?
   nextNode: {fileID: 11400000, guid: 6e1dde300ed293c4390dcaf814533b9e, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: bfb9d0f308974994fa9a4d301036250c
-  dialogueFact: {fileID: 0}
+  dialogueFact: {fileID: 11400000, guid: c341249d1b1068f4b8a44df3c2ba2ca2, type: 2}
+  shunnedAccess: 0
+  shunnedQuest: {fileID: 0}

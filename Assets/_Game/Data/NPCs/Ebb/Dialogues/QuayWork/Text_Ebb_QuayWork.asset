@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
-  m_Name: Text_TentMate_Weapon_4
+  m_Name: Text_Ebb_QuayWork
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: The third is a hatchet. Go to Brossard and tell him you're here for work. He'll give you notices to deliver, and one of them is for Ulrich Holtz, at the wood camp. Once Ulrich has it, ask him for a hatchet. His felling crew has spares.
+  text: For the next load. I haul crates on this quay till evening. If you want to talk, come to the fight pit tonight.
   nextNode: {fileID: 0}
-  _voiced: 1
+  _voiced: 0
   _delivery: 0
   _mood: 0
-  _id: c18abb33dd949d8489258051e550c59a
+  _id: bf472a35dc2c8c3489d82d744970db18

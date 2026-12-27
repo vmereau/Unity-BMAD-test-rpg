@@ -40,7 +40,7 @@ has walked the snare line since yesterday. The player walks it and brings back w
 
 | Topic | Open |
 |---|---|
-| `Snares` | after the arrival, until accepted |
+| `Snares` | after the arrival and once `Work` ("What's the work here?") was heard (`DialogueFact_LeadHunter_Work_Heard`), until accepted |
 | `SnaresReport` | while the quest runs (also to a shunned player); the hand-over needs `GateSnaresWalked` and three `Item_Hare` |
 | `StakeHoles` | quest completed and the holes seen |
 

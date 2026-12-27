@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_TentMate_Weapon_2
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: There are three you can get. The first is a club. It's leaning against the chopping block, next to the firewood in our yard. It belongs to nobody, so just pick it up.
-  nextNode: {fileID: 11400000, guid: 5a0e1a607bd91034991eeca3291f1b89, type: 2}
+  text: You won't have trouble finding one, plenty of people in the camp work with tools. If not, there's an old branch leaning by the fire. Take that.
+  nextNode: {fileID: 0}
   _voiced: 1
   _delivery: 0
   _mood: 0

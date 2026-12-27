@@ -4,7 +4,7 @@
 > type: npc
 > name: Fabien
 > status: draft
-> location: area-001 — Kettle Yard (recovers near campfire after event-001)
+> location: area-001 — Washing Yard (recovers near campfire after event-001)
 > faction: none
 > role: social-informant (secretly a thief, Aldo's accomplice)
 > personality: tired, gentle, observant
@@ -52,7 +52,7 @@ He is **not a quest giver** — he points toward quests (the stash) and toward a
 **Taboo topics:** None. He goes quiet when hurt.
 
 **Sample lines:**
-- "Fabien. And yes, that was the Warden. It's not the first time and I doubt it'll be the last, so don't fret over me. I'll be fine, I just need to sit a while and let the ground stop moving."
+- "Yes. That was the Warden. It's not the first time, and I doubt it'll be the last, so don't fret over me. I just need to sit a while and let the ground stop moving."
 - "Be careful, and if he catches you, please don't mention my name."
 - "...Maybe. I'm too tired to argue with you." (when mocked)
 - "There's people in this camp who've had enough. I'm too tired for that. But they're out there."
@@ -76,7 +76,7 @@ He is **not a quest giver** — he points toward quests (the stash) and toward a
 | Condition | Change |
 |-----------|--------|
 | event-001 not complete | Not yet met. Not accessible. |
-| event-001 complete | Found recovering in Kettle Yard. First conversation available. |
+| event-001 complete | Found recovering in Washing Yard. First conversation available. |
 | quest-001 started | Grateful: "If you come across something to eat, I'd be grateful." |
 | quest-001 success | Touched: "Thank you. Truly." |
 | quest-001 caught | Worried for the player, not amused. |

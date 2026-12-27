@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
   m_Name: Choice_LeadHunter_Rats
   m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
-  text: They get to my snares before I do, so all that's left for me is the feet and a chewed cord. There are five of them. I'd do it myself, but it would cost me a day of hunting, and the Warden counts those as well.
+  text: They get to my snares before I do, so all that's left for me is the feet and a chewed cord. There are five of them. They're a nuisance, nothing worse, and I've got more important things to do. You look like you could handle them.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

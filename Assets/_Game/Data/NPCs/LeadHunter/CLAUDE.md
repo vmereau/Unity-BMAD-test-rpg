@@ -76,6 +76,6 @@ the sixth snare he says what he found and that he doesn't know who does it.
 | Asset | Path |
 |-------|------|
 | Scene | Instance under the hand-owned `WorkSiteManagers` root; spots `LeadHunter_Spot`, `LeadHunter_SpareSnares` there; bed and seat under `/Camp/HuntingCamp` |
-| Dialogues | `Dialogues/Notice/` (one-time Warden's-errand delivery, needs `Item_Notice_Hunting`), `Dialogues/Work/` (repeatable) |
+| Dialogues | `Dialogues/Notice/` (one-time Warden's-errand delivery, needs `Item_Notice_Hunting`), `Dialogues/Work/` (the introduction: said once, its `DialogueFact_LeadHunter_Work_Heard` opens `Snares`) |
 | Head | `HeadAppearance_CorvinTalking` (portrait source `HeadAppearance_Corvin`); `HeadAppearance_LeadHunter` is the old, still one |
 | Gear | `Armor_CompanyHunterClothes`, `Weapon_HuntingBow`, 12 arrows (scene `_startingItems`) |

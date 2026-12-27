@@ -12,7 +12,7 @@
 | **Nickname / Known As** | Fabien |
 | **Profession** | Long-time laborer, social informant (npc-002); secretly a thief and Aldo Serra's (`Cook`) accomplice |
 | **Faction / Affiliation** | Unaffiliated |
-| **Location** | Kettle Yard, by the campfire |
+| **Location** | Washing Yard, by the campfire |
 | **Age** | Late 30s |
 | **Fighting tier** | Untrained (`CombatStyle_Untrained`), combo up to 2; passive (`DetectionRange` 0), never fights today — `Data/NPCs/CLAUDE.md` → Fighting tier |
 

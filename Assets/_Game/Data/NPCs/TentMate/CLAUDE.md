@@ -12,7 +12,7 @@
 | **Nickname / Known As** | Hobb |
 | **Profession** | Veteran laborer, the player's tent mate (npc-001) |
 | **Faction / Affiliation** | Unaffiliated |
-| **Location** | Kettle Yard, his hut (`worker-mate`) next to the player's |
+| **Location** | Washing Yard, his hut (`worker-mate`) next to the player's |
 | **Age** | Early 60s |
 | **Fighting tier** | Untrained (`CombatStyle_Untrained`), combo up to 2 — `Data/NPCs/CLAUDE.md` → Fighting tier |
 
@@ -76,5 +76,5 @@ may give it away before that. Design: `docs/World/Areas/area-001/free-worker-pat
 | Free worker path | `WhatHarlTook`: `Wat`, five `WatReport_*` (one per way it ended), `WatRepaid`. `BetterWorkBetterFood`: `Fort` (`Fort_Jory` when Walter is dead), `FortWhere`, `FortReport`, `FortBetrayed`. `ShutTheDoor`: `RevealNotHere` (by day), `Reveal`, `RevealAgain`, `CompanyKnows`. Gate memories: `Mem_TentMate_Gate*`. Ticked Voiced, not recorded yet |
 | His evenings | Once `DialogueFact_TentMate_FortReport_Heard` is true he sits on `PlayersZone/HobbsStool` 21–02 with his candle lit, his hut stops being forbidden to the player, and he goes to bed at 02 |
 | Finding the way | `Dialogues/FindYourWay/` (`Mem_TentMate_FindYourWay`, "How do I find my way around the camp?"): always there, repeatable; the five districts, their marks and the signpost (`docs/World/Areas/area-001/camp-districts.md`). Ticked Voiced, not recorded yet |
-| Weapon rule | `Dialogues/Weapon/` (`Mem_TentMate_Weapon`, "Can I get a weapon here?"): repeatable until the player joins the Company, then closed for good (stored join fact too); the rule and the three starter weapons (club, Tonio's knife, Ulrich Holtz's hatchet). Ticked Voiced, not recorded yet |
+| Weapon rule | `Dialogues/Weapon/` (`Mem_TentMate_Weapon`, "Can I get a weapon here?"): repeatable until the player joins the Company, then closed for good (stored join fact too); the rule, and the branch by the fire (the club). He doesn't name the knife or the hatchet (user, 2026-12-27). Ticked Voiced, not recorded yet |
 | Champion | `Dialogues/Champion/` (`Mem_TentMate_Champion`): one-shot line about the new champion, unlocked by `Data/Arena/WorldFact_Arena_Won_Cassius`, gone once heard (`DialogueFact_TentMate_Champion`; spec-arena-fights-8-champion-lines). Its text is ticked Voiced like all his lines but not recorded yet (user, 2026-12-19: text only for now), so it plays as a subtitle |

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_TentMate_FindYourWay_1
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Look for the paint. The Company counts us by where we sleep, so each part of the camp has its own mark, painted at every way in. Ours is the kettle, because this is Kettle Yard.
+  text: Look for the paint. The Company counts us by where we sleep, so each part of the camp has its own mark, painted at every way in. Ours is a shirt on a line, because this is Washing Yard.
   nextNode: {fileID: 11400000, guid: f2e6d29c7d0dc5c41d28155685f223db, type: 2}
   _voiced: 1
   _delivery: 0
