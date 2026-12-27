@@ -14,8 +14,8 @@ namespace Game.Editor.World
     /// The Area 1 east court (the worker hut family round a yard, east of the camp square): the prefab built round
     /// the Blender model (<c>Art/Environment/Camp/models/east court</c>) and the command that puts it in the
     /// hand-owned <c>TentCamp/PlayersZone</c>. The court is a set of <b>pieces</b> (bunkhouse, twin hut, long hut,
-    /// sleeping shed, fire, seats, lantern pole, woodpile, barrels, gateway stumps, passage tarp, gap boards and
-    /// two roof variations laid on kept huts), each one object under <c>Pieces</c> with its meshes, colliders, Not
+    /// sleeping shed, fire, seats, lantern pole, woodpile, barrels, gateway stumps, passage tarp and
+    /// gap boards), each one object under <c>Pieces</c> with its meshes, colliders, Not
     /// Walkable volumes, lights and kit props as children, so a piece moved or switched off by hand takes all of
     /// them along. The model script writes a parts file that this builder and the tests read, so no size is
     /// written twice. The root stands unturned on the court's flat ground. Look:
@@ -49,17 +49,17 @@ namespace Game.Editor.World
         internal const string GOODS = "Goods";
         public const int VERSION = 1;
 
-        /// <summary>The library's wood slots take the hut shell's materials here, so the court reads as the huts' wood.</summary>
+        /// <summary>The library's wood slots take the East Court's own wood (<see cref="DistrictWoods"/>).</summary>
         private static readonly (string slot, string material)[] SlotMaterials =
         {
-            ("Wh_Wood", "M_Camp_HutShell"), ("Wh_Frame", "M_Camp_HutShellDark"),
+            ("Wh_Wood", "M_Camp_BarkBoard"), ("Wh_Frame", "M_Camp_BarkFrame"),
         };
 
         /// <summary>Parts that take one material of their own, whatever slot the script modelled them on.</summary>
         public static readonly (string part, string material)[] PartMaterials =
         {
             ("Cloth", "M_Camp_Tarp"),
-            ("Bark", "M_Camp_PalisadeLog"),
+            ("Bark", "M_Camp_BarkSlab"),
         };
 
         // Scene objects the place command edits (hand-owned, so found by rooted path: an authoring command, not a builder).

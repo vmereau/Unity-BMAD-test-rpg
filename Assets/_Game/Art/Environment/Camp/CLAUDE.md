@@ -67,6 +67,8 @@
 Camp/
 ├── Concepts/                — image-to-3D input sheets rendered from the Blender models
 ├── Generated/               — tarp and rope meshes written by `Editor/World/CampClothMesh` (rebuilt by the dresser)
+├── Source~/                 — `make_wood_textures.py`: the district woods
+├── Textures/                — the district woods and the moss it writes
 ├── Materials/               — `M_Camp_*`: URP Lit materials on kit textures, for custom camp pieces and the hut shell
 └── models/<piece name>/     — FBX + model prefab; `Source~/` holds the .blend (Unity ignores `~` folders)
 ```
@@ -101,6 +103,8 @@ its script loads the Wretches' Shelves'; see `Prefabs/World/Warren/CLAUDE.md`),
 loads the garrison's; see `Prefabs/World/TimberYard/CLAUDE.md`),
 `farm` (four models, each an FBX with a parts file: barn, yard, house, fields; `farm_lib.py` holds the shared thatch, wattle,
 sheaves and crops; its library is the garrison's; see `Prefabs/World/Farm/CLAUDE.md`),
+`groundworks` (linings, stairs, terrace, deck and planks of the ground shapes; see `Prefabs/World/Groundworks/CLAUDE.md`),
+`district huts` (30 huts in 13 shapes, one FBX with a parts file; see `Prefabs/World/Huts/CLAUDE.md` → District huts),
 `wilderness gate` (the dock gate's gateway alone: its script loads the
 dock gate's and exports two of its parts).
 
@@ -137,6 +141,10 @@ Targets: `Art/Artworks/Starting area/Camp/H1 home yard day`, `H2 hut interior`, 
   base colours above 1 are intended (boards 1.3, poles 1.2, the frame deliberately darker at 0.95). Keep boards and
   poles within about 10% of each other. The Inspector's colour picker clamps to 1: set these values by script or in
   the `.mat` file.
+- **One wood a district** (`spec-camp-district-huts-and-ground`). The five camp districts wear their own: `M_Camp_{Dry,Bleached,Damp,Bark,Tar}{Board,Frame}`,
+  `M_Camp_BarkSlab` (roofs) and `M_Camp_Moss`, on `Textures/` made from `T_ModularWood` by `Source~/make_wood_textures.py` (so the ten-plank mapping holds).
+  Table: `Editor/World/DistrictWoods.Woods`. Everything outside the districts keeps the shell's wood. Lightness steps them apart (tar darkest, bleached
+  lightest): keep the order when tuning one, and never use Company red.
 - **Timbers wider than a plank.** The warehouse's posts and beams (0.26 m) use the same texture: `build_warehouse.py`
   squeezes the mapping across the grain so the piece stays inside one plank (no seam; the grain reads a little
   finer across). Its other materials are also kit textures in own URP Lit materials: `M_Camp_Shingle` and

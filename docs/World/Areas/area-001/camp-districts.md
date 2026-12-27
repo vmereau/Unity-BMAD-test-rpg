@@ -1,6 +1,6 @@
 # Camp districts: names, looks and landmarks
 
-> **Status, 2026-12-27: build steps 1 and 2 are in the game (names, marks, signpost, landmarks, fire props, trade signs). Steps 3 and 4 are a proposal.** Goal: a player with no marker knows which part of the camp they are in,
+> **Status, 2026-12-27: build steps 1 to 3 are in the game (names, marks, signpost, landmarks, fire props, trade signs, each district's own huts, wood and ground). Step 4 is a proposal.** Goal: a player with no marker knows which part of the camp they are in,
 > and can find a part from its description. The quest texts in [quest-directions.md](quest-directions.md) use the names and landmarks of this page.
 
 ![Camp plan](camp-districts-map.jpg)
@@ -9,7 +9,7 @@ The tents outside the arrival gate (box F on the plan) are a placeholder: they a
 
 ## Why the player gets lost
 
-- **One wood everywhere.** The home huts, the East Court, the Warren, the Shelves and the gang's huts all use the same two wood materials and the
+- **One wood everywhere**, before step 3. The home huts, the East Court, the Warren, the Shelves and the gang's huts all use the same two wood materials and the
   same board roofs. Their shapes differ, but from the lanes you see the same brown wall.
 - **"By the fire" says nothing.** The worker half has five fires that looked alike before step 2. The fire of the Wretches'
   Corner is **14 m** from the player's own.
@@ -76,7 +76,8 @@ These buildings are large and few, so each only needs **one trade sign** on its 
 1. **Names, marks and the post: done** (`spec-camp-district-names-marks-post`; data `camp-marks.json`, tool `Tools/World/Place Area 1 Camp Marks`). The quest texts can follow at once.
 2. **Landmarks, fire props and trade signs: done** (`spec-camp-district-landmarks`, same data file and tool; [the plan as approved](camp-landmarks-plan.jpg); moved before the wall values on the
    user's word).
-3. **Wall values:** one material variant for each district on the pieces that already stand. No hut moves, so no NavMesh bake for this step.
+3. **Wall values: done**, and grown into new huts, woods and ground for each district (`spec-camp-relief-east-court-ground`, `spec-camp-district-huts-and-ground`;
+   [camp-ground-and-huts.md](camp-ground-and-huts.md)).
 4. **The camp map.**
 
 Each step ends with captures from the lanes, in colour and in greyscale.

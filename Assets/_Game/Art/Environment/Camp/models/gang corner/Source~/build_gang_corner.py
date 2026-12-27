@@ -95,7 +95,8 @@ SILAS_NIGHT = (26.8, 12.1, 180.0)
 CASSIUS_NIGHT = (24.9, 12.1, 180.0)
 
 # the canvas corners
-CARD = (30.95, 33.85, 10.0, 12.7)              # the four poles
+CARD = (31.2, 34.1, 10.0, 12.7)                # the four poles
+CARD_UP = 1.1                                  # the card players sit on Pitside's terrace (camp-relief.json), that far over the captured ground
 CARD_Y = (2.62, 2.85)                          # the canvas at the porch side and at hut 26's side
 TALLY = (25.6, 27.8, 20.85, 23.3)
 TALLY_Y = (2.5, 2.75)
@@ -768,9 +769,9 @@ class Corner(Court):
     # -- the canvas corners ------------------------------------------------------------------------
     def card_corner(self):
         x0, x1, z0, z1 = CARD
-        ya, yb = CARD_Y
+        ya, yb = CARD_Y[0] + CARD_UP, CARD_Y[1] + CARD_UP
         mx, mz = (x0 + x1) * 0.5, (z0 + z1) * 0.5
-        g = self.g.at(mx, mz) - 0.02
+        g = self.g.at(mx - 0.25, mz) - 0.02 + CARD_UP
         self.piece("CardCorner", mx, mz, base=g)
         yard, f = self.parts["Yard"], self.parts["Furniture"]
         for i, (x, z, top) in enumerate(((x0, z0, ya), (x0, z1, ya), (x1, z0, yb), (x1, z1, yb))):

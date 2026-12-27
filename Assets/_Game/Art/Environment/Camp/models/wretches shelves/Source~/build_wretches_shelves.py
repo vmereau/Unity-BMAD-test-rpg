@@ -79,7 +79,7 @@ FOOT_OFF = 0.55                      # where the rebuilt west face meets the yar
 HUT = (2.6, 2.9, 2.35, 1.95)         # a ground hovel: width, depth, front height, back height
 # x, z, yaw (the front faces +z) and the ground there above the yard: the first stands down in the hollow south-east
 # of the yard, where the ground is level again; the slope between is too steep for a floor.
-GROUND_HOVELS = ((-12.0, 31.1, 20.0, -0.55), (-16.4, 35.9, 30.0, 0.0), (-20.0, 34.5, 15.0, 0.0), (-23.6, 35.6, 20.0, 0.0))
+GROUND_HOVELS = ((-12.0, 31.1, 20.0, -0.55), (-16.4, 35.9, 30.0, 0.76), (-20.0, 34.5, 15.0, 0.76), (-23.6, 35.6, 20.0, 0.76))   # the last three on their spoil heaps (camp-relief.json)
 PERCH = (0.5, 1.0)                   # s, off of its middle
 PERCH_TOP = 3.8                      # world y 4.4: nothing walkable stands above 4.6
 PERCH_HALF = 1.3                     # 2.6 m square: a smaller one leaves no room for an agent between rail and seat

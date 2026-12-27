@@ -73,17 +73,17 @@ namespace Game.Editor.World
             Rect.MinMaxRect(-20.54f, 49.77f, -14.62f, 51.79f),
         };
 
-        /// <summary>The library's wood slots take the hut shell's materials here, so the site reads as the huts' wood.</summary>
+        /// <summary>The library's wood slots take Wretches' Corner's own wood (<see cref="DistrictWoods"/>).</summary>
         private static readonly (string slot, string material)[] SlotMaterials =
         {
-            ("Wh_Wood", "M_Camp_HutShell"), ("Wh_Frame", "M_Camp_HutShellDark"),
+            ("Wh_Wood", "M_Camp_BleachedBoard"), ("Wh_Frame", "M_Camp_BleachedFrame"),
         };
 
         /// <summary>Parts that take one material of their own, whatever slot the script modelled them on.</summary>
         public static readonly (string part, string material)[] PartMaterials =
         {
             ("Blankets", "M_Camp_WoolGrey"), ("Sacks", "M_Camp_SackCloth"),
-            ("Bark", "M_Camp_PalisadeLog"), ("Straw", "M_Camp_Straw"), ("Bank", "M_Camp_BankRock"), ("RockFloor", "M_Camp_BankRock"),
+            ("Bark", "M_Camp_BleachedFrame"), ("Straw", "M_Camp_Straw"), ("Bank", "M_Camp_BankRock"), ("RockFloor", "M_Camp_BankRock"),
         };
 
         // Scene objects the place command edits (hand-owned, so found by rooted path: an authoring command, not a builder).

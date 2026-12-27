@@ -31,10 +31,6 @@ namespace Game.Editor.World
         private static readonly (string Path, string Piece)[] Whole =
         {
             ("Latrine", "Latrine"),
-            ("TentCamp/WretchesCorner/worker-hut-16", "Hovel_A"),
-            ("TentCamp/WretchesCorner/worker-hut-17", "Hovel_B"),
-            ("TentCamp/WretchesCorner/worker-hut-17 (1)", "Hovel_A"),
-            ("TentCamp/WretchesCorner/worker-hut-18", "Hovel_B"),
             ("TentCamp/PlayersZone/worker-tarp-north (2)", "TarpBay"),
         };
 

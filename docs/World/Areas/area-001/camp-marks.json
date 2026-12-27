@@ -1,5 +1,5 @@
 {
-  "_about": "Camp district marks and the signpost (spec-camp-district-names-marks-post). Tools/World/Place Area 1 Camp Marks rebuilds the scene root CampMarks from this file. A mark is painted where the line from eye to aim (x, y, z) meets the object named in on; if something else stands in the way, the run refuses. Only the ways into a district are marked, never each hut. The signpost boards point at target (x, z), the way in to take from the square; height is the middle of the board over the ground, lean its tilt in degrees; a board without a district has its own name. Looking at a mark or a board shows its name in the game (SignNames). Landmarks (spec-camp-district-landmarks), shapes from models/district signs: a pole is lashed to the gable (end: 1 the hut's front, -1 its back) of the hut named in on, out metres from the hut's middle, its foot over 2.6 m so nobody's way changes, height its model's own (build_district_signs.py); topYaw turns what it carries. A line hangs between two poles, height over the first pole's hut, sag at its middle, and its lowest cloth stays over 2.6 m. A trade sign is nailed where eye to aim meets on, like a mark, and shows its name. A prop stands on ground the NavMesh already leaves out, or the run refuses.",
+  "_about": "Camp district marks and the signpost (spec-camp-district-names-marks-post). Tools/World/Place Area 1 Camp Marks rebuilds the scene root CampMarks from this file. A mark is painted where the line from eye to aim (x, y, z) meets the object named in on; if something else stands in the way, the run refuses. Only the ways into a district are marked, never each hut; soot draws a mark dark, for pale wood. The signpost boards point at target (x, z), the way in to take from the square; height is the middle of the board over the ground, lean its tilt in degrees; a board without a district has its own name. Looking at a mark or a board shows its name in the game (SignNames). Landmarks (spec-camp-district-landmarks), shapes from models/district signs: a pole is lashed to the gable (end: 1 the hut's front, -1 its back, 2 its right side, -2 its left side, for a hut whose ridge runs across) of the hut named in on, out metres from the hut's middle, its foot over 2.6 m so nobody's way changes, height its model's own (build_district_signs.py); topYaw turns what it carries. A line hangs between two poles, height over the first pole's hut, sag at its middle, and its lowest cloth stays over 2.6 m. A trade sign is nailed where eye to aim meets on, like a mark, and shows its name. A prop stands on ground the NavMesh already leaves out, or the run refuses.",
   "districts": [
     {"id": "kettle-yard", "name": "Kettle Yard", "mark": "Kettle"},
     {"id": "wretches-corner", "name": "Wretches' Corner", "mark": "Stroke"},
@@ -10,8 +10,8 @@
   "marks": [
     {"id": "kettle-square", "district": "kettle-yard", "size": 0.8, "on": "worker-hut-03", "eye": [3.9, 2.2, 28], "aim": [3.9, 2.1, 33.3]},
     {"id": "kettle-ramp", "district": "kettle-yard", "size": 0.8, "on": "worker-hut-04", "eye": [12.4, 2.2, 31], "aim": [12.4, 2.1, 35.5]},
-    {"id": "wretches-gate", "district": "wretches-corner", "size": 0.8, "on": "Hovel_4", "eye": [-31.06, 2.2, 36.96], "aim": [-24.86, 2.0, 35.46]},
-    {"id": "wretches-square", "district": "wretches-corner", "size": 0.8, "on": "worker-hut-02 (4)", "eye": [-11.85, 2.2, 36], "aim": [-11.85, 2.1, 39.9]},
+    {"id": "wretches-gate", "district": "wretches-corner", "size": 0.8, "on": "Hovel_4", "soot": true, "eye": [-31.06, 2.2, 36.96], "aim": [-24.86, 2.0, 35.46]},
+    {"id": "wretches-square", "district": "wretches-corner", "size": 0.8, "on": "worker-hut-02 (4)", "soot": true, "eye": [-11.3, 2.2, 36], "aim": [-11.3, 2.1, 39.9]},
     {"id": "warren-canteen", "district": "warren", "size": 0.8, "on": "worker-hut-02 (6)", "eye": [-19.5, 2.2, 13.5], "aim": [-22.8, 2.1, 12.0]},
     {"id": "warren-gate", "district": "warren", "size": 0.8, "on": "worker-hut-02 (11)", "eye": [-31.4, 2.2, 29.57], "aim": [-32.55, 2.1, 25.97]},
     {"id": "east-court-gateway", "district": "east-court", "size": 0.8, "on": "SM_Wall_A (3)", "eye": [4, 2.4, 21], "aim": [8.9, 2.45, 22.6]},
@@ -33,14 +33,14 @@
   },
   "poles": [
     {"id": "wretches-rags", "district": "wretches-corner", "model": "Pole_Crooked", "on": "worker-hut-02 (4)", "end": -1, "out": 1.76, "height": 7.0, "top": "Top_Rags", "topYaw": 100},
-    {"id": "warren-skull", "district": "warren", "model": "Pole_Tall", "on": "worker-hut-02 (6)", "end": 1, "out": 1.76, "height": 6.0, "top": "Top_OxSkull", "topYaw": 78},
-    {"id": "kettle-square-w", "district": "kettle-yard", "model": "Pole_Line", "on": "worker-hut-03", "end": -1, "out": 1.75, "height": 4.7},
+    {"id": "warren-skull", "district": "warren", "model": "Pole_Tall", "on": "worker-hut-02 (7)", "end": 1, "out": 1.8, "height": 6.0, "top": "Top_OxSkull", "topYaw": 78},
+    {"id": "kettle-square-w", "district": "kettle-yard", "model": "Pole_Line", "on": "worker-hut-03", "end": 2, "out": 1.75, "height": 4.7},
     {"id": "kettle-square-e", "district": "kettle-yard", "model": "Pole_Line", "on": "worker-hut-04", "end": 1, "out": 1.75, "height": 4.7},
-    {"id": "kettle-water-s", "district": "kettle-yard", "model": "Pole_Line", "on": "worker-hut-02", "end": 1, "out": 1.75, "height": 4.7},
+    {"id": "kettle-water-s", "district": "kettle-yard", "model": "Pole_Line", "on": "worker-hut-02", "end": -2, "out": 1.75, "height": 4.7},
     {"id": "kettle-water-n", "district": "kettle-yard", "model": "Pole_LineHome", "on": "worker-player", "end": 1, "out": 1.96, "height": 4.7}
   ],
   "lines": [
-    {"id": "wash-square", "from": "kettle-square-w", "to": "kettle-square-e", "height": 4.4, "sag": 0.32, "wash": ["shirt", "sack", "linen", "shirt", "sack"]},
+    {"id": "wash-square", "from": "kettle-square-w", "to": "kettle-square-e", "height": 4.4, "sag": 0.32, "wash": ["shirt", "linen", "shirt", "sack"]},
     {"id": "wash-water", "from": "kettle-water-s", "to": "kettle-water-n", "height": 4.4, "sag": 0.26, "wash": ["sack", "shirt", "linen", "shirt"]}
   ],
   "tradeSigns": [

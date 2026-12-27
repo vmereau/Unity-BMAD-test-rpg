@@ -1,6 +1,6 @@
 """Area 1 east court: the worker hut family (bunkhouse, twin hut, long hut, sleeping shed), the yard's fire, seats,
-lantern pole, woodpile and barrels, the gateway's cut stumps, the hidden passage's tarp, the boards closing the
-gaps, and two variations laid on kept single huts (a canvas patch, a bark roof), piece by piece. Real doors and
+lantern pole, woodpile and barrels, the gateway's cut stumps, the hidden passage's tarp and the boards closing the
+gaps, piece by piece. The court's single huts are district huts (../../district huts). Real doors and
 beds are the game's prefabs, placed by the builder (EastCourtBuilder.Place): none is modelled here.
 
 Run in Blender (5.x):  blender -b -P build_east_court.py
@@ -12,7 +12,7 @@ Writes  ../EastCourt.fbx, ../EastCourt.json (pieces with their colliders, Not Wa
 
 The mesh helpers, the materials and the FBX export are the warehouse's: this script loads
 ../../warehouse/Source~/build_warehouse.py as a library (Camp/CLAUDE.md -> One wood, by construction). In Unity
-the wood slots are remapped to the hut shell's materials, so the court reads as the huts' wood, and a few parts
+the wood slots are remapped to the East Court's own bark wood, as its huts, and a few parts
 take a material of their own by name (EastCourtBuilder.PartMaterials: Cloth, Bark). Straw on
 the floors is the camp's clutter straw patch, listed with the kit goods.
 
@@ -38,7 +38,8 @@ CLOTH = TARP                          # every cloth part takes its own material 
 
 # --- Build brief (world x, z) ---------------------------------------------------------------------
 CENTRE = (16.0, 18.0)                # the root
-GROUND_WORLD_Y = 0.47                # the court is flat
+GROUND_WORLD_Y = 0.47                # the yard is flat
+SQUARE_DROP = 0.85                   # the sunk square's floor under the yard (camp-relief.json, build_groundworks.py): the fire and what stands round it
 BUNKHOUSE = (9.38, 13.2)             # 4.5 x 7 m, ridge north-south (moved 0.47 m west by hand on 2026-12-08)
 BUNK_HALF = (2.25, 3.5)              # across the ridge (x), along it (z)
 BUNK_DOOR_EAST = (-0.5, 0.5)         # along the east wall (z), to the yard
@@ -57,22 +58,19 @@ GATEWAY = (9.0, 19.9)                # the opening in Camp/WallRun: z 18.0..21.8
 GATE_STUMPS = (-1.7, 1.65)           # cut stumps left at its two ends (z from the piece)
 LANTERN_POLE = (9.95, 21.5, 225.0)   # at the gateway's inner edge, its arm toward the square
 FIRE = (16.8, 19.7)
-SEATS = ((17.1, 21.6), (18.7, 19.3), (16.2, 17.9))
-STOOL = (15.05, 20.6)
+SEATS = ((17.5, 20.85), (18.7, 19.3), (16.2, 17.9))   # clear of the square's stairs and lining
+STOOL = (18.1, 17.7)
 FIREWOOD = (19.15, 19.42, 101.9)     # behind Seat_B, along it: on ground the seat already closes
 WHEEL_POLE = 5.5                     # the lantern pole's top, over every roof from the square (camp-districts.md)
 WOODPILE = (11.93, 15.6, 90.0)       # against the bunkhouse's east wall
-BLOCK = (13.6, 16.6)
+BLOCK = (13.2, 13.2)                 # Ansel works on its east side: his spot is CampCast's Spot_Ansel_ChoppingBlock
 BARREL_SHED = (15.6, 12.3)
 BARREL_LONG = (21.2, 25.5)
 PASSAGE = (21.75, 21.32)             # the tarp across the gap between worker-hut-15 and the long hut
 PASSAGE_HALF = 0.72                  # its posts, north and south of the middle
 GAPS = (("Gap_LongTwin_W", 21.8, 26.5, 0.75), ("Gap_LongTwin_E", 24.4, 26.5, 0.75),
         ("Gap_Bunk_W", 7.33, 9.5, 0.45), ("Gap_Bunk_E", 11.43, 9.5, 0.45))   # name, x, z, length along z
-# Variations on kept huts: the hut's world x, z and yaw as it stands in the scene (not followed if the hut moves)
 FLOOR_BED = "Bed_FloorPallet"        # not a kit prop: the builder places the bed prefab of that name
-HUT_CANVAS = (23.22, 18.85, 270.2)   # worker-hut-15: a canvas patch over a roof corner
-HUT_BARK = (13.54, 27.62, 135.0)     # worker-hut-14 (2): bark slabs over the roof boards
 
 # --- Construction (the hut shell's sizes: build_worker_hut.py) ------------------------------------
 EAVE = 2.5
@@ -84,15 +82,9 @@ BOARD = 0.035
 PLATE = 0.12
 WALL_BOX = 0.2
 EAVE_OVER, GABLE_OVER = 0.2, 0.15
-HUT_HALF, HUT_REACH, HUT_GABLE = 1.5, 1.69, 1.59   # a tight hut shell: wall line, roof edge from the middle, roof end
 
 NOT_WALKABLE = ("Roof", "Furniture", "Yard", "Porch", "Bark")
 IGNORED = ("Cloth", "Sacks", "Blankets", "Marks", "Straw", "Hang")
-
-
-def hut_roof_top(x):
-    """Top of a kept hut's roof boards above its local x."""
-    return EAVE + (HUT_HALF - abs(x)) * TAN + 0.02 + 0.03 / COS
 
 
 class _Meshes(dict):
@@ -131,10 +123,10 @@ class Court:
     parts = property(lambda self: self._piece["meshes"])
 
     # -- parts file --------------------------------------------------------------------------------
-    def piece(self, name, wx, wz, yaw=0.0):
+    def piece(self, name, wx, wz, yaw=0.0, y=0.0):
         if self._piece is not None:
             raise RuntimeError("piece '%s' started inside '%s'" % (name, self._piece["name"]))
-        self._piece = {"name": name, "position": [round(wx - CENTRE[0], 4), 0.0, round(wz - CENTRE[1], 4)], "yaw": yaw,
+        self._piece = {"name": name, "position": [round(wx - CENTRE[0], 4), y, round(wz - CENTRE[1], 4)], "yaw": yaw,
                        "walk": [], "colliders": [], "notWalkable": [], "lanterns": [], "lights": [], "goods": [],
                        "meshes": _Meshes(self.rng)}
         self.pieces[name] = self._piece
@@ -528,7 +520,7 @@ class Court:
 
     # -- the yard ----------------------------------------------------------------------------------
     def fire(self):
-        y, rng = self.piece("Fire", *FIRE)["Yard"], self.rng
+        y, rng = self.piece("Fire", *FIRE, y=-SQUARE_DROP)["Yard"], self.rng
         stones = self._piece["meshes"]["Yard"]
         for i in range(11):
             a = 2.0 * math.pi * i / 11 + rng.uniform(-0.08, 0.08)
@@ -548,12 +540,12 @@ class Court:
         self.end_piece()
         for i, (sx, sz) in enumerate(SEATS):   # log seats, each turned to face the fire
             yaw = math.degrees(math.atan2(sx - FIRE[0], sz - FIRE[1]))
-            y = self.piece("Seat_%s" % "ABC"[i], sx, sz, round(yaw, 1))["Yard"]
+            y = self.piece("Seat_%s" % "ABC"[i], sx, sz, round(yaw, 1), y=-SQUARE_DROP)["Yard"]
             half = rng.uniform(0.7, 0.85)
             y.log((-half, 0.21, 0.0), (half, 0.22, 0.0), 0.21, FRAME, sides=9, rings=4, wobble=0.012)
             self.collider("Seat", (-half, 0.0, -0.2), (half, 0.42, 0.2), block=0.12)
             self.end_piece()
-        y = self.piece("Stool", *STOOL)["Yard"]
+        y = self.piece("Stool", *STOOL, y=-SQUARE_DROP)["Yard"]
         y.log((0.0, -0.05, 0.0), (0.01, 0.42, 0.0), 0.18, FRAME, sides=9, rings=2, wobble=0.0)
         self.collider("Stool", (-0.17, 0.0, -0.17), (0.17, 0.42, 0.17), block=0.1)
         self.end_piece()
@@ -576,7 +568,7 @@ class Court:
         """Split logs stacked behind the log seat, a cartwheel standing on them against two stakes: the one thing no other fire has."""
         rng = self.rng
         kept = rng.getstate()
-        y = self.piece("Firewood", *FIREWOOD)["Yard"]
+        y = self.piece("Firewood", *FIREWOOD, y=-SQUARE_DROP)["Yard"]
         length, x, top = 1.2, -0.6, 0.0
         while x < length * 0.5 - 0.06:
             r = rng.uniform(0.055, 0.075)
@@ -699,33 +691,6 @@ class Court:
             self.collider(name, (-0.08, 0.0, -h), (0.05, 1.95, h), block=0.1)
             self.end_piece()
 
-    # -- variations laid on kept huts (the hut's frame: +z its doorway, ridge along z) ------------
-    def variants(self):
-        cloth = self.piece("Hut15_Canvas", *HUT_CANVAS)["Cloth"]
-        grid = []
-        for r in range(6):   # from near the ridge down over the eave
-            x = 0.45 + r * (HUT_REACH + 0.22 - 0.45) / 5
-            over = max(0.0, x - HUT_REACH)
-            row = []
-            for c in range(5):
-                z = 0.35 + c * (HUT_GABLE + 0.1 - 0.35) / 4
-                drop = max(0.0, z - HUT_GABLE) * 2.2
-                row.append((x - over * 0.4, hut_roof_top(min(x, HUT_REACH)) + 0.1 - over * 1.6 - drop + 0.02 * math.sin(r * 1.7 + c * 2.1), z))
-            grid.append(row)
-        cloth.sheet(grid, CLOTH)
-        rope = self.parts["Yard"]
-        for x, z in ((0.5, 0.4), (HUT_REACH + 0.1, 0.4)):   # tied down at two corners
-            rope.log((x, hut_roof_top(min(x, HUT_REACH)) + 0.08 - (0.3 if x > HUT_REACH else 0.0), z), (x + 0.05, hut_roof_top(min(x, HUT_REACH)) - 0.1 - (0.5 if x > HUT_REACH else 0.0), z - 0.25),
-                     0.008, ROPE, sides=4, rings=2, wobble=0.0)
-        self.end_piece()
-
-        bark = self.piece("Hut14_Bark", *HUT_BARK)["Bark"]
-        peak = (0.0, hut_roof_top(0.0), 0.0)
-        for side in (-1, 1):
-            down, normal = (side * COS, -SIN, 0.0), (side * SIN, COS, 0.0)
-            self.bark(bark, peak, down, normal, (0.0, 0.0, 1.0), HUT_REACH / COS + 0.03, HUT_GABLE * 2.0, 0.02)
-        self.end_piece()
-
     def build(self):
         self.bunkhouse()
         self.twin_hut()
@@ -739,7 +704,6 @@ class Court:
         self.gateway()
         self.passage()
         self.gaps()
-        self.variants()
 
 
 def _site():
@@ -868,11 +832,9 @@ def main():
     objects = [mesh.to_object(part, mats, col) for part, mesh in meshes.items()]
     export(objects, os.path.join(out, name + ".fbx"))
     triangles = {part: mesh.triangles() for part, mesh in meshes.items()}
-    hut = lambda v: {"position": [v[0], v[1]], "yaw": v[2]}
     # the parts file goes out with the FBX, before anything else can fail: the two must never be a version apart
     parts = {"version": 1, "centre": list(CENTRE), "groundWorldY": GROUND_WORLD_Y, "triangles": triangles, "total": sum(triangles.values()),
              "pieces": list(court.pieces.values()), "doors": court.doors,
-             "huts": {"Hut15_Canvas": hut(HUT_CANVAS), "Hut14_Bark": hut(HUT_BARK)},
              "gateway": {"x": GATEWAY[0], "from": GATEWAY[1] + GATE_STUMPS[0] + 0.2, "to": GATEWAY[1] + GATE_STUMPS[1] - 0.2},
              "passage": {"x": PASSAGE[0], "from": PASSAGE[1] - PASSAGE_HALF + 0.05, "to": PASSAGE[1] + PASSAGE_HALF - 0.05},
              "containers": court.containers}

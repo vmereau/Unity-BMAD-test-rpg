@@ -27,7 +27,7 @@ namespace Game.Editor.World
         internal static readonly string[] ReplacedTarps = { "worker-tarp-north", "worker-tarp-north (4)", "worker-tarp-north (5)" };
         // Every part a graybox box hut is made of. Any other child (the market hut's counter) is moved into the
         // shell that replaces the hut, where it stood, and listed in the report.
-        private static readonly string[] GrayboxParts =
+        internal static readonly string[] GrayboxParts =
         {
             "Side-1", "Side1", "FramePost", "Back", "Lintel", "DoorSide", "PlankRoof", "RidgeBeam", "GableBrace", "PlankFloor",
         };

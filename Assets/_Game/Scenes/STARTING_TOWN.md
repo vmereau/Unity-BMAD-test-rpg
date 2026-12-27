@@ -85,9 +85,26 @@ the mark, board or trade sign the player looks at. Moving a hut that carries a m
 run the tool again (`Editor/World/CLAUDE.md` → Camp marks). A new district: also a glossary place and its trigger.
 
 **Landmarks** (`spec-camp-district-landmarks`), under the same root: washing lines over Kettle Yard's way in from the square and by its water
-corner (the second on the player's own hut, `worker-player`), the rag pole on `worker-hut-02 (4)` (7 m), the ox skull on `worker-hut-02 (6)` (6 m), a water barrel between the
+corner (the second on the player's own hut, `worker-player`), the rag pole on `worker-hut-02 (4)` (7 m), the ox skull on the tall hut `worker-hut-02 (7)`, a water barrel between the
 two logs of the Wretches' fire, and `TradeSigns` on the Company store, the forge, The Short Measure and the sick house. The East Court's
 wheel is on its own `LanternPole` (5.5 m). Of the five district fires only Kettle Yard's has a pot (the guard post's yard fire, outside the wall, keeps its own).
+
+### District ground and huts (`spec-camp-district-huts-and-ground`)
+
+Each worker district has one ground shape and one way of building. Shapes: `camp-relief.json`; timber on them: `TentCamp/Groundworks`; huts:
+`Prefabs/World/Huts/CLAUDE.md` → District huts (names and plots are the old `worker-hut-*` objects).
+
+| District | Ground | Moved with it |
+|---|---|---|
+| Kettle Yard | Round hollow at (6.2, 39.6), floor y −0.1, about 0.6 m deep, soft slopes | Fire, repair trunk, card game, chopping block, the lane boards, Tam's box, a club pickup, `Spot_BeatenWorker_Campfire`, `Found_KettleYard`, a tent mate waypoint |
+| Wretches' Corner | Three heaps under `Hovel_2..4` (floors at y 1.36); a rain gully from the north bank past the fire, crossed by two plank ways | The three hovels with beds, look volumes and two trade goods; `CampCast` `Shelves4` |
+| The Warren | The lane from the canteen sunk to y −0.25 (x −31..−21, z 14.6); a bank at y 1.22 under the two `Stack` huts (x −25.5..−22.3, z 16.4..23.5), with a deck over the lane and a stair at its east end | `WP_3_Warren` |
+| East Court | Sunk square (below) | see East court |
+| Pitside | Rubble terrace at y 1.6 (x 32..36.5, z 11.5..14.9) under `Hut_LowTar` (26) and the card players, stair on its north side, facing the gang fire | `CardCorner` |
+
+- `CompanyGuard_NightPatrol/WP_4_Shelves` stands at (−11.2, 37.2), off the planks.
+- The terrace stops short of the west: a longer one would bury the East Court's hidden passage exit.
+- The arrival walk crosses the gully's mouth and passes the hollow's rim: rerun it after a change of either shape.
 
 ---
 
@@ -708,7 +725,8 @@ of roof stones (hut builder); the rest is built by `Dress Home Yard`:
 ### Hut rollout and east yard (`spec-area-1-worker-hut-rollout`)
 
 `Tools/World/Replace Graybox Worker Huts` swapped 40 graybox huts for shells in place (35 in `PlayersZone`, 5 in
-`MafiaZone`): same names, positions and yaw, no hut moved. Rules and variants: `Prefabs/World/Huts/CLAUDE.md` → Rollout.
+`MafiaZone`): same names, positions and yaw, no hut moved. Rules and variants: `Prefabs/World/Huts/CLAUDE.md` → Rollout. **History:** the
+30 huts of the five districts have since been replaced (→ District ground and huts).
 
 - Every swapped hut has the **tight roof** (`WorkerHut_Tight` to `_Tight_D`): neighbours stand 2.9–3.8 m apart, and
   the few huts with no hut in reach (06, 09, 11, 25, 26) meet a rock, `MafiaQuarters` or a graybox tarp bay, so no
@@ -728,6 +746,7 @@ of roof stones (hut builder); the rest is built by `Dress Home Yard`:
 
 East side of the home yard, built by `Dress Home Yard` in `HomeYardDressing/EastYard` (world space, no poles):
 
+- The *porch* sheet of the ramp shelter below is gone since hut-06 has a porch of its own (`Hut_Porch_C`).
 - **Eaves tarp** between the facing side walls of `worker-hut` and `worker-hut-06` (a wedge 2.6 m wide at its mouth,
   1.25 m at the back), one sleepable `Bed_FloorPallet` along hut-06's wall and a `ClothBundle`. Replaces the graybox
   `worker-tarp-north` (inactive).
@@ -759,7 +778,7 @@ bays, `PlayersZone/worker-tarp-north (6)` and the graybox `Fire`. Contract: `Pre
   log seats (`Spot_QuarryWorker_Night` stands by it), one lamp on a pole at the shelf's corner. Fourteen beds, no
   owner. Agents cross the corner between the two arms on the deck and walk from the fire to the latrine east of
   the lean-to.
-- `PlayersZone/worker-hut-02 (4)` and `02 (3)` moved to (−12.2, 41.2) and (−11.8, 45.0).
+- `PlayersZone/worker-hut-02 (4)` and `02 (3)` moved to (−12.2, 41.2) and (−11.8, 45.0); `Hovel_2..4` now stand 0.76 m up on spoil heaps (→ District ground and huts).
 - The bank round the rooms: `PalisadeFoot`'s `wretches-bank`, from the tower to the broken stretch.
 - The palisade stands on the bank, 0.9 m behind the west foot line and at z 52.1–52.5 in the north: the bank cannot
   be cut back. Highest standing point 6.0 (a rock), wall tops 9.3–10.8: no way over.
@@ -997,7 +1016,7 @@ The quests of `docs/World/Areas/area-001/free-worker-path.md`. A thing not liste
 | `TheSweepings` | `Sack_Gerrit` (12.75, 0.72, −93.85) |
 | `LeftInTheMeadow` | `PimsScythe_Pickup` (75.29, 3.23, −129.20) |
 | `OneThatFloatedOff` | `BeerCrate_Pickup` (−13.00, −2.13, 90.30) between three rocks by the far bank |
-| `SnoringGuard` | `Spot_Ansel_ChoppingBlock` (14.45, 0.50, 16.60), `Camp/EastCourt/Seats/Seat_Fire_Ansel` (16.20, 0.49, 17.90), the bunkhouse's beds |
+| `SnoringGuard` | `Spot_Ansel_ChoppingBlock` (14.00, 0.50, 13.20), `Camp/EastCourt/Seats/Seat_Fire_Ansel` (16.20, -0.36, 17.90), the bunkhouse's beds |
 | `OtherEndOfTheSaw` | `PlankStack` (−34.90, 0.29, −6.50), Remi's `Camp/TimberYard/Seat_Shelter_Log` (−40.60, 0.32, −5.00) |
 | `WhatHarlTook` | `FishingFire` (108.60, −1.05, 11.20): the cove's fire pit burns while Zoller fishes; his seat is on the cove's log |
 | `BetterWorkBetterFood` | `MovingList`, the book in the ledger room (−44.33, 1.93, −23.10); `MovedMensCart` (−6, 0.21, −43) and `ArchwaySeen` at the archway; `WatTaken`, `WatsCrutchesGone`, `JoryTaken`; `Seat_Fire_Jory` (−9.38, 0.60, 37.87); area `RA_GarrisonLedgerRoom` |

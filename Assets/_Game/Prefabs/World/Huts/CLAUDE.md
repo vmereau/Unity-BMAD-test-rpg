@@ -12,7 +12,7 @@
 |--------|--------------------------|---------|
 | `WorkerHut_Home` | 3 × 3 m, eave 2.5 m, eaves 0.3 m | The player's hut `worker-player`, Hobb's `worker-mate` and `worker-hut` in `StartingTown` |
 | `WorkerHut_Home_B`, `WorkerHut_Home_C` | Same, other seeds; `_C` has the doorway mirrored | Plots with room for the full eaves (none in the camp today) |
-| `WorkerHut_Tight`, `_Tight_B`, `_Tight_C`, `_Tight_D` | Same walls, eaves 0.09 m; `_B` and `_D` have the doorway mirrored | The 40 swapped huts of `PlayersZone` and `MafiaZone` |
+| `WorkerHut_Tight`, `_Tight_B`, `_Tight_C`, `_Tight_D` | Same walls, eaves 0.09 m; `_B` and `_D` have the doorway mirrored | The huts swapped by the rollout; none is left in the five districts (→ District huts) |
 | `WorkerHut_Long` | 3 × 4 m, eave 2.5 m | Not placed yet; for plots with a free metre |
 
 The list is `WorkerHutKitBuilder.Variants`, in step with `VARIANTS` in `build_worker_hut.py`: a new shell goes in
@@ -27,6 +27,30 @@ instances follow the prefab. The builder takes the model (`Art/Environment/Camp/
 apart into the prefab's own `Walls` and `Roof/RoofBoards`, so after re-exporting the model, run the builder again.
 A build with a missing model, a model without `Walls` and `Roof`, or a material other than the two shell
 materials stops before saving and leaves the prefab as it was.
+
+## District huts (`spec-camp-district-huts-and-ground`)
+
+30 more prefabs, `Hut_*`, one a plot, so the five districts can be told apart by their huts alone. Kept on the old shell: the player's hut,
+Hobb's and Pim and Gerrit's `worker-hut`.
+
+| District | Huts (plots) | Wood |
+|---|---|---|
+| Kettle Yard | `Row_A+B`, `Row_C+D`, `RowSmall_A+B` (two rooms under one roof: 03 (1)+03, 02+02 (1), 17+17 (1)), `Porch_A/B/C` (04, 05, 06), `PorchSmall` (18), `Loft_A/B` (02 (2), 02 (5)), `LoftSmall` (16) | Dry |
+| Wretches' Corner | `Slant` (02 (3)), `Prop` (02 (4), carries the rag pole) | Bleached |
+| The Warren | `Stack_A/B` (02 (7), (9)), `Stilt_A/B` (02 (8), (12)), `Moss_A/B/C/D` (02 (6), (10), (11), (13)) | Damp, moss roofs |
+| East Court | `Log_A/B/C` (13, 14 (2), 15) | Bark logs, bark slab roofs |
+| Pitside | `Tar_A/B` (27, 29), `Shop` (30), `LowTar` (26) | Tar |
+
+- **Pipeline:** `Art/Environment/Camp/models/district huts/Source~/build_district_huts.py` → `DistrictHuts.fbx` + `.json` →
+  `Tools/World/Build District Hut Prefabs` → `Tools/World/Place Area 1 District Huts` (`Editor/World/DistrictHutBuilder`; the table is `Plots`).
+- **Same contract as the shells** where other things rely on it: origin, +Z doorway of the same width, wall lines, room, `RestrictedArea`. So beds, goods and
+  chests of the old hut still fit. `TryGetVariant` answers for the 3 m huts; `RowSmall`, `PorchSmall` and `LoftSmall` are narrower and get none.
+- **A stilt hut's floor is 0.55 m over its origin.** Whatever is placed in a room by the hut's frame adds `DistrictHutBuilder.Lift(hut)`
+  (the furnishing and daylight tools do): without it the bed sinks through the floor.
+- Placing keeps the scene object (name, owners, children) and carries what stands in the room. `At` in the table only counts the first time: a hut moved by
+  hand stays there and is only seated on the ground again. It takes no undo. A graybox hut with an unknown child is refused.
+- A row hut is two prefabs because each room has its own owner area; keep the halves on one line when moving one.
+- No shell shape carries a mark or pole by itself: after a new shape on a plot named in `camp-marks.json`, run `Place Area 1 Camp Marks` and read its refusals.
 
 ## Shell Contract
 
@@ -74,6 +98,8 @@ Set the active flag through `SerializedObject` (`m_IsActive`) or the Inspector: 
 in `Tests/EditMode/WorkerHutRolloutRulesTests`) swaps every graybox 3 × 3 m hut of `PlayersZone` and `MafiaZone` in
 place: same name, sibling order, x, z and yaw, seated on the ground under its centre; the graybox is deleted (one
 undo step). Huts that are already shells are left alone, so it can be rerun after a plot is fixed.
+
+History: the district huts have since taken the place of the shells it put on 30 plots.
 
 - **Tight roof** when the normal roof would cross a neighbour's roof or another building. Every plot of the camp is
   that packed, so all 40 swapped huts are tight (the five with no hut in reach meet a rock, `MafiaQuarters` or a

@@ -51,17 +51,17 @@ namespace Game.Editor.World
         private const float BRAZIER_INTENSITY = 0.45f, BRAZIER_RANGE = 0.6f;   // of the fire light's own values
         private const float CELLAR_LANTERN_INTENSITY = 1.4f;                    // of the lantern's own value
 
-        /// <summary>The library's wood slots take the hut shell's materials here, so the corner reads as the huts' wood.</summary>
+        /// <summary>The library's wood slots take Pitside's own wood (<see cref="DistrictWoods"/>).</summary>
         private static readonly (string slot, string material)[] SlotMaterials =
         {
-            ("Wh_Wood", "M_Camp_HutShell"), ("Wh_Frame", "M_Camp_HutShellDark"),
+            ("Wh_Wood", "M_Camp_TarBoard"), ("Wh_Frame", "M_Camp_TarFrame"),
         };
 
         /// <summary>Parts that take one material of their own, whatever slot the script modelled them on.</summary>
         public static readonly (string part, string material)[] PartMaterials =
         {
             ("Blankets", "M_Camp_WoolGrey"), ("Sacks", "M_Camp_SackCloth"), ("Cloth", "M_Camp_Tarp"), ("Patches", "M_Camp_SackCloth"),
-            ("Bark", "M_Camp_PalisadeLog"), ("Leaf", "M_Camp_SmokeLeaf"),
+            ("Bark", "M_Camp_TarFrame"), ("Leaf", "M_Camp_SmokeLeaf"),
         };
 
         // Scene objects the place command edits (hand-owned, so found by rooted path: an authoring command, not a builder).

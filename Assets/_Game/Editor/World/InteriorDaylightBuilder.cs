@@ -552,7 +552,8 @@ namespace Game.Editor.World
 
         internal static GameObject Build(Transform root, Place place, DayNightConfigSO config, Transform stands = null)
         {
-            Vector3 World(Vector3 point) => stands == null ? point : stands.TransformPoint(point);
+            float lift = stands == null ? 0f : DistrictHutBuilder.Lift(stands.gameObject);   // a hut on stilts: its floor is over its origin
+            Vector3 World(Vector3 point) => stands == null ? point : stands.TransformPoint(point) + stands.up * lift;
             var holder = new GameObject(place.Name);
             holder.transform.SetParent(root, false);
             holder.transform.SetPositionAndRotation(World(place.Centre), (stands == null ? Quaternion.identity : stands.rotation) * Quaternion.Euler(0f, place.Yaw, 0f));

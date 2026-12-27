@@ -30,6 +30,7 @@ namespace Game.Editor.World
         private const string POST_WOOD = "Assets/_Game/Art/Environment/Camp/Materials/M_Camp_PoleWood.mat";
         private const string BOARD_WOOD = "Assets/_Game/Art/Environment/Camp/Materials/M_Camp_HutShell.mat";
 
+        private const string SOOT = "soot ";          // before a mark's name: its dark material
         private const float LIFT = 0.006f;        // paint over the boards
         private const float CELL = 0.035f;
         private const float REACH = 0.4f;         // boards this far in front of or behind the mark's middle are still painted
@@ -53,6 +54,9 @@ namespace Game.Editor.World
 
         public static string TexturePath(string mark) => $"{FOLDER}T_Tally_{mark}.png";
         public static string MaterialPath(string mark) => $"{FOLDER}M_Tally_{mark}.mat";
+
+        /// <summary>The same mark drawn with soot, for the boards white paint is lost on.</summary>
+        public static string SootPath(string mark) => $"{FOLDER}M_Tally_{mark}_Soot.mat";
 
         [MenuItem("Tools/World/Place Area 1 Camp Marks")]
         public static void PlaceMenu()
@@ -82,6 +86,8 @@ namespace Game.Editor.World
             List<GameObject> old = scene.GetRootGameObjects().Where(g => g.name == ROOT || g.name.StartsWith(ROOT + " (")).ToList();
             if (old.Count > 1) { problem = $"There are {old.Count} objects named {ROOT}: keep one"; return false; }
             if (!TryMaterials(out Dictionary<string, Material> paint, out problem)) return false;
+            foreach (string mark in data.districts.Where(d => data.marks.Any(m => m.soot && m.district == d.id)).Select(d => d.mark).Distinct())
+                paint[SOOT + mark] = Soot(mark, paint[mark]);
             if (!CampLandmarks.TryLoad(data, out CampLandmarks.Kit kit, out problem)) return false;
             Material signText = SignTextMaterial(shadow);
             if (signText == null) { problem = $"the shader {SIGN_SHADER} is missing"; return false; }
@@ -100,7 +106,7 @@ namespace Game.Editor.World
                     group.SetParent(root.transform, false);
                     foreach (Rules.Mark mark in data.marks.Where(m => m.district == district.id))
                     {
-                        string wrong = Paint(mark, walls, paint[district.mark], group, out Pose pose);
+                        string wrong = Paint(mark, walls, paint[mark.soot ? SOOT + district.mark : district.mark], group, out Pose pose);
                         if (wrong != null) problems.Add($"'{mark.id}' {wrong}");
                         else
                             signs.Add(new SignNames.Sign
@@ -461,6 +467,16 @@ namespace Game.Editor.World
             float cull = lod.size * QualitySettings.lodBias / (DRAW_DISTANCE * 2f * Mathf.Tan(CULL_FOV * 0.5f * Mathf.Deg2Rad));
             lod.SetLODs(new[] { new LOD(Mathf.Clamp(cull, 0.001f, 0.99f), new Renderer[] { renderer }) });
             return go;
+        }
+
+        private static Material Soot(string mark, Material paint)
+        {
+            var soot = AssetDatabase.LoadAssetAtPath<Material>(SootPath(mark));
+            if (soot != null) return soot;
+            soot = new Material(paint);
+            soot.SetColor("_BaseColor", new Color(0.07f, 0.06f, 0.055f));
+            AssetDatabase.CreateAsset(soot, SootPath(mark));
+            return soot;
         }
 
         /// <summary>One alpha-tested URP Lit material a mark. Made when missing, so a hand tune survives; the texture import is set again when its main settings are off.</summary>

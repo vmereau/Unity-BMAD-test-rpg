@@ -43,6 +43,7 @@ namespace Game.Editor.World
             public float[] eye;   // where somebody stands who looks at it
             public float[] aim;   // a point on (or just behind) the painted wall
             public string on;     // name of the painted object, or of any of its parents
+            public bool soot;     // drawn dark, for pale wood
 
             public Vector3 Eye => new(eye[0], eye[1], eye[2]);
             public Vector3 Aim => new(aim[0], aim[1], aim[2]);
@@ -78,7 +79,7 @@ namespace Game.Editor.World
             public string district;
             public string model;
             public string on;        // the hut's name, the only one of that name under Area1_Blockout
-            public int end;          // 1: the hut's front gable (+Z), -1: its back
+            public int end;          // the hut's gable: 1 front (+Z), -1 back, 2 right (+X), -2 left
             public float @out;       // from the hut's middle
             public float height;     // its tip over the hut's floor: must be its model's
             public string top;       // the model on its tip, or none
@@ -214,7 +215,7 @@ namespace Game.Editor.World
             {
                 if (string.IsNullOrWhiteSpace(p.id) || string.IsNullOrWhiteSpace(p.model) || string.IsNullOrWhiteSpace(p.on)) return $"pole '{p.id}': needs an id, a model and the hut it is tied to";
                 if (d.districts.All(t => t.id != p.district)) return $"pole '{p.id}': unknown district '{p.district}'";
-                if (p.end != 1 && p.end != -1) return $"pole '{p.id}': end is 1 (the hut's front) or -1 (its back)";
+                if (p.end != 1 && p.end != -1 && p.end != 2 && p.end != -2) return $"pole '{p.id}': end is 1 (the hut's front), -1 (its back), 2 (its right side) or -2 (its left side)";
                 if (!(p.@out > 0f) || !(p.height > HEADROOM && p.height < 12f)) return $"pole '{p.id}': out or height is out of range";
             }
             foreach (Line l in d.lines)

@@ -26,7 +26,7 @@ capture made for other cells.
   `Perch`, `LogStair`, `PlankRamp`, `StrawHeap`, `Bank_West`, `Alcove_1..3`, `Burrow`, `Hovel_1..4`, `LeanTo`, `Fire`,
   `Seat_A/B`, `LampPost`, `Barrel`, `Sacks`. A room or hovel piece carries a `door` point in the parts file (the
   doorway's middle), which the tests stand a capsule in.
-- **One wood** as in the east court; own parts: `Blankets`, `Sacks`, `Bark`, `Straw`, `Bank`, `RockFloor`
+- **The district's wood** (`DistrictWoods`, bleached: `M_Camp_BleachedBoard` / `_BleachedFrame`); own parts: `Blankets`, `Sacks`, `Bark`, `Straw`, `Bank`, `RockFloor`
   (`WretchesShelvesBuilder.PartMaterials`). `Bank` is the bank the holes take away, rebuilt from the captured
   heights on `M_Camp_BankRock` (`Game/FootEarth` with `_PlainRock`, the same rock as the bank's skin round it), with the
   rooms, alcoves and burrow hacked into it; `RockFloor` is the rooms' floor behind the deck, on the same material
@@ -83,6 +83,7 @@ capture made for other cells.
 - West rooms are 2.1 m wide (twins sharing a wall), north rooms 2.5 m; the alcoves are 1.4–1.55 m wide with the
   bed lengthwise, half out of the mouth.
 - The burrow is 4.6 × 1.75 m with a mouth 1.97 m clear, under the camp's 2.1 m doorway rule.
+- `Hovel_2..4` stand on spoil heaps (`camp-relief.json`, 0.76 m over the yard), each with its bed; the hovel, the heap and `CampCast`'s bed height go together.
 - `Hovel_1` stands in the hollow south-east of the yard, 0.55 m lower than the others.
 - Tests: `Tests/EditMode/WretchesShelvesPrefabTests` (pieces, part materials, walk boxes, the mouth, a doorway and
   one bed per room and hovel, lights, beds, budget, `BankDrift`, `Overlaps`, `CutHoles`, malformed parts files). Walk

@@ -1,0 +1,2024 @@
+{
+ "version": 1,
+ "triangles": {
+  "EastCourt_North_Stair_Steps": 500,
+  "EastCourt_North_Stair_Logs": 2312,
+  "EastCourt_North_Stair_Boards": 96,
+  "EastCourt_North_Lining_Logs": 492,
+  "EastCourt_North_Lining_Boards": 60,
+  "EastCourt_South_Stair_Steps": 500,
+  "EastCourt_South_Stair_Logs": 2312,
+  "EastCourt_South_Stair_Boards": 96,
+  "EastCourt_South_Lining_Logs": 506,
+  "EastCourt_South_Lining_Boards": 60,
+  "EastCourt_East_Lining_Logs": 1160,
+  "EastCourt_East_Lining_Boards": 120,
+  "EastCourt_West_Stair_Steps": 500,
+  "EastCourt_West_Stair_Logs": 2312,
+  "EastCourt_West_Stair_Boards": 96,
+  "EastCourt_West_Lining_Logs": 492,
+  "EastCourt_West_Lining_Boards": 60,
+  "EastCourt_Corner_NE_Logs": 1132,
+  "EastCourt_Corner_NE_Boards": 72,
+  "EastCourt_Corner_SE_Logs": 1000,
+  "EastCourt_Corner_SE_Boards": 72,
+  "EastCourt_Corner_SW_Logs": 1132,
+  "EastCourt_Corner_SW_Boards": 72,
+  "EastCourt_Corner_NW_Logs": 1000,
+  "EastCourt_Corner_NW_Boards": 72,
+  "Pitside_Terrace_Rubble": 3864,
+  "Pitside_Terrace_Flags": 948,
+  "Pitside_Terrace_Steps": 144,
+  "Warren_Deck_Logs": 1376,
+  "Warren_Deck_Deck": 252,
+  "Warren_Deck_Rail": 372,
+  "Warren_Stair_Steps": 640,
+  "Warren_Steps_Pegs": 400,
+  "Wretches_Planks_Lane_Logs": 184,
+  "Wretches_Planks_Lane_Deck": 48,
+  "Wretches_Planks_Huts_Logs": 184,
+  "Wretches_Planks_Huts_Deck": 60
+ },
+ "total": 24698,
+ "floors": {
+  "east-court-square": {
+   "x": [
+    14.6484,
+    19.5312
+   ],
+   "z": [
+    15.625,
+    21.4844
+   ],
+   "y": -0.38,
+   "yard": 0.47
+  }
+ },
+ "stairs": [
+  {
+   "piece": "EastCourt_North_Stair",
+   "width": 1.3672,
+   "rise": 0.85,
+   "run": 1.9531,
+   "risers": 5
+  },
+  {
+   "piece": "EastCourt_South_Stair",
+   "width": 1.3672,
+   "rise": 0.85,
+   "run": 1.9531,
+   "risers": 5
+  },
+  {
+   "piece": "EastCourt_West_Stair",
+   "width": 2.3438,
+   "rise": 0.85,
+   "run": 1.9531,
+   "risers": 5
+  },
+  {
+   "piece": "Pitside_Terrace",
+   "width": 1.4066,
+   "rise": 1.13,
+   "run": 1.8,
+   "risers": 6
+  },
+  {
+   "piece": "Warren_Stair",
+   "width": 1.38,
+   "rise": 1.22,
+   "run": 1.8,
+   "risers": 6
+  }
+ ],
+ "pieces": [
+  {
+   "name": "EastCourt_North_Stair",
+   "position": [
+    16.1133,
+    -0.38,
+    21.4844
+   ],
+   "yaw": 0.0,
+   "walk": [
+    {
+     "name": "Stair_Walk",
+     "centre": [
+      0.0,
+      0.4642,
+      0.9965
+     ],
+     "size": [
+      1.3672,
+      0.1,
+      2.1301
+     ],
+     "euler": [
+      -23.519,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "colliders": [
+    {
+     "name": "LeftPost",
+     "centre": [
+      -0.8136,
+      1.265,
+      0.14
+     ],
+     "size": [
+      0.2,
+      0.77,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "LeftCrib",
+     "centre": [
+      -1.0742,
+      0.29,
+      0.9766
+     ],
+     "size": [
+      0.7812,
+      1.18,
+      1.9531
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "LeftKerb_x1",
+     "centre": [
+      -0.8136,
+      0.965,
+      0.9766
+     ],
+     "size": [
+      0.26,
+      0.17,
+      1.9531
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "RightPost",
+     "centre": [
+      0.8136,
+      1.265,
+      0.14
+     ],
+     "size": [
+      0.2,
+      0.77,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "RightCrib",
+     "centre": [
+      1.0742,
+      0.29,
+      0.9766
+     ],
+     "size": [
+      0.7812,
+      1.18,
+      1.9531
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "RightKerb_x0",
+     "centre": [
+      0.8136,
+      0.965,
+      0.9766
+     ],
+     "size": [
+      0.26,
+      0.17,
+      1.9531
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Left",
+     "centre": [
+      -1.0742,
+      0.525,
+      0.9766
+     ],
+     "size": [
+      1.2812,
+      1.85,
+      2.4531
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Right",
+     "centre": [
+      1.0742,
+      0.525,
+      0.9766
+     ],
+     "size": [
+      1.2812,
+      1.85,
+      2.4531
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "EastCourt_North_Stair_Steps",
+     "part": "Steps",
+     "nav": "walk"
+    },
+    {
+     "object": "EastCourt_North_Stair_Logs",
+     "part": "Logs",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "EastCourt_North_Stair_Boards",
+     "part": "Boards",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "EastCourt_North_Lining",
+   "position": [
+    18.5547,
+    -0.38,
+    21.4844
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Seat",
+     "centre": [
+      0.0,
+      0.065,
+      0.2341
+     ],
+     "size": [
+      1.9531,
+      0.73,
+      0.5083
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Ledge",
+     "centre": [
+      0.0,
+      0.29,
+      0.6874
+     ],
+     "size": [
+      1.9531,
+      1.18,
+      0.5783
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Kerb",
+     "centre": [
+      0.0,
+      0.965,
+      0.8766
+     ],
+     "size": [
+      1.9531,
+      0.17,
+      0.26
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Lining",
+     "centre": [
+      0.0,
+      0.525,
+      0.4883
+     ],
+     "size": [
+      2.4531,
+      1.85,
+      1.4766
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "EastCourt_North_Lining_Logs",
+     "part": "Logs",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "EastCourt_North_Lining_Boards",
+     "part": "Boards",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "EastCourt_South_Stair",
+   "position": [
+    18.0664,
+    -0.38,
+    15.625
+   ],
+   "yaw": 180.0,
+   "walk": [
+    {
+     "name": "Stair_Walk",
+     "centre": [
+      0.0,
+      0.4642,
+      0.9965
+     ],
+     "size": [
+      1.3672,
+      0.1,
+      2.1301
+     ],
+     "euler": [
+      -23.519,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "colliders": [
+    {
+     "name": "LeftPost",
+     "centre": [
+      -0.8136,
+      1.265,
+      0.14
+     ],
+     "size": [
+      0.2,
+      0.77,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "LeftCrib",
+     "centre": [
+      -1.0742,
+      0.29,
+      0.9766
+     ],
+     "size": [
+      0.7812,
+      1.18,
+      1.9531
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "LeftKerb_x1",
+     "centre": [
+      -0.8136,
+      0.965,
+      0.9766
+     ],
+     "size": [
+      0.26,
+      0.17,
+      1.9531
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "RightPost",
+     "centre": [
+      0.8136,
+      1.265,
+      0.14
+     ],
+     "size": [
+      0.2,
+      0.77,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "RightCrib",
+     "centre": [
+      1.0742,
+      0.29,
+      0.9766
+     ],
+     "size": [
+      0.7812,
+      1.18,
+      1.9531
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "RightKerb_x0",
+     "centre": [
+      0.8136,
+      0.965,
+      0.9766
+     ],
+     "size": [
+      0.26,
+      0.17,
+      1.9531
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Left",
+     "centre": [
+      -1.0742,
+      0.525,
+      0.9766
+     ],
+     "size": [
+      1.2812,
+      1.85,
+      2.4531
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Right",
+     "centre": [
+      1.0742,
+      0.525,
+      0.9766
+     ],
+     "size": [
+      1.2812,
+      1.85,
+      2.4531
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "EastCourt_South_Stair_Steps",
+     "part": "Steps",
+     "nav": "walk"
+    },
+    {
+     "object": "EastCourt_South_Stair_Logs",
+     "part": "Logs",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "EastCourt_South_Stair_Boards",
+     "part": "Boards",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "EastCourt_South_Lining",
+   "position": [
+    15.625,
+    -0.38,
+    15.625
+   ],
+   "yaw": 180.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Seat",
+     "centre": [
+      0.0,
+      0.065,
+      0.2341
+     ],
+     "size": [
+      1.9531,
+      0.73,
+      0.5083
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Ledge",
+     "centre": [
+      0.0,
+      0.29,
+      0.6874
+     ],
+     "size": [
+      1.9531,
+      1.18,
+      0.5783
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Kerb",
+     "centre": [
+      0.0,
+      0.965,
+      0.8766
+     ],
+     "size": [
+      1.9531,
+      0.17,
+      0.26
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Lining",
+     "centre": [
+      0.0,
+      0.525,
+      0.4883
+     ],
+     "size": [
+      2.4531,
+      1.85,
+      1.4766
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "EastCourt_South_Lining_Logs",
+     "part": "Logs",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "EastCourt_South_Lining_Boards",
+     "part": "Boards",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "EastCourt_East_Lining",
+   "position": [
+    19.5312,
+    -0.38,
+    18.5547
+   ],
+   "yaw": 90.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Seat",
+     "centre": [
+      0.0,
+      0.065,
+      0.2341
+     ],
+     "size": [
+      5.8594,
+      0.73,
+      0.5083
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Ledge",
+     "centre": [
+      0.0,
+      0.29,
+      0.6874
+     ],
+     "size": [
+      5.8594,
+      1.18,
+      0.5783
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Kerb",
+     "centre": [
+      0.0,
+      0.965,
+      0.8766
+     ],
+     "size": [
+      5.8594,
+      0.17,
+      0.26
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Lining",
+     "centre": [
+      0.0,
+      0.525,
+      0.4883
+     ],
+     "size": [
+      6.3594,
+      1.85,
+      1.4766
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "EastCourt_East_Lining_Logs",
+     "part": "Logs",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "EastCourt_East_Lining_Boards",
+     "part": "Boards",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "EastCourt_West_Stair",
+   "position": [
+    14.6484,
+    -0.38,
+    19.5312
+   ],
+   "yaw": 270.0,
+   "walk": [
+    {
+     "name": "Stair_Walk",
+     "centre": [
+      0.0,
+      0.4642,
+      0.9965
+     ],
+     "size": [
+      2.3438,
+      0.1,
+      2.1301
+     ],
+     "euler": [
+      -23.519,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "colliders": [
+    {
+     "name": "LeftPost",
+     "centre": [
+      -1.3019,
+      1.265,
+      0.14
+     ],
+     "size": [
+      0.2,
+      0.77,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "LeftCrib",
+     "centre": [
+      -1.5625,
+      0.29,
+      0.9766
+     ],
+     "size": [
+      0.7812,
+      1.18,
+      1.9531
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "LeftKerb_x1",
+     "centre": [
+      -1.3019,
+      0.965,
+      0.9766
+     ],
+     "size": [
+      0.26,
+      0.17,
+      1.9531
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "RightPost",
+     "centre": [
+      1.3019,
+      1.265,
+      0.14
+     ],
+     "size": [
+      0.2,
+      0.77,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "RightCrib",
+     "centre": [
+      1.5625,
+      0.29,
+      0.9766
+     ],
+     "size": [
+      0.7812,
+      1.18,
+      1.9531
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "RightKerb_x0",
+     "centre": [
+      1.3019,
+      0.965,
+      0.9766
+     ],
+     "size": [
+      0.26,
+      0.17,
+      1.9531
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Left",
+     "centre": [
+      -1.5625,
+      0.525,
+      0.9766
+     ],
+     "size": [
+      1.2812,
+      1.85,
+      2.4531
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Right",
+     "centre": [
+      1.5625,
+      0.525,
+      0.9766
+     ],
+     "size": [
+      1.2812,
+      1.85,
+      2.4531
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "EastCourt_West_Stair_Steps",
+     "part": "Steps",
+     "nav": "walk"
+    },
+    {
+     "object": "EastCourt_West_Stair_Logs",
+     "part": "Logs",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "EastCourt_West_Stair_Boards",
+     "part": "Boards",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "EastCourt_West_Lining",
+   "position": [
+    14.6484,
+    -0.38,
+    16.6016
+   ],
+   "yaw": 270.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Seat",
+     "centre": [
+      0.0,
+      0.065,
+      0.2341
+     ],
+     "size": [
+      1.9531,
+      0.73,
+      0.5083
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Ledge",
+     "centre": [
+      0.0,
+      0.29,
+      0.6874
+     ],
+     "size": [
+      1.9531,
+      1.18,
+      0.5783
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Kerb",
+     "centre": [
+      0.0,
+      0.965,
+      0.8766
+     ],
+     "size": [
+      1.9531,
+      0.17,
+      0.26
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Lining",
+     "centre": [
+      0.0,
+      0.525,
+      0.4883
+     ],
+     "size": [
+      2.4531,
+      1.85,
+      1.4766
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "EastCourt_West_Lining_Logs",
+     "part": "Logs",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "EastCourt_West_Lining_Boards",
+     "part": "Boards",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "EastCourt_Corner_NE",
+   "position": [
+    20.0195,
+    -0.38,
+    21.4844
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Post",
+     "centre": [
+      0.0,
+      1.265,
+      0.4883
+     ],
+     "size": [
+      0.2,
+      0.77,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Crib",
+     "centre": [
+      0.0,
+      0.29,
+      0.4883
+     ],
+     "size": [
+      0.9766,
+      1.18,
+      0.9766
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Kerb_x1",
+     "centre": [
+      0.3583,
+      0.965,
+      0.4883
+     ],
+     "size": [
+      0.26,
+      0.17,
+      0.9766
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Kerb_z1",
+     "centre": [
+      0.0,
+      0.965,
+      0.8766
+     ],
+     "size": [
+      0.9766,
+      0.17,
+      0.26
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Crib",
+     "centre": [
+      0.0,
+      0.525,
+      0.4883
+     ],
+     "size": [
+      1.4766,
+      1.85,
+      1.4766
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "EastCourt_Corner_NE_Logs",
+     "part": "Logs",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "EastCourt_Corner_NE_Boards",
+     "part": "Boards",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "EastCourt_Corner_SE",
+   "position": [
+    19.5312,
+    -0.38,
+    15.1367
+   ],
+   "yaw": 90.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Crib",
+     "centre": [
+      0.0,
+      0.29,
+      0.4883
+     ],
+     "size": [
+      0.9766,
+      1.18,
+      0.9766
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Kerb_x1",
+     "centre": [
+      0.3583,
+      0.965,
+      0.4883
+     ],
+     "size": [
+      0.26,
+      0.17,
+      0.9766
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Kerb_z1",
+     "centre": [
+      0.0,
+      0.965,
+      0.8766
+     ],
+     "size": [
+      0.9766,
+      0.17,
+      0.26
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Crib",
+     "centre": [
+      0.0,
+      0.525,
+      0.4883
+     ],
+     "size": [
+      1.4766,
+      1.85,
+      1.4766
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "EastCourt_Corner_SE_Logs",
+     "part": "Logs",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "EastCourt_Corner_SE_Boards",
+     "part": "Boards",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "EastCourt_Corner_SW",
+   "position": [
+    14.1602,
+    -0.38,
+    15.625
+   ],
+   "yaw": 180.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Post",
+     "centre": [
+      0.0,
+      1.265,
+      0.4883
+     ],
+     "size": [
+      0.2,
+      0.77,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Crib",
+     "centre": [
+      0.0,
+      0.29,
+      0.4883
+     ],
+     "size": [
+      0.9766,
+      1.18,
+      0.9766
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Kerb_x1",
+     "centre": [
+      0.3583,
+      0.965,
+      0.4883
+     ],
+     "size": [
+      0.26,
+      0.17,
+      0.9766
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Kerb_z1",
+     "centre": [
+      0.0,
+      0.965,
+      0.8766
+     ],
+     "size": [
+      0.9766,
+      0.17,
+      0.26
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Crib",
+     "centre": [
+      0.0,
+      0.525,
+      0.4883
+     ],
+     "size": [
+      1.4766,
+      1.85,
+      1.4766
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "EastCourt_Corner_SW_Logs",
+     "part": "Logs",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "EastCourt_Corner_SW_Boards",
+     "part": "Boards",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "EastCourt_Corner_NW",
+   "position": [
+    14.6484,
+    -0.38,
+    21.9727
+   ],
+   "yaw": 270.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Crib",
+     "centre": [
+      0.0,
+      0.29,
+      0.4883
+     ],
+     "size": [
+      0.9766,
+      1.18,
+      0.9766
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Kerb_x1",
+     "centre": [
+      0.3583,
+      0.965,
+      0.4883
+     ],
+     "size": [
+      0.26,
+      0.17,
+      0.9766
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Kerb_z1",
+     "centre": [
+      0.0,
+      0.965,
+      0.8766
+     ],
+     "size": [
+      0.9766,
+      0.17,
+      0.26
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Crib",
+     "centre": [
+      0.0,
+      0.525,
+      0.4883
+     ],
+     "size": [
+      1.4766,
+      1.85,
+      1.4766
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "EastCourt_Corner_NW_Logs",
+     "part": "Logs",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "EastCourt_Corner_NW_Boards",
+     "part": "Boards",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "Pitside_Terrace",
+   "position": [
+    34.2,
+    0.5,
+    13.0
+   ],
+   "yaw": 0.0,
+   "walk": [
+    {
+     "name": "Stair_Walk",
+     "centre": [
+      -1.5002,
+      0.6168,
+      1.6984
+     ],
+     "size": [
+      1.4066,
+      0.1,
+      2.1253
+     ],
+     "euler": [
+      -32.12,
+      180.0,
+      0.0
+     ]
+    }
+   ],
+   "colliders": [
+    {
+     "name": "West",
+     "centre": [
+      -2.5067,
+      0.415,
+      -0.9975
+     ],
+     "size": [
+      1.1866,
+      1.43,
+      4.245
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "WestCheek",
+     "centre": [
+      -2.6517,
+      0.415,
+      1.875
+     ],
+     "size": [
+      0.8966,
+      1.43,
+      1.5
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "South",
+     "centre": [
+      -0.0203,
+      0.415,
+      -2.1706
+     ],
+     "size": [
+      3.7862,
+      1.43,
+      1.8987
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "East",
+     "centre": [
+      2.4161,
+      0.415,
+      -0.2475
+     ],
+     "size": [
+      1.0866,
+      1.43,
+      5.745
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "NorthEast",
+     "centre": [
+      0.538,
+      0.415,
+      2.0867
+     ],
+     "size": [
+      2.6697,
+      1.43,
+      1.0766
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Landing",
+     "centre": [
+      -1.3552,
+      0.415,
+      0.875
+     ],
+     "size": [
+      1.1166,
+      1.43,
+      0.5
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "EastCheek",
+     "centre": [
+      -0.3586,
+      0.415,
+      1.0867
+     ],
+     "size": [
+      0.8766,
+      1.43,
+      0.9234
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "Pitside_Terrace_Rubble",
+     "part": "Rubble",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Pitside_Terrace_Flags",
+     "part": "Flags",
+     "nav": "walk"
+    },
+    {
+     "object": "Pitside_Terrace_Steps",
+     "part": "Steps",
+     "nav": "walk"
+    }
+   ]
+  },
+  {
+   "name": "Warren_Deck",
+   "position": [
+    -23.9,
+    -0.25,
+    15.9
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Bank",
+     "centre": [
+      0.05,
+      0.6,
+      -0.13
+     ],
+     "size": [
+      3.5,
+      1.8,
+      1.38
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rail",
+     "centre": [
+      0.05,
+      1.97,
+      -0.85
+     ],
+     "size": [
+      3.5,
+      0.94,
+      0.1
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "Warren_Deck_Logs",
+     "part": "Logs",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Warren_Deck_Deck",
+     "part": "Deck",
+     "nav": "walk"
+    },
+    {
+     "object": "Warren_Deck_Rail",
+     "part": "Rail",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Warren_Stair",
+   "position": [
+    -21.31,
+    0.03,
+    15.77
+   ],
+   "yaw": 270.0,
+   "walk": [
+    {
+     "name": "Stair_Walk",
+     "centre": [
+      0.0,
+      0.6703,
+      0.1781
+     ],
+     "size": [
+      1.38,
+      0.1,
+      2.1745
+     ],
+     "euler": [
+      -34.129,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "colliders": [
+    {
+     "name": "Step_0",
+     "centre": [
+      0.0,
+      -0.14,
+      -0.6
+     ],
+     "size": [
+      1.38,
+      0.32,
+      0.3
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Step_1",
+     "centre": [
+      0.0,
+      -0.0383,
+      -0.3
+     ],
+     "size": [
+      1.38,
+      0.5233,
+      0.3
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Step_2",
+     "centre": [
+      0.0,
+      0.0633,
+      -0.0
+     ],
+     "size": [
+      1.38,
+      0.7267,
+      0.3
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Step_3",
+     "centre": [
+      0.0,
+      0.165,
+      0.3
+     ],
+     "size": [
+      1.38,
+      0.93,
+      0.3
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Step_4",
+     "centre": [
+      0.0,
+      0.2667,
+      0.6
+     ],
+     "size": [
+      1.38,
+      1.1333,
+      0.3
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "Warren_Stair_Steps",
+     "part": "Steps",
+     "nav": "walk"
+    }
+   ]
+  },
+  {
+   "name": "Warren_Steps",
+   "position": [
+    -21.95,
+    0.45,
+    17.05
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "Warren_Steps_Pegs",
+     "part": "Pegs",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Wretches_Planks_Lane",
+   "position": [
+    -13.45,
+    0.66,
+    38.05
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Planks",
+     "centre": [
+      0.0,
+      -0.05,
+      -0.0387
+     ],
+     "size": [
+      3.7,
+      0.1,
+      0.8226
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "Wretches_Planks_Lane_Logs",
+     "part": "Logs",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Wretches_Planks_Lane_Deck",
+     "part": "Deck",
+     "nav": "walk"
+    }
+   ]
+  },
+  {
+   "name": "Wretches_Planks_Huts",
+   "position": [
+    -15.75,
+    0.64,
+    43.0
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Planks",
+     "centre": [
+      0.0,
+      -0.05,
+      0.0
+     ],
+     "size": [
+      3.3,
+      0.1,
+      1.1
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "Wretches_Planks_Huts_Logs",
+     "part": "Logs",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Wretches_Planks_Huts_Deck",
+     "part": "Deck",
+     "nav": "walk"
+    }
+   ]
+  }
+ ]
+}

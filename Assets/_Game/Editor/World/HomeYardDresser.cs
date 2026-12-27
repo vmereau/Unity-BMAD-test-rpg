@@ -771,7 +771,7 @@ namespace Game.Editor.World
 
         /// <summary>
         /// Porch: from the ends of <paramref name="porchHut"/>'s top plates (its front gable) to the eave of
-        /// <paramref name="southHut"/>. Ramp bay: from the porch hut's side eave up to the edge of the warehouse ramp.
+        /// <paramref name="southHut"/>, unless the hut has a porch of its own. Ramp bay: from the porch hut's side eave up to the edge of the warehouse ramp.
         /// </summary>
         private static bool DressRampShelter(Transform yard, Transform porchHut, WorkerHutKitBuilder.Variant porchShell,
             Transform southHut, WorkerHutKitBuilder.Variant southShell)
@@ -783,21 +783,24 @@ namespace Game.Editor.World
                 GameLog.Error(TAG, $"{southHut.name}'s side wall does not face {porchHut.name}'s front: the ramp shelter is skipped.");
                 return false;
             }
-            // Porch. The tarp's edge hangs a hand outside the gable, a rope at each end round the top plate's end.
-            float front = porchShell.HalfLength + 0.14f;
-            Vector3 a = porchHut.TransformPoint(new Vector3(1.385f, 2.4f, front)), b = porchHut.TransformPoint(new Vector3(-1.385f, 2.4f, front));
-            const float SPAN = 1.3f;
-            Vector3 c = EaveTie(southHut, southShell, southSide, -SPAN), d = EaveTie(southHut, southShell, southSide, SPAN);
-            bool swap = Vector3.Distance(a, d) > Vector3.Distance(a, c);
-            if (swap) (c, d) = (d, c);
-            Cloth(yard, "PorchTarp", CampClothMesh.Sheet("EastYard_PorchTarp", a, b, c, d, 0.2f, 37, 3), true);
-            foreach (float side in new[] { -1f, 1f })
-                Cloth(yard, "EaveRope", CampClothMesh.Rope($"EastYard_PorchPlate{(side < 0 ? "A" : "B")}",
-                    porchHut.TransformPoint(new Vector3(side * 1.385f, 2.4f, front)),
-                    porchHut.TransformPoint(new Vector3(side * 1.385f, 2.47f, porchShell.HalfLength + 0.07f)), 0.005f), false);
-            foreach (float along in new[] { -SPAN, SPAN })
-                Cloth(yard, "EaveRope", CampClothMesh.Rope($"EastYard_PorchSouth{(along < 0 ? "A" : "B")}",
-                    EaveTie(southHut, southShell, southSide, along), EaveKnot(southHut, southShell, southSide, along), 0.005f), false);
+            if (!porchShell.HasPorch) // a hut with its own porch roof needs no tarp there
+            {
+                // Porch. The tarp's edge hangs a hand outside the gable, a rope at each end round the top plate's end.
+                float front = porchShell.HalfLength + 0.14f;
+                Vector3 a = porchHut.TransformPoint(new Vector3(1.385f, 2.4f, front)), b = porchHut.TransformPoint(new Vector3(-1.385f, 2.4f, front));
+                const float SPAN = 1.3f;
+                Vector3 c = EaveTie(southHut, southShell, southSide, -SPAN), d = EaveTie(southHut, southShell, southSide, SPAN);
+                bool swap = Vector3.Distance(a, d) > Vector3.Distance(a, c);
+                if (swap) (c, d) = (d, c);
+                Cloth(yard, "PorchTarp", CampClothMesh.Sheet("EastYard_PorchTarp", a, b, c, d, 0.2f, 37, 3), true);
+                foreach (float side in new[] { -1f, 1f })
+                    Cloth(yard, "EaveRope", CampClothMesh.Rope($"EastYard_PorchPlate{(side < 0 ? "A" : "B")}",
+                        porchHut.TransformPoint(new Vector3(side * 1.385f, 2.4f, front)),
+                        porchHut.TransformPoint(new Vector3(side * 1.385f, 2.47f, porchShell.HalfLength + 0.07f)), 0.005f), false);
+                foreach (float along in new[] { -SPAN, SPAN })
+                    Cloth(yard, "EaveRope", CampClothMesh.Rope($"EastYard_PorchSouth{(along < 0 ? "A" : "B")}",
+                        EaveTie(southHut, southShell, southSide, along), EaveKnot(southHut, southShell, southSide, along), 0.005f), false);
+            }
             // Boards over the mud in the lane, in front of the porch hut's doorway. Walk-through.
             Vector3 doorstep = Grounded(porchHut.TransformPoint(new Vector3((porchShell.DoorMinX + porchShell.DoorMaxX) * 0.5f, 0f, porchShell.HalfLength + 1.0f)));
             Transform boards = Prop("SM_AssembledPlanksB_a1", yard, doorstep + Vector3.up * 0.03f, porchHut.eulerAngles.y + 86f, 1f, "Boards");

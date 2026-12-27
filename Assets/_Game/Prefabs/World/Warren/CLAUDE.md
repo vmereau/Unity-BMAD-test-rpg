@@ -19,7 +19,7 @@ is no `blender` on the PATH of this machine: run it in a Blender session,
 - **Frames.** The root stands unturned at (−38, 0.5, 19). The bank row and the lookout are modelled in the bank's
   frame (`BANK_O`, `BANK_D`, yaw 17.14°: u along the bank's foot, v out of it); everything else in world axes.
   Upper floors are at one height (`DECK` 2.6, world y 3.1), the lookout at 3.8 (world 4.3).
-- **One wood.** Wood slots are remapped to `M_Camp_HutShell` / `M_Camp_HutShellDark`; parts named
+- **The district's wood** (`DistrictWoods`, damp): wood slots are remapped to `M_Camp_DampBoard` / `M_Camp_DampFrame`; parts named
   `Sacks`, `Cloth`, `Straw` take `M_Camp_SackCloth`, `M_Camp_Tarp`, `M_Camp_Straw`
   (`WarrenBuilder.PartMaterials`).
 - **Pieces** (`Warren/Pieces/<name>`, 14; 43,120 triangles): `BankRow` (deck, three huts `Hut1_`–`Hut3_`, the bays

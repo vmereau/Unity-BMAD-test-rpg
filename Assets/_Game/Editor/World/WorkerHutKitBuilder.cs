@@ -82,6 +82,7 @@ namespace Game.Editor.World
             internal string PrefabPath => PREFABS + Name + ".prefab";
             internal string ModelPath => MODELS + "worker hut/" + Name + ".fbx";
             internal bool Mirrored => DoorMinX < 0f;
+            internal bool HasPorch => Name.StartsWith("Hut_Porch");
             internal bool Tight => Overhang < OVERHANG;
             internal bool Long => HalfLength > HOME_HALF_LENGTH;
             /// <summary>Furthest reach of the roof from the middle, across the ridge (boards run up to 0.11 m long).</summary>
@@ -115,7 +116,7 @@ namespace Game.Editor.World
                     variant = candidate;
                     return true;
                 }
-            return false;
+            return DistrictHutBuilder.TryVariant(path, out variant);
         }
         private const string MODEL_WALLS = "Walls";
         private const string MODEL_ROOF = "Roof";

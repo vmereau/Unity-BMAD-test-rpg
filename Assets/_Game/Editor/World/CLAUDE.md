@@ -58,6 +58,10 @@
 | `Capture Fort Side Ground`, `Build Fort Side Entrance Prefab`, `Place Area 1 Fort Side Entrance` | `FortSideEntranceBuilder` | The ground capture the side entrance's model and rock plan are fitted to, `Prefabs/World/FortSideEntrance/FortSideEntrance.prefab` from the model and its parts file (which also places 61 kit rocks), then the hand-owned `Area1_Blockout/FortSideEntrance` in movable pieces, with the graybox `WorkshopYard/Hoists` removed (pipeline: that folder's `CLAUDE.md`); rebake, then paint, scatter and decals |
 | `Place Area 1 East Shore` | `EastShoreBuilder` (+ `EastShoreRules`) | Hand-owned `Environment/Rocks/EastBank`: the rocks of `docs/World/Areas/area-001/east-shore.json`, the live terrain of the bank, and `M_Camp_RockTall` on the black `WarehouseShore` rocks; capture the sculpt, rebake, then paint, scatter and decals |
 | `Place Area 1 Wolf Den` | `Area1WolfDen` | The den's opening in the live terrain (`den.hole` of the wolf meadow in `wilds.json`), its own NavMesh `StartingTown/NavMesh-WolfDen.asset` and the link at its mouth (`Environment/WolfDenNavMesh`), and the farmhand's outline. Run after Sites; does not save the scene |
+| `Dig Area 1 Camp Relief` | `CampRelief` | Live terrain heights inside the shapes of `docs/World/Areas/area-001/camp-relief.json` (the districts' ground: rects, mounds, hollows, lanes; `Prefabs/World/Groundworks/CLAUDE.md`); refuses over uncaptured heights. Capture the sculpt, put objects on moved ground back down, bake, then paint, scatter and decals |
+| `Build Groundworks Prefab`, `Place Area 1 Groundworks` | `GroundworksBuilder` | `Prefabs/World/Groundworks/Groundworks.prefab` from the groundworks model and its parts file, then its instance `TentCamp/Groundworks` when missing (pipeline: that folder's `CLAUDE.md`); rebake |
+| `Build District Hut Prefabs`, `Place Area 1 District Huts` | `DistrictHutBuilder` | The 30 `Prefabs/World/Huts/Hut_*` from the district huts model and its parts file, then those huts on their plots (`Plots`), taking along what stands in each room (`Prefabs/World/Huts/CLAUDE.md` → District huts); no undo; rebake, then camp marks, paint, scatter and decals |
+| `Set Area 1 District Woods` | `DistrictWoods` | Each district's own wood (`Woods`) on its site prefab, in place, no object renumbered. The site builders use the same table, so a rebuild keeps it |
 | `Dig Area 1 Fight Pit`, `Capture Fight Pit Ground`, `Build Fight Pit Prefab`, `Place Area 1 Fight Pit` | `FightPitBuilder` | The pit's wider floor (live terrain; capture the sculpt), the ground capture its model is fitted to, `Prefabs/World/FightPit/FightPit.prefab` from the model and its parts file, then the hand-owned `Area1_Blockout/FightPit/Ring` in movable pieces, with the graybox it replaces removed (pipeline: that folder's `CLAUDE.md`); rebake afterwards |
 | `Build Area 1 Wood Models` | `WoodModelBuilder` | `Wilds/Trees/Wood_*` and `Undergrowth/Under_Needles` of the Felling and the Black Firs, with their materials, from `Wilds/models/felling/Felling.fbx`; then run Terrain and Sites |
 | `Build Area 1 Old Beeches` | `OldBeechBuilder` | `Wilds/Trees/Wood_OldBeech_A..C` and the finds (`Wood_FallenGiant`, `Wood_SplitBeech`, `Wood_Boulder_Mossy`, `Wood_Snare_*`) with their materials, from `Wilds/models/old beeches/`; then run Terrain and Sites |
@@ -501,6 +505,7 @@ Assets/_Game/Art/Environment/Camp/Marks` (Pillow, seeded); one alpha-tested `M_T
   tool drapes a thin mesh on the drawn boards it hits (finest LOD, no collider needed), so it follows log curves and
   overlaps. The whole run is refused, and nothing changes, when a mark is hidden behind something else, looks at nothing, or
   covers less than 85 % of its size (a window or a doorway: pick another spot).
+- **`"soot": true` draws a mark dark** (`M_Tally_Stroke_Soot` for the Wretches' strokes), for pale wood: limewash is lost on the Wretches' bleached boards.
 - **Only the ways in are marked, never every hut** (the user's word). Not a URP decal, for the reason under Camp decals.
 - **Data only:** hand changes under the root are lost; the meshes live in the scene: save it after a run. Moving a marked
   hut leaves its paint in the air until the next run. Bakes ignore the root; the pole stands where the NavMesh already stops.
@@ -509,10 +514,11 @@ Assets/_Game/Art/Environment/Camp/Marks` (Pillow, seeded); one alpha-tested `M_T
 - **Landmarks** (`CampLandmarks`, `spec-camp-district-landmarks`), from the same file: `poles`, `lines`, `tradeSigns`, `props`. Shapes:
   `models/district signs/Source~/build_district_signs.py` (Blender); slots map to existing materials in `CampLandmarks.Slots`.
   - A pole is lashed to a hut's **gable, its foot over 2.6 m**, never stood at a corner: the NavMesh runs 5 to 25 cm from the
-    corners, so people would walk through it. Its `height` must be its model's: a taller one is made in the script.
+    corners, so people would walk through it. `end` is the gable: 1 / −1 front / back (local Z), 2 / −2 right / left (local X, for a roof whose ridge runs across). Its `height` must be its model's: a taller one is made in the script.
   - Washing stays over 2.6 m, measured on the ground under it, and a prop off the NavMesh; the run is refused otherwise.
   - Linen, bone and tin use `M_Int_Wax`: the camp's own linen and bone come out dark grey against the sky.
   - A new landmark: count how many lane points see it before choosing its height (a metre more took the rag pole from 52 to 68 % of the square).
+- **After a hut was swapped or moved, run the command again and read its refusals**: marks and poles stand by eye and gable, so a new roof or wall refuses them.
 - A capture or bake can add a `UniversalAdditionalLightData` to a light in the open scene: look at the scene's diff
   before saving, and take out only the ones that weren't committed.
 

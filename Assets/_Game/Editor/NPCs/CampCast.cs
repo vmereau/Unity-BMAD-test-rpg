@@ -110,7 +110,7 @@ namespace Game.Editor.NPCs
             ["Spot_CampWorker_Timber7_Evening"] = new Place(-0.2f, 0f, 14.2f, -133f),
             ["Spot_CampWorker_Timber7_Shop"] = new Place(-37.2f, 0.55f, -1.5f, 0f),
             ["Spot_CampWorker_Timber7_Porch"] = new Place(-42f, 0.62f, -9f, 180f),
-            ["Spot_Ansel_ChoppingBlock"] = new Place(14.45f, 0.47f, 16.6f, 270f),        // the east court's block
+            ["Spot_Ansel_ChoppingBlock"] = new Place(14f, 0.47f, 13.2f, 270f),        // the east court's block
             ["Spot_Doctor_Porch"] = new Place(-42.4f, 0.85f, -11.4f, 10f),
             ["Spot_Doctor_Treatment"] = new Place(-44.9f, 0.85f, -14.35f, 90f),
             ["Spot_Doctor_Ward"] = new Place(-41.8f, 0.85f, -14.5f, 135f),
@@ -160,7 +160,7 @@ namespace Game.Editor.NPCs
             ["Stoneworks2"] = new BedPlace(STONES + "/Hut_2/FloorBed", 33f, 0.89f, 7.63f),
             ["Stoneworks3"] = new BedPlace(STONES + "/Hut_3/FloorBed", 38f, 0.89f, 7.63f),
             ["Shelves1"] = new BedPlace(TENTS + "/WretchesCorner/Shelves/Pieces/Hovel_1/Goods/FloorBed", -12.26f, 0.05f, 30.4f),
-            ["Shelves4"] = new BedPlace(TENTS + "/WretchesCorner/Shelves/Pieces/Hovel_4/Goods/FloorBed", -23.86f, 0.6f, 34.9f),
+            ["Shelves4"] = new BedPlace(TENTS + "/WretchesCorner/Shelves/Pieces/Hovel_4/Goods/FloorBed", -23.86f, 1.36f, 34.9f),
             ["ShelvesLeanTo"] = new BedPlace(TENTS + "/WretchesCorner/Shelves/Pieces/LeanTo/Goods/FloorBed", -9.2f, 0.6f, 42.5f),
             ["ShelvesAlcove2"] = new BedPlace(TENTS + "/WretchesCorner/Shelves/Pieces/Alcove_2/Goods/FloorBed", -26.6f, 0.6f, 45.1f),
             ["WarrenShed"] = new BedPlace(TENTS + "/Warren/Pieces/SleepingShed/Goods/FloorBed", -31.91f, 0.44f, 10.65f),

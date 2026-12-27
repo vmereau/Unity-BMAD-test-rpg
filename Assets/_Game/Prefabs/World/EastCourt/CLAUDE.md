@@ -15,12 +15,12 @@
 (paint, scatter, decals). The script is the only source of sizes and of each piece's first pose. In a Blender
 session: `runpy.run_path(path, run_name="east_court_lib")`, then `ns["main"]()`.
 
-- **One wood.** The library's wood slots are remapped to `M_Camp_HutShell` / `M_Camp_HutShellDark`; parts named
+- **The district's wood** (`DistrictWoods`, bark): the library's wood slots are remapped to `M_Camp_BarkBoard` / `M_Camp_BarkFrame`; parts named
   `Cloth`, `Bark` take `M_Camp_Tarp`,
   `M_Camp_PalisadeLog` (`EastCourtBuilder.PartMaterials`).
 - **Pieces** (`Root/Pieces/<name>`, 23; about 22,200 triangles): `Bunkhouse`, `TwinHut`, `LongHut`,
   `SleepingShed`, `Fire`, `Firewood`, `Seat_A/B/C`, `Stool`, `LanternPole`, `Woodpile`, `ChoppingBlock`, `Barrel_Shed`,
-  `Barrel_LongHut`, `Gateway`, `Passage`, `Gap_LongTwin_W/E`, `Gap_Bunk_W/E`, `Hut15_Canvas`, `Hut14_Bark`. Each
+  `Barrel_LongHut`, `Gateway`, `Passage`, `Gap_LongTwin_W/E`, `Gap_Bunk_W/E`. Each
   carries its meshes, colliders, Not Walkable volumes and lights, built by `GuardPostBuilder.BuildPiece`.
 - **Lights:** the fire, the pole's lantern and `ShedLantern` in the sleeping shed (black at night without it), all `ClockNightLight`.
 - **Nothing a player uses is modelled.** Beds and doors are the game's prefabs, placed by the place command: the
@@ -46,12 +46,15 @@ An authoring command on the hand-owned `TentCamp` (it uses `GameObject.Find`); r
 
 ## Known limits
 
+- **The yard round the fire is a sunk square** (floor y −0.38, 0.85 m under the court; `Prefabs/World/Groundworks/CLAUDE.md`). `Fire`, `Firewood`,
+  `Seat_A/B/C` and `Stool` stand on its floor (`SQUARE_DROP` in the script). `ChoppingBlock` moved to the open yard south of it (13.2, 13.2): between the
+  woodpile and the lining there is no room for a man on the NavMesh. These poses were written into the prefab in place, without a rebuild.
 - The shed's west bed (17.2, 10.9) is Nando's NPC bed: its `NpcApproach` (north side, on the NavMesh) and `NpcSleepAnchor`
   are scene children added by hand (spec-arena-fights-4-one-fight), copied from `KetchBed`. A rerun of the place command
   that replaces the beds drops them: add them again.
 - The middle (18.92, 10.90) and east (20.63, 10.90) beds are the crowd workers `CampWorker_Quarry` / `_Timber`'s, wired
   the same way (spec-camp-worker-roster): approach at the foot (local (−0.95, 0.03, 0)), anchor (0.2, −0.82, 0).
-- `Hut15_Canvas` and `Hut14_Bark` stand at their huts' world poses from the script: they don't follow a moved hut.
+- The three small huts of the court (13, 14 (2), 15) are not in this prefab: `Hut_Log_*`, `Prefabs/World/Huts/CLAUDE.md` → District huts.
 - The twin hut's east room opens north, onto the lane: the long hut stands before its south wall.
 - The gateway's clear way is about 2.2 m: `Flag_3`'s pole and the log crate stand in its south part.
 - `YardFire`'s light sits 1.5 m up: at fire height the stone ring shadows the yard.

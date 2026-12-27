@@ -18,6 +18,8 @@ Headless: `blender -b -P "gang corner/Source~/build_gang_corner.py"` from `Art/E
 is the only source of sizes and of each piece's first pose.
 
 - **Frame.** The prefab's origin is world (33, 0.5, 20); pieces are named in world x / z in the script.
+- **The district's wood** (`DistrictWoods`, tar): `M_Camp_TarBoard` / `M_Camp_TarFrame`.
+- **`CardCorner` stands on Pitside's terrace** (y 1.64, `Prefabs/World/Groundworks/CLAUDE.md`), beside `Hut_LowTar`; piece and terrace height go together.
 - **Pieces** (`GangCorner/Pieces/<name>`, 17; 46,312 triangles of a 60,000 budget): `Den` (lean-to against the
   boss's rubble base, benches, pallets, the brazier and its light), `Cellar` (passage, room,
   casks and crates, the always-on lantern), `LandingCasks`, `LongRoom` (hearth and its light, bunks, table),

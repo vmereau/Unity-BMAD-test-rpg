@@ -471,7 +471,7 @@ namespace Game.Editor.World
                 Transform stands = stood.transform;
                 bool isNew = holder == null;
                 if (isNew) holder = Group(interior, name, false);
-                if (isNew || piece.Walls || putBack(holder)) SetPose(holder, stands.position, stands.rotation);
+                if (isNew || piece.Walls || putBack(holder)) SetPose(holder, stands.position + stands.up * DistrictHutBuilder.Lift(stood), stands.rotation);
 
                 string[] names = GoodNames(goods);
                 for (int i = 0; i < names.Length; i++)
@@ -528,7 +528,7 @@ namespace Game.Editor.World
                 // The file has the chest where the piece was built: it follows the piece as it stands.
                 Transform piece = stood.transform;
                 Quaternion unturn = Quaternion.Inverse(Quaternion.Euler(0f, built.Yaw, 0f));
-                Vector3 position = piece.TransformPoint(unturn * (chest.Position - built.Built));
+                Vector3 position = piece.TransformPoint(unturn * (chest.Position - built.Built)) + piece.up * DistrictHutBuilder.Lift(stood);
                 Quaternion rotation = piece.rotation * unturn * Quaternion.Euler(0f, chest.Yaw, 0f);
                 if (existing != null)
                 {

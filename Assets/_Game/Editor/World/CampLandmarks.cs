@@ -26,6 +26,7 @@ namespace Game.Editor.World
         private const float ROPE_RADIUS = 0.016f;
         private const float SIGN_HALF_HEIGHT = 0.43f;
         private const float TIP_SLACK = 0.05f;            // between a pole's height in the file and its model's
+        private const float LASH_REACH = 0.4f;            // from a pole back to the gable: a tall hut's roof stands out over its wall
         private const float SIGN_MAX_TURN = 15f;          // degrees between a sign and the wall it is nailed to
 
         /// <summary>The model's material slots → existing materials.</summary>
@@ -88,10 +89,10 @@ namespace Game.Editor.World
             foreach (Rules.Pole p in data.poles)
             {
                 if (!TryHut(p.on, terrain, out Transform hut, out string wrong)) { problems.Add($"pole '{p.id}' {wrong}"); continue; }
-                Quaternion turn = Quaternion.Euler(0f, hut.eulerAngles.y + (p.end < 0 ? 180f : 0f), 0f);
+                Quaternion turn = Quaternion.Euler(0f, hut.eulerAngles.y + p.end switch { -1 => 180f, 2 => 90f, -2 => -90f, _ => 0f }, 0f);
                 Vector3 at = hut.position + turn * Vector3.forward * p.@out;
-                // The ridge pole's end must be right behind it, or the lashing holds nothing.
-                if (!CampMarksPlacer.Hit(walls, new Ray(at + Vector3.up * 3.35f, turn * Vector3.back), 0.25f, out _, out Transform behind) ||
+                // The gable must be right behind it, or the lashing holds nothing.
+                if (!CampMarksPlacer.Hit(walls, new Ray(at + Vector3.up * 3.35f, turn * Vector3.back), LASH_REACH, out _, out Transform behind) ||
                     !CampMarksPlacer.Belongs(behind, p.on)) { problems.Add($"pole '{p.id}' has no gable of '{p.on}' behind it"); continue; }
                 Transform group = Group(root, data, p.district);
                 GameObject pole = Draw(p.id, group, at, turn, kit, p.model);
