@@ -132,7 +132,7 @@ Volume: it comes from `DayNightController` (`Scripts/Core/Time/CLAUDE.md`).
 | Root | Holds |
 |------|-------|
 | `Environment` | `Water_Volume`, `Global Lighting`, `PlayerSpawnPoint`, `Harvestables`, `Rocks/{NorthShore, WarehouseShore, EastBank}` (the hand-placed `SM_Rock*`) |
-| `Camp/<Zone>` | Hand-placed camp dressing: `CompanyHouse`, `CompanyYard`, `Forge`, `CanteenYard`, `WallRun`, `Quayside`, `Lakeside`, `WorkerBeds`, `InnerFence`, `Canteen`, `CampCentre`, `GuardPost` |
+| `Camp/<Zone>` | Hand-placed camp dressing: `CompanyHouse`, `CompanyYard`, `Forge`, `CanteenYard`, `WallRun`, `Quayside`, `Lakeside`, `WorkerBeds`, `Canteen`, `GuardPost` |
 | `Outskirts/<Zone>` | Dressing outside the palisade: `EastPaddock`, `EastBarricade`, `SouthWestCamp` |
 | `NPCs/{Company, Workers, Gang}` | Every camp NPC instance (`Cook_LockpickStock` sits beside the Cook) |
 | `Enemies` | `CaveSpiders`, `WildsMarkers`, `Bandit` |
@@ -149,22 +149,22 @@ Relative `GameObject.Find("Parent/Child")` paths (e.g. `WorkSiteManagers/QuarryW
 |------|--------------|-------|
 | `CompanyHouse` | Outcrop y≈10, (0..30, −33..−45) | Hall + flags; `House` (lockable, door faces the camp) is the Warden's office; ramp on the north side |
 | Company yard | South of the inner fence | Chests, Storekeeper's table; the store building and Rainer's forge are in the Timberworks |
-| `InnerFence` | z≈9, gate at x≈0 | Only the two `SM_Gate_Side_C` posts remain. The tall inner palisade is in `CampEdge`, and `InnerGate` holds the leaves and guard hut. Guard Zoller stands in the gap |
+| `Area1_Blockout/CampSquare` | Stage (−1.7, 24), inner gate (0, 9), wall towards the East Court x≈9 | Hand-owned instance of the generated `Prefabs/World/CampSquare/CampSquare.prefab` in movable pieces: stage, flags, inner gate with a guard's corner, log wall and goods (that folder's `CLAUDE.md`). The tall inner palisade is in `CampEdge`. The Warden stands just inside the gate by day, at (−3, 12) |
 | `Area1_Blockout/TentCamp/Canteen` | (−15.75, 20) | The cookhouse (kitchen + restricted store), cook porch with `CookingStation_Fireplace`, mess shelter and back alley: an instance of the generated `Prefabs/World/Cookhouse/Cookhouse.prefab` plus `Dressing`, placed by `Tools/World/Place Area 1 Canteen` (that folder's `CLAUDE.md`); see `STARTING_TOWN.md` → Canteen. `Camp/Canteen` is now empty |
-| `Area1_Blockout/TentCamp`, `CampCentre` | Worker half, (−25..40, 10..48) | Hand-owned timber housing and tool-built square; see `STARTING_TOWN.md` → Worker settlement and Home yard |
+| `Area1_Blockout/TentCamp`, `CampCentre` | Worker half, (−25..40, 10..48) | Hand-owned timber housing; `CampCentre` holds only the warehouse's flag; see `STARTING_TOWN.md` → Worker settlement and Home yard |
 | `Area1_Blockout/CampEdge` | Ring at about 50 m | Graybox palisade from `Tools/World/Build Area 1 Camp Edge`; see `STARTING_TOWN.md` → Camp edge |
 | `Area1_Blockout/Quarry` | Cleft at (255, −125) | Site roots from `Tools/World/Build Area 1 Sites`; see `STARTING_TOWN.md` → Quarry and Ruins 2 |
 | `Area1_Blockout/Fort`, `RampGate`, `CampEdge/RampRail` | Fort hill, (0..50, −31..−71) | Same tool; see `STARTING_TOWN.md` → Fort hill |
 | `Area1_Blockout/Docks`, `BridgeRails`, `Barricades`, `HuntersFire` | Camp side | Same tool; see `STARTING_TOWN.md` → Camp sites |
 | `Area1_Blockout/FightPit` | Lake side | Hand-owned; `Ring` is the generated pit in movable pieces (`Prefabs/World/FightPit/CLAUDE.md`); see `STARTING_TOWN.md` → Lakeside |
 | `Area1_Blockout/GangHouse`, `GangDock`, `WildernessGate`, `CampEdge/gang-fence`, `CampEdge/ShoreRail` | Lake side | Same tools; the gang house (with its basement and the smuggling tunnel to the warehouse cellar) and the wilderness gate are instances of generated prefabs (`Prefabs/World/GangHouse/CLAUDE.md`); see `STARTING_TOWN.md` → Lakeside |
-| `Area1_Blockout/InnerGate`, `Warehouse`, `DockGate`, `CompoundGate`, `StagingYard`, `GuardPost`, `WorkGangTents`, `Latrine`, `TimberYard`, `WorkshopYard`, `Garrison`, `Walkways` | Camp interior | Same tool; see `STARTING_TOWN.md` → Camp interior, Company compound, Stoneworks, Timberworks, Garrison quarter |
+| `Area1_Blockout/Warehouse`, `DockGate`, `CompoundGate`, `StagingYard`, `GuardPost`, `WorkGangTents`, `Latrine`, `TimberYard`, `WorkshopYard`, `Garrison`, `Walkways` | Camp interior | Same tool; see `STARTING_TOWN.md` → Camp interior, Company compound, Stoneworks, Timberworks, Garrison quarter |
 | `Area1_Blockout/Farm` | Plain south of the fort hill, (−48..44, −50..−148) | Same tool; see `STARTING_TOWN.md` → Farm |
 | `Area1_Blockout/Ruins`, `QuarryDressing`, `Ruins2Dressing`, `WoodCamp`, `HuntingCamp`, `Cave`, `Wilds` | Remote | Same tool; see `STARTING_TOWN.md` → Remote sites |
 | `RestrictedAreas` | Scene root (hand-owned) | `RA_Warehouse` / `RA_WarehouseCellar` / `RA_Docks` / `RA_CookhouseStore` volumes; guard waypoints under `NpcPatrolRoutes/<NPC>`, routine spots under `NpcRoutineSpots`. Keep all three out of `Area1_Blockout`; see `STARTING_TOWN.md` → Restricted areas |
 
 Other hand-owned scene objects (no tool touches them): `Quests/WorkSiteManagers`, `Quests/SealedPassage`,
-`Quests/HiddenStashQuest`, `ArrivalSequence`, `CompanyTrust`, `WarehouseInventory`, `Camp/CampCentre/StageKit` (the stage's deck) — see `STARTING_TOWN.md`.
+`Quests/HiddenStashQuest`, `ArrivalSequence`, `CompanyTrust`, `WarehouseInventory` — see `STARTING_TOWN.md`.
 
 Enemies live outside the basin: spiders in and at the mouth of the cave in the quarry road wilds' scarp (mouth (120, −112)),
 placeholder capsules under `Enemies/WildsMarkers`, bandit patrol around (−110, 30). They aren't tool-owned: a Sites run leaves them alone, and moving a site doesn't move them.

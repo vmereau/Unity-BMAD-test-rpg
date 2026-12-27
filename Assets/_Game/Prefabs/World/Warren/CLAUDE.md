@@ -19,10 +19,12 @@ is no `blender` on the PATH of this machine: run it in a Blender session,
 - **Frames.** The root stands unturned at (−38, 0.5, 19). The bank row and the lookout are modelled in the bank's
   frame (`BANK_O`, `BANK_D`, yaw 17.14°: u along the bank's foot, v out of it); everything else in world axes.
   Upper floors are at one height (`DECK` 2.6, world y 3.1), the lookout at 3.8 (world 4.3).
-- **The district's wood** (`DistrictWoods`, damp): wood slots are remapped to `M_Camp_DampBoard` / `M_Camp_DampFrame`; parts named
+- **The camp's common wood, mismatched:** `mismatch` in the script gives some boards of `Walls` and `Roof` the darker frame wood or the paler `Wh_ShinglePale`
+  (`M_Camp_HutShellPale`), by a fixed seed, and `nail` puts a short board over some wall boards, inside their own
+  length. No part, box or bed moves. After a run of the script, set the prefab's `Walls` and `Roof` materials from the model's in place (their slots change order). Parts named
   `Sacks`, `Cloth`, `Straw` take `M_Camp_SackCloth`, `M_Camp_Tarp`, `M_Camp_Straw`
   (`WarrenBuilder.PartMaterials`).
-- **Pieces** (`Warren/Pieces/<name>`, 14; 43,120 triangles): `BankRow` (deck, three huts `Hut1_`–`Hut3_`, the bays
+- **Pieces** (`Warren/Pieces/<name>`, 14; 44,336 triangles): `BankRow` (deck, three huts `Hut1_`–`Hut3_`, the bays
   under it, the log stair), `Lookout` (platform, bench, steps down to the gallery), `LoftHouse` (two floors, the
   upper one reached by the bridges only), `Bridge_West` (with the lantern), `Bridge_East`, `StiltHut` (two rooms,
   landing, head platform, plank stair), `Den` (still with its night glow, casks, table), `SleepingShed`,

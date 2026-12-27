@@ -42,10 +42,10 @@ namespace Game.Editor.World
         internal const string BED_NAME = "FloorBed";
         public const int VERSION = 1;
 
-        /// <summary>The library's wood slots take the Warren's own wood (<see cref="DistrictWoods"/>).</summary>
+        /// <summary>The library's wood slots take the camp's common wood (<see cref="DistrictWoods"/>).</summary>
         private static readonly (string slot, string material)[] SlotMaterials =
         {
-            ("Wh_Wood", "M_Camp_DampBoard"), ("Wh_Frame", "M_Camp_DampFrame"),
+            ("Wh_Wood", "M_Camp_HutShell"), ("Wh_Frame", "M_Camp_HutShellDark"), ("Wh_ShinglePale", "M_Camp_HutShellPale"),
         };
 
         /// <summary>Parts that take one material of their own, whatever slot the script modelled them on.</summary>

@@ -57,10 +57,8 @@ LONG_DOOR = (-1.4, -0.4)             # along the west wall (z)
 GATEWAY = (9.0, 19.9)                # the opening in Camp/WallRun: z 18.0..21.8
 GATE_STUMPS = (-1.7, 1.65)           # cut stumps left at its two ends (z from the piece)
 LANTERN_POLE = (9.95, 21.5, 225.0)   # at the gateway's inner edge, its arm toward the square
-FIRE = (16.8, 19.7)
-SEATS = ((17.5, 20.85), (18.7, 19.3), (16.2, 17.9))   # clear of the square's stairs and lining
-STOOL = (18.1, 17.7)
-FIREWOOD = (19.15, 19.42, 101.9)     # behind Seat_B, along it: on ground the seat already closes
+FIRE = (17.09, 18.55)                # the middle of the sunk square; people sit on the square's own edge (Seat_PitLedge)
+FIREWOOD = (18.85, 21.31, 0.0)       # along the lining's short run by the north stair
 WHEEL_POLE = 5.5                     # the lantern pole's top, over every roof from the square (camp-districts.md)
 WOODPILE = (11.93, 15.6, 90.0)       # against the bunkhouse's east wall
 BLOCK = (13.2, 13.2)                 # Ansel works on its east side: his spot is CampCast's Spot_Ansel_ChoppingBlock
@@ -538,17 +536,10 @@ class Court:
         self.collider("FireRing", (-0.62, 0.0, -0.62), (0.62, 0.25, 0.62), block=0.2)
         self._piece["lights"].append({"name": "YardFire", "position": [0.0, 1.5, 0.0]})   # high: lower, the stones shadow the whole yard
         self.end_piece()
-        for i, (sx, sz) in enumerate(SEATS):   # log seats, each turned to face the fire
-            yaw = math.degrees(math.atan2(sx - FIRE[0], sz - FIRE[1]))
-            y = self.piece("Seat_%s" % "ABC"[i], sx, sz, round(yaw, 1), y=-SQUARE_DROP)["Yard"]
+        for i in range(3):   # the three log seats and the stool that stood round it: still drawn from the random stream, as above
             half = rng.uniform(0.7, 0.85)
-            y.log((-half, 0.21, 0.0), (half, 0.22, 0.0), 0.21, FRAME, sides=9, rings=4, wobble=0.012)
-            self.collider("Seat", (-half, 0.0, -0.2), (half, 0.42, 0.2), block=0.12)
-            self.end_piece()
-        y = self.piece("Stool", *STOOL, y=-SQUARE_DROP)["Yard"]
-        y.log((0.0, -0.05, 0.0), (0.01, 0.42, 0.0), 0.18, FRAME, sides=9, rings=2, wobble=0.0)
-        self.collider("Stool", (-0.17, 0.0, -0.17), (0.17, 0.42, 0.17), block=0.1)
-        self.end_piece()
+            gone.log((-half, 0.21, 0.0), (half, 0.22, 0.0), 0.21, FRAME, sides=9, rings=4, wobble=0.012)
+        gone.log((0.0, -0.05, 0.0), (0.01, 0.42, 0.0), 0.18, FRAME, sides=9, rings=2, wobble=0.0)
 
     def wheel(self, m, centre, axis, up, radius):
         """A cartwheel: `axis` along its hub, `up` a direction in its plane. Two slots only, FRAME and ROPE, so a mesh's materials don't change."""
@@ -565,7 +556,7 @@ class Court:
             m.log(at(a, 0.06), at(a, radius), 0.026, FRAME, sides=5, rings=2, wobble=0.0)
 
     def firewood(self):
-        """Split logs stacked behind the log seat, a cartwheel standing on them against two stakes: the one thing no other fire has."""
+        """Split logs stacked against the square's lining, a cartwheel standing on them against two stakes: the one thing no other fire has."""
         rng = self.rng
         kept = rng.getstate()
         y = self.piece("Firewood", *FIREWOOD, y=-SQUARE_DROP)["Yard"]

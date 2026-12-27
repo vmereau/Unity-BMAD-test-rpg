@@ -44,6 +44,7 @@
 | `Capture Farm Ground`, `Build Farm Prefabs`, `Place Farm`, `Reset Farm Restricted Areas` | `FarmBuilder` | `Prefabs/World/Farm/` `TitheBarn`, `FarmYard`, `ManagersHouse`, `FarmFields` from the farm's four models and parts files (pipeline: that folder's `CLAUDE.md`); Sites seats them as `Farm/Barn`, `Yard`, `House`, `Fields` in movable pieces. The place command settles the barn's hatch, the barn's restricted area, the house's furniture and a missing herd; rebake, then the ground |
 | `Build Stoneworks Prefab` | `StoneworksBuilder` | `Prefabs/World/Stoneworks/Stoneworks.prefab` from the Stoneworks model and its parts file (pipeline: that folder's `CLAUDE.md`); Sites seats the prefab as the `WorkshopYard` root in movable pieces and keeps the graybox `Oxen` and `RubbleTip` under it; rebake afterwards, then paint, scatter and decals |
 | `Capture Camp Gates Ground`, `Build Camp Gate Prefabs` | `CampGatesBuilder` | The ground capture the six gates' model is fitted to, then `Prefabs/World/CampGates/<Gate>.prefab` from the model and its parts file (pipeline: that folder's `CLAUDE.md`); Camp Edge seats `ArrivalGate`, Sites seats `CompoundGate`, `RampGate` (+ `FieldsGate`), `QuarryGate`, `WoodGate`; rebake, then paint, scatter and decals |
+| `Capture Camp Square Ground`, `Build Camp Square Prefab`, `Place Area 1 Camp Square` | `CampSquareBuilder` | The ground capture the square's model is fitted to, then `Prefabs/World/CampSquare/CampSquare.prefab` from the model and its parts file, then the hand-owned `Area1_Blockout/CampSquare` in place of the graybox stage, flags and inner gate (Sites leaves them out) and the kit deck and log wall (pipeline: that folder's `CLAUDE.md`); `Place Area 1 Camp Marks`, rebake, then paint, scatter and decals |
 | `Build Dock Gate Prefab` | `DockGateBuilder` | `Prefabs/World/DockGate/DockGate.prefab` from the dock gate model and its parts file (pipeline: that folder's `CLAUDE.md`); Sites places the prefab as the `DockGate` root |
 | `Capture Fishery Ground`, `Build Fishery Prefab`, `Place Area 1 Fishery`, `Reset Fishery Pier Restricted Area` | `FisheryBuilder` | `Prefabs/World/Fishery/Fishery.prefab` from the fishery model and its parts file (pipeline: that folder's `CLAUDE.md`); Sites seats the prefab as the `StagingYard` root in movable pieces; the place command removes the old kit deck, moves the Dock Guard's waypoints onto the pier and builds `RA_Docks/RA fishery pier` (hand-owned afterwards) |
 | `Build Gang House Prefab`, `Build Wilderness Gate Prefab`, `Place Area 1 Gang House` | `GangHouseBuilder`, `DockGateBuilder` | `Prefabs/World/GangHouse/GangHouse.prefab` and `Prefabs/World/DockGate/WildernessGate.prefab` from their models and parts files; then, in the scene, the lowered bank under the gang house's deck, the terrain hole over its basement, the old wilderness opening's barricades removed and `TollGates/TollGate_Wilderness` moved into the gateway (pipeline: `Prefabs/World/GangHouse/CLAUDE.md`); capture the sculpt, run Camp Edge and Sites, rebake afterwards |
@@ -61,7 +62,7 @@
 | `Dig Area 1 Camp Relief` | `CampRelief` | Live terrain heights inside the shapes of `docs/World/Areas/area-001/camp-relief.json` (the districts' ground: rects, mounds, hollows, lanes; `Prefabs/World/Groundworks/CLAUDE.md`); refuses over uncaptured heights. Capture the sculpt, put objects on moved ground back down, bake, then paint, scatter and decals |
 | `Build Groundworks Prefab`, `Place Area 1 Groundworks` | `GroundworksBuilder` | `Prefabs/World/Groundworks/Groundworks.prefab` from the groundworks model and its parts file, then its instance `TentCamp/Groundworks` when missing (pipeline: that folder's `CLAUDE.md`); rebake |
 | `Build District Hut Prefabs`, `Place Area 1 District Huts` | `DistrictHutBuilder` | The 30 `Prefabs/World/Huts/Hut_*` from the district huts model and its parts file, then those huts on their plots (`Plots`), taking along what stands in each room (`Prefabs/World/Huts/CLAUDE.md` → District huts); no undo; rebake, then camp marks, paint, scatter and decals |
-| `Set Area 1 District Woods` | `DistrictWoods` | Each district's own wood (`Woods`) on its site prefab, in place, no object renumbered. The site builders use the same table, so a rebuild keeps it |
+| `Set Area 1 District Woods` | `DistrictWoods` | The common wood on the districts' site prefabs, the East Court's own on its site, in place, no object renumbered. The site builders name the same materials, so a rebuild keeps them |
 | `Dig Area 1 Fight Pit`, `Capture Fight Pit Ground`, `Build Fight Pit Prefab`, `Place Area 1 Fight Pit` | `FightPitBuilder` | The pit's wider floor (live terrain; capture the sculpt), the ground capture its model is fitted to, `Prefabs/World/FightPit/FightPit.prefab` from the model and its parts file, then the hand-owned `Area1_Blockout/FightPit/Ring` in movable pieces, with the graybox it replaces removed (pipeline: that folder's `CLAUDE.md`); rebake afterwards |
 | `Build Area 1 Wood Models` | `WoodModelBuilder` | `Wilds/Trees/Wood_*` and `Undergrowth/Under_Needles` of the Felling and the Black Firs, with their materials, from `Wilds/models/felling/Felling.fbx`; then run Terrain and Sites |
 | `Build Area 1 Old Beeches` | `OldBeechBuilder` | `Wilds/Trees/Wood_OldBeech_A..C` and the finds (`Wood_FallenGiant`, `Wood_SplitBeech`, `Wood_Boulder_Mossy`, `Wood_Snare_*`) with their materials, from `Wilds/models/old beeches/`; then run Terrain and Sites |
@@ -70,7 +71,7 @@
 | `Furnish Area 1 Interiors` | `SiteInteriors` | The missing goods and chests of all 14 furnished sites under `Camp/<Site>`, with their cloak tones and seat approaches (see **Interiors**) |
 | `Put Selected Interior Goods Back` | `SiteInteriors` | The selected goods, groups or chests under `Camp/<Site>/Interior` and `/Chests`, back where the parts file has them (see **Interiors**) |
 | `Build Seat And Tool Prefabs` | `SeatAndToolPrefabBuilder` | `Prefabs/World/Seats/` (bench, log, stool, the interior kit's bench, chair, stool, settle), `Prefabs/World/Tools/` (axe, pickaxe + `Art/Environment/Camp/models/tools/Pickaxe_Mesh.asset`), `Data/Events/OnSeatRequested`, `Data/Config/NpcActivityCatalog` (filled only while it has no work entry: hand edits survive); no scene change (`Prefabs/CLAUDE.md` → Seats and held tools) |
-| `Dress Area 1 Fires` | `FireEffectBuilder` | The shared `Prefabs/VFX/Fx_Fire` and `Fx_ChimneySmoke`, then flames and chimney smoke on every fire of its `Fires` table in the site prefabs, the home yard's fire, the outskirts camp's and the stage torches (see Fires and smoke) |
+| `Dress Area 1 Fires` | `FireEffectBuilder` | The shared `Prefabs/VFX/Fx_Fire` and `Fx_ChimneySmoke`, then flames and chimney smoke on every fire of its `Fires` table in the site prefabs, the home yard's fire and the outskirts camp's (see Fires and smoke) |
 | `Finish Area 1 Small Sites` | `CampSmallSites` | The finished look of the last graybox boxes (see Small sites); Sites and Camp Edge call it themselves |
 | `Replace Graybox Worker Huts` | `WorkerHutRollout` (+ `WorkerHutRolloutRules`) | Swaps the graybox 3 × 3 m huts of `TentCamp/PlayersZone` and `MafiaZone` for shell prefabs, in place (rules: Huts folder's `CLAUDE.md` → Rollout); rebake afterwards |
 
@@ -496,7 +497,8 @@ cell, recipes, anchors, areas; the file's `_about` explains each).
 
 ### Camp marks
 
-`spec-camp-district-names-marks-post`: a limewash mark at every way into a camp district and the signpost on the square.
+`spec-camp-district-names-marks-post`: a limewash mark at every way into a camp district and the signpost on the square
+(four arms, places of one direction on one arm: `spec-signpost-grouped-arms`).
 Design: `docs/World/Areas/area-001/camp-districts.md`. Textures: `python Tools/World/build_tally_marks.py
 Assets/_Game/Art/Environment/Camp/Marks` (Pillow, seeded); one alpha-tested `M_Tally_*` each, made when missing. Tests:
 `Tests/EditMode/CampMarksTests`.
@@ -505,10 +507,11 @@ Assets/_Game/Art/Environment/Camp/Marks` (Pillow, seeded); one alpha-tested `M_T
   tool drapes a thin mesh on the drawn boards it hits (finest LOD, no collider needed), so it follows log curves and
   overlaps. The whole run is refused, and nothing changes, when a mark is hidden behind something else, looks at nothing, or
   covers less than 85 % of its size (a window or a doorway: pick another spot).
-- **`"soot": true` draws a mark dark** (`M_Tally_Stroke_Soot` for the Wretches' strokes), for pale wood: limewash is lost on the Wretches' bleached boards.
+- **`"soot": true` draws a mark dark**, for pale wood, where limewash is lost. No mark uses it today.
 - **Only the ways in are marked, never every hut** (the user's word). Not a URP decal, for the reason under Camp decals.
 - **Data only:** hand changes under the root are lost; the meshes live in the scene: save it after a run. Moving a marked
   hut leaves its paint in the air until the next run. Bakes ignore the root; the pole stands where the NavMesh already stops.
+- **Signpost:** each board carries its arm's `yaw`. The run is refused when a board points more than 40° off its place (`MAX_OFF`) or two arms stand closer than 60° (`MIN_APART`).
 - **Names:** the run fills `SignNames` (`Scripts/World/`) with each mark, board and trade sign. A board without a district (cup,
   fish) needs a `name` in the file.
 - **Landmarks** (`CampLandmarks`, `spec-camp-district-landmarks`), from the same file: `poles`, `lines`, `tradeSigns`, `props`. Shapes:
@@ -550,7 +553,7 @@ block of `camp-ground.json` (its `_about` explains each field). Pure rules in `C
   the half-width × tan(half the turn) (at most 0.5 m); V runs on from piece to piece. Squares (puddles, ash) get a
   seeded turn, size (±10%) and mirror. Ids: `ruts camp-cart-way 00`, `puddle 10.40_41.30`, `ash home-fire`. An anchor
   missing from the scene warns and is skipped; a decal wholly over a hole or off the terrain is skipped. At most
-  `MAX_DECALS` (325, raised for one site after another, last the timber yard) in all, **324 used**: the next site needs a higher cap (the user's word) or shorter routes.
+  `MAX_DECALS` (325, raised for one site after another, last the timber yard) in all, **all 325 used**: the next site needs a higher cap (the user's word) or shorter routes.
 - **Data only, no hand-edit capture.** Every run builds a new root, then destroys the old one: hand changes under it
   are lost. The meshes are stored in the scene (no asset): **save the scene after a run.** The root has a
   `NavMeshModifier` that ignores it from bakes, and the painter ignores it (`IgnoredRoots`), so decals never block
@@ -660,9 +663,9 @@ a static field would start the builder's class, whose `Slots` need `SiteInterior
 ### Small sites
 
 `CampSmallSites` (model `Art/Environment/Camp/models/small sites/`, `Source~/build_small_sites.py`) keeps each graybox object with its name,
-pose and collider, switches its renderer off and hangs a `Finish_*` child on it: flag poles, pillory, latrine, bridge and ramp rails, the two
-moored boats, the rubble tip, the market counter, four hovels, a tarp, the tents' fire. A hand-edit scan skips `Finish_*`. Still boxes: the inner
-gate, the workshop yard's oxen, the flag cloths (the emblem is open).
+pose and collider, switches its renderer off and hangs a `Finish_*` child on it: the warehouse's flag pole, latrine, bridge and ramp rails, the two
+moored boats, the rubble tip, the market counter, four hovels, a tarp, the tents' fire. A hand-edit scan skips `Finish_*`. Still boxes: the
+workshop yard's oxen, the warehouse's flag cloth (the emblem is open).
 
 ---
 
@@ -897,7 +900,7 @@ the layout's tent / fire points and builds `CampCentre`.
   inside a tool root is listed as lost and can't be saved, so move it out of the root.
 - **Before any Sites run, search `Area1_Blockout` for prefab instances that the builders don't create, and move them
   out first.** A run gives no warning: the hand-built stage deck under `CampCentre/Stage` was lost this way in the gang
-  house run and restored under `Camp/CampCentre/StageKit` (`spec-restore-camp-stage-kit`).
+  house run and restored outside it (`spec-restore-camp-stage-kit`; the generated camp square has replaced it since).
 - Saved edits with no difference in the scene stay listed and ticked: untick them to drop them.
 - Each moved entry also stores where the tool built it, because generated names like `Panel_140` count across lines and
   shift with the layout: a run warns when that changes. A removed entry has no such check.
@@ -1048,6 +1051,9 @@ These author hand-owned geometry once; they are not part of the run order.
   New ground must ease out before the plot's border (`PLOT_EASE`), or a sheer step stays in the lake bed.
   Measure the ramp on the terrain, not in the plan: samples lie
   about 1 m apart, and a plan of 24° came out at 37° where the shelf cut into the ramp. Tests: `EastShoreRulesTests`.
+- **`"keepCobble": true` on a zone** leaves the cobbles already painted there as they are, under its lines and spots too (the Company
+  road through `camp-square` and `inner-gate`). A worn line there clears the grass but doesn't show: where feet should have worn the
+  road's edge to earth, give the spot a small zone of its own without it (`inner-gate-guard`).
 - **A new stony zone takes clutter from the rest of the camp** (a zone with `"clutter": false` in `camp-ground.json` takes none:
   painted, but no rule stones or pebbles; the fort keep's two zones use it): stones and pebbles already sit at their caps, so each
   new one drops a cell piece elsewhere unless the caps rise with it. The caps add up to 1,252 of the 1,260

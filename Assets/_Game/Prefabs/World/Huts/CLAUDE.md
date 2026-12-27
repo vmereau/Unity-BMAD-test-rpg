@@ -30,23 +30,34 @@ materials stops before saving and leaves the prefab as it was.
 
 ## District huts (`spec-camp-district-huts-and-ground`)
 
-30 more prefabs, `Hut_*`, one a plot, so the five districts can be told apart by their huts alone. Kept on the old shell: the player's hut,
-Hobb's and Pim and Gerrit's `worker-hut`.
+30 more prefabs, `Hut_*`, one a plot. The whole camp has one wood; a district shows in **who built its huts, with what, and how well they are kept**
+(`spec-camp-districts-lore-looks`; the table of reasons: `docs/World/Areas/area-001/camp-districts.md`). Never tint a district. Kept on the old shell: the
+player's hut, Hobb's and Pim and Gerrit's `worker-hut`.
 
-| District | Huts (plots) | Wood |
+| District | Huts (plots) | Look |
 |---|---|---|
-| Kettle Yard | `Row_A+B`, `Row_C+D`, `RowSmall_A+B` (two rooms under one roof: 03 (1)+03, 02+02 (1), 17+17 (1)), `Porch_A/B/C` (04, 05, 06), `PorchSmall` (18), `Loft_A/B` (02 (2), 02 (5)), `LoftSmall` (16) | Dry |
-| Wretches' Corner | `Slant` (02 (3)), `Prop` (02 (4), carries the rag pole) | Bleached |
-| The Warren | `Stack_A/B` (02 (7), (9)), `Stilt_A/B` (02 (8), (12)), `Moss_A/B/C/D` (02 (6), (10), (11), (13)) | Damp, moss roofs |
-| East Court | `Log_A/B/C` (13, 14 (2), 15) | Bark logs, bark slab roofs |
-| Pitside | `Tar_A/B` (27, 29), `Shop` (30), `LowTar` (26) | Tar |
+| Washing Yard | `Row_A+B`, `Row_C+D`, `RowSmall_A+B` (two rooms under one roof: 03 (1)+03, 02+02 (1), 17+17 (1)), `Porch_A/B/C` (04, 05, 06), `PorchSmall` (18), `Loft_A` (02 (2)), `LoftSmall` (16), `Log_F` (02 (5)) | Sound and mended: a few new boards, sackcloth over leaks |
+| Wretches' Corner | `Slant` (02 (3)), `Prop` (02 (4), carries the rag pole) | Boards missing, roof holes over bare rafters, sagging ridge, rags, crooked repairs |
+| The Warren | `Stack_A/B` (02 (7), (9)), `Stilt_A/B` (02 (8), (12)), `Low_A/B` (02 (6), (11)), `Log_D/E` (02 (10), (13)) | Boards of all sorts, an old door as wall, wattle, braces, mended roofs |
+| East Court | `Log_A/B/C` (13, 14 (2), 15) | Round logs, bark slab roofs, its own wood (`DistrictWoods`) |
+| Pitside | `Tar_A/B` (27, 29), `Shop` (30), `LowTar` (26) | Tight boards, rubble footing, door hoods (`Tar_A/B`), tar on the posts' feet only |
 
+- **A hut names its builders, a plot its district:** the parts file's `district` of the log huts is `east-court` wherever they stand. None at Pitside.
+- **State of repair** is a few numbers on `Hut` in the script: `odd` (share of boards of another tree), `missing`, `roof_holes`, `rafters`, `sag`; `keep` holds a wall
+  whole where a mark is painted. Helpers: `panel`, `wattle`, `brace`, `rag`, `mends`, `feet`. All off, a hut comes out as before.
+- **Parts with a material of their own** (`DistrictHutBuilder.PartMaterials`): `Odd` (`M_Camp_HutShellPale`), `Rag`, `Feet` (tar), `Patch`, `Bark`.
+- **A hole in a wall is one board wide**, one in a roof a few; the wall's and the roof's colliders stay whole: light and looks pass, nobody does. A sagging
+  roof's boxes stay flat, at the mean height of its boards.
 - **Pipeline:** `Art/Environment/Camp/models/district huts/Source~/build_district_huts.py` → `DistrictHuts.fbx` + `.json` →
   `Tools/World/Build District Hut Prefabs` → `Tools/World/Place Area 1 District Huts` (`Editor/World/DistrictHutBuilder`; the table is `Plots`).
 - **Same contract as the shells** where other things rely on it: origin, +Z doorway of the same width, wall lines, room, `RestrictedArea`. So beds, goods and
   chests of the old hut still fit. `TryGetVariant` answers for the 3 m huts; `RowSmall`, `PorchSmall` and `LoftSmall` are narrower and get none.
 - **A stilt hut's floor is 0.55 m over its origin.** Whatever is placed in a room by the hut's frame adds `DistrictHutBuilder.Lift(hut)`
   (the furnishing and daylight tools do): without it the bed sinks through the floor.
+- **`Stack_A/B` have a room upstairs** (`spec-warren-upper-rooms`): `Floor` at 2.66 m, a hatch at x 0.5..1.28 on the doorway's side, `Ladder (climb)` under it (the parts
+  file's `ladders` list, built like the arrival towers'), a window in front. What lies there is `UPSTAIRS` in `worker hut/Source~/dress_huts.py`; a hut with `upper` gets
+  a taller look volume and a `Window_Up` light from `Place Interior Daylight`, or the room is black at noon. A room this small loses its NavMesh to one crate too many.
+- The build command writes all 30 prefabs again with new ids: put back the ones whose model did not change (`git checkout`, or a copy made before when they hold uncommitted work), then reopen the scene.
 - Placing keeps the scene object (name, owners, children) and carries what stands in the room. `At` in the table only counts the first time: a hut moved by
   hand stays there and is only seated on the ground again. It takes no undo. A graybox hut with an unknown child is refused.
 - A row hut is two prefabs because each room has its own owner area; keep the halves on one line when moving one.

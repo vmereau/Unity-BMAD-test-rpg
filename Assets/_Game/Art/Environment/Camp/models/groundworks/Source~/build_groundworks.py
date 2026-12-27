@@ -1,8 +1,8 @@
 """Area 1 groundworks: the timber that covers the edges of the ground shapes in docs/World/Areas/area-001/camp-relief.json,
 piece by piece. The East Court's sunk square: a lining of logs in two tiers (the lower one is a seat), a crib of logs
-in each corner, and three stairs between cribs. Pitside's terrace: rubble walls with a flagged rim and one stone stair. The
+in each corner, and three stairs between cribs. The
 Warren's bank: a log wall with a boardwalk on it, before the door that opens over the sunk lane, and pegged steps up the
-bank's end. Wretches' Corner: planks over the rain gully. Kettle Yard's hollow has soft sides and needs no timber.
+bank's end. Wretches' Corner: planks over the rain gully. The arrival gate: a stepped boardwalk along the bank to the south tower's door. Washing Yard's hollow has soft sides and needs no timber.
 
 Run in Blender (5.x):  blender -b --factory-startup -P build_groundworks.py
 or from a session:      runpy.run_path(path, run_name="groundworks_lib")["main"]()
@@ -11,11 +11,11 @@ Writes ../Groundworks.fbx, ../Groundworks.json (pieces with their colliders and 
 GroundworksBuilder and the tests) and Groundworks.blend (the built objects only: this script is the source).
 
 The mesh helpers, the materials and the export are the warehouse's (Camp/CLAUDE.md -> One wood, by construction); in Unity
-every piece takes its district's own wood, by its name's first word (DistrictWoods), and the part `Logs` its frame wood.
+every piece takes the camp's common wood, the East Court's its own, by its name's first word (DistrictWoods), and the part `Logs` its frame wood.
 
 How an edge fits the ground: the terrain has one height every CELL (0.977 m), so a drop always takes one whole cell. The
-floor's faces stand on the outermost low samples, and a lining fills the cell behind them: seat tier over its lower half,
-kerb ledge over its upper half. A stair takes two cells; its middle samples are cut to the floor in the data file, and the cribs
+floor's faces stand on the outermost low samples, and a lining fills the cell behind them: seat tier over its lower part,
+kerb ledge over the rest. A stair takes two cells; its middle samples are cut to the floor in the data file, and the cribs
 at its sides cover the slope that cut leaves. Its clear width follows from the cut: the ground climbs again from the
 outermost cut sample, so the treads end where it would pass the lowest one (SPARE).
 
@@ -36,10 +36,12 @@ Mesh, materials, export, _find_up = (_LIB[n] for n in ("Mesh", "materials", "exp
 WOOD, FRAME, RUBBLE = _LIB["WOOD"], _LIB["FRAME"], _LIB["RUBBLE"]
 ROOT = os.path.dirname(_find_up(_HERE, "Assets"))
 RELIEF = os.path.join(ROOT, "docs", "World", "Areas", "area-001", "camp-relief.json")
+TOWER_GROUND = os.path.join(os.path.dirname(RELIEF), "arrival-tower-ground.json")      # the real ground there: no shape is dug
 
 CELL = 1000.0 / 1024.0     # the terrain's sample spacing; its samples stand at -500 + n * CELL
 YARD = 0.47                # the court's ground round the square
-SEAT = 0.43                # top of the seat tier over the floor
+SEAT = 0.36                # top of the seat tier over the floor: the boards of Seat_PitLedge on it make 0.385, the height the sit clips fit
+TIER = 0.4                 # the seat tier's share of the cell: the ground under it has climbed this much of the drop, and stays under its boards
 LIP = 0.03                 # boards over the ground they lie on
 KERB = 0.2                 # top of the kerb log over the yard: seen from the gateway, stepped over by nobody by accident
 POST = 0.8                 # corner and stair posts over the yard
@@ -49,7 +51,7 @@ RISERS = 5
 SPARE = CELL / RISERS       # how far a stair's treads may reach past its outermost cut sample
 BLOCK = 0.25               # how far a Not Walkable volume reaches past its timber: an agent's body stays off it
 NOT_WALKABLE = ("Logs", "Boards", "Rubble")
-IGNORED = ("Pegs", "Rail")
+IGNORED = ("Pegs", "Rail", "Risers")
 FLAG = 0.03                # flagstones and decks over the ground they lie on
 
 # side of the square: yaw of a piece there (its +z points out of the square)
@@ -148,7 +150,7 @@ class Groundworks:
     def lining(self, name, x, floor, z, yaw, length, rise):
         """A run of the two-tier lining, `length` along its x, centred."""
         self.piece(name, x, floor, z, yaw)
-        half, mid = length * 0.5, CELL * 0.5
+        half, mid = length * 0.5, CELL * TIER
         top = rise + LIP
         for a, b in self.lengths(-half, half):
             self.face((a, LOG), (b, LOG), -0.06, SEAT - BOARD)
@@ -257,77 +259,7 @@ class Groundworks:
         for name, x, z, yaw, post in (("NE", e + half, n, 0.0, True), ("SE", e, s - half, 90.0, False), ("SW", w - half, s, 180.0, True), ("NW", w, n + half, 270.0, False)):
             self.corner("EastCourt_Corner_" + name, x, floor, z, yaw, rise, post)
 
-    # -- pitside's terrace -------------------------------------------------------------------------
-    def rubble(self, a, b, y0, y1, out, deep=0.3):
-        """A coursed rubble wall from a to b (x, z), its face on that line, `out` the way it faces."""
-        mesh, rng = self._piece["meshes"]["Rubble"], self.rng
-        length = math.dist(a, b)
-        ux, uz = (b[0] - a[0]) / length, (b[1] - a[1]) / length
-        courses = max(1, round((y1 - y0) / 0.27))
-        high = (y1 - y0) / courses
-        for c in range(courses):
-            s = -rng.uniform(0.0, 0.2)
-            while s < length:
-                w = rng.uniform(0.26, 0.58)
-                lo, hi = max(0.0, s), min(length, s + w)
-                s += w
-                if hi - lo < 0.07:
-                    continue
-                m, back = (lo + hi) * 0.5, deep * 0.5 - 0.012 * (courses - c) + rng.uniform(-0.015, 0.02)
-                mesh.stone((a[0] + ux * m - out[0] * back, y0 + high * (c + 0.5), a[1] + uz * m - out[1] * back),
-                           (hi - lo + 0.03, high + 0.035, deep), yaw=math.atan2(uz, ux) + rng.uniform(-0.05, 0.05))
-
-    def flags(self, x0, x1, z0, z1, top, part="Flags"):
-        """Flat stones laid close, their tops at one height."""
-        mesh, rng = self._piece["meshes"][part], self.rng
-        rows = max(1, round((z1 - z0) / 0.5))
-        for r in range(rows):
-            a, b, x = z0 + (z1 - z0) * r / rows, z0 + (z1 - z0) * (r + 1) / rows, x0
-            while x < x1 - 1e-3:
-                w = rng.uniform(0.42, 0.8)
-                w = x1 - x if x1 - x - w < 0.25 else w
-                mesh.box((x + 0.008, top - 0.12, a + 0.008), (x + w - 0.008, top - rng.uniform(0.0, 0.01), b - 0.008), 0, RUBBLE)
-                x += w
-
-    def pitside(self):
-        """Earth held by rubble on four sides, its rim flagged over the one cell in which the terrain falls."""
-        ground, cut = self.shapes["pitside-terrace"], self.shapes["pitside-stair"]
-        (gx0, gx1), (gz0, gz1), (sx0, sx1) = samples(ground["x"]), samples(ground["z"]), samples(cut["x"])
-        foot = cut["y"]
-        ox, oz, rise = 34.2, 13.0, ground["y"] - foot
-        self.piece("Pitside_Terrace", ox, foot, oz, 0.0)
-        x0, x1, z0, z1, top = 31.1 - ox, gx1 + CELL + 0.05 - ox, 9.88 - oz, gz1 + CELL - oz, rise + FLAG
-        gx0, gx1, gz0, gz1 = gx0 - ox, gx1 - ox, gz0 - oz, gz1 - oz
-        run, risers = 1.5, 6
-        s0, s1, head = sx0 - 0.23 - ox, sx1 + 0.2 - ox, z1 - run               # the stair's sides and the landing's edge
-        low, under = -0.3, top - 0.1
-        for a, b, out in (((x0, z1), (s0, z1), (0, 1)), ((s1, z1), (x1, z1), (0, 1)), ((x0, z0), (x0, z1), (-1, 0)), ((x1, z0), (x1, z1), (1, 0)),
-                          ((x0, z0), (x1, z0), (0, -1)), ((s0, head), (s0, z1), (1, 0)), ((s1, head), (s1, z1), (-1, 0))):
-            self.rubble(a, b, low, under, out)
-        # the rim: each strip covers the falling ground; a solid under it, so the earth and the stone are one
-        for name, a, b, c, d in (("West", x0, gx0 + 0.06, z0, head), ("WestCheek", x0, s0, head, z1), ("South", gx0 + 0.06, gx1 - 0.06, z0, gz0 + 0.06),
-                                 ("East", gx1 - 0.06, x1, z0, z1), ("NorthEast", s1, gx1 - 0.06, gz1 - 0.1, z1), ("Landing", gx0 + 0.06, s1, head - 0.5, head),
-                                 ("EastCheek", s1, gx0 + CELL * 2.0 + 0.1, head - 0.5, gz1 - 0.1)):
-            self.flags(a, b, c, d, top)
-            self.solid(name, (a, low, c), (b, top, d))
-        up, deep = top / risers, run / (risers - 1)
-        steps, rng = self._piece["meshes"]["Steps"], self.rng
-        for i in range(risers - 1):
-            y, z = up * (i + 1), z1 - deep * i
-            parts = 2 + (i % 2)
-            for k in range(parts):
-                a, b = s0 + (s1 - s0) * k / parts, s0 + (s1 - s0) * (k + 1) / parts
-                steps.box((a + 0.005, y - up - 0.05, z - deep - 0.04), (b - 0.005, y - rng.uniform(0.0, 0.008), z + rng.uniform(-0.012, 0.012)), 0, RUBBLE)
-        # walked on a slope that crosses each tread at its middle, from the yard to the landing
-        length, pitch = math.hypot(top, risers * deep), math.degrees(math.atan2(top, risers * deep))
-        thick, mid_y, mid_z = 0.1, (top + up) * 0.5, z1 - risers * deep * 0.5
-        c, s = math.cos(math.radians(pitch)), math.sin(math.radians(pitch))
-        centre = ((s0 + s1) * 0.5, mid_y - c * thick * 0.5, mid_z - s * thick * 0.5)
-        half = (s1 - s0) * 0.5
-        self._piece["walk"].append(self._box("Stair_Walk", (centre[0] - half, centre[1] - thick * 0.5, centre[2] - length * 0.5),
-                                             (centre[0] + half, centre[1] + thick * 0.5, centre[2] + length * 0.5), (-pitch, 180.0, 0.0)))
-        self.stairs.append({"piece": "Pitside_Terrace", "width": round(half * 2.0, 4), "rise": round(top, 4), "run": round(risers * deep, 4), "risers": risers})
-
+    # -- plank steps -------------------------------------------------------------------------------
     def plank_stair(self, name, x, floor, z, yaw, width, rise, risers=6, deep=0.3):
         """Closed plank steps up to an edge at (x, z); yaw 0 climbs towards +z. The origin is the middle of its run."""
         run, up, half = deep * (risers - 1), rise / risers, width * 0.5
@@ -394,8 +326,72 @@ class Groundworks:
         self.solid("Planks", (-half, -0.1, -w), (half, 0.0, min(at, w)))   # the last gap is too narrow for a plank
 
     def wretches(self):
-        self.planks("Wretches_Planks_Lane", -13.45, 0.66, 38.05, 0.0, 3.7, 0.9)
-        self.planks("Wretches_Planks_Huts", -15.75, 0.64, 43.0, 0.0, 3.3, 1.1)
+        self.planks("Wretches_Planks_Lane", -13.45, 0.65, 38.05, 0.0, 3.7, 0.9)
+        self.planks("Wretches_Planks_Huts", -15.75, 0.63, 43.0, 0.0, 3.3, 1.1)
+
+    # -- the arrival gate --------------------------------------------------------------------------
+    def arrival(self):
+        """The way from the gate to the south tower's door: a landing and level treads on the bank, their outer side held by stacked logs with a rail.
+        Drawn in the gate's own frame (ArrivalGate: x into the camp, z along the wall)."""
+        gate, yaw = (-38.4, 2.648, 36.3), 47.045
+        ca, sa = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+        with open(TOWER_GROUND, encoding="utf-8") as f:
+            data = json.load(f)
+        (i0, j0), rows = data["first"], data["heights"]
+
+        def ground(x, z):
+            """Highest corner-to-corner reading of the cell under a point of the gate's frame."""
+            wx, wz = (gate[0] + x * ca + z * sa + 500.0) / CELL - i0, (gate[2] - x * sa + z * ca + 500.0) / CELL - j0
+            i, j = int(wx), int(wz)
+            u, v, a, b, c, d = wx - i, wz - j, rows[j][i], rows[j][i + 1], rows[j + 1][i], rows[j + 1][i + 1]
+            one = a + (b - a) * u + (d - b) * v if u > v else a + (c - a) * v + (d - c) * u
+            two = a + (b - a) * u + (c - a) * v if u + v < 1.0 else d + (c - d) * (1.0 - u) + (b - d) * (1.0 - v)
+            return max(one, two) - gate[1]
+
+        ox, oz = 2.8, -3.0
+        self.piece("Arrival_TowerPath", gate[0] + ox * ca + oz * sa, gate[1], gate[2] - ox * sa + oz * ca, yaw)
+        rng = self.rng
+        spans = [(1.79, 3.4, -5.1, -3.72)] + [(2.32, 3.4, -3.72 + 0.56 * k, -3.72 + 0.56 * (k + 1)) for k in range(6)]     # clear of the notice post at (2.02, -3.08)
+        outer, last, rail = [], 0.34, []                    # the first is the landing: 6 cm under the tower's threshold
+        for k, (x0, x1, z0, z1) in enumerate(spans):
+            points = [(x0 + (x1 - x0) * i / 8.0, z0 + (z1 - z0) * j / 6.0) for i in range(9) for j in range(7)]
+            high, low = max(ground(*p) for p in points), min(ground(*p) for p in points)
+            top = 0.34 if k == 0 else max(high + 0.045, last - 0.2)
+            if top > last + 1e-6 or top < high + 0.03:
+                raise RuntimeError("tread %d: top %.2f, last %.2f, ground %.2f" % (k, top, last, high))
+            last = top
+            a, b, c, d = x0 - ox, x1 - ox, z0 - oz, z1 - oz
+            self.boards("Deck", a, b + 0.03, c, d + (0.03 if k else 0.0), top, along_x=True, wide=0.19)
+            self.log((a + 0.02, top - BOARD - 0.07, d - 0.06), (b, top - BOARD - 0.07, d - 0.06), 0.07, sides=8)            # the riser under each lip
+            edge = min(ground(x1, z0 + (z1 - z0) * j / 6.0) for j in range(7))
+            if top - edge > 0.12:
+                self.face((b - 0.06, c - 0.03), (b - 0.06, d + 0.03), edge - 0.15, top - BOARD)
+            self.solid("Tread_%d" % k, (a, min(low, top - 0.2) - 0.1, c), (b, top, d))
+            if k == 0:                                      # the landing's far end over the bank
+                self.face((a, c + 0.06), (b, c + 0.06), min(ground(x0 + (x1 - x0) * i / 8.0, z0) for i in range(9)) - 0.15, top - BOARD)
+            outer.append((b, c, d, top, edge))
+        # stakes against the outer logs, tall ones for the rail where the bank falls away
+        mesh, posts = self._piece["meshes"]["Rail"], []
+        for b, c, d, top, edge in outer[:4]:
+            for z in ((c + 0.08, d - 0.1) if d - c > 1.0 else (d - 0.1,)):
+                mesh.log((b + 0.05, edge - 0.45, z), (b + 0.05 + rng.uniform(-0.02, 0.02), top + 0.95, z), 0.055, FRAME, sides=8, rings=4, wobble=0.008)
+                posts.append((b + 0.05, top, z))
+        a = spans[0][0] - ox
+        top = outer[0][3]
+        mesh.log((a + 0.12, -1.6, posts[0][2] - 0.14), (a + 0.12, top + 0.95, posts[0][2] - 0.14), 0.055, FRAME, sides=8, rings=4, wobble=0.008)
+        for y in (0.5, 0.88):
+            mesh.log((a - 0.02, top + y, posts[0][2] - 0.07), (posts[0][0] + 0.12, top + y + 0.02, posts[0][2] - 0.07), 0.04, FRAME, sides=7, rings=4, wobble=0.01)
+            for p, q in zip(posts, posts[1:]):
+                mesh.log((p[0] - 0.05, p[1] + y, p[2] - 0.1), (q[0] - 0.05, q[1] + y, q[2] + 0.1), 0.04, FRAME, sides=7, rings=3, wobble=0.008)
+        self.solid("Rail_End", (a, top, posts[0][2] - 0.18), (posts[0][0] + 0.06, top + 0.93, posts[0][2] - 0.02))
+        for k, (p, q) in enumerate(zip(posts, posts[1:])):
+            self.solid("Rail_%d" % k, (p[0] - 0.09, min(p[1], q[1]), p[2]), (p[0] + 0.05, min(p[1], q[1]) + 0.9, q[2]))
+        for b, c, d, top, edge in outer[4:]:                # low stakes further on
+            if top - edge > 0.12:
+                self.log((b + 0.04, edge - 0.35, (c + d) * 0.5), (b + 0.04, top + 0.03, (c + d) * 0.5), 0.05, sides=7)
+        # For the bake the rail is the wall (Logs: not walkable) and the logs under the treads are nothing: a hand under the boards, they would cut the way.
+        meshes = self._piece["meshes"]
+        meshes["Risers"], meshes["Logs"] = meshes.pop("Logs"), meshes.pop("Rail")
 
     @staticmethod
     def _at(p, y):
@@ -403,9 +399,9 @@ class Groundworks:
 
     def build(self):
         self.east_court()
-        self.pitside()
         self.warren()
         self.wretches()
+        self.arrival()
 
 
 def main(write=True):

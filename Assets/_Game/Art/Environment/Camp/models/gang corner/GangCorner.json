@@ -43,7 +43,7 @@
   "TallyCorner_Iron": 24,
   "TallyCorner_Cloth": 144,
   "TallyCorner_Patches": 16,
-  "KetchRoom_Frame": 514,
+  "KetchRoom_Frame": 2050,
   "KetchRoom_Walls": 1344,
   "KetchRoom_Roof": 892,
   "KetchRoom_Doors": 84,
@@ -51,7 +51,7 @@
   "KetchRoom_Furniture": 344,
   "KetchRoom_Marks": 6,
   "KetchRoom_Straw": 84,
-  "TwinHut_Frame": 816,
+  "TwinHut_Frame": 1008,
   "TwinHut_Walls": 2136,
   "TwinHut_Roof": 1276,
   "TwinHut_Furniture": 272,
@@ -79,7 +79,7 @@
   "DebtPost_Iron": 96,
   "FirewoodStack_Yard": 1168
  },
- "total": 48224,
+ "total": 49952,
  "pieces": [
   {
    "name": "Den",
@@ -3179,7 +3179,7 @@
    "name": "CardCorner",
    "position": [
     -0.35,
-    1.142,
+    0.042,
     -8.65
    ],
    "yaw": 0.0,

@@ -8,8 +8,8 @@ using UnityEditor;
 using UnityEngine;
 
 /// <summary>
-/// The huts of the camp's five districts (Tools/World/Build District Hut Prefabs): every plot has a hut of its own, in its district's wood,
-/// with a doorway a tall man walks through and the room the old furniture was placed for (spec-camp-district-huts-and-ground).
+/// The huts of the camp's five districts (Tools/World/Build District Hut Prefabs): every plot has a hut of its own, in the camp's common wood
+/// or the log huts' own (spec-camp-districts-lore-looks), with a doorway a tall man walks through and the room the old furniture was placed for.
 /// </summary>
 public class DistrictHutTests
 {
@@ -36,13 +36,68 @@ public class DistrictHutTests
         CollectionAssert.AllItemsAreUnique(DistrictHutBuilder.Plots.Select(p => p.Hut));
         CollectionAssert.AllItemsAreUnique(DistrictHutBuilder.Plots.Select(p => p.Path));
         foreach (DistrictHutBuilder.Plot plot in DistrictHutBuilder.Plots)
-            Assert.AreEqual(plot.District, (string)Piece(plot.Hut)["district"], $"{plot.Path}: a hut of its own district");
+        {
+            string builders = (string)Piece(plot.Hut)["district"];
+            if (builders != plot.District) Assert.AreEqual(DistrictWoods.EAST_COURT, builders, $"{plot.Path}: a hut of its own district, or a log hut");
+        }
+    }
+
+    [Test]
+    public void LogHuts_StandInTheWarrenAndTheWashingYardToo_ButNotAtPitside()
+    {
+        string[] logs = DistrictHutBuilder.Plots.Where(p => (string)Piece(p.Hut)["district"] == DistrictWoods.EAST_COURT).Select(p => p.District).ToArray();
+        Assert.AreEqual(2, logs.Count(d => d == DistrictWoods.WARREN));
+        Assert.AreEqual(1, logs.Count(d => d == DistrictWoods.KETTLE));
+        CollectionAssert.DoesNotContain(logs, DistrictWoods.PITSIDE);
+        CollectionAssert.DoesNotContain(logs, DistrictWoods.WRETCHES);
+    }
+
+    [Test]
+    public void OneWoodForTheCamp_ButTheEastCourts()
+    {
+        foreach (string district in DistrictWoods.Woods.Keys.Append(DistrictWoods.COMPANY).Where(d => d != DistrictWoods.EAST_COURT))
+        {
+            foreach (string wood in new[] { DistrictWoods.BOARD, DistrictWoods.FRAME, DistrictWoods.POLE, DistrictWoods.LOG })
+                Assert.AreEqual(wood, DistrictWoods.For(district, wood), district);
+            foreach (string old in new[] { "Dry", "Bleached", "Damp", "Tar" })   // a prefab left on a retired wood
+            {
+                Assert.AreEqual(DistrictWoods.BOARD, DistrictWoods.For(district, $"M_Camp_{old}Board"), district);
+                Assert.AreEqual(DistrictWoods.FRAME, DistrictWoods.For(district, $"M_Camp_{old}Frame"), district);
+            }
+        }
+        Assert.AreEqual("M_Camp_BarkBoard", DistrictWoods.For(DistrictWoods.EAST_COURT, DistrictWoods.BOARD));
+        Assert.AreEqual(DistrictWoods.BARK, DistrictWoods.For(DistrictWoods.EAST_COURT, DistrictWoods.LOG));
+        Assert.AreEqual("M_Camp_Rope", DistrictWoods.For(DistrictWoods.EAST_COURT, "M_Camp_Rope"), "what is not wood stays");
+    }
+
+    [TestCase("Warren/Warren")]
+    [TestCase("WretchesShelves/WretchesShelves")]
+    [TestCase("GangCorner/GangCorner")]
+    [TestCase("Groundworks/Groundworks")]
+    public void ADistrictsSite_WearsNoWoodThatMarksIt(string site)
+    {
+        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/_Game/Prefabs/World/{site}.prefab");
+        Assert.IsNotNull(prefab, site);
+        foreach (Renderer renderer in prefab.GetComponentsInChildren<Renderer>(true))
+            foreach (Material material in renderer.sharedMaterials)
+                StringAssert.DoesNotMatch("^M_Camp_((Dry|Bleached|Damp|Tar)(Board|Frame)|Moss)$", material != null ? material.name : "", $"{site}/{renderer.name}");
+    }
+
+    [Test]
+    public void OnlyTheGangsHuts_HaveTarredFeet_AndOnlyTheWretchesHaveRags()
+    {
+        foreach (string hut in Huts())
+        {
+            string district = (string)Piece(hut)["district"];
+            Assert.AreEqual(district == DistrictWoods.PITSIDE, Prefab(hut).Find("Feet") != null, $"{hut}: tar on the posts' feet");
+            Assert.AreEqual(district == DistrictWoods.WRETCHES, Prefab(hut).Find("Rag") != null, $"{hut}: rags over holes");
+        }
     }
 
     [Test]
     public void APartsFileWithoutAMeasure_IsRefused()
     {
-        foreach (string field in new[] { "district", "half", "door", "eave", "lift", "mirrored", "roofReach", "top" })
+        foreach (string field in new[] { "district", "half", "door", "eave", "ladders", "lift", "mirrored", "roofReach", "top" })
         {
             JObject parts = Parts();
             ((JObject)parts["pieces"][0]).Remove(field);
@@ -104,5 +159,32 @@ public class DistrictHutTests
         Assert.IsFalse(areas[0].gameObject.activeSelf, "a scene hut switches its own on");
         Assert.IsTrue(areas[0].TryGetComponent(out BoxCollider room) && room.isTrigger);
         Assert.AreEqual((float)Piece(hut)["lift"], room.center.y - room.size.y * 0.5f, 0.01f, "from the floor");
+    }
+
+    [TestCase("Hut_Stack_A")]
+    [TestCase("Hut_Stack_B")]
+    public void AnUpperRoom_IsReachedByItsLadder(string hut)
+    {
+        Transform prefab = Prefab(hut);
+        Ladder ladder = prefab.GetComponentInChildren<Ladder>(true);
+        Assert.IsNotNull(ladder, "a way up");
+        BoxCollider[] solid = prefab.GetComponentsInChildren<BoxCollider>(true).Where(b => !b.isTrigger && !b.transform.IsChildOf(ladder.transform)).ToArray();
+        bool Free(Vector3 feet)   // a standing body: a column of points as wide as the shoulders
+        {
+            for (float y = 0.1f; y < HEAD; y += 0.1f)
+                foreach (Vector2 side in new[] { Vector2.zero, Vector2.left, Vector2.right, Vector2.up, Vector2.down })
+                {
+                    Vector3 at = feet + new Vector3(side.x * 0.28f, y, side.y * 0.28f);
+                    if (solid.Any(b => { Vector3 p = b.transform.InverseTransformPoint(at) - b.center, h = b.size * 0.5f; return Mathf.Abs(p.x) < h.x && Mathf.Abs(p.y) < h.y && Mathf.Abs(p.z) < h.z; })) return false;
+                }
+            return true;
+        }
+        float floor = solid.Where(b => b.name.StartsWith("UpperFloor")).Max(b => b.transform.localPosition.y + b.center.y + b.size.y * 0.5f);
+        Assert.AreEqual(floor, ladder.transform.localPosition.y + new SerializedObject(ladder).FindProperty("_height").floatValue, 0.02f, "it climbs to the floor");
+        Vector3 forward = ladder.transform.forward, climb = ladder.transform.position - forward * 0.42f;
+        for (float y = 0f; y <= ladder.TopHeight; y += 0.2f) Assert.IsTrue(Free(climb + Vector3.up * y), $"the climb is clear at {y:F1} m");
+        Vector3 top = ladder.TopStand;
+        Assert.IsTrue(Free(new Vector3(top.x, floor, top.z)), "room to stand at the top");
+        Assert.IsTrue(Free(ladder.FootStand), "room to stand at the foot");
     }
 }

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "_about": "Camp ground pass (spec-area-1-camp-ground-pass): zones the painter owns, worn lines, wet and stony spots, grass. World x, z in metres. Painted by Tools/World/Paint Area 1 Camp Ground and at the end of every Build Area 1 Terrain. Look: Art/Environment/Camp/GROUND_CONCEPTS.md. A zone with 'clutter': false is painted, but gets no rule stones or pebbles (the caps are shared: they would be taken from the rest of the camp); anchors and areas still work in it.",
+  "_about": "Camp ground pass (spec-area-1-camp-ground-pass): zones the painter owns, worn lines, wet and stony spots, grass. World x, z in metres. Painted by Tools/World/Paint Area 1 Camp Ground and at the end of every Build Area 1 Terrain. Look: Art/Environment/Camp/GROUND_CONCEPTS.md. A zone with 'clutter': false is painted, but gets no rule stones or pebbles (the caps are shared: they would be taken from the rest of the camp); anchors and areas still work in it. A zone with 'keepCobble': true leaves the cobbles already painted there as they are, under its lines and spots too.",
   "zones": [
     { "id": "starting-corner", "min": [-14, 26], "max": [24, 50], "ground": "packed", "edge": 3 },
     { "id": "dock-shelf", "min": [1, 55], "max": [24.5, 61.5], "ground": "stony", "edge": 2 },
@@ -39,7 +39,10 @@
     {"id": "farm-yard", "min": [-19.5, -110], "max": [18.2, -88.4], "ground": "packed", "edge": 2, "clutter": false},
     {"id": "farm-paddock", "min": [-11.2, -118.2], "max": [7.2, -110], "ground": "trodden", "edge": 1.5, "clutter": false},
     {"id": "farm-house", "min": [-25.3, -71.5], "max": [-10.5, -53.5], "ground": "grass", "edge": 2.5, "clutter": false},
-    {"id": "farm-garden-way", "min": [-32.5, -75.6], "max": [-25.3, -72.8], "ground": "grass", "edge": 0.8, "clutter": false}
+    {"id": "farm-garden-way", "min": [-32.5, -75.6], "max": [-25.3, -72.8], "ground": "grass", "edge": 0.8, "clutter": false},
+    {"id": "camp-square", "min": [-5, 9.5], "max": [8.5, 26.5], "ground": "packed", "edge": 1.5, "clutter": false, "keepCobble": true},
+    {"id": "inner-gate", "min": [-9.5, 3.5], "max": [3.8, 9.5], "ground": "packed", "edge": 1.5, "clutter": false, "keepCobble": true},
+    {"id": "inner-gate-guard", "min": [3.8, 3.2], "max": [10.5, 9.5], "ground": "packed", "edge": 0.8, "clutter": false}
   ],
   "lines": [
     { "id": "yard-spine", "ground": "trodden", "width": 2.2, "points": [[-9.5, 25], [-4, 27.7], [1.5, 30.4], [5.5, 32.8], [6.8, 35.5], [7.2, 37.6]] },
@@ -86,6 +89,7 @@
     { "id": "wretches-stair", "ground": "trodden", "width": 1.8, "points": [[-10, 36.6], [-15.5, 38.6], [-21.5, 39.0], [-25.5, 38.6]] },
     { "id": "wretches-burrow", "ground": "trodden", "width": 1.4, "points": [[-17.7, 42.8], [-18.5, 46.4], [-19, 49.6]] },
     { "id": "wretches-bays", "ground": "trodden", "width": 1.5, "points": [[-25.4, 38.9], [-26.4, 41.9], [-25.0, 43.6], [-23.6, 44.9], [-19.6, 46.6]] },
+    { "id": "pitside-hut-door", "ground": "trodden", "width": 1.4, "points": [[36.2, 13.2], [35.6, 15.5], [34.7, 17.5]] },
     { "id": "wretches-arrival", "ground": "trodden", "width": 1.6, "points": [[-25.6, 38.4], [-27.6, 36.2], [-29.3, 34.5]] },
     { "id": "wretches-hovels", "ground": "trodden", "width": 1.3, "points": [[-10.2, 35.9], [-14.6, 37.6], [-19.4, 36.4], [-23.0, 37.4]] },
     { "id": "wretches-hollow", "ground": "trodden", "width": 1.2, "points": [[-9.6, 35.4], [-10.6, 33.6], [-11.4, 32.6]] },
@@ -148,7 +152,13 @@
     {"id": "farm-cart-way", "ground": "trodden", "width": 2.4, "points": [[1.4, -91.5], [6, -97.4], [12, -99.4], [18.6, -100]]},
     {"id": "farm-hay-way", "ground": "trodden", "width": 1.6, "points": [[5, -98], [6.6, -101.4], [8.8, -103.4]]},
     {"id": "farm-byre-front", "ground": "trodden", "width": 1.8, "points": [[4.6, -100.6], [-2, -100.4], [-9.4, -100.8], [-12.4, -103.6]]},
-    {"id": "farm-mill-ring", "ground": "wet", "width": 1.3, "points": [[-13.2, -95], [-14, -97], [-16, -97.8], [-18, -97], [-18.8, -95], [-18, -93], [-16, -92.2], [-14, -93], [-13.2, -95]]}
+    {"id": "farm-mill-ring", "ground": "wet", "width": 1.3, "points": [[-13.2, -95], [-14, -97], [-16, -97.8], [-18, -97], [-18.8, -95], [-18, -93], [-16, -92.2], [-14, -93], [-13.2, -95]]},
+    {"id": "square-stage-ring", "ground": "trodden", "width": 1.8, "points": [[1.2, 16.4], [-1.8, 16.2], [-5.7, 18.2], [-8.8, 21.2], [-8.9, 25.2], [-6, 28.2], [-1, 29.2], [3.2, 28.8], [5.2, 27.6], [4.6, 24.8], [3.5, 21.2], [2.2, 18.4], [1.2, 16.4]]},
+    {"id": "square-steps", "ground": "trodden", "width": 2.0, "points": [[1.2, 15.4], [-0.4, 17.2], [-1.7, 19.4]]},
+    {"id": "square-guard", "ground": "trodden", "width": 2.4, "points": [[2.4, 4.8], [5.4, 5.6], [8.2, 6.0]]},
+    {"id": "square-goods", "ground": "trodden", "width": 2.6, "points": [[5.2, 24.6], [5.9, 22.6], [7.6, 21.4], [7.2, 19.4], [6.6, 18.2]]},
+    {"id": "square-stage-wet", "ground": "wet", "width": 0.8, "points": [[-5.4, 22.2], [-5.5, 23.6], [-5.3, 25.2]]},
+    {"id": "square-drop-bar-wet", "ground": "wet", "width": 0.8, "points": [[-8.6, 7.3], [-6.8, 7.1], [-5.2, 7.3]]}
   ],
   "spots": [
     { "at": [5.55, 38.95], "radius": 2.2, "ground": "trodden" },
@@ -254,7 +264,11 @@
     {"at": [-17.3, -62], "radius": 1.5, "ground": "trodden"},
     {"at": [1.0, -96.4], "radius": 1.1, "ground": "wet"},
     {"at": [-13, -106], "radius": 2.6, "ground": "trodden"},
-    {"at": [1, -89.4], "radius": 1.7, "ground": "stony"}
+    {"at": [1, -89.4], "radius": 1.7, "ground": "stony"},
+    {"at": [-1.7, 19.3], "radius": 1.8, "ground": "trodden"},
+    {"at": [-3.4, 7.8], "radius": 1.7, "ground": "stony"},
+    {"at": [3.5, 7.8], "radius": 1.7, "ground": "stony"},
+    {"at": [5.2, 6.0], "radius": 2.4, "ground": "trodden"}
   ],
   "_floors": "Floors seen from inside: no grass on them nor in the cells round them, from where it came up through the boards. 'object': start of the scene objects' names; 'half': half the inside, metres, in the object's own x and z. Hovel_4 is wider so that no tuft hides the mark on its wall.",
   "floors": [
@@ -271,7 +285,6 @@
     { "object": "EastCourt_West_Lining", "half": [1.0, 1.0] },
     { "object": "EastCourt_East_Lining", "half": [2.95, 1.0] },
     { "object": "EastCourt_Corner_", "half": [0.5, 1.0] },
-    { "object": "Pitside_Terrace", "half": [3.0, 2.6] },
     { "object": "Warren_Deck", "half": [1.8, 0.85] },
     { "object": "Warren_Stair", "half": [0.7, 0.8] },
     { "object": "Wretches_Planks_Lane", "half": [1.95, 0.5] },
@@ -344,7 +357,9 @@
       { "id": "timber-beam", "recipe": "hewing", "path": "Area1_Blockout/TimberYard/Yard/Pieces/HewingBeam", "footprint": 0.9, "radius": 1.2 },
       { "id": "timber-block", "recipe": "wood", "path": "Area1_Blockout/TimberYard/Yard/Pieces/HewingBlock", "footprint": 0.4, "radius": 0.9 },
       { "id": "timber-logs", "recipe": "wood", "path": "Area1_Blockout/TimberYard/Yard/Pieces/LogStack", "footprint": 1.0, "radius": 1.3 },
-      { "id": "timber-brazier", "recipe": "mark", "path": "Area1_Blockout/TimberYard/Yard/Pieces/Brazier", "footprint": 0.3, "radius": 0.6 }
+      { "id": "timber-brazier", "recipe": "mark", "path": "Area1_Blockout/TimberYard/Yard/Pieces/Brazier", "footprint": 0.3, "radius": 0.6 },
+      {"id": "square-firewood", "recipe": "wood", "path": "Area1_Blockout/CampSquare/Pieces/Firewood", "footprint": 0.9, "radius": 0.9},
+      {"id": "square-guard-basket", "recipe": "basket", "path": "Area1_Blockout/CampSquare/Pieces/FireBasket", "footprint": 0.25, "radius": 0.6}
     ],
     "areas": [
       { "id": "timber-stage", "at": [-46.0, -4.4], "radius": 1.4, "counts": { "chips": 6, "bark": 5 } },
@@ -399,7 +414,7 @@
       { "line": "boss-garden-path", "kind": "prints", "width": 0.9, "tile": 2 },
       { "id": "east-court-walk", "kind": "prints", "width": 1.0, "tile": 2, "points": [[9, 20.4], [11, 20.0], [12.5, 19.6]] },
       { "id": "east-court-walk-north", "kind": "prints", "width": 1.0, "tile": 2, "points": [[16.1, 23.7], [16.4, 25.2], [17, 28.5]] },
-      { "id": "east-court-fire-ring", "kind": "prints", "width": 0.9, "tile": 2, "closed": true, "points": [[16.8, 20.85], [17.48, 20.63], [17.89, 20.06], [17.89, 19.34], [17.48, 18.77], [16.8, 18.55], [16.12, 18.77], [15.71, 19.34], [15.71, 20.06], [16.12, 20.63]] },
+      { "id": "east-court-fire-ring", "kind": "prints", "width": 0.9, "tile": 2, "closed": true, "points": [[17.09, 19.70], [17.77, 19.48], [18.18, 18.91], [18.18, 18.19], [17.77, 17.62], [17.09, 17.40], [16.41, 17.62], [16.00, 18.19], [16.00, 18.91], [16.41, 19.48]] },
       { "line": "wretches-ramp", "kind": "prints", "width": 1.0, "tile": 2 },
       { "line": "wretches-stair", "kind": "prints", "width": 1.0, "tile": 2 },
       { "line": "wretches-burrow", "kind": "prints", "width": 0.9, "tile": 2 },

@@ -5,14 +5,15 @@
     { "id": "east-court-stair-west", "district": "east-court", "kind": "rect", "x": [13.4, 14.0], "z": [18.3, 20.8], "y": -0.38 },
     { "id": "east-court-stair-north", "district": "east-court", "kind": "rect", "x": [15.3, 16.9], "z": [22.2, 22.7], "y": -0.38 },
     { "id": "east-court-stair-south", "district": "east-court", "kind": "rect", "x": [17.3, 18.8], "z": [14.4, 14.9], "y": -0.38 },
-    { "id": "pitside-terrace", "district": "pitside", "kind": "rect", "x": [32.0, 36.5], "z": [11.5, 14.9], "y": 1.6 },
-    { "id": "pitside-stair", "district": "pitside", "kind": "rect", "x": [32.0, 33.5], "z": [14.4, 14.9], "y": 0.5 },
+    { "id": "pitside-level", "district": "pitside", "kind": "rect", "x": [32.0, 36.5], "z": [11.5, 14.9], "y": 0.56 },
     { "id": "warren-bank", "district": "warren", "kind": "mound", "x": [-25.5, -22.3], "z": [16.4, 23.5], "y": 1.22, "slope": 0.9, "rim": 0.45 },
     { "id": "warren-lane", "district": "warren", "kind": "lane", "points": [[-20.6, 14.6, 0.45], [-21.5, 14.6, 0.15], [-22.6, 14.65, -0.22], [-28.6, 14.65, -0.25], [-29.6, 14.4, -0.22], [-31.0, 14.1, 0.05], [-33.2, 14.0, 0.45]], "width": 2.1, "slope": 0.75, "rim": 0.45 },
+    { "id": "wretches-level-north", "district": "wretches-corner", "kind": "rect", "x": [-17.0, -12.5], "z": [40.9, 47.0], "y": 0.6 },
+    { "id": "wretches-level-south", "district": "wretches-corner", "kind": "rect", "x": [-17.0, -11.6], "z": [36.0, 40.2], "y": 0.63 },
     { "id": "wretches-heap-east", "district": "wretches-corner", "kind": "mound", "x": [-18.2, -14.6], "z": [34.1, 37.6], "y": 1.37, "slope": 1.1, "rim": 0.6 },
     { "id": "wretches-heap-middle", "district": "wretches-corner", "kind": "mound", "x": [-21.7, -18.3], "z": [32.8, 36.3], "y": 1.37, "slope": 1.1, "rim": 0.6 },
     { "id": "wretches-heap-west", "district": "wretches-corner", "kind": "mound", "x": [-25.4, -21.9], "z": [33.8, 37.4], "y": 1.37, "slope": 1.1, "rim": 0.6 },
-    { "id": "wretches-gully", "district": "wretches-corner", "kind": "lane", "points": [[-17.5, 48.25, 0.55], [-16.0, 45.8, 0.25], [-15.7, 41.5, 0.0], [-14.2, 39.0, -0.05], [-12.8, 36.6, -0.05], [-12.2, 35.0, 0.0]], "width": 1.1, "slope": 0.9, "rim": 0.55 },
+    { "id": "wretches-gully", "district": "wretches-corner", "kind": "lane", "points": [[-17.5, 48.25, 0.55], [-16.0, 45.8, 0.3], [-15.8, 44.1, 0.45], [-15.75, 41.9, 0.45], [-15.3, 40.6, 0.15], [-14.6, 39.5, 0.4], [-14.1, 38.8, 0.45], [-13.2, 37.3, 0.45], [-12.6, 36.2, 0.15], [-12.2, 35.0, 0.0]], "width": 1.1, "slope": 0.9, "rim": 0.55 },
     { "id": "kettle-hollow", "district": "kettle-yard", "kind": "hollow", "centre": [6.2, 39.6], "radius": 1.3, "stretch": [1.15, 1.0], "y": -0.1, "slope": 2.3, "rim": 0.5 }
   ]
 }

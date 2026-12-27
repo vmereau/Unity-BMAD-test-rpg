@@ -26,7 +26,7 @@ namespace Game.Editor.World
         private const float BLEND = 3f, PRIORITY = 1f;
         // BLEND is what lets the look fade out behind a player who runs outside; InteriorDaylight keeps it off until the camera is in.
         private const float ANGLE = 130f, INNER_ANGLE = 30f, NEAR_PLANE = 0.1f;
-        private const float HUT_INTENSITY = 3f, HUT_RANGE = 4f;
+        private const float HUT_INTENSITY = 3f, UPPER_INTENSITY = 5f, HUT_RANGE = 4f;
         private static readonly Color Sky = new Color(0.86f, 0.92f, 1f);
 
         // The look at full weight, by day: every value the region's own grade sets, since a local volume replaces it.
@@ -492,14 +492,17 @@ namespace Game.Editor.World
             },
         };
 
-        /// <summary>The workers' huts of <see cref="SiteInteriors.WorkerHuts"/>: one light in each doorway.</summary>
+        /// <summary>The workers' huts of <see cref="SiteInteriors.WorkerHuts"/>: one light in each doorway, one in the window of a room upstairs.</summary>
         internal static Place[] HutPlaces() => GuardPostBuilder.ReadParts(WorkerHutKitBuilder.INTERIORS_PATH)?["pieces"].Select(hut =>
         {
             var door = (float)hut["door"];
+            float upper = (float?)hut["upper"] ?? 0f;   // the floor of the room upstairs
+            var openings = new List<(string, Vector3, Vector3, float, float)> { ("Door", new Vector3(door, 1.85f, 1.2f), new Vector3(-door * 0.4f, 0.3f, -0.6f), HUT_INTENSITY, HUT_RANGE) };
+            if (upper > 0f) openings.Add(("Window_Up", new Vector3(door, upper + 1.5f, 1.2f), new Vector3(-door * 0.4f, upper + 0.2f, -0.6f), UPPER_INTENSITY, HUT_RANGE));
             return new Place
             {
-                Name = "Hut " + hut["name"], Stands = (string)hut["stands"], Small = true, Centre = new Vector3(0f, 1.2f, 0f), Size = new Vector3(2.5f, 2.5f, 2.6f),
-                Openings = new[] { ("Door", new Vector3(door, 1.85f, 1.2f), new Vector3(-door * 0.4f, 0.3f, -0.6f), HUT_INTENSITY, HUT_RANGE) },
+                Name = "Hut " + hut["name"], Stands = (string)hut["stands"], Small = true,
+                Centre = new Vector3(0f, upper > 0f ? 2.25f : 1.2f, 0f), Size = new Vector3(2.5f, upper > 0f ? 4.6f : 2.5f, 2.6f), Openings = openings.ToArray(),
             };
         }).ToArray() ?? Array.Empty<Place>();
 

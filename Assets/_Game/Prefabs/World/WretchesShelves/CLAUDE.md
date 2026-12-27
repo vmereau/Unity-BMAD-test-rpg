@@ -22,11 +22,11 @@ capture made for other cells.
 
 - **Frame.** Root at world (−22, 0.6, 44), unturned. The west arm runs along the diagonal bank: `P(s, off)` in the
   script gives the point `s` metres along the foot line from (−31, 41.5) and `off` metres out of the bank.
-- **Pieces** (`Shelves/Pieces/<name>`, 26; about 31,000 triangles): `Shelf_West`, `Shelf_North`, `ShelfRoom_1..4`,
+- **Pieces** (`Shelves/Pieces/<name>`, 26; about 29,700 triangles): `Shelf_West`, `Shelf_North`, `ShelfRoom_1..4`,
   `Perch`, `LogStair`, `PlankRamp`, `StrawHeap`, `Bank_West`, `Alcove_1..3`, `Burrow`, `Hovel_1..4`, `LeanTo`, `Fire`,
   `Seat_A/B`, `LampPost`, `Barrel`, `Sacks`. A room or hovel piece carries a `door` point in the parts file (the
   doorway's middle), which the tests stand a capsule in.
-- **The district's wood** (`DistrictWoods`, bleached: `M_Camp_BleachedBoard` / `_BleachedFrame`); own parts: `Blankets`, `Sacks`, `Bark`, `Straw`, `Bank`, `RockFloor`
+- **The camp's common wood, falling apart:** `wear` in the script drops about one upright wall board in six and some bark slabs, by a fixed seed; colliders stay whole. Own parts: `Blankets`, `Sacks`, `Bark`, `Straw`, `Bank`, `RockFloor`
   (`WretchesShelvesBuilder.PartMaterials`). `Bank` is the bank the holes take away, rebuilt from the captured
   heights on `M_Camp_BankRock` (`Game/FootEarth` with `_PlainRock`, the same rock as the bank's skin round it), with the
   rooms, alcoves and burrow hacked into it; `RockFloor` is the rooms' floor behind the deck, on the same material

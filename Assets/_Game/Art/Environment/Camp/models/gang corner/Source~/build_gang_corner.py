@@ -34,6 +34,7 @@ _MODELS = os.path.dirname(os.path.dirname(_HERE))
 _EC = runpy.run_path(os.path.join(_MODELS, "east court", "Source~", "build_east_court.py"), run_name="east_court_lib")
 _BOSS = runpy.run_path(os.path.join(_MODELS, "boss compound", "Source~", "build_boss_compound.py"), run_name="boss_compound_lib")
 _LIB = _EC["_LIB"]
+_SHELVES = runpy.run_path(os.path.join(_MODELS, "wretches shelves", "Source~", "build_wretches_shelves.py"), run_name="wretches_shelves_lib")
 Mesh, norm, cross, materials, export, to_blender, MAX_BOARD = (
     _LIB[n] for n in ("Mesh", "norm", "cross", "materials", "export", "to_blender", "MAX_BOARD"))
 WOOD, FRAME, PALE, RUBBLE, IRON, ROPE, TAR, EARTH, TARP = (
@@ -96,7 +97,6 @@ CASSIUS_NIGHT = (24.9, 12.1, 180.0)
 
 # the canvas corners
 CARD = (31.2, 34.1, 10.0, 12.7)                # the four poles
-CARD_UP = 1.1                                  # the card players sit on Pitside's terrace (camp-relief.json), that far over the captured ground
 CARD_Y = (2.62, 2.85)                          # the canvas at the porch side and at hut 26's side
 TALLY = (25.6, 27.8, 20.85, 23.3)
 TALLY_Y = (2.5, 2.75)
@@ -769,9 +769,9 @@ class Corner(Court):
     # -- the canvas corners ------------------------------------------------------------------------
     def card_corner(self):
         x0, x1, z0, z1 = CARD
-        ya, yb = CARD_Y[0] + CARD_UP, CARD_Y[1] + CARD_UP
+        ya, yb = CARD_Y
         mx, mz = (x0 + x1) * 0.5, (z0 + z1) * 0.5
-        g = self.g.at(mx - 0.25, mz) - 0.02 + CARD_UP
+        g = self.g.at(mx - 0.25, mz) - 0.02
         self.piece("CardCorner", mx, mz, base=g)
         yard, f = self.parts["Yard"], self.parts["Furniture"]
         for i, (x, z, top) in enumerate(((x0, z0, ya), (x0, z1, ya), (x1, z0, yb), (x1, z1, yb))):
@@ -1283,12 +1283,44 @@ def _site():
     return CornerSite, dr["straw_material"]
 
 
+def sound(pieces):
+    """The gang takes the best: tar on the lowest part of the outer posts, and a rubble foot round Ketch's room, whose posts stand in the
+    ground (spec-camp-districts-lore-looks). Drawn after everything into the pieces' own `Frame`: no part, box or anchor changes."""
+    rng = random.Random(3011)
+    for name, half_z, half_x in (("KetchRoom", KETCH[2], KETCH[3]), ("TwinHut", TWIN[2], TWIN[3])):
+        frame = pieces[name]["meshes"]["Frame"]
+        for faces in _SHELVES["planks"](frame):
+            lo, hi = _SHELVES["bounds"](frame, faces)
+            if hi[1] - lo[1] < 1.2 or not 0.08 < min(hi[0] - lo[0], hi[2] - lo[2]) <= max(hi[0] - lo[0], hi[2] - lo[2]) < 0.3:
+                continue
+            if max(abs(lo[0]), abs(hi[0])) < half_x - 0.1 and max(abs(lo[2]), abs(hi[2])) < half_z - 0.1:
+                continue
+            frame.box((lo[0] - 0.004, lo[1], lo[2] - 0.004), (hi[0] + 0.004, 0.46 + rng.uniform(-0.03, 0.03), hi[2] + 0.004), 1, TAR)
+    frame, top = pieces["KetchRoom"]["meshes"]["Frame"], 0.3
+    door = (KETCH_DOOR[0] - KETCH[0] - 0.16, KETCH_DOOR[1] - KETCH[0] + 0.16)
+    half_z, half_x = KETCH[2], KETCH[3]
+    for runs in (((-half_x, door[0], -half_z, True), (door[1], half_x, -half_z, True), (-half_x, half_x, half_z, True),
+                  (-half_z, half_z, -half_x, False), (-half_z, half_z, half_x, False))):
+        a0, a1, line, along_x = runs
+        for c in range(3):
+            a = a0
+            while a < a1 - 0.03:
+                w = min(rng.uniform(0.2, 0.42), a1 - a)
+                if a1 - a - w < 0.12:
+                    w = a1 - a
+                p, y = a + w * 0.5, -0.12 + c * top / 2.6 + top / 5.2
+                at = line + math.copysign(0.018 * (1 - c), line)
+                frame.stone((p, y, at) if along_x else (at, y, p), (w + 0.02, top / 2.6 + 0.03, 0.2) if along_x else (0.2, top / 2.6 + 0.03, w + 0.02), yaw=0.0)
+                a += w
+
+
 def main():
     out = os.path.dirname(_HERE)
     cells = check_holes()
     CornerSite, straw = _site()
     site = CornerSite(Ground(os.path.join(_HERE, "gang_corner_ground.json")))
     site.build()
+    sound(site.pieces)
 
     name = "GangCorner"
     old = bpy.data.collections.get(name)

@@ -16,7 +16,7 @@ namespace Game.Editor.World
         public const string DATA_FILE = "docs/World/Areas/area-001/camp-marks.json";
 
         /// <summary>Every mark that has a texture (<c>Tools/World/build_tally_marks.py</c>).</summary>
-        public static readonly string[] MarkNames = { "Kettle", "Stroke", "Ladder", "Wheel", "Scraped", "Cup", "Fish" };
+        public static readonly string[] MarkNames = { "Shirt", "Stroke", "Ladder", "Wheel", "Scraped", "Cup", "Fish" };
 
         /// <summary>What hangs on a washing line, with how wide it is and how far it hangs below the line.</summary>
         public static readonly IReadOnlyDictionary<string, Vector2> Washing = new Dictionary<string, Vector2>
@@ -56,7 +56,8 @@ namespace Game.Editor.World
             public string name;      // only for a board that leads to no district: shown when it is looked at
             public float height;     // middle of the board over the ground
             public float length;
-            public float[] target;   // x, z of the way in it points to
+            public float[] target;   // x, z of the way in it leads to
+            public float yaw;        // the arm of the post it hangs on: degrees clockwise from north (360 for north), shared by the boards that lead roughly that way
             public float lean;       // degrees, a hand-nailed board is never level
         }
 
@@ -193,7 +194,13 @@ namespace Game.Editor.World
                 if (!(b.height > 0f) || b.height + p.boardHeight * 0.5f > p.height) return $"signpost board '{b.mark}': off the post";
                 if (!Finite(b.target, 2) || new Vector2(b.target[0] - p.x, b.target[1] - p.z).magnitude < 1f)
                     return $"signpost board '{b.mark}': needs a target away from the post";
+                if (!(b.yaw > 0f && b.yaw <= 360f)) return $"signpost board '{b.mark}': needs a yaw over 0, up to 360";
+                if (OffTarget(p, b) > MAX_OFF) return $"signpost board '{b.mark}': points {OffTarget(p, b):F0} degrees off its target";
             }
+            float[] arms = p.boards.Select(b => b.yaw).Distinct().ToArray();
+            foreach (float a in arms)
+                foreach (float b in arms)
+                    if (a != b && Mathf.Abs(Mathf.DeltaAngle(a, b)) < MIN_APART) return $"signpost: arms at {a:F0} and {b:F0} degrees are too close to be told apart: give their boards one yaw";
             twice = Twice(p.boards.Select(b => b.mark));
             if (twice != null) return $"two signpost boards have the mark '{twice}'";
             foreach (District t in d.districts)
@@ -244,9 +251,12 @@ namespace Game.Editor.World
         public static string NameOf(Data data, Board board) =>
             data.districts.FirstOrDefault(t => t.mark == board.mark)?.name ?? board.name;
 
-        /// <summary>The way a board points: degrees clockwise from north (+Z).</summary>
-        public static float Yaw(Post post, Board board) =>
-            Mathf.Repeat(Mathf.Atan2(board.target[0] - post.x, board.target[1] - post.z) * Mathf.Rad2Deg, 360f);
+        /// <summary>How far a board may point off its place, and how far apart two arms of the post must be: a post is read by its few arms, not by exact bearings.</summary>
+        public const float MAX_OFF = 40f, MIN_APART = 60f;
+
+        /// <summary>Degrees between the way a board points and the straight line to its place.</summary>
+        public static float OffTarget(Post post, Board board) =>
+            Mathf.Abs(Mathf.DeltaAngle(Mathf.Atan2(board.target[0] - post.x, board.target[1] - post.z) * Mathf.Rad2Deg, board.yaw));
 
         private static bool Finite(float[] v, int count) => v != null && v.Length == count && v.All(float.IsFinite);
 

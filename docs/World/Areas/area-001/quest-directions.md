@@ -39,7 +39,7 @@ Ahead (vague on purpose).
 | Five a Boat | Where the gate is, and that Emil is there at night only | *The wilderness gate is at the lake end of the camp, beside the gang house. Emil stands there from nine in the evening until six.* |
 | Food for Fabien | Two gang places that sound alike | *The gang house is the big lodge on the lake shore, raised on rubble, next to the wilderness gate. From six in the evening Rocco is at the gang's fire in Pitside, two minutes away.* |
 | Ink, Not Chalk; Company Paper | Where Rocco is, and when | *By day he's in the gang house on the lake shore. From six in the evening he's at the fire in Pitside.* |
-| Something for the Shakes, Down at the Docks, Company Paper | Where the tally room is | *The warehouse is at the top of the long ramp beside Kettle Yard. Basile's desk is in the tally room, at the dock end.* |
+| Something for the Shakes, Down at the Docks, Company Paper | Where the tally room is | *The warehouse is at the top of the long ramp beside Washing Yard. Basile's desk is in the tally room, at the dock end.* |
 | Bigger Than It Looks | Where the side room is, and how to look for the other end | Keep the mystery. Add where to start: *The cellar is under the warehouse, and its side room is on the dock side.* |
 | The One That Floated Off | Where the quay and the tavern are | *The quay is behind the warehouse, on the river. In the evening Jordi is at The Short Measure, the tavern on the fort road.* |
 | The Other End of the Saw | Where the timber yard is | *The timber yard is by the wood gate: through the inner gate, then right. Sylvain is at the big saw.* |

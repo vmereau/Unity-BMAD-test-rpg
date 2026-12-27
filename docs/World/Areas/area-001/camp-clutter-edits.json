@@ -1,7 +1,7 @@
 {
   "version": 1,
   "_about": "Camp ground clutter (spec-area-1-camp-ground-clutter): last scatter and hand edits. Written by Tools/World/Scatter Area 1 Camp Clutter and Capture Area 1 Camp Clutter Hand Edits; don't edit by hand.",
-  "placedHash": 3128025644,
+  "placedHash": 1320995910,
   "moved": [],
   "removed": [
     "c578_538.rubble0",
@@ -15876,15 +15876,15 @@
       "id": "east-court-fire.ash0",
       "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Ash_0.prefab",
       "p": [
-        16.10483,
+        16.39483,
         -0.3750298,
-        20.7344322
+        19.58443
       ],
       "r": [
-        0.00700541539,
-        0.834678531,
-        -0.0102295922,
-        -0.5505979
+        0.0,
+        0.834742665,
+        0.0,
+        -0.5506402
       ],
       "s": [
         0.521737933,
@@ -15896,9 +15896,9 @@
       "id": "east-court-fire.ash2",
       "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Ash_3.prefab",
       "p": [
-        16.0228214,
+        16.3128223,
         -0.375812829,
-        19.978096
+        18.8280945
       ],
       "r": [
         0.0,
@@ -15916,9 +15916,9 @@
       "id": "east-court-fire.ash4",
       "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Ash_4.prefab",
       "p": [
-        17.5108948,
+        17.8008957,
         -0.3748041,
-        19.8805141
+        18.7305126
       ],
       "r": [
         0.0,
@@ -15936,9 +15936,9 @@
       "id": "east-court-fire.ash7",
       "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Ash_4.prefab",
       "p": [
-        17.3788548,
+        17.6688557,
         -0.374026477,
-        18.85029
+        17.7002888
       ],
       "r": [
         0.0,
@@ -15956,9 +15956,9 @@
       "id": "east-court-fire.charcoal1",
       "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Charcoal_3.prefab",
       "p": [
-        17.43142,
+        17.72142,
         -0.375062734,
-        18.97231
+        17.8223076
       ],
       "r": [
         0.0,
@@ -15976,9 +15976,9 @@
       "id": "east-court-fire.charcoal11",
       "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Charcoal_4.prefab",
       "p": [
-        16.2716,
+        16.5616016,
         -0.376588583,
-        18.739151
+        17.58915
       ],
       "r": [
         0.0,
@@ -15996,9 +15996,9 @@
       "id": "east-court-fire.charcoal4",
       "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Charcoal_4.prefab",
       "p": [
-        18.1140862,
+        18.4040871,
         -0.376166284,
-        19.8000088
+        18.6500072
       ],
       "r": [
         0.0,
@@ -16016,9 +16016,9 @@
       "id": "east-court-fire.charcoal9",
       "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Charcoal_1.prefab",
       "p": [
-        16.3633976,
+        16.6533985,
         -0.378089815,
-        18.9055157
+        17.7555141
       ],
       "r": [
         0.0,
@@ -16033,18 +16033,38 @@
       ]
     },
     {
+      "id": "east-court-fire.stone0",
+      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Stone_5.prefab",
+      "p": [
+        17.4875088,
+        -0.387797236,
+        19.5056534
+      ],
+      "r": [
+        0.0,
+        0.769823432,
+        0.0,
+        -0.638256848
+      ],
+      "s": [
+        0.6259793,
+        0.6010234,
+        0.6259793
+      ]
+    },
+    {
       "id": "east-court-fire.stone1",
       "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Stone_3.prefab",
       "p": [
-        16.5941563,
+        16.8841572,
         -0.389630556,
-        21.2296619
+        20.07966
       ],
       "r": [
-        0.00557613466,
-        0.6181296,
-        -0.0440608449,
-        -0.784820557
+        0.0,
+        0.618740141,
+        0.0,
+        -0.7855957
       ],
       "s": [
         0.572286248,
@@ -21433,6 +21453,306 @@
       ]
     },
     {
+      "id": "square-firewood.bark1",
+      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Bark_2.prefab",
+      "p": [
+        9.36984348,
+        0.470609665,
+        18.2595787
+      ],
+      "r": [
+        0.00056746,
+        0.793156147,
+        -0.00108494307,
+        -0.609017134
+      ],
+      "s": [
+        0.247533068,
+        0.247533068,
+        0.247533068
+      ]
+    },
+    {
+      "id": "square-firewood.bark2",
+      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Bark_2.prefab",
+      "p": [
+        7.953245,
+        0.470609665,
+        19.2413635
+      ],
+      "r": [
+        -7.676452E-08,
+        0.947779953,
+        -1.54627074E-07,
+        -0.318925
+      ],
+      "s": [
+        0.229507133,
+        0.229507133,
+        0.229507133
+      ]
+    },
+    {
+      "id": "square-firewood.bark3",
+      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Bark_2.prefab",
+      "p": [
+        7.103094,
+        0.470609665,
+        19.6081772
+      ],
+      "r": [
+        -1.35974517E-07,
+        0.992617667,
+        -1.06363792E-07,
+        0.121285506
+      ],
+      "s": [
+        0.2478872,
+        0.218257934,
+        0.2478872
+      ]
+    },
+    {
+      "id": "square-firewood.chips0",
+      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Chips.prefab",
+      "p": [
+        6.460791,
+        0.470609665,
+        18.25268
+      ],
+      "r": [
+        0.0005362872,
+        0.9100857,
+        -0.006097042,
+        -0.414375
+      ],
+      "s": [
+        0.62285924,
+        0.601659358,
+        0.62285924
+      ]
+    },
+    {
+      "id": "square-firewood.chips2",
+      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Chips.prefab",
+      "p": [
+        7.066432,
+        0.470609665,
+        19.1630955
+      ],
+      "r": [
+        -1.5910291E-07,
+        0.9261049,
+        -6.699693E-08,
+        0.377266079
+      ],
+      "s": [
+        0.598375738,
+        0.5494817,
+        0.598375738
+      ]
+    },
+    {
+      "id": "square-guard-basket.ash1",
+      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Ash_0.prefab",
+      "p": [
+        4.721575,
+        -0.0083539905,
+        7.02774763
+      ],
+      "r": [
+        -0.0111932755,
+        0.866755,
+        -0.0321144648,
+        -0.497573078
+      ],
+      "s": [
+        0.398279071,
+        0.05177937,
+        0.398279071
+      ]
+    },
+    {
+      "id": "square-guard-basket.ash2",
+      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Ash_5.prefab",
+      "p": [
+        4.37047243,
+        -0.007851869,
+        6.795558
+      ],
+      "r": [
+        -0.0105780847,
+        0.994094431,
+        -0.008510668,
+        0.107665874
+      ],
+      "s": [
+        0.586524,
+        0.06356999,
+        0.586524
+      ]
+    },
+    {
+      "id": "square-guard-basket.ash3",
+      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Ash_5.prefab",
+      "p": [
+        5.63707829,
+        -0.007916355,
+        6.51003361
+      ],
+      "r": [
+        0.03553857,
+        0.1495215,
+        -0.0225404855,
+        -0.987862468
+      ],
+      "s": [
+        0.5355177,
+        0.06530796,
+        0.5355177
+      ]
+    },
+    {
+      "id": "square-guard-basket.ash4",
+      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Ash_1.prefab",
+      "p": [
+        5.359597,
+        -0.009330593,
+        6.77927542
+      ],
+      "r": [
+        0.0175072923,
+        0.642076254,
+        -0.0440216735,
+        -0.7651755
+      ],
+      "s": [
+        0.527681768,
+        0.066536434,
+        0.527681768
+      ]
+    },
+    {
+      "id": "square-guard-basket.charcoal2",
+      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Charcoal_0.prefab",
+      "p": [
+        5.598523,
+        -0.009490136,
+        6.83688736
+      ],
+      "r": [
+        0.03754763,
+        0.468003869,
+        -0.0485527329,
+        -0.8815924
+      ],
+      "s": [
+        0.26749602,
+        0.195442975,
+        0.26749602
+      ]
+    },
+    {
+      "id": "square-guard-basket.charcoal3",
+      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Charcoal_5.prefab",
+      "p": [
+        5.12987,
+        0.0758074,
+        7.26994467
+      ],
+      "r": [
+        -0.06019546,
+        0.5096048,
+        0.0144102508,
+        0.858179331
+      ],
+      "s": [
+        0.233698636,
+        0.140605316,
+        0.233698636
+      ]
+    },
+    {
+      "id": "square-guard-basket.charcoal4",
+      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Charcoal_1.prefab",
+      "p": [
+        5.374712,
+        0.06438965,
+        7.062686
+      ],
+      "r": [
+        -0.0571757741,
+        0.8209319,
+        -0.0220763162,
+        0.5677274
+      ],
+      "s": [
+        0.363715082,
+        0.288072735,
+        0.363715082
+      ]
+    },
+    {
+      "id": "square-guard-basket.stone0",
+      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Stone_0.prefab",
+      "p": [
+        4.84391,
+        -0.0307551064,
+        6.22962046
+      ],
+      "r": [
+        -0.00216955761,
+        0.861421466,
+        -0.00840102,
+        -0.507816732
+      ],
+      "s": [
+        0.6504072,
+        0.6504072,
+        0.6504072
+      ]
+    },
+    {
+      "id": "square-guard-basket.stone1",
+      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Stone_3.prefab",
+      "p": [
+        4.84272,
+        -0.0264809132,
+        6.204295
+      ],
+      "r": [
+        0.00423785765,
+        0.230567247,
+        -0.006869964,
+        -0.973022938
+      ],
+      "s": [
+        0.720542967,
+        0.670871437,
+        0.720542967
+      ]
+    },
+    {
+      "id": "square-guard-basket.stone2",
+      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Stone_5.prefab",
+      "p": [
+        5.20930767,
+        0.0806459039,
+        7.49992371
+      ],
+      "r": [
+        0.0247423444,
+        0.358401418,
+        -0.0560772866,
+        -0.931553364
+      ],
+      "s": [
+        0.9000488,
+        0.9000488,
+        0.9000488
+      ]
+    },
+    {
       "id": "stoneworks-bank.pebble0",
       "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Stone_5.prefab",
       "p": [
@@ -23621,10 +23941,10 @@
         48.1967659
       ],
       "r": [
-        -0.00415330427,
-        0.95560807,
-        -0.005179547,
-        -0.294566065
+        -0.00376441,
+        0.955612957,
+        -0.004443451,
+        -0.294567555
       ],
       "s": [
         0.386115074,

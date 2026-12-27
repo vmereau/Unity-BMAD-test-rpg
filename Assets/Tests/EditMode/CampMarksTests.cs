@@ -23,26 +23,51 @@ public class CampMarksTests
     public void DataFile_HasTheFiveDistricts_EachMarkedAtItsWaysIn()
     {
         Rules.Data d = Load();
-        CollectionAssert.AreEquivalent(new[] { "Kettle Yard", "Wretches' Corner", "The Warren", "East Court", "Pitside" }, d.districts.Select(t => t.name));
+        CollectionAssert.AreEquivalent(new[] { "Washing Yard", "Wretches' Corner", "The Warren", "East Court", "Pitside" }, d.districts.Select(t => t.name));
         foreach (Rules.District t in d.districts)
             Assert.GreaterOrEqual(d.marks.Count(m => m.district == t.id), 2, t.name + " ways in");
     }
 
     // The ways in from the square as they were read off the scene: guards the file against a later slip.
-    [TestCase("Kettle", 5.5f, 39f)]
+    [TestCase("Shirt", 5.5f, 39f)]
     [TestCase("Stroke", -8.5f, 36.5f)]
     [TestCase("Ladder", -22f, 14.3f)]
     [TestCase("Wheel", 9f, 19.9f)]
     [TestCase("Scraped", 34.7f, 19.9f)]
     [TestCase("Cup", 3f, 10f)]
     [TestCase("Fish", 13.5f, 35f)]
-    public void Board_PointsWithin15DegreesOfItsPlace(string mark, float x, float z)
+    public void Board_HangsOnTheArmThatLeadsRoughlyToItsPlace(string mark, float x, float z)
     {
         Rules.Data d = Load();
         Rules.Board board = d.post.boards.Single(b => b.mark == mark);
         float wanted = Vector2.SignedAngle(new Vector2(x - d.post.x, z - d.post.z), Vector2.up);
-        Assert.LessOrEqual(Mathf.Abs(Mathf.DeltaAngle(wanted, Rules.Yaw(d.post, board))), 15f);
+        Assert.LessOrEqual(Mathf.Abs(Mathf.DeltaAngle(wanted, board.yaw)), Rules.MAX_OFF);
         Assert.IsFalse(string.IsNullOrWhiteSpace(Rules.NameOf(d, board)));
+    }
+
+    [Test]
+    public void TheSignpost_HasFourArms_WithTheirBoardsOneOverTheOther()
+    {
+        Rules.Post post = Load().post;
+        IGrouping<float, Rules.Board>[] arms = post.boards.GroupBy(b => b.yaw).ToArray();
+        Assert.AreEqual(4, arms.Length);
+        foreach (IGrouping<float, Rules.Board> arm in arms)
+        {
+            float[] heights = arm.Select(b => b.height).OrderBy(h => h).ToArray();
+            for (int i = 1; i < heights.Length; i++) Assert.GreaterOrEqual(heights[i] - heights[i - 1], post.boardHeight, $"arm {arm.Key}");
+        }
+    }
+
+    [Test]
+    public void ABoardOnTheWrongArm_OrTwoArmsTooClose_AreRefused()
+    {
+        foreach ((float yaw, string why) in new[] { (225f, "off its target"), (30f, "too close") })
+        {
+            JObject data = JObject.Parse(Json);
+            data["post"]["boards"][0]["yaw"] = yaw;
+            Assert.IsFalse(Rules.TryParse(data.ToString(), out _, out string problem));
+            StringAssert.Contains(why, problem);
+        }
     }
 
     [Test]
@@ -59,7 +84,7 @@ public class CampMarksTests
         }
     }
 
-    [TestCase("\"mark\": \"Wheel\"}", "\"mark\": \"Kettle\"}", "share the mark")]
+    [TestCase("\"mark\": \"Wheel\"}", "\"mark\": \"Shirt\"}", "share the mark")]
     [TestCase("\"mark\": \"Wheel\"}", "\"mark\": \"Moon\"}", "unknown mark")]
     [TestCase("\"id\": \"kettle-ramp\"", "\"id\": \"kettle-square\"", "two marks")]
     [TestCase("\"name\": \"Docks\", ", "", "needs a name")]

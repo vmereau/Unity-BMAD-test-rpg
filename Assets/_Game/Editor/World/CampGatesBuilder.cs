@@ -467,13 +467,16 @@ namespace Game.Editor.World
         }
 
         /// <summary>The model's materials (Wh_*) point at the dock gate's (round logs: the palisade's wood), except <see cref="Slots"/>.</summary>
-        private static void Remap()
+        private static void Remap() => Remap(MODEL_PATH, Slots);
+
+        /// <summary>The same for any model built on the gates' script: the dock gate's materials, except <paramref name="slots"/>.</summary>
+        internal static void Remap(string modelPath, (string slot, string material)[] slots)
         {
             var source = AssetImporter.GetAtPath(REMAP_SOURCE) as ModelImporter;
-            var target = AssetImporter.GetAtPath(MODEL_PATH) as ModelImporter;
+            var target = AssetImporter.GetAtPath(modelPath) as ModelImporter;
             if (source == null || target == null) return;
             var own = new Dictionary<string, Material>();
-            foreach ((string slot, string material) in Slots)
+            foreach ((string slot, string material) in slots)
             {
                 var asset = AssetDatabase.LoadAssetAtPath<Material>(material);
                 if (asset != null) own[slot] = asset;

@@ -1,4 +1,6 @@
-"""The huts of the camp's five districts: thirteen shapes, one model for every plot, each in its district's way of building.
+"""The huts of the camp's five districts: one model for every plot, each in its builders' way of building and state of repair.
+One wood for all but the log huts (spec-camp-districts-lore-looks): Wretches' Corner misses planks, the Warren is pieced together,
+Pitside is sound, the Washing Yard is mended, the East Court is logs and bark.
 
 Run in Blender (5.x):  blender -b --factory-startup -P build_district_huts.py
 Writes ../DistrictHuts.fbx (every hut round its own origin), ../DistrictHuts.json (parts, colliders and measures, read by
@@ -9,7 +11,7 @@ doorway, origin at the floor's middle on the ground. What stands inside the camp
 the full-size huts keep its room (2.56 m between the boards), its doorway (local x 0 to 1.05, or mirrored, 2.14 m high)
 and its rear opening; what differs is the way of building, the roof, the height and what is added in front or on top.
 Mesh helpers, materials and export are the warehouse's (Camp/CLAUDE.md -> One wood, by construction). In Unity the wood
-slots take the district's own wood, and a few parts a material by name (DistrictHutBuilder).
+slots take the camp's common wood (the East Court's log huts their own), and a few parts a material by name (DistrictHutBuilder).
 """
 import json
 import math
@@ -31,8 +33,8 @@ DOOR = (0.0, 1.05, 2.14)
 WINDOW = (-0.45, 0.4, 1.05, 1.95)
 TIGHT = 0.09                # eave overhang on a packed plot: no further out than the old roofs
 LOG = 0.105
-NOT_WALKABLE = ("Roof", "Moss", "Bark", "Awning", "Plinth", "Logs")
-IGNORED = ("Patch", "Goods")
+NOT_WALKABLE = ("Roof", "Odd", "Bark", "Awning", "Plinth", "Logs")
+IGNORED = ("Patch", "Goods", "Rag")
 
 
 class _Meshes(dict):
@@ -59,10 +61,20 @@ class Hut:
         self.door = (-door[1], -door[0], door[2]) if mirrored else door
         self.window = window
         self.parts = _Meshes(self.rng)
-        self.walk, self.colliders, self.blocks = [], [], []
+        self.walk, self.colliders, self.blocks, self.ladders = [], [], [], []
         self.under = None               # height of the roof boards' underside over (x, z)
         self.eave = 2.5
         self.roof_reach = [0.0, 0.0]
+        # the state of repair; all of it off draws nothing from the random row, so a sound hut keeps its shape
+        self.odd = 0.0                  # share of boards of another tree: paler (part Odd) or darker
+        self.odd_dark = 0.5             # of those, how many are the darker ones
+        self.missing = 0.0              # share of wall boards with a piece gone
+        self.keep = []                  # (wall, a0, a1, y0, y1) left whole: a painted mark hangs there
+        self.roof_holes = {}            # roof plane's name to (s0, s1, r0, r1), fractions down the slope and along it
+        self.rafters = 0
+        self.sag = 0.0                  # how far the ridge hangs through in its middle
+        self.ridge = "z"
+        self.posts = []                 # (x, z) of the squared posts that stand on the ground
 
     # -- parts file --------------------------------------------------------------------------------
     @staticmethod
@@ -119,7 +131,8 @@ class Hut:
         eave = self.lift + self.eave if eave is None else eave
         if upright:
             for a0, a1 in self.parts["Walls"].rows(-a, a, 0.14):
-                if gaps and rng.random() < gaps:
+                if gaps and rng.random() < gaps and getattr(self, "_gap", None) != (wall, True) and not self.kept(wall, (a0 + a1) * 0.5, 0.0, 9.0):
+                    self._gap = (wall, True)
                     continue
                 out = rng.uniform(0.0, 0.008)
                 mid = (a0 + a1) * 0.5
@@ -130,8 +143,14 @@ class Hut:
                         spans.append((y, h[2]))
                     y = max(y, h[3])
                 spans.append((y, None))
+                part, mat = self.board()
+                lost = self.lost(wall, mid) if not cut else None
+                if lost:
+                    spans = [(y, lost[0])] if lost[0] > y + 0.12 else []
+                    if lost[1]:
+                        spans.append((lost[1], None))
                 for s0, s1 in spans:
-                    self.plank("Walls", to, a0 + 0.002, a1 - 0.002, s0, s1, inner - 0.003 + out, inner + BOARD + out, 1, WOOD, sag=rng.uniform(0.0, ragged * 0.4))
+                    self.plank(part, to, a0 + 0.002, a1 - 0.002, s0, s1, inner - 0.003 + out, inner + BOARD + out, 1, mat, sag=rng.uniform(0.0, ragged * 0.4))
                     if battens and s1 is None and not cut:
                         self.plank("Walls", to, a1 - 0.025, a1 + 0.025, y0, None, inner + BOARD, inner + BOARD + 0.025, 1, FRAME, sag=0.03)
             return
@@ -141,11 +160,12 @@ class Hut:
             for r0, r1 in self.parts["Walls"].rows(ya, yb):
                 if gaps and rng.random() < gaps:
                     continue
+                part, mat = self.board()
                 for s0, s1 in free:
                     out = rng.uniform(0.0, 0.007)
                     stick = 0.0 if ends else rng.uniform(0.0, 0.05)
                     lo, hi = s0 - (stick if s0 <= -a + 1e-4 else 0.0), s1 + (stick if s1 >= a - 1e-4 else 0.0)
-                    self.parts["Walls"].box(to(lo, r0, inner - 0.003 + out), to(hi, r1 - 0.003, inner + BOARD + out), grain, WOOD)
+                    self.parts[part].box(to(lo, r0, inner - 0.003 + out), to(hi, r1 - 0.003, inner + BOARD + out), grain, mat)
         rise = max(self.top_at(to(x, 0.0, inner)) for x in (-a, 0.0, a))
         if rise > eave + 0.03:
             above = [h for h in holes if h[3] > eave + 0.02]
@@ -159,11 +179,102 @@ class Hut:
                         if h[2] > y + 0.05:
                             self.plank("Walls", to, a0 + 0.002, a1 - 0.002, y, h[2], inner - 0.003 + out, inner + BOARD + out, 1, WOOD)
                         y = h[3]
-                self.plank("Walls", to, a0 + 0.002, a1 - 0.002, y, None, inner - 0.003 + out, inner + BOARD + out, 1, WOOD)
+                part, mat = self.board()
+                self.plank(part, to, a0 + 0.002, a1 - 0.002, y, None, inner - 0.003 + out, inner + BOARD + out, 1, mat)
+
+    def board(self):
+        """Part and slot of the next board: most are the camp's common wood, some came from elsewhere."""
+        if not self.odd or self.rng.random() >= self.odd:
+            return "Walls", WOOD
+        return ("Walls", FRAME) if self.rng.random() < self.odd_dark else ("Odd", WOOD)
+
+    def kept(self, wall, a, lo, hi):
+        """Whether a hole there would open under a painted mark."""
+        return any(w == wall and a0 < a < a1 and lo < y1 and hi > y0 for w, a0, a1, y0, y1 in self.keep)
+
+    def lost(self, wall, a):
+        """(from, to) of the piece an upright board has lost, `to` None: up to the roof; or None. Never two boards side by side, never under a mark."""
+        if not self.missing or self.rng.random() >= self.missing or (wall, True) == getattr(self, "_gap", None):
+            self._gap = None
+            return None
+        lo, hi = self.rng.uniform(0.25, 1.0), self.rng.uniform(1.5, 2.15)
+        if self.kept(wall, a, lo, hi):
+            return None
+        self._gap = (wall, True)
+        return (lo, None) if self.rng.random() < 0.25 else (lo, hi)
+
+    def face(self, wall):
+        """(to, out, grain along the wall, outward unit vector) of a wall's boards from outside."""
+        run, depth, to = self.frame_of(wall)
+        a, b = to(0.0, 0.0, 0.0), to(0.0, 0.0, 1.0)
+        return to, depth - INSET + BOARD, 0 if wall in ("front", "rear") else 2, [b[k] - a[k] for k in range(3)]
+
+    def panel(self, wall, a0, a1, y0, y1, part="Odd", door=False):
+        """Upright boards over a wall of level ones; `door`: an old door, its ledges and brace still on."""
+        to, d, grain, out = self.face(wall)
+        d += 0.012
+        for b0, b1 in self.parts[part].rows(a0, a1):
+            r = (0.0, 0.0) if door else (self.rng.uniform(-0.05, 0.08), self.rng.uniform(-0.12, 0.06))
+            self.parts[part].box(to(b0 + 0.003, y0 + r[0], d), to(b1 - 0.003, y1 + r[1], d + 0.026), 1, WOOD)
+        for y in (y0 + 0.22, y1 - 0.24):
+            self.parts["Frame"].box(to(a0 + 0.03, y - 0.05, d + 0.026), to(a1 - 0.03, y + 0.05, d + 0.05), grain, FRAME)
+        if door:
+            self.parts["Frame"].beam(to(a0 + 0.08, y0 + 0.27, d + 0.036), to(a1 - 0.08, y1 - 0.3, d + 0.036), 0.09, 0.022, FRAME, up=out)
+
+    def wattle(self, wall, a0, a1, y0, y1):
+        """A woven panel where boards ran out."""
+        to, d, grain, out = self.face(wall)
+        n = max(3, round((a1 - a0) / 0.24))
+        stakes = [a0 + (a1 - a0) * i / n for i in range(n + 1)]
+        for a in stakes:
+            self.parts["Frame"].log(to(a, y0 - 0.03, d + 0.035), to(a + self.rng.uniform(-0.01, 0.01), y1 + self.rng.uniform(0.0, 0.07), d + 0.035), 0.014, FRAME, sides=5, rings=2, wobble=0.0)
+        y, k = y0, 0
+        while y < y1:
+            for i in range(n):              # over one stake, under the next
+                s0, s1 = (1 if (i + k) % 2 else -1), (1 if (i + 1 + k) % 2 else -1)
+                self.parts["Frame"].log(to(stakes[i] - 0.012, y, d + 0.035 + s0 * 0.018), to(stakes[i + 1] + 0.012, y + self.rng.uniform(-0.006, 0.006), d + 0.035 + s1 * 0.018), 0.016, FRAME if k % 5 else WOOD, sides=4, rings=2, wobble=0.0)
+            y += 0.036
+            k += 1
+
+    def brace(self, wall, a, b, width=0.12):
+        """A plank nailed slantwise over the posts; `a`, `b`: (along the wall, height)."""
+        to, d, grain, out = self.face(wall)
+        d += POST + 0.014
+        self.parts["Frame"].beam(to(a[0], a[1], d), to(b[0], b[1], d), width, 0.026, WOOD, up=out)
+
+    def rag(self, wall, a0, a1, y0, y1):
+        """A torn cloth nailed over a hole by its upper corners."""
+        to, d, grain, out = self.face(wall)
+        rng, mesh, grid = self.rng, self.parts["Rag"], []
+        rows, cols = 7, 8
+        torn = [rng.uniform(-0.05, 0.24) for _ in range(cols)]
+        for i in range(rows):
+            t, row = i / (rows - 1), []
+            for j in range(cols):
+                u = j / (cols - 1)
+                y = y1 - (y1 - y0) * t - 0.09 * (4 * u * (1 - u)) * (1 - t) + torn[j] * t
+                fold = 0.022 * math.sin(u * 13.0 + t * 1.5) * (0.3 + 0.7 * t)
+                row.append(to(a0 + (a1 - a0) * (u + (0.5 - u) * 0.12 * t), y, d + 0.045 + fold + 0.02 * t))
+            grid.append(row)
+        first, uv = len(mesh.faces), mesh.uvs
+        mesh.sheet(grid, CLOTH)
+        for k in range(first, len(mesh.faces)):     # the sheet maps from above; this one hangs
+            uv[k] = [(mesh.verts[i][0] + mesh.verts[i][1], mesh.verts[i][2]) for i in mesh.faces[k]]
+        for a in (a0 + 0.02, a1 - 0.02):
+            self.parts["Frame"].box(to(a - 0.03, y1 - 0.05, d), to(a + 0.03, y1 + 0.04, d + 0.07), 1, FRAME)
+
+    def feet(self, top):
+        """Tar brushed on the lowest part of the posts."""
+        h = POST * 0.5 + 0.004
+        for x, z in self.posts:
+            t = top + self.rng.uniform(-0.03, 0.03)
+            self.parts["Feet"].box((x - h, FOOT, z - h), (x + h, t, z + h), 1, FRAME)
 
     def upright(self, x, z, top, size=POST, foot=FOOT):
         """A squared post; `top` None: to the roof."""
         h = size * 0.5
+        if foot == FOOT and size == POST:
+            self.posts.append((x, z))
 
         def skew(c):
             return [c[0], self.top_at(c), c[2]] if c[1] > 50.0 else c
@@ -251,8 +362,21 @@ class Hut:
                 ln = slope + rng.uniform(-ragged, ragged) - (rng.uniform(0.12, 0.24) if rng.random() < broken else 0.0)
                 rag = rng.uniform(-0.03, 0.03)
                 w = b - a - gap
-                roof.framed(at(ln * 0.5 - 0.01, a + w * 0.5, 0.015 + rng.uniform(0.0, 0.007)), down, normal, along, (ln * 0.5, 0.015, w * 0.5), 0, WOOD,
-                            ends=[(rag if (j >> 2) & 1 else -rag) if j & 1 else 0.0 for j in range(8)])
+                lift = 0.015 + rng.uniform(0.0, 0.007)
+                own, mat = self.board()
+                mesh = roof if own == "Walls" else self.parts[own]
+                pieces = [(0.0, ln)]
+                for s0, s1, h0, h1 in self.roof_holes.get(name, ()):
+                    if h0 < (a + w * 0.5 - r0) / (r1 - r0) < h1:
+                        s0, s1 = slope * s0 + rng.uniform(-0.12, 0.12), slope * s1 + rng.uniform(-0.12, 0.12)
+                        pieces = [q for p0, p1 in pieces for q in ((p0, min(p1, s0)), (max(p0, s1), p1)) if q[1] - q[0] > 0.1]
+                for p0, p1 in pieces:
+                    slip = rng.uniform(-0.05, 0.05) if len(pieces) > 1 or p1 < ln else rag
+                    mesh.framed(at((p0 + p1) * 0.5 - 0.01, a + w * 0.5, lift), down, normal, along, ((p1 - p0) * 0.5, 0.015, w * 0.5), 0, mat,
+                                ends=[(slip if (j >> 2) & 1 else -slip) if j & 1 else 0.0 for j in range(8)])
+        for i in range(self.rafters if boards and part == "Roof" else 0):
+            r = r0 + 0.25 + (r1 - r0 - 0.5) * i / max(1, self.rafters - 1)
+            frame.log(at(0.05, r, -0.1), at(slope - 0.12, r + rng.uniform(-0.04, 0.04), -0.1), 0.032, FRAME, sides=6, rings=3, wobble=0.01)
         for t in purlins:
             frame.framed(at(slope * t, (r0 + r1) * 0.5, -0.035), along, down, normal, ((r1 - r0) * 0.5 - 0.06, 0.035, 0.034), 0, FRAME)
         for on, r, s in ((barge[0], r0, -1), (barge[1], r1, 1)):
@@ -286,6 +410,7 @@ class Hut:
         base = self.lift + self.eave if base is None else base
         tan, cos, sin = math.tan(math.radians(pitch)), math.cos(math.radians(pitch)), math.sin(math.radians(pitch))
         across, run = (self.hx, self.hz) if axis == "z" else (self.hz, self.hx)
+        self.ridge = axis
         self.set_gable(pitch, axis, base)
         eaves = eave_over if isinstance(eave_over, tuple) else (eave_over, eave_over)
         r0, r1 = -run - (end_over[0] or 0.0), run + (end_over[1] or 0.0)
@@ -337,6 +462,18 @@ class Hut:
             cover(at, 1, slope, -run - end_over, run + end_over)
 
     # -- things on a roof ----------------------------------------------------------------------------
+    def mend(self, at, s0, s1, r0, r1):
+        """Boards of another roof laid over a leak, two battens across them."""
+        rng = self.rng
+        down, normal, along = (norm([at(*d)[k] - at(0, 0, 0)[k] for k in range(3)]) for d in ((1, 0, 0), (0, 0, 1), (0, 1, 0)))
+        for a, b in self.parts["Odd"].rows(r0, r1):
+            p0, p1 = s0 + rng.uniform(-0.1, 0.08), s1 + rng.uniform(-0.08, 0.12)
+            dark = rng.random() < 0.35
+            self.parts["Roof" if dark else "Odd"].framed(at((p0 + p1) * 0.5, (a + b) * 0.5, 0.048 + rng.uniform(0.0, 0.01)), down, normal, along,
+                                                         ((p1 - p0) * 0.5, 0.013, (b - a) * 0.5 - 0.004), 0, FRAME if dark else WOOD)
+        for s in (s0 + 0.12, s1 - 0.12):
+            self.parts["Frame"].framed(at(s, (r0 + r1) * 0.5, 0.078), along, normal, down, ((r1 - r0) * 0.5 + 0.05, 0.013, 0.03), 0, FRAME)
+
     def patch(self, at, s0, s1, r0, r1, lift=0.05):
         """A piece of sackcloth tied over a leak."""
         rng, grid = self.rng, []
@@ -352,23 +489,6 @@ class Hut:
             self.parts["Roof"].framed(at((s0 + s1) * 0.5, r, lift + 0.04), norm([at(1, 0, 0)[k] - at(0, 0, 0)[k] for k in range(3)]),
                                       norm([at(0, 0, 1)[k] - at(0, 0, 0)[k] for k in range(3)]), norm([at(0, 1, 0)[k] - at(0, 0, 0)[k] for k in range(3)]),
                                       ((s1 - s0) * 0.5 + 0.04, 0.014, 0.025), 0, FRAME)
-
-    def moss(self, at, side, slope, r0, r1, thick=0.09, bare=0.0):
-        """Moss grown over a whole plane: thick cushions with a ragged edge that hangs over the eave."""
-        rng, rows, cols = self.rng, 11, 11
-        phase = [rng.uniform(0, 6.28) for _ in range(4)]
-        grid = []
-        for i in range(rows):
-            t, row = i / (rows - 1), []
-            for j in range(cols):
-                u = j / (cols - 1)
-                edge = i == rows - 1 or j in (0, cols - 1)
-                s = 0.02 + t * (slope + 0.05) + (rng.uniform(-0.09, 0.07) if i == rows - 1 else 0.0)
-                r = r0 - 0.03 + u * (r1 - r0 + 0.06) + (rng.uniform(-0.03, 0.05) * (1 if j == 0 else -1) if j in (0, cols - 1) else rng.uniform(-0.05, 0.05))
-                h = 0.045 + thick * (0.55 + 0.45 * math.sin(s * 4.1 + phase[0]) * math.sin(r * 3.7 + phase[1])) * (0.75 + 0.25 * math.sin(s * 9 + phase[2] + r * 7))
-                row.append(at(s, r, 0.0 if edge else h + rng.uniform(0.0, 0.02)))
-            grid.append(row)
-        self.parts["Moss"].sheet(grid, CLOTH)
 
     def bark(self, at, side, slope, r0, r1):
         """Overlapping slabs of bark in three courses."""
@@ -423,6 +543,7 @@ class Hut:
         self.solid("Floor", (-self.hx + 0.1, top - 0.2, -self.hz + 0.1), (self.hx - 0.1, top, self.hz - 0.06))
 
     def ceiling(self, y):
+        """Loft boards nobody walks on."""
         for a, b in self.parts["Walls"].rows(-self.hz + INSET - 0.02, self.hz - INSET + 0.02):
             self.parts["Walls"].box((-self.hx + INSET, y, a + 0.002), (self.hx - INSET, y + 0.03, b - 0.002), 0, WOOD)
         for z in (-self.hz * 0.45, self.hz * 0.45):
@@ -511,7 +632,16 @@ class Hut:
             self.shutter("rear", win, 1 if self.mirrored else -1)
 
     def finish(self):
-        """Leans the finished hut, and gives its entry for the parts file."""
+        """Lets the ridge hang through and leans the finished hut, and gives its entry for the parts file."""
+        if self.sag:
+            for box in self.colliders:              # the boxes stay flat: at the mean height of the hanging boards
+                if box["name"].startswith("Roof"):
+                    box["centre"][1] = round(box["centre"][1] - self.sag / 3.0, 4)
+            base = self.lift + self.eave
+            high = max(self.under(0.0, 0.0), self.under(self.hx, 0.0), self.under(-self.hx, 0.0)) - base
+            i, run = (1, self.hz) if self.ridge == "z" else (0, self.hx)
+            for mesh in self.parts.values():        # Blender's z is up, its x and y are -x and -z
+                mesh.verts = [(v[0], v[1], v[2] - self.sag * min(1.1, max(0.0, (v[2] - base) / high)) * max(0.0, 1.0 - (v[i] / run) ** 2)) for v in mesh.verts]
         if self.lean:
             k = self.lean
             for mesh in self.parts.values():        # Blender's x is -x
@@ -521,12 +651,21 @@ class Hut:
             if mesh.faces:
                 listed.append({"object": self.name + "_" + part, "part": part, "nav": "notWalkable" if part in NOT_WALKABLE else "ignore" if part in IGNORED else "walk"})
         return {"name": self.name, "position": [0.0, 0.0, 0.0], "yaw": 0.0, "meshes": listed, "walk": self.walk, "colliders": self.colliders, "notWalkable": self.blocks,
-                "lanterns": [], "lights": [], "goods": [], "district": self.district, "half": [self.hx, self.hz], "eave": round(self.eave, 3), "lift": self.lift,
+                "lanterns": [], "lights": [], "goods": [], "ladders": self.ladders, "district": self.district, "half": [self.hx, self.hz], "eave": round(self.eave, 3), "lift": self.lift,
                 "door": [round(self.door[0], 3), round(self.door[1], 3)], "mirrored": self.mirrored, "roofReach": [round(c, 2) for c in self.roof_reach],
                 "top": round(max(-1e9, *(v[2] for m in self.parts.values() for v in m.verts)), 2)}
 
 
 # --- The shapes -----------------------------------------------------------------------------------
+def mends(hut, *spots):
+    """`spots` as in `patches`, but mended with boards."""
+    def cover(at, side, slope, r0, r1):
+        for s, a, b, c, d in spots:
+            if s == side:
+                hut.mend(at, slope * a, slope * b, r0 + (r1 - r0) * c, r0 + (r1 - r0) * d)
+    return cover
+
+
 def patches(hut, *spots):
     """`spots`: (side, from down the slope, to, from along the ridge, to), as fractions of the plane."""
     def cover(at, side, slope, r0, r1):
@@ -539,6 +678,7 @@ def patches(hut, *spots):
 def row(name, seed, join, half=(1.5, 1.5), mirrored=False, pitch=32.0, spots=(), door=DOOR, window=WINDOW, front=0.3, bench=False):
     """Half of a two-room hut: the ridge runs on into the next half at its `join` side (-1 | 1)."""
     h = Hut(name, "kettle-yard", seed, half, mirrored, door, window)
+    h.odd, h.odd_dark = 0.08, 0.3
     h.set_gable(pitch, "x")
     h.standard()
     h.gable(pitch, "x", eave_over=(TIGHT, front), end_over=(None if join < 0 else TIGHT, None if join > 0 else TIGHT), cover=patches(h, *spots))
@@ -547,6 +687,7 @@ def row(name, seed, join, half=(1.5, 1.5), mirrored=False, pitch=32.0, spots=(),
 
 def porch(name, seed, half=(1.5, 1.5), mirrored=False, pitch=26.0, spots=(), door=DOOR, window=WINDOW, depth=1.05, cloth=True):
     h = Hut(name, "kettle-yard", seed, half, mirrored, door, window)
+    h.odd, h.odd_dark = 0.08, 0.3
     h.set_gable(pitch)
     h.standard()
     h.gable(pitch, cover=patches(h, *spots), end_over=(TIGHT, 0.0))
@@ -557,6 +698,7 @@ def porch(name, seed, half=(1.5, 1.5), mirrored=False, pitch=26.0, spots=(), doo
 def loft(name, seed, half=(1.5, 1.5), mirrored=False, pitch=47.0, door=DOOR, window=WINDOW, spots=()):
     """A steep roof with a store under it: a hatch in the gable, a beam and a rope to haul sacks up."""
     h = Hut(name, "kettle-yard", seed, half, mirrored, door, window)
+    h.odd, h.odd_dark = 0.08, 0.3
     h.set_gable(pitch)
     x = -0.05 if mirrored else 0.05
     hatch = (x - 0.38, x + 0.38, 2.72, 2.72 + min(0.85, h.hx * 0.55))
@@ -582,15 +724,19 @@ def loft(name, seed, half=(1.5, 1.5), mirrored=False, pitch=47.0, door=DOOR, win
 
 
 def slant(name, seed, mirrored=False):
-    """One slope across the front, grey boards of any length, a cloth over the leak."""
+    """One slope across the front: planks gone from the walls, the roof open over its rafters, a cloth over one leak."""
     h = Hut(name, "wretches-corner", seed, mirrored=mirrored)
     up = 1 if mirrored else -1              # the low side over the doorway's half
     h.eave = 2.36
+    h.odd, h.missing, h.rafters, h.sag, h.ridge = 0.16, 0.27, 5, 0.13, "z"
+    h.roof_holes = {"Roof": [(0.4, 0.74, 0.56, 0.8), (0.72, 1.2, 0.06, 0.2)]}
     h.set_mono(2.36, 3.15, "x", up)
     h.standard(upright=True, ragged=0.14, gaps=0.05)
-    h.mono(2.36, 3.15, "x", up, over=(0.14, 0.12), broken=0.25, gaps=0.3, ragged=0.11, cover=patches(h, (1, 0.5, 0.82, 0.12, 0.55)))
+    h.mono(2.36, 3.15, "x", up, over=(0.14, 0.12), broken=0.35, gaps=0.4, ragged=0.13, cover=patches(h, (1, 0.12, 0.42, 0.12, 0.45)))
     for wall, a, y, w in (("front", -0.75 if not mirrored else 0.75, 1.2, 0.5), ("rear", 0.9, 0.6, 0.4), ("left", 0.4, 1.5, 0.6), ("right", -0.5, 0.8, 0.55)):
         nailed(h, wall, a, y, w)
+    h.rag("right", 0.25, 1.0, 0.75, 1.85)
+    h.rag("left", -1.05, -0.45, 0.6, 1.6)
     return h
 
 
@@ -598,29 +744,58 @@ def nailed(h, wall, a, y, w):
     """Odd boards nailed over a hole."""
     run, depth, to = h.frame_of(wall)
     d = depth - INSET + BOARD + 0.01
+    out = h.face(wall)[3]
     for i in range(3):
-        t = h.rng.uniform(-0.04, 0.04)
-        h.parts["Walls"].box(to(a - w * 0.5 + t, y + i * 0.17, d), to(a + w * 0.5 + t, y + i * 0.17 + 0.15, d + 0.022), 0 if wall in ("front", "rear") else 2, WOOD)
+        t, tilt = h.rng.uniform(-0.05, 0.05), h.rng.uniform(-0.07, 0.07)
+        y0 = y + 0.075 + i * h.rng.uniform(0.17, 0.24)
+        h.parts["Odd" if i == 1 else "Walls"].beam(to(a - w * 0.5 + t, y0 - tilt, d + 0.011 + i * 0.004), to(a + w * 0.5 + t, y0 + tilt, d + 0.011 + i * 0.004), 0.14, 0.022, WOOD, up=out)
 
 
 def prop(name, seed, mirrored=False):
-    """A gabled hut that has begun to lean, held up by three poles on the side it leans to."""
+    """A gabled hut that has begun to lean, held up by three poles on the side it leans to; its ridge hangs and its roof is open."""
     h = Hut(name, "wretches-corner", seed, mirrored=mirrored, lean=-0.035 if mirrored else 0.035)
-    side = "left" if mirrored else "right"
+    side, other = ("left", "right") if mirrored else ("right", "left")
     h.eave = 2.5
+    h.odd, h.missing, h.rafters, h.sag = 0.16, 0.27, 5, 0.26
+    h.keep = [(side, -1.45, -0.15, 0.9, 2.1)]                       # the district's mark
+    h.roof_holes = {"Roof_B": [(0.22, 0.62, 0.3, 0.52), (0.8, 1.2, 0.72, 0.86)], "Roof_A": [(0.7, 1.2, 0.5, 0.62)]}
     h.set_gable(31.0)
     h.standard(upright=True, ragged=0.12, gaps=0.04)
-    h.gable(31.0, eave_over=0.1, broken=0.25, gaps=0.3, ragged=0.11, cover=patches(h, (1, 0.25, 0.8, 0.55, 0.95)))
-    for a, foot, top in ((-1.05, 2.35, 2.05), (0.1, 2.5, 2.25), (1.1, 2.3, 1.95)):
+    h.gable(31.0, eave_over=0.1, broken=0.35, gaps=0.4, ragged=0.13, cover=patches(h, (1, 0.45, 0.9, 0.55, 0.72)))
+    for a, foot, top in ((-1.36, 2.35, 2.05), (0.1, 2.5, 2.25), (1.1, 2.3, 1.95)):      # clear of the mark
         h.prop(side, a, foot, top)
     nailed(h, "front", 0.72 if mirrored else -0.72, 1.35, 0.55)
     nailed(h, "rear", -0.85, 0.5, 0.45)
+    nailed(h, other, 0.75, 1.1, 0.7)
+    h.rag(other, -0.95, -0.2, 0.7, 1.8)
     return h
 
 
+def upper_floor(h, lower, s):
+    """The upper room's floor on four joists whose ends show over the front and the rear, with a hatch over a ladder. `s`: the hatch's side (-1 | 1),
+    the door's. The ladder leans on the hatch's rear edge: climbed facing the rear, straight in from the door, stepped off onto the floor behind it."""
+    f, w = h.parts["Frame"], h.parts["Floor"]
+    top, in_x, in_z = lower + 0.16, h.hx - INSET, h.hz - INSET
+    x0, x1, z0, z1 = 0.5, in_x, -0.1, 0.88                      # the hatch, on the right; mirrored by `s`
+    span = lambda a, b: (min(s * a, s * b), max(s * a, s * b))
+    for x in (-1.0, -0.35, 0.35, 1.0):
+        for a, b in (((-h.hz - 0.1, z0 - 0.04), (z1 + 0.04, h.hz + 0.1)) if x == 1.0 else ((-h.hz - 0.1, h.hz + 0.1),)):
+            f.box((s * x - 0.06, lower, a), (s * x + 0.06, lower + 0.13, b), 2, FRAME)
+    for z in (z0 - 0.04, z1 + 0.04):                            # trimmers carry the cut joist
+        a, b = span(0.41, in_x)
+        f.box((a, lower, z - 0.04), (b, lower + 0.13, z + 0.04), 0, FRAME)
+    for part, a, b in (("rear", -in_z, z0), ("hatch", z0, z1), ("front", z1, in_z)):
+        lo, hi = span(-in_x, x0 if part == "hatch" else in_x)
+        for r0, r1 in w.rows(a, b):
+            w.box((lo, top - 0.03, r0 + 0.002), (hi, top - h.rng.uniform(0.0, 0.004), r1 - 0.002), 0, WOOD)
+        h.solid("UpperFloor_" + part, (lo - (0.1 if lo < -1.0 else 0.0), lower, a - (0.1 if part == "rear" else 0.0)), (hi + (0.1 if hi > 1.0 else 0.0), top, b + (0.1 if part == "front" else 0.0)))
+    h.ladders.append({"name": "Ladder", "position": [round(s * 0.88, 3), 0.0, z0], "yaw": 180.0, "height": round(top, 3), "half": 0.25})
+
+
 def stack(name, seed, mirrored=False, shutter_side=1, pitch=30.0):
-    """Two rooms one over the other: the upper one boarded shut but for a hatch, standing out a hand over the lower."""
+    """Two rooms one over the other, a ladder between them: the upper one has a shuttered window over the door and stands out a hand over the lower."""
     h = Hut(name, "warren", seed, mirrored=mirrored)
+    h.odd = 0.34
     lower, upper = 2.5, 4.55
     h.set_gable(pitch, "z", upper)
     f = h.parts["Frame"]
@@ -629,14 +804,15 @@ def stack(name, seed, mirrored=False, shutter_side=1, pitch=30.0):
     for wall, holes in (("front", [door]), ("rear", [win]), ("left", []), ("right", [])):
         run, depth, to = h.frame_of(wall)
         ends = wall in ("front", "rear")
-        h.boarded(wall, holes + ([hatch] if wall == "front" else []), eave=upper)
+        open_too = [hatch] if wall == "front" else []
+        h.boarded(wall, holes + open_too, eave=upper)
         h.timber(wall, holes, [0.0] if not ends else [], plate=lower + 0.12)
         side = run - INSET + BOARD + POST * 0.5
         for a in ((-side, side) if ends else (0.0,)):
             p = to(a, 0.0, depth - INSET + BOARD + POST * 0.5)
             h.upright(p[0], p[2], upper - 0.1, foot=lower)
         f.box(to(-side, upper - POST, depth - INSET + BOARD), to(side, upper, depth - INSET + BOARD + POST), 0 if ends else 2, FRAME)
-        h.wall_boxes(wall, holes, top=upper)
+        h.wall_boxes(wall, holes + open_too, top=upper)
     h.sill()
     h.shutter("rear", win, 1 if mirrored else -1)
     h.shutter("front", hatch, shutter_side)
@@ -644,20 +820,34 @@ def stack(name, seed, mirrored=False, shutter_side=1, pitch=30.0):
     for a in (hatch[0] - 0.035, hatch[1] + 0.035):
         f.box((a - 0.035, hatch[2] - 0.05, z), (a + 0.035, hatch[3] + 0.05, z + 0.07), 1, FRAME)
     f.box((hatch[0] - 0.1, hatch[2] - 0.09, z), (hatch[1] + 0.1, hatch[2], z + 0.12), 0, FRAME)
-    h.ceiling(lower + 0.02)
-    for x in (-1.0, -0.35, 0.35, 1.0):                         # joist ends over the front and the rear
-        f.box((x - 0.06, lower + 0.0, -h.hz - 0.1), (x + 0.06, lower + 0.13, h.hz + 0.1), 2, FRAME)
+    upper_floor(h, lower, -1 if mirrored else 1)
     h.eave = lower
-    h.gable(pitch, "z", base=upper, eave_over=0.16, end_over=(0.12, 0.16), cover=h.moss, poles=())
+    h.gable(pitch, "z", base=upper, eave_over=0.16, end_over=(0.12, 0.16), broken=0.2, ragged=0.11, cover=mends(h, (-1, 0.3, 0.8, 0.15, 0.45), (1, 0.45, 0.95, 0.5, 0.85)))
+    s = -1 if mirrored else 1
+    h.panel("left", 0.12, 0.98, 0.12, 1.95, door=True)
+    h.panel("right", -1.05, -0.2, 2.8, 4.1)
+    h.wattle("left", *sorted((-1.1, -0.15)), 2.75, 4.05)
+    h.panel("rear", *sorted((s * 0.55, s * 1.05)), 0.3, 1.9)
+    for wall in ("left", "right"):
+        h.brace(wall, (0.12, 2.72), (1.25, 4.4))
+        h.brace(wall, (-1.25, 0.25), (-0.12, 2.35))
+    h.brace("rear", (-1.25, 2.7), (1.25, 4.3))
     return h
 
 
 def stilt(name, seed, mirrored=False, lift=0.55, pitch=30.0):
     """A boarded hut on posts, its floor over the wet, with three steps to the door."""
     h = Hut(name, "warren", seed, mirrored=mirrored, lift=lift)
+    h.odd = 0.34
     h.set_gable(pitch)
     h.standard()
-    h.gable(pitch, cover=h.moss, poles=())
+    h.gable(pitch, broken=0.2, ragged=0.11, cover=mends(h, (-1, 0.35, 0.9, 0.5, 0.85), (1, 0.2, 0.65, 0.1, 0.4)))
+    h.wattle("left", 0.2, 1.1, lift + 0.95, lift + 1.95)
+    h.panel("right", 0.15, 1.05, lift + 0.05, lift + 1.6)
+    h.brace("right", (-1.25, lift + 0.15), (-0.12, lift + 2.25))
+    h.brace("left", (-0.12, lift + 0.15), (-1.25, lift + 2.25))
+    side = -1 if mirrored else 1                                     # beside the rear opening, off its shutter
+    h.brace("rear", (side * 0.62, lift + 0.2), (side * 1.28, lift + 2.2))
     f, w = h.parts["Frame"], h.parts["Floor"]
     for a, b in w.rows(-h.hz + INSET - 0.02, h.hz - 0.04):       # the floor
         w.box((-h.hx + INSET - 0.02, lift - 0.04, a + 0.002), (h.hx - INSET + 0.02, lift, b - 0.003), 0, WOOD)
@@ -688,19 +878,28 @@ def stilt(name, seed, mirrored=False, lift=0.55, pitch=30.0):
     return h
 
 
-def mossy(name, seed, mirrored=False, kind="mono"):
-    """Low, with a roof of living moss: one slope down to the back, or a flat gable."""
+def low(name, seed, mirrored=False, kind="mono", keep=()):
+    """A low hut pieced together from what others left: one slope down to the back, or a flat gable. `keep`: walls that carry a mark."""
     h = Hut(name, "warren", seed, mirrored=mirrored)
+    h.odd = 0.36
     if kind == "mono":
         h.eave = 2.2
         h.set_mono(2.2, 2.95, "z", 1)
         h.standard()
-        h.mono(2.2, 2.95, "z", 1, over=(0.1, 0.24), cover=h.moss, poles=())
+        h.mono(2.2, 2.95, "z", 1, over=(0.1, 0.24), broken=0.2, ragged=0.1, cover=mends(h, (1, 0.15, 0.5, 0.1, 0.4), (1, 0.6, 0.95, 0.5, 0.8)))
     else:
         h.eave = 2.38
         h.set_gable(20.0, "x")
         h.standard()
-        h.gable(20.0, "x", eave_over=(0.1, 0.22), cover=h.moss, poles=())
+        h.gable(20.0, "x", eave_over=(0.1, 0.22), broken=0.2, ragged=0.1, cover=mends(h, (1, 0.25, 0.85, 0.12, 0.42), (-1, 0.3, 0.9, 0.5, 0.85)))
+    if "right" not in keep:
+        h.panel("right", 0.15, 1.0, 0.1, 1.75, door=True)
+        h.brace("right", (-1.25, 1.95), (-0.12, 0.2))
+    h.wattle("left", 0.15, 1.1, 0.75, 1.8)
+    h.brace("left", (-1.25, 0.2), (-0.12, 1.95))
+    if "front" not in keep:
+        a = (0.2, 1.2) if mirrored else (-1.2, -0.2)
+        h.brace("front", (a[0], 0.25), (a[1], 1.7))
     return h
 
 
@@ -718,12 +917,14 @@ def log_hut(name, seed, mirrored=False, pitch=30.0):
 
 
 def tar(name, seed, mirrored=False, pitch=43.0, chimney=(0.55, -0.75)):
-    """Tarred boards with battens on a rubble foot, a steep roof, a plank smoke stack."""
+    """The gang's best: tight boards with battens on a rubble foot, tarred post feet, a steep roof, a hood over the door, a plank smoke stack."""
     h = Hut(name, "pitside", seed, mirrored=mirrored)
     h.set_gable(pitch)
     h.standard(upright=True, battens=True)
     h.plinth()
-    h.gable(pitch, end_over=(TIGHT, 0.14), gaps=0.0, broken=0.0, ragged=0.03)
+    h.feet(0.56)
+    h.gable(pitch, end_over=(TIGHT, 0.14), gaps=0.0, broken=0.0, ragged=0.02)
+    h.awning(0.72, 2.66, 2.4, h.door[0] - 0.24, h.door[1] + 0.24, posts=False)
     if chimney:
         h.chimney(chimney[0], chimney[1], 0.45)
     return h
@@ -736,6 +937,7 @@ def shop(name, seed, mirrored=False):
     hole = (-1.2, -0.17, 0.98, 2.02) if not mirrored else (0.17, 1.2, 0.98, 2.02)
     h.standard(upright=True, battens=True, front_extra=[hole])
     h.plinth(0.3)
+    h.feet(0.48)
     h.gable(27.0, end_over=(TIGHT, 0.14), gaps=0.0, broken=0.0, ragged=0.03)
     z = h.hz - INSET + BOARD + POST
     f, w = h.parts["Frame"], h.parts["Awning"]
@@ -755,13 +957,15 @@ def shop(name, seed, mirrored=False):
 
 
 def low_tar(name, seed, mirrored=False):
-    """Squat under the log wall: tarred boards, a flat pitch with its eave to the front."""
+    """Squat under the log wall: tight boards on a rubble foot, tarred post feet, a flat pitch with its eave to the front."""
     h = Hut(name, "pitside", seed, mirrored=mirrored)
     h.eave = 2.36
     h.set_gable(17.0, "x")
     h.standard(upright=True, battens=True)
     h.floor()
-    h.gable(17.0, "x", eave_over=(TIGHT, 0.3), gaps=0.0, broken=0.0, ragged=0.03, cover=patches(h, (1, 0.35, 0.85, 0.55, 0.9)))
+    h.plinth(0.28)
+    h.feet(0.46)
+    h.gable(17.0, "x", eave_over=(TIGHT, 0.3), gaps=0.0, broken=0.0, ragged=0.02)
     return h
 
 
@@ -769,20 +973,22 @@ SMALL_DOOR = (-0.5, 0.5, 2.14)
 
 
 def huts():
-    """One entry a plot: the old hut's name is in DistrictHuts.cs, which hangs these on the scene's huts."""
+    """One entry a plot: DistrictHutBuilder.Plots hangs these on the scene's huts."""
     return [
         row("Hut_Row_A", 201, 1, spots=((1, 0.25, 0.75, 0.1, 0.42),)), row("Hut_Row_B", 202, -1, mirrored=True, spots=((-1, 0.2, 0.7, 0.45, 0.8),)),
         row("Hut_Row_C", 203, 1, spots=((1, 0.3, 0.9, 0.5, 0.85),)), row("Hut_Row_D", 204, -1),
         row("Hut_RowSmall_A", 205, 1, (1.3, 1.35), door=(-0.35, 0.7, 2.14), window=None, pitch=30.0), row("Hut_RowSmall_B", 206, -1, (1.3, 1.35), door=(-0.35, 0.7, 2.14), mirrored=True, window=None, pitch=30.0, spots=((1, 0.2, 0.8, 0.3, 0.75),)),
         porch("Hut_Porch_A", 211, spots=((-1, 0.3, 0.8, 0.1, 0.5),)), porch("Hut_Porch_B", 212, mirrored=True, cloth=False, spots=((1, 0.25, 0.75, 0.4, 0.85), (-1, 0.5, 0.95, 0.55, 0.9))),
         porch("Hut_Porch_C", 213, spots=((1, 0.4, 0.9, 0.2, 0.6),), cloth=False), porch("Hut_PorchSmall", 214, (1.4, 1.3), door=(-0.3, 0.75, 2.14), window=None, depth=0.85),
-        loft("Hut_Loft_A", 221, mirrored=True), loft("Hut_Loft_B", 222, mirrored=True, pitch=50.0, spots=((1, 0.3, 0.6, 0.2, 0.6),)),
+        loft("Hut_Loft_A", 221, mirrored=True),
         loft("Hut_LoftSmall", 223, (1.3, 1.3), door=(-0.35, 0.7, 2.14), window=None, pitch=48.0),
         slant("Hut_Slant", 231), prop("Hut_Prop", 232, mirrored=True),
         stack("Hut_Stack_A", 241), stack("Hut_Stack_B", 242, mirrored=True, shutter_side=-1, pitch=34.0),
         stilt("Hut_Stilt_A", 243, mirrored=True), stilt("Hut_Stilt_B", 244, pitch=33.0),
-        mossy("Hut_Moss_A", 251, mirrored=True, kind="gable"), mossy("Hut_Moss_B", 252), mossy("Hut_Moss_C", 253, mirrored=True), mossy("Hut_Moss_D", 254, mirrored=True, kind="gable"),
+        low("Hut_Low_A", 251, mirrored=True, kind="gable", keep=("right",)), low("Hut_Low_B", 253, mirrored=True, keep=("front",)),
         log_hut("Hut_Log_A", 261), log_hut("Hut_Log_B", 262, mirrored=True, pitch=33.0), log_hut("Hut_Log_C", 263, pitch=28.0),
+        # built by the same hands outside the East Court: two for the timber workers in the Warren, one in the Washing Yard
+        log_hut("Hut_Log_D", 264, pitch=29.0), log_hut("Hut_Log_E", 265, mirrored=True, pitch=31.0), log_hut("Hut_Log_F", 266, mirrored=True, pitch=33.0),
         tar("Hut_Tar_A", 271, mirrored=True), tar("Hut_Tar_B", 272, mirrored=True, pitch=46.0, chimney=(-0.6, 0.4)), shop("Hut_Shop", 273, mirrored=False), low_tar("Hut_LowTar", 274),
     ]
 

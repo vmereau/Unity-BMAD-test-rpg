@@ -96,7 +96,7 @@ namespace Game.Editor.World
                     if (round == null) continue;
                     var renderer = round.GetComponent<MeshRenderer>();
                     var materials = new Material[renderer.sharedMaterials.Length];
-                    for (int i = 0; i < materials.Length; i++) materials[i] = DistrictWoods.Load(DistrictWoods.Woods[district].frame);
+                    for (int i = 0; i < materials.Length; i++) materials[i] = DistrictWoods.Load(DistrictWoods.For(district, DistrictWoods.FRAME));
                     renderer.sharedMaterials = materials;
                 }
                 Object.DestroyImmediate(source);   // every mesh went to its piece

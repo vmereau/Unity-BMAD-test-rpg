@@ -92,19 +92,19 @@ This area serves as the game's tutorial, first demo, and prologue. It ends with 
 - **Inner fence** — tall palisade with one guarded gate, separating the worker area from the company area. The real social divide: everyone walks through it each morning.
 
 ### Camp Center
-- A cleared square at about (1.5, 25), where the arrival path meets the Company Road, between the canteen and Kettle Yard.
+- A cleared square at about (1.5, 25), where the arrival path meets the Company Road, between the canteen and Washing Yard.
 - **Punishment post** (stocks / pillory) on a 1.2 m stage with steps facing the inner gate. Used for punishments and warden announcements.
 - **Sight lanes:** three 6 m strips with no tents run from the post to the arrival gate, the wilderness opening and the inner gate, so the post is seen from both entrances and the Company gate. The arrival walk follows the arrival lane: the Company keeps its own lines of view open.
 - Company flags on poles round the square, on the inner gate and on the warehouse, turned so some always face the viewer.
 - Workers do not gather here voluntarily: the daily path skirts the square.
-- **Arrival walk (event-001):** arrival gate, down the lane to the square (the beating), then on to the player's hut in Kettle Yard, where Hobb briefs them.
+- **Arrival walk (event-001):** arrival gate, down the lane to the square (the beating), then on to the player's hut in Washing Yard, where Hobb briefs them.
 
 ### Tent Camp Zones (Worker Area)
 
 The five districts, with the Warren and East Court, their marks and what tells them apart: `area-001/camp-districts.md`.
 | Zone | Description |
 |------|-------------|
-| Kettle Yard (working name: Player's Zone) | The middle, round the Company Road. Neutral. Worn but not destitute: standard tents with crates. The player's tent is at (10, 40), with the tent mate's tent next door, the tool repair trunk between them, and the campfire and card game in front. The tent's back opening faces the hunter's fire, which shows through the broken palisade. A second group of tents shares a fire between the square and the inner fence. |
+| Washing Yard (working name: Player's Zone) | The middle, round the Company Road. Neutral. Worn but not destitute: standard tents with crates. The player's tent is at (10, 40), with the tent mate's tent next door, the tool repair trunk between them, and the campfire and card game in front. The tent's back opening faces the hunter's fire, which shows through the broken palisade. A second group of tents shares a fire between the square and the inner fence. |
 | Wretches' Corner | The north-west, between the arrival lane and the latrine. Poorest workers: low lean-tos with bedrolls round one shared fire pit. Social bottom of the camp. |
 | Pitside (working name: Mafia Zone) | The east, past a drainage ditch with plank crossings, in line with the dock spur (x 24.5). Workers with leverage or muscle: wall tents on plank platforms with awnings, round the gang's fire. The black market is its gang-run tent at the north end, on the night path towards the gang house. Stash owner's territory, run from the gang house. |
 | Fight Pit | About (52.5, 24), by the lake: a round sunken floor inside a raised earth bank, with a gap to the north. A placeholder until the detailed pit is designed: mostly out of sight from the fort, but no secret. Runs at dusk, after work hours. See **The Company's Tolerance**. |
@@ -173,11 +173,11 @@ workers.)*
 
 - Workers may not own or buy weapons.
 - Primitive ones are allowed. The player's three starter weapons, one a way of getting things in this camp:
-  - **Wooden club**, found: it leans on the chopping block in the home yard and belongs to nobody.
+  - **Wooden club**, found: an old branch that leans on the log seat by the home yard's fire and belongs to nobody.
   - **Butcher's knife**, stolen: it is Tonio's, on the canteen's kitchen table.
   - **Hatchet**, earned: Ulrich Holtz gives his crew's spare one to whoever brought him Brossard's notice.
 - The Company store sells no weapons to a worker. Conti stocks a bow, arrows and a big sword once the player joins the Company.
-- Old Hobb tells the player the rule and where to find the three, for as long as they are a worker. Brossard says nothing of it yet.
+- Old Hobb tells the player the rule, that people in the camp have tools, and about the branch by the fire, for as long as they are a worker. The knife and the hatchet are for the player to find (2026-12-27). Brossard says nothing of it yet.
 
 ### The Company's Tolerance
 
@@ -200,11 +200,11 @@ The fights are not illegal. The Company frowns on them and tolerates them: the p
 
 | ID | Name | Role | Zone |
 |----|------|------|------|
-| npc-001 | Tent Mate | Logistics informant. Knows where everything is. | Kettle Yard |
-| npc-002 | Beaten Worker | Social informant. Knows people and secrets. | Recovers in Kettle Yard after event-001 |
+| npc-001 | Tent Mate | Logistics informant. Knows where everything is. | Washing Yard |
+| npc-002 | Beaten Worker | Social informant. Knows people and secrets. | Recovers in Washing Yard after event-001 |
 | npc-003 | Stash Owner | Worker with leverage. Intimidation or snitch connections. | Gang house / Pitside |
 | npc-004 | Independent Hunter | Free operator. Camp is across the river. | Wilderness / river crossing |
-| npc-005 | Worker Leader | Hidden leader of the rebel cell in the camp. He is Old Hobb, the tent mate (npc-001), decided 2026-12-23. | Kettle Yard |
+| npc-005 | Worker Leader | Hidden leader of the rebel cell in the camp. He is Old Hobb, the tent mate (npc-001), decided 2026-12-23. | Washing Yard |
 | npc-006 | The Warden | Camp authority. Main antagonist. Issues tasks, enforces order. | Company house / camp center |
 | npc-007 | Racket Guard | Extorts newcomers at exits. | Camp exits |
 | npc-008 | The False Friend | Befriends player, leads them to robbery. | Neutral zone / camp |
@@ -333,7 +333,7 @@ The saved `StartingTown.unity` scene is now authoritative for `Area1_Blockout/Te
 
 ### Mafia buildings and arena overlooks
 
-Pitside's communal building is the gang's barracks and warehouse at (24.9,13.2): a rough timber hall of about 6 × 7.5 m, taller than the worker huts, that fills its whole plot against the inner palisade. Its single door faces east, towards the gang's fire, and the plot no longer offers a way through from Kettle Yard. Bunks line the rear wall and stores stand at the palisade end. Rough raised viewing decks stand along the arena's west bank, accessed by stairs from the mafia square. Above the arena's south side, the better-built timber boss residence at (45.5,12.5) connects to an enclosed rear garden and a shaded private overlook with seating and room for an eventual announcer. The private deck projects over the bowl; its floor clears the existing rim rocks. These are blockout spaces, without new NPCs or arena gameplay.
+Pitside's communal building is the gang's barracks and warehouse at (24.9,13.2): a rough timber hall of about 6 × 7.5 m, taller than the worker huts, that fills its whole plot against the inner palisade. Its single door faces east, towards the gang's fire, and the plot no longer offers a way through from Washing Yard. Bunks line the rear wall and stores stand at the palisade end. Rough raised viewing decks stand along the arena's west bank, accessed by stairs from the mafia square. Above the arena's south side, the better-built timber boss residence at (45.5,12.5) connects to an enclosed rear garden and a shaded private overlook with seating and room for an eventual announcer. The private deck projects over the bowl; its floor clears the existing rim rocks. These are blockout spaces, without new NPCs or arena gameplay.
 
 All five additions belong to the hand-owned `TentCamp/MafiaZone` scene hierarchy. The existing lakeside `GangHouse` and Rocco's hidden-stash quest are separate and unchanged. Preserve the nearby hut entrances, fire benches and arena entry when refining the new buildings. The one-time editor authoring command refuses to replace existing additions; subsequent layout work edits the saved scene directly.
 

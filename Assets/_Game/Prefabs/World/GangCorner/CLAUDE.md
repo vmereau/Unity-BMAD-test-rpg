@@ -18,13 +18,13 @@ Headless: `blender -b -P "gang corner/Source~/build_gang_corner.py"` from `Art/E
 is the only source of sizes and of each piece's first pose.
 
 - **Frame.** The prefab's origin is world (33, 0.5, 20); pieces are named in world x / z in the script.
-- **The district's wood** (`DistrictWoods`, tar): `M_Camp_TarBoard` / `M_Camp_TarFrame`.
-- **`CardCorner` stands on Pitside's terrace** (y 1.64, `Prefabs/World/Groundworks/CLAUDE.md`), beside `Hut_LowTar`; piece and terrace height go together.
-- **Pieces** (`GangCorner/Pieces/<name>`, 17; 46,312 triangles of a 60,000 budget): `Den` (lean-to against the
+- **The camp's common wood** (`M_Camp_HutShell` / `M_Camp_HutShellDark`): Pitside is told by sound building, not by tar on its walls. `sound` in
+  the script tars the outer posts' feet of `KetchRoom` and `TwinHut` and lays a rubble foot round `KetchRoom`, all in their `Frame`.
+- **Pieces** (`GangCorner/Pieces/<name>`, 17; 49,952 triangles of a 60,000 budget): `Den` (lean-to against the
   boss's rubble base, benches, pallets, the brazier and its light), `Cellar` (passage, room,
   casks and crates, the always-on lantern), `LandingCasks`, `LongRoom` (hearth and its light, bunks, table),
   `LongRoomPorch` (deck, steps, porch lantern), `CardCorner`, `TallyCorner` (both canvas on their own poles),
-  `KetchRoom`, `TwinHut`, `MarketFront` (counter, awning, lantern), `GangFire` (ring, spit with a joint of meat, light; no pot: of the district fires only Kettle Yard's has one), `Bench_North`,
+  `KetchRoom`, `TwinHut`, `MarketFront` (counter, awning, lantern), `GangFire` (ring, spit with a joint of meat, light; no pot: of the district fires only Washing Yard's has one), `Bench_North`,
   `Bench_South`, `Bench_West`, `LogSeat` (two flat stones each: the seat itself is a good), `DebtPost`, `FirewoodStack`. Each carries its meshes, colliders, walk boxes,
   Not Walkable volumes and lights (`GuardPostBuilder.BuildPiece`).
 - **Two scripts share the cellar.** It lies under the boss's hall, whose floor is whole (the flight up into the hall
@@ -106,4 +106,4 @@ rebake, save, then the ground (capture its hand edits, paint, scatter, save, dec
 
 Furniture, small goods and chests are hand-owned objects under `Camp/GangCorner/Interior` and `Camp/GangCorner/Chests`, put there by
 `Tools/World/Furnish Area 1 Interiors`; daylight under `Environment/LookVolumes/CampInteriors` (`Editor/World/CLAUDE.md` → Interiors).
-The model is 47,580 triangles. `BossStrongbox` in the cellar is an expert lock.
+The model is 49,952 triangles. `BossStrongbox` in the cellar is an expert lock.

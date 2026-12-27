@@ -80,14 +80,14 @@ shore 14 × 24, hut 6). The five camp districts (`Found_KettleYard`, `_WretchesC
 ### CampMarks (spec-camp-district-names-marks-post)
 
 Tool-owned root, rebuilt whole by `Tools/World/Place Area 1 Camp Marks`: ten painted marks, two ways into each district,
-and `Signpost` at the stage's north-east corner (0.6, 27.2; seven boards, a capsule on the pole). `SignNames` on the root shows the name of
+and `Signpost` off the stage's north-east corner (0.6, 27.8; seven boards on four arms, a capsule on the pole). `SignNames` on the root shows the name of
 the mark, board or trade sign the player looks at. Moving a hut that carries a mark, or the stage: change `camp-marks.json` and
 run the tool again (`Editor/World/CLAUDE.md` → Camp marks). A new district: also a glossary place and its trigger.
 
-**Landmarks** (`spec-camp-district-landmarks`), under the same root: washing lines over Kettle Yard's way in from the square and by its water
+**Landmarks** (`spec-camp-district-landmarks`), under the same root: washing lines over Washing Yard's way in from the square and by its water
 corner (the second on the player's own hut, `worker-player`), the rag pole on `worker-hut-02 (4)` (7 m), the ox skull on the tall hut `worker-hut-02 (7)`, a water barrel between the
 two logs of the Wretches' fire, and `TradeSigns` on the Company store, the forge, The Short Measure and the sick house. The East Court's
-wheel is on its own `LanternPole` (5.5 m). Of the five district fires only Kettle Yard's has a pot (the guard post's yard fire, outside the wall, keeps its own).
+wheel is on its own `LanternPole` (5.5 m). Of the five district fires only Washing Yard's has a pot (the guard post's yard fire, outside the wall, keeps its own).
 
 ### District ground and huts (`spec-camp-district-huts-and-ground`)
 
@@ -96,14 +96,13 @@ Each worker district has one ground shape and one way of building. Shapes: `camp
 
 | District | Ground | Moved with it |
 |---|---|---|
-| Kettle Yard | Round hollow at (6.2, 39.6), floor y −0.1, about 0.6 m deep, soft slopes | Fire, repair trunk, card game, chopping block, the lane boards, Tam's box, a club pickup, `Spot_BeatenWorker_Campfire`, `Found_KettleYard`, a tent mate waypoint |
-| Wretches' Corner | Three heaps under `Hovel_2..4` (floors at y 1.36); a rain gully from the north bank past the fire, crossed by two plank ways | The three hovels with beds, look volumes and two trade goods; `CampCast` `Shelves4` |
+| Washing Yard | Round hollow at (6.2, 39.6), floor y −0.1, about 0.6 m deep, soft slopes | Fire, repair trunk, card game, chopping block, the lane boards, Tam's box, a club pickup, `Spot_BeatenWorker_Campfire`, `Found_KettleYard`, a tent mate waypoint |
+| Wretches' Corner | Three heaps under `Hovel_2..4` (floors at y 1.36); a shallow rain gully from the north bank past the fire, crossed by two plank ways level with the paths; the ground either side is flat, so it can be walked anywhere | The three hovels with beds, look volumes and two trade goods; `CampCast` `Shelves4` |
 | The Warren | The lane from the canteen sunk to y −0.25 (x −31..−21, z 14.6); a bank at y 1.22 under the two `Stack` huts (x −25.5..−22.3, z 16.4..23.5), with a deck over the lane and a stair at its east end | `WP_3_Warren` |
 | East Court | Sunk square (below) | see East court |
-| Pitside | Rubble terrace at y 1.6 (x 32..36.5, z 11.5..14.9) under `Hut_LowTar` (26) and the card players, stair on its north side, facing the gang fire | `CardCorner` |
+| Pitside | Level: the terrace under `Hut_LowTar` (26) and the card players was taken away (`spec-wretches-pitside-ground-levelled`) | `CardCorner`, the hut's interior and look volume |
 
 - `CompanyGuard_NightPatrol/WP_4_Shelves` stands at (−11.2, 37.2), off the planks.
-- The terrace stops short of the west: a longer one would bury the East Court's hidden passage exit.
 - The arrival walk crosses the gully's mouth and passes the hollow's rim: rerun it after a change of either shape.
 
 ---
@@ -118,7 +117,7 @@ Built by Camp Edge (`Editor/World/CLAUDE.md` → Camp Edge for the procedure).
   (see **Lakeside**).
 - Since `spec-area-1-camp-gates` all six are generated prefabs in movable pieces: twin log towers with a gangway at
   the arrival (torch basket per tower at night; hollow towers with a ladder each, decks at 8.2 m joined by the gangway;
-  `Spot_ArrivalGuard_Right` at (−34.29, 36.44), clear of the north tower), the compound's cart gate (lantern), the fort gate (leaves open inward, two torches), the fields gate,
+  a plank boardwalk up to the south tower's doorway), the compound's cart gate (lantern), the fort gate (leaves open inward, two torches), the fields gate,
   the quarry toll gate (propped posts, toll bar aside) and the wood gate (one sapling leaf). Each has a small trodden
   ground zone and a worn line through its opening in `camp-ground.json`.
 - West of (−31.5, −43.3) `outer-fence` runs along the hilltop, then turns east along the hill's north foot into the wood
@@ -785,6 +784,17 @@ bays, `PlayersZone/worker-tarp-north (6)` and the graybox `Fire`. Contract: `Pre
 - Ground: zone `wretches-corner` (x −32..−14, z 30..51) and the `wretches-*` lines, anchors, areas and print routes
   of `camp-ground.json`.
 
+### Camp square (`spec-area-1-camp-square`)
+
+`Area1_Blockout/CampSquare` replaced the graybox stage, flags and inner gate and the kit log wall. Pieces, place command and limits:
+`Prefabs/World/CampSquare/CLAUDE.md`; look: `Art/Environment/Camp/SQUARE_CONCEPTS.md`.
+
+- Stage centre (−1.7, 24.05), deck 6.1 m square at y 1.55, steps on its south side (foot at (−1.7, 19.4)), rail on the north and east sides only.
+- Inner gate at (0, 9), leaves always open on the Company side; the guard's shelter and fire basket east of it at (8.2, 6.3) and (5.1, 7).
+- Kept clear: the Warden's day place (−3, 12), `WP_2_Square` on the deck, sightlines S2 (square to arrival gate) and S6 (fort tower over the gate).
+- Night: six fires (four stage baskets, the gate's west torch, the guard's basket).
+- Ground: zones `camp-square`, `inner-gate`, `inner-gate-guard`, everything `square-*` in `camp-ground.json`.
+
 ### East court (`spec-area-1-east-court-hut-family`)
 
 `PlayersZone/EastCourt` (x 7..25, z 9.5..30) replaced ten huts, `worker-tarp-south` and the graybox `Fire` with a
@@ -793,7 +803,7 @@ porch, east room to the lane north), a long hut with a bark roof, an open sleepi
 with three `Bed_FloorPallet` (places to sleep, no owner; Nando and two crowd workers sleep in them), log seats, a woodpile and a lantern pole. Pieces, place
 command and limits: `Prefabs/World/EastCourt/CLAUDE.md`; look: `Art/Environment/Camp/EAST_COURT_CONCEPTS.md`.
 
-- **Ways in:** the gateway cut in `Camp/WallRun` at (9, 19.9), in line with `Flag_3` (clear way about 2.2 m); the
+- **Ways in:** the gateway in the camp square's log wall at (9, 19.9), in line with its `Flag_3` (clear way about 2.2 m); the
   north entrance at (17, 28.5); a hidden 1.3 m passage behind the tarp at (21.75, 21.3), between `worker-hut-15`
   and the long hut, toward the mafia tarp bay (Not Walkable to agents).
 - Kept huts: `worker-hut-13` (now with a real, unlocked `Door`), `worker-hut-15` (canvas patch), `worker-hut-14 (2)`
@@ -1014,7 +1024,7 @@ The quests of `docs/World/Areas/area-001/free-worker-path.md`. A thing not liste
 |---|---|
 | `PairOfCrutches` | `Camp/WretchesShelves/Seats/Seat_Fire_Wat` (−10.27, 0.60, 36.10), `WatCrutches` against the log once given |
 | `TheSweepings` | `Sack_Gerrit` (12.75, 0.72, −93.85) |
-| `LeftInTheMeadow` | `PimsScythe_Pickup` (75.29, 3.23, −129.20) |
+| `LeftInTheMeadow` | `PimsScythe_Pickup` (75.29, 3.23, −129.20); `Spot_FieldHand_Reap` (31.50, 0.65, −102.70, facing the standing wheat 1.3 m ahead) |
 | `OneThatFloatedOff` | `BeerCrate_Pickup` (−13.00, −2.13, 90.30) between three rocks by the far bank |
 | `SnoringGuard` | `Spot_Ansel_ChoppingBlock` (14.00, 0.50, 13.20), `Camp/EastCourt/Seats/Seat_Fire_Ansel` (16.20, -0.36, 17.90), the bunkhouse's beds |
 | `OtherEndOfTheSaw` | `PlankStack` (−34.90, 0.29, −6.50), Remi's `Camp/TimberYard/Seat_Shelter_Log` (−40.60, 0.32, −5.00) |
@@ -1061,11 +1071,13 @@ event-001, `spec-area-1-arrival-escort-beating` + `spec-area-1-arrival-hut-brief
   (dev skip target) is outside the player hut's south door.
 - `Lanes/Lane_L_*` / `Lane_R_*` (same count; the last pair flanks `WatchSpot` at (−9.5, 25), west of the stage) follow
   the arrival sight lane.
-- The stage only has NavMesh on its east half (x ≥ −0.5, z 22.5–26.5): `WardenStageSpot` (1.2, 23.6) and `TamStageSpot`
-  (−0.1, 24.8) sit there; recheck them if the stage or its bake changes.
+- `WardenStageSpot` (1.2, 23.6) and `TamStageSpot` (−0.1, 24.8) stand on the stage's deck (all of it walkable, checked
+  2026-12-27); recheck them if the stage or its bake changes. The whole arrival was played on the new stage that day.
+- `HutLane_R_1` stands at (−6.2, 27.2), clear of the stage (moved 2026-12-27 from under the deck, where the right guard climbed the stage).
+  Keep lane points off the deck's footprint: the nearest walkable spot there is the deck itself.
 - `CompanyGuard_ArrivalLeft` / `Right` (`NPC_base Variant`, own `NPC_CompanyGuard_Arrival*` entities and killed facts)
-  stand at `NpcRoutineSpots/Spot_ArrivalGuard_Left` / `Right`, each side of the gate, and take turns on a tower at night
-  (block `TowerWatch`): Left 20–02 at `Spot_ArrivalGuard_Left_Watch`, Right 02–08 at `Spot_ArrivalGuard_Right_Watch`.
+  stand at `NpcRoutineSpots/Spot_ArrivalGuard_Left` (in the gateway, looking out) and `_Right` (−34.29, 36.44: inside, looking at the square),
+  and take turns on a tower (block `TowerWatch`): Left 20–02 and 10–12, Right 02–08 and 15–17; Right holds the gateway 10–12.
 - BeatenWorker has an all-day routine to `Spot_BeatenWorker_Campfire` and `_availableAfter` = `WorldFact_Arrival_Done`.
 - Part 2: `HutLanes/HutLane_L_*` / `HutLane_R_*` (7 each; index 0 = the stage lane ends) run east across the square,
   north past the campfire, to the yard shared by the player hut's south door and Hobb's hut `worker-mate` east door — the
@@ -1090,7 +1102,7 @@ event-001, `spec-area-1-arrival-escort-beating` + `spec-area-1-arrival-hut-brief
 | `GateGuard` (Emil) | 18 | — | `Key_GangTunnel` (a copy; `GateGuardChest` keeps its own) |
 
 Shop purses (they never refill): `Storekeeper` 200, `Blacksmith` 150, `Cook` 120, `KitchenHand` 40.
-**Starter weapons** (`Camp/StarterWeapons`, spec-starter-weapons, hand-owned): `HomeYard_WoodenClub` leaning on the home yard's chopping block
+**Starter weapons** (`Camp/StarterWeapons`, spec-starter-weapons, hand-owned): `HomeYard_WoodenClub` leaning on the log seat by the home yard's fire (Hobb's "old branch")
 (the scenery axe that stood in it is gone, from `Dress Home Yard` too) and `Kitchen_ButchersKnife` on the canteen's work table (owned
 by Tonio). `NPCs/Company/Storekeeper_WeaponStock` puts the Storekeeper's bow, arrows and Flamberge on sale once the player joins the Company.
 

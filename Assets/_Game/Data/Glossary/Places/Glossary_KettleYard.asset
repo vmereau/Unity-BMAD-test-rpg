@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: Glossary_KettleYard
   m_EditorClassIdentifier: Game::Game.Glossary.GlossaryEntrySO
   _kind: 1
-  _displayName: Kettle Yard
+  _displayName: Washing Yard
   _group: The camp
   _role: 
   _npc: {fileID: 0}
   _foundFact: {fileID: 11400000, guid: 488fee42e795bf44ab93fa9b98aca314, type: 2}
   _introducedBy: []
-  _note: Where I sleep. A ring of huts round one fire, north of the square, right beside the long ramp up to the warehouse. The Company painted a kettle at the ways in.
+  _note: Where I sleep. A ring of huts round one fire, north of the square, right beside the long ramp up to the warehouse. Washing hangs over the way in, and the Company painted a shirt on a line at every entrance.
   _laterNote: 
   _laterNoteFact: {fileID: 0}
   _appearsIn: []

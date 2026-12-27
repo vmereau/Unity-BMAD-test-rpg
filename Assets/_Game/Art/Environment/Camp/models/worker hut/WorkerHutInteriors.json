@@ -988,8 +988,76 @@
      "scale": 1.0,
      "solid": false,
      "by": "pivot"
+    },
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      -0.7,
+      2.66,
+      0.1
+     ],
+     "euler": [
+      0.0,
+      70,
+      0.0
+     ],
+     "scale": 0.27,
+     "solid": false,
+     "by": "pivot",
+     "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Straw.prefab"
+    },
+    {
+     "kit": "SM_Sack_02",
+     "position": [
+      -0.85,
+      2.66,
+      -0.89
+     ],
+     "euler": [
+      0.0,
+      20,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_02.prefab"
+    },
+    {
+     "kit": "SM_WickedBasket_01a",
+     "position": [
+      0.1,
+      2.66,
+      -1.0
+     ],
+     "euler": [
+      0.0,
+      40,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_WickedBasket_01a.prefab"
+    },
+    {
+     "kit": "Candle_Dish",
+     "position": [
+      -0.16,
+      2.66,
+      0.75
+     ],
+     "euler": [
+      0.0,
+      0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
     }
-   ]
+   ],
+   "upper": 2.66
   },
   {
    "name": "worker-hut-02 (8)",
@@ -1287,8 +1355,43 @@
      "scale": 1.0,
      "solid": false,
      "by": "pivot"
+    },
+    {
+     "kit": "SM_Sack_01",
+     "position": [
+      0.95,
+      2.66,
+      0.96
+     ],
+     "euler": [
+      0.0,
+      35,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_01.prefab"
+    },
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      0.45,
+      2.66,
+      0.0
+     ],
+     "euler": [
+      0.0,
+      20,
+      0.0
+     ],
+     "scale": 0.27,
+     "solid": false,
+     "by": "pivot",
+     "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Straw.prefab"
     }
-   ]
+   ],
+   "upper": 2.66
   },
   {
    "name": "worker-hut-02 (10)",
@@ -3536,7 +3639,7 @@
    -1.35,
    1.35,
    -0.3,
-   2.4,
+   4.66,
    -1.35,
    1.35
   ],
@@ -3552,7 +3655,7 @@
    -1.35,
    1.35,
    -0.3,
-   2.4,
+   4.66,
    -1.35,
    1.35
   ],

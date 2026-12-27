@@ -1,38 +1,38 @@
 {
  "version": 1,
  "triangles": {
-  "Hut_Row_A": 3044,
+  "Hut_Row_A": 2996,
   "Hut_Row_B": 2996,
-  "Hut_Row_C": 2984,
+  "Hut_Row_C": 3020,
   "Hut_Row_D": 2920,
   "Hut_RowSmall_A": 2524,
-  "Hut_RowSmall_B": 2636,
-  "Hut_Porch_A": 3644,
-  "Hut_Porch_B": 3712,
-  "Hut_Porch_C": 3648,
-  "Hut_PorchSmall": 3196,
-  "Hut_Loft_A": 3506,
-  "Hut_Loft_B": 3678,
-  "Hut_LoftSmall": 3122,
-  "Hut_Slant": 1804,
-  "Hut_Prop": 2540,
-  "Hut_Stack_A": 4624,
-  "Hut_Stack_B": 4576,
-  "Hut_Stilt_A": 4260,
-  "Hut_Stilt_B": 4272,
-  "Hut_Moss_A": 3412,
-  "Hut_Moss_B": 2596,
-  "Hut_Moss_C": 2632,
-  "Hut_Moss_D": 3472,
+  "Hut_RowSmall_B": 2660,
+  "Hut_Porch_A": 3668,
+  "Hut_Porch_B": 3736,
+  "Hut_Porch_C": 3660,
+  "Hut_PorchSmall": 3184,
+  "Hut_Loft_A": 3530,
+  "Hut_LoftSmall": 3110,
+  "Hut_Slant": 2540,
+  "Hut_Prop": 3208,
+  "Hut_Stack_A": 6456,
+  "Hut_Stack_B": 6492,
+  "Hut_Stilt_A": 5552,
+  "Hut_Stilt_B": 5552,
+  "Hut_Low_A": 4692,
+  "Hut_Low_B": 4292,
   "Hut_Log_A": 6908,
   "Hut_Log_B": 7056,
   "Hut_Log_C": 6908,
-  "Hut_Tar_A": 4288,
-  "Hut_Tar_B": 4324,
-  "Hut_Shop": 4188,
-  "Hut_LowTar": 3008
+  "Hut_Log_D": 6908,
+  "Hut_Log_E": 7020,
+  "Hut_Log_F": 7032,
+  "Hut_Tar_A": 4788,
+  "Hut_Tar_B": 4812,
+  "Hut_Shop": 4332,
+  "Hut_LowTar": 4300
  },
- "total": 112478,
+ "total": 136852,
  "pieces": [
   {
    "name": "Hut_Row_A",
@@ -47,6 +47,11 @@
      "object": "Hut_Row_A_Walls",
      "part": "Walls",
      "nav": "walk"
+    },
+    {
+     "object": "Hut_Row_A_Odd",
+     "part": "Odd",
+     "nav": "notWalkable"
     },
     {
      "object": "Hut_Row_A_Frame",
@@ -269,6 +274,7 @@
    "lanterns": [],
    "lights": [],
    "goods": [],
+   "ladders": [],
    "district": "kettle-yard",
    "half": [
     1.5,
@@ -285,7 +291,7 @@
     1.59,
     1.86
    ],
-   "top": 3.6
+   "top": 3.61
   },
   {
    "name": "Hut_Row_B",
@@ -300,6 +306,11 @@
      "object": "Hut_Row_B_Walls",
      "part": "Walls",
      "nav": "walk"
+    },
+    {
+     "object": "Hut_Row_B_Odd",
+     "part": "Odd",
+     "nav": "notWalkable"
     },
     {
      "object": "Hut_Row_B_Frame",
@@ -522,6 +533,7 @@
    "lanterns": [],
    "lights": [],
    "goods": [],
+   "ladders": [],
    "district": "kettle-yard",
    "half": [
     1.5,
@@ -538,7 +550,7 @@
     1.59,
     1.86
    ],
-   "top": 3.61
+   "top": 3.6
   },
   {
    "name": "Hut_Row_C",
@@ -553,6 +565,11 @@
      "object": "Hut_Row_C_Walls",
      "part": "Walls",
      "nav": "walk"
+    },
+    {
+     "object": "Hut_Row_C_Odd",
+     "part": "Odd",
+     "nav": "notWalkable"
     },
     {
      "object": "Hut_Row_C_Frame",
@@ -775,6 +792,7 @@
    "lanterns": [],
    "lights": [],
    "goods": [],
+   "ladders": [],
    "district": "kettle-yard",
    "half": [
     1.5,
@@ -791,7 +809,7 @@
     1.59,
     1.86
    ],
-   "top": 3.61
+   "top": 3.6
   },
   {
    "name": "Hut_Row_D",
@@ -806,6 +824,11 @@
      "object": "Hut_Row_D_Walls",
      "part": "Walls",
      "nav": "walk"
+    },
+    {
+     "object": "Hut_Row_D_Odd",
+     "part": "Odd",
+     "nav": "notWalkable"
     },
     {
      "object": "Hut_Row_D_Frame",
@@ -1023,6 +1046,7 @@
    "lanterns": [],
    "lights": [],
    "goods": [],
+   "ladders": [],
    "district": "kettle-yard",
    "half": [
     1.5,
@@ -1039,7 +1063,7 @@
     1.59,
     1.86
    ],
-   "top": 3.61
+   "top": 3.6
   },
   {
    "name": "Hut_RowSmall_A",
@@ -1054,6 +1078,11 @@
      "object": "Hut_RowSmall_A_Walls",
      "part": "Walls",
      "nav": "walk"
+    },
+    {
+     "object": "Hut_RowSmall_A_Odd",
+     "part": "Odd",
+     "nav": "notWalkable"
     },
     {
      "object": "Hut_RowSmall_A_Frame",
@@ -1217,6 +1246,7 @@
    "lanterns": [],
    "lights": [],
    "goods": [],
+   "ladders": [],
    "district": "kettle-yard",
    "half": [
     1.3,
@@ -1248,6 +1278,11 @@
      "object": "Hut_RowSmall_B_Walls",
      "part": "Walls",
      "nav": "walk"
+    },
+    {
+     "object": "Hut_RowSmall_B_Odd",
+     "part": "Odd",
+     "nav": "notWalkable"
     },
     {
      "object": "Hut_RowSmall_B_Frame",
@@ -1416,6 +1451,7 @@
    "lanterns": [],
    "lights": [],
    "goods": [],
+   "ladders": [],
    "district": "kettle-yard",
    "half": [
     1.3,
@@ -1432,7 +1468,7 @@
     1.39,
     1.71
    ],
-   "top": 3.44
+   "top": 3.45
   },
   {
    "name": "Hut_Porch_A",
@@ -1447,6 +1483,11 @@
      "object": "Hut_Porch_A_Walls",
      "part": "Walls",
      "nav": "walk"
+    },
+    {
+     "object": "Hut_Porch_A_Odd",
+     "part": "Odd",
+     "nav": "notWalkable"
     },
     {
      "object": "Hut_Porch_A_Frame",
@@ -1728,6 +1769,7 @@
    "lanterns": [],
    "lights": [],
    "goods": [],
+   "ladders": [],
    "district": "kettle-yard",
    "half": [
     1.5,
@@ -1744,7 +1786,7 @@
     1.65,
     2.73
    ],
-   "top": 3.4
+   "top": 3.39
   },
   {
    "name": "Hut_Porch_B",
@@ -1759,6 +1801,11 @@
      "object": "Hut_Porch_B_Walls",
      "part": "Walls",
      "nav": "walk"
+    },
+    {
+     "object": "Hut_Porch_B_Odd",
+     "part": "Odd",
+     "nav": "notWalkable"
     },
     {
      "object": "Hut_Porch_B_Frame",
@@ -2040,6 +2087,7 @@
    "lanterns": [],
    "lights": [],
    "goods": [],
+   "ladders": [],
    "district": "kettle-yard",
    "half": [
     1.5,
@@ -2071,6 +2119,11 @@
      "object": "Hut_Porch_C_Walls",
      "part": "Walls",
      "nav": "walk"
+    },
+    {
+     "object": "Hut_Porch_C_Odd",
+     "part": "Odd",
+     "nav": "notWalkable"
     },
     {
      "object": "Hut_Porch_C_Frame",
@@ -2352,6 +2405,7 @@
    "lanterns": [],
    "lights": [],
    "goods": [],
+   "ladders": [],
    "district": "kettle-yard",
    "half": [
     1.5,
@@ -2383,6 +2437,11 @@
      "object": "Hut_PorchSmall_Walls",
      "part": "Walls",
      "nav": "walk"
+    },
+    {
+     "object": "Hut_PorchSmall_Odd",
+     "part": "Odd",
+     "nav": "notWalkable"
     },
     {
      "object": "Hut_PorchSmall_Frame",
@@ -2610,6 +2669,7 @@
    "lanterns": [],
    "lights": [],
    "goods": [],
+   "ladders": [],
    "district": "kettle-yard",
    "half": [
     1.4,
@@ -2646,6 +2706,11 @@
      "object": "Hut_Loft_A_Frame",
      "part": "Frame",
      "nav": "walk"
+    },
+    {
+     "object": "Hut_Loft_A_Odd",
+     "part": "Odd",
+     "nav": "notWalkable"
     },
     {
      "object": "Hut_Loft_A_Roof",
@@ -2858,6 +2923,7 @@
    "lanterns": [],
    "lights": [],
    "goods": [],
+   "ladders": [],
    "district": "kettle-yard",
    "half": [
     1.5,
@@ -2877,259 +2943,6 @@
    "top": 4.28
   },
   {
-   "name": "Hut_Loft_B",
-   "position": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "yaw": 0.0,
-   "meshes": [
-    {
-     "object": "Hut_Loft_B_Walls",
-     "part": "Walls",
-     "nav": "walk"
-    },
-    {
-     "object": "Hut_Loft_B_Frame",
-     "part": "Frame",
-     "nav": "walk"
-    },
-    {
-     "object": "Hut_Loft_B_Roof",
-     "part": "Roof",
-     "nav": "notWalkable"
-    },
-    {
-     "object": "Hut_Loft_B_Patch",
-     "part": "Patch",
-     "nav": "ignore"
-    }
-   ],
-   "walk": [],
-   "colliders": [
-    {
-     "name": "Front",
-     "centre": [
-      -1.275,
-      1.2,
-      1.45
-     ],
-     "size": [
-      0.45,
-      2.6,
-      0.2
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Front_Head",
-     "centre": [
-      -0.525,
-      2.32,
-      1.45
-     ],
-     "size": [
-      1.05,
-      0.36,
-      0.2
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Front",
-     "centre": [
-      0.75,
-      1.2,
-      1.45
-     ],
-     "size": [
-      1.5,
-      2.6,
-      0.2
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Rear",
-     "centre": [
-      -0.975,
-      1.2,
-      -1.45
-     ],
-     "size": [
-      1.05,
-      2.6,
-      0.2
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Rear_Sill",
-     "centre": [
-      -0.025,
-      0.475,
-      -1.45
-     ],
-     "size": [
-      0.85,
-      1.15,
-      0.2
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Rear_Head",
-     "centre": [
-      -0.025,
-      2.225,
-      -1.45
-     ],
-     "size": [
-      0.85,
-      0.55,
-      0.2
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Rear",
-     "centre": [
-      0.95,
-      1.2,
-      -1.45
-     ],
-     "size": [
-      1.1,
-      2.6,
-      0.2
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Left",
-     "centre": [
-      -1.45,
-      1.2,
-      0.0
-     ],
-     "size": [
-      0.2,
-      2.6,
-      3.1
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Right",
-     "centre": [
-      1.45,
-      1.2,
-      0.0
-     ],
-     "size": [
-      0.2,
-      2.6,
-      3.1
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Roof_A",
-     "centre": [
-      -0.818,
-      3.3795,
-      0.035
-     ],
-     "size": [
-      2.4736,
-      0.16,
-      3.25
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      50.0
-     ]
-    },
-    {
-     "name": "Roof_B",
-     "centre": [
-      0.818,
-      3.3795,
-      0.035
-     ],
-     "size": [
-      2.4736,
-      0.16,
-      3.25
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      -50.0
-     ]
-    }
-   ],
-   "notWalkable": [],
-   "lanterns": [],
-   "lights": [],
-   "goods": [],
-   "district": "kettle-yard",
-   "half": [
-    1.5,
-    1.5
-   ],
-   "eave": 2.5,
-   "lift": 0.0,
-   "door": [
-    -1.05,
-    -0.0
-   ],
-   "mirrored": true,
-   "roofReach": [
-    1.63,
-    1.66
-   ],
-   "top": 4.47
-  },
-  {
    "name": "Hut_LoftSmall",
    "position": [
     0.0,
@@ -3142,6 +2955,11 @@
      "object": "Hut_LoftSmall_Walls",
      "part": "Walls",
      "nav": "walk"
+    },
+    {
+     "object": "Hut_LoftSmall_Odd",
+     "part": "Odd",
+     "nav": "notWalkable"
     },
     {
      "object": "Hut_LoftSmall_Frame",
@@ -3305,6 +3123,7 @@
    "lanterns": [],
    "lights": [],
    "goods": [],
+   "ladders": [],
    "district": "kettle-yard",
    "half": [
     1.3,
@@ -3338,6 +3157,11 @@
      "nav": "walk"
     },
     {
+     "object": "Hut_Slant_Odd",
+     "part": "Odd",
+     "nav": "notWalkable"
+    },
+    {
      "object": "Hut_Slant_Frame",
      "part": "Frame",
      "nav": "walk"
@@ -3350,6 +3174,11 @@
     {
      "object": "Hut_Slant_Patch",
      "part": "Patch",
+     "nav": "ignore"
+    },
+    {
+     "object": "Hut_Slant_Rag",
+     "part": "Rag",
      "nav": "ignore"
     }
    ],
@@ -3521,7 +3350,7 @@
      "name": "Roof",
      "centre": [
       0.0176,
-      2.8014,
+      2.7581,
       0.0
      ],
      "size": [
@@ -3540,6 +3369,7 @@
    "lanterns": [],
    "lights": [],
    "goods": [],
+   "ladders": [],
    "district": "wretches-corner",
    "half": [
     1.5,
@@ -3553,7 +3383,7 @@
    ],
    "mirrored": false,
    "roofReach": [
-    1.75,
+    1.77,
     1.59
    ],
    "top": 3.25
@@ -3583,8 +3413,18 @@
      "nav": "notWalkable"
     },
     {
+     "object": "Hut_Prop_Odd",
+     "part": "Odd",
+     "nav": "notWalkable"
+    },
+    {
      "object": "Hut_Prop_Patch",
      "part": "Patch",
+     "nav": "ignore"
+    },
+    {
+     "object": "Hut_Prop_Rag",
+     "part": "Rag",
      "nav": "ignore"
     }
    ],
@@ -3756,7 +3596,7 @@
      "name": "Roof_A",
      "centre": [
       -0.8155,
-      2.9663,
+      2.8796,
       0.0
      ],
      "size": [
@@ -3774,7 +3614,7 @@
      "name": "Roof_B",
      "centre": [
       0.8155,
-      2.9663,
+      2.8796,
       0.0
      ],
      "size": [
@@ -3793,7 +3633,7 @@
      "centre": [
       -2.1412,
       0.4637,
-      -1.05
+      -1.36
      ],
      "size": [
       0.5175,
@@ -3847,6 +3687,7 @@
    "lanterns": [],
    "lights": [],
    "goods": [],
+   "ladders": [],
    "district": "wretches-corner",
    "half": [
     1.5,
@@ -3860,10 +3701,10 @@
    ],
    "mirrored": true,
    "roofReach": [
-    1.69,
+    1.71,
     1.59
    ],
-   "top": 3.57
+   "top": 3.56
   },
   {
    "name": "Hut_Stack_A",
@@ -3885,13 +3726,18 @@
      "nav": "walk"
     },
     {
-     "object": "Hut_Stack_A_Roof",
-     "part": "Roof",
+     "object": "Hut_Stack_A_Odd",
+     "part": "Odd",
      "nav": "notWalkable"
     },
     {
-     "object": "Hut_Stack_A_Moss",
-     "part": "Moss",
+     "object": "Hut_Stack_A_Floor",
+     "part": "Floor",
+     "nav": "walk"
+    },
+    {
+     "object": "Hut_Stack_A_Roof",
+     "part": "Roof",
      "nav": "notWalkable"
     }
    ],
@@ -3900,12 +3746,66 @@
     {
      "name": "Front",
      "centre": [
-      -0.75,
+      -1.2,
       2.225,
       1.45
      ],
      "size": [
-      1.5,
+      0.6,
+      4.65,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Front_Sill",
+     "centre": [
+      -0.55,
+      1.575,
+      1.45
+     ],
+     "size": [
+      0.7,
+      3.35,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Front_Head",
+     "centre": [
+      -0.55,
+      4.3,
+      1.45
+     ],
+     "size": [
+      0.7,
+      0.5,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Front",
+     "centre": [
+      -0.1,
+      2.225,
+      1.45
+     ],
+     "size": [
+      0.2,
       4.65,
       0.2
      ],
@@ -4060,6 +3960,60 @@
      ]
     },
     {
+     "name": "UpperFloor_rear",
+     "centre": [
+      0.0,
+      2.58,
+      -0.74
+     ],
+     "size": [
+      2.76,
+      0.16,
+      1.28
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "UpperFloor_hatch",
+     "centre": [
+      -0.44,
+      2.58,
+      0.39
+     ],
+     "size": [
+      1.88,
+      0.16,
+      0.98
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "UpperFloor_front",
+     "centre": [
+      0.0,
+      2.58,
+      1.13
+     ],
+     "size": [
+      2.76,
+      0.16,
+      0.5
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
      "name": "Roof_A",
      "centre": [
       -0.845,
@@ -4100,6 +4054,19 @@
    "lanterns": [],
    "lights": [],
    "goods": [],
+   "ladders": [
+    {
+     "name": "Ladder",
+     "position": [
+      0.88,
+      0.0,
+      -0.1
+     ],
+     "yaw": 180.0,
+     "height": 2.66,
+     "half": 0.25
+    }
+   ],
    "district": "warren",
    "half": [
     1.5,
@@ -4113,7 +4080,7 @@
    ],
    "mirrored": false,
    "roofReach": [
-    1.72,
+    1.76,
     1.66
    ],
    "top": 5.58
@@ -4138,13 +4105,18 @@
      "nav": "walk"
     },
     {
-     "object": "Hut_Stack_B_Roof",
-     "part": "Roof",
+     "object": "Hut_Stack_B_Odd",
+     "part": "Odd",
      "nav": "notWalkable"
     },
     {
-     "object": "Hut_Stack_B_Moss",
-     "part": "Moss",
+     "object": "Hut_Stack_B_Floor",
+     "part": "Floor",
+     "nav": "walk"
+    },
+    {
+     "object": "Hut_Stack_B_Roof",
+     "part": "Roof",
      "nav": "notWalkable"
     }
    ],
@@ -4189,12 +4161,66 @@
     {
      "name": "Front",
      "centre": [
-      0.75,
+      0.1,
       2.225,
       1.45
      ],
      "size": [
-      1.5,
+      0.2,
+      4.65,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Front_Sill",
+     "centre": [
+      0.55,
+      1.575,
+      1.45
+     ],
+     "size": [
+      0.7,
+      3.35,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Front_Head",
+     "centre": [
+      0.55,
+      4.3,
+      1.45
+     ],
+     "size": [
+      0.7,
+      0.5,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Front",
+     "centre": [
+      1.2,
+      2.225,
+      1.45
+     ],
+     "size": [
+      0.6,
       4.65,
       0.2
      ],
@@ -4313,6 +4339,60 @@
      ]
     },
     {
+     "name": "UpperFloor_rear",
+     "centre": [
+      0.0,
+      2.58,
+      -0.74
+     ],
+     "size": [
+      2.76,
+      0.16,
+      1.28
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "UpperFloor_hatch",
+     "centre": [
+      0.44,
+      2.58,
+      0.39
+     ],
+     "size": [
+      1.88,
+      0.16,
+      0.98
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "UpperFloor_front",
+     "centre": [
+      0.0,
+      2.58,
+      1.13
+     ],
+     "size": [
+      2.76,
+      0.16,
+      0.5
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
      "name": "Roof_A",
      "centre": [
       -0.8468,
@@ -4353,6 +4433,19 @@
    "lanterns": [],
    "lights": [],
    "goods": [],
+   "ladders": [
+    {
+     "name": "Ladder",
+     "position": [
+      -0.88,
+      0.0,
+      -0.1
+     ],
+     "yaw": 180.0,
+     "height": 2.66,
+     "half": 0.25
+    }
+   ],
    "district": "warren",
    "half": [
     1.5,
@@ -4366,7 +4459,7 @@
    ],
    "mirrored": true,
    "roofReach": [
-    1.72,
+    1.75,
     1.66
    ],
    "top": 5.73
@@ -4386,6 +4479,11 @@
      "nav": "walk"
     },
     {
+     "object": "Hut_Stilt_A_Odd",
+     "part": "Odd",
+     "nav": "notWalkable"
+    },
+    {
      "object": "Hut_Stilt_A_Frame",
      "part": "Frame",
      "nav": "walk"
@@ -4393,11 +4491,6 @@
     {
      "object": "Hut_Stilt_A_Roof",
      "part": "Roof",
-     "nav": "notWalkable"
-    },
-    {
-     "object": "Hut_Stilt_A_Moss",
-     "part": "Moss",
      "nav": "notWalkable"
     },
     {
@@ -4648,6 +4741,7 @@
    "lanterns": [],
    "lights": [],
    "goods": [],
+   "ladders": [],
    "district": "warren",
    "half": [
     1.5,
@@ -4661,10 +4755,10 @@
    ],
    "mirrored": true,
    "roofReach": [
-    1.65,
+    1.69,
     1.59
    ],
-   "top": 4.09
+   "top": 4.08
   },
   {
    "name": "Hut_Stilt_B",
@@ -4681,6 +4775,11 @@
      "nav": "walk"
     },
     {
+     "object": "Hut_Stilt_B_Odd",
+     "part": "Odd",
+     "nav": "notWalkable"
+    },
+    {
      "object": "Hut_Stilt_B_Frame",
      "part": "Frame",
      "nav": "walk"
@@ -4688,11 +4787,6 @@
     {
      "object": "Hut_Stilt_B_Roof",
      "part": "Roof",
-     "nav": "notWalkable"
-    },
-    {
-     "object": "Hut_Stilt_B_Moss",
-     "part": "Moss",
      "nav": "notWalkable"
     },
     {
@@ -4943,6 +5037,7 @@
    "lanterns": [],
    "lights": [],
    "goods": [],
+   "ladders": [],
    "district": "warren",
    "half": [
     1.5,
@@ -4956,13 +5051,13 @@
    ],
    "mirrored": false,
    "roofReach": [
-    1.65,
+    1.68,
     1.59
    ],
-   "top": 4.2
+   "top": 4.18
   },
   {
-   "name": "Hut_Moss_A",
+   "name": "Hut_Low_A",
    "position": [
     0.0,
     0.0,
@@ -4971,23 +5066,23 @@
    "yaw": 0.0,
    "meshes": [
     {
-     "object": "Hut_Moss_A_Walls",
+     "object": "Hut_Low_A_Walls",
      "part": "Walls",
      "nav": "walk"
     },
     {
-     "object": "Hut_Moss_A_Frame",
+     "object": "Hut_Low_A_Odd",
+     "part": "Odd",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Hut_Low_A_Frame",
      "part": "Frame",
      "nav": "walk"
     },
     {
-     "object": "Hut_Moss_A_Roof",
+     "object": "Hut_Low_A_Roof",
      "part": "Roof",
-     "nav": "notWalkable"
-    },
-    {
-     "object": "Hut_Moss_A_Moss",
-     "part": "Moss",
      "nav": "notWalkable"
     }
    ],
@@ -5196,6 +5291,7 @@
    "lanterns": [],
    "lights": [],
    "goods": [],
+   "ladders": [],
    "district": "warren",
    "half": [
     1.5,
@@ -5210,12 +5306,12 @@
    "mirrored": true,
    "roofReach": [
     1.59,
-    1.79
+    1.81
    ],
-   "top": 3.09
+   "top": 3.08
   },
   {
-   "name": "Hut_Moss_B",
+   "name": "Hut_Low_B",
    "position": [
     0.0,
     0.0,
@@ -5224,258 +5320,23 @@
    "yaw": 0.0,
    "meshes": [
     {
-     "object": "Hut_Moss_B_Walls",
+     "object": "Hut_Low_B_Walls",
      "part": "Walls",
      "nav": "walk"
     },
     {
-     "object": "Hut_Moss_B_Frame",
+     "object": "Hut_Low_B_Odd",
+     "part": "Odd",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Hut_Low_B_Frame",
      "part": "Frame",
      "nav": "walk"
     },
     {
-     "object": "Hut_Moss_B_Roof",
+     "object": "Hut_Low_B_Roof",
      "part": "Roof",
-     "nav": "notWalkable"
-    },
-    {
-     "object": "Hut_Moss_B_Moss",
-     "part": "Moss",
-     "nav": "notWalkable"
-    }
-   ],
-   "walk": [],
-   "colliders": [
-    {
-     "name": "Front",
-     "centre": [
-      -0.75,
-      1.05,
-      1.45
-     ],
-     "size": [
-      1.5,
-      2.3,
-      0.2
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Front_Head",
-     "centre": [
-      0.525,
-      2.17,
-      1.45
-     ],
-     "size": [
-      1.05,
-      0.06,
-      0.2
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Front",
-     "centre": [
-      1.275,
-      1.05,
-      1.45
-     ],
-     "size": [
-      0.45,
-      2.3,
-      0.2
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Rear",
-     "centre": [
-      -0.975,
-      1.05,
-      -1.45
-     ],
-     "size": [
-      1.05,
-      2.3,
-      0.2
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Rear_Sill",
-     "centre": [
-      -0.025,
-      0.475,
-      -1.45
-     ],
-     "size": [
-      0.85,
-      1.15,
-      0.2
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Rear_Head",
-     "centre": [
-      -0.025,
-      2.075,
-      -1.45
-     ],
-     "size": [
-      0.85,
-      0.25,
-      0.2
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Rear",
-     "centre": [
-      0.95,
-      1.05,
-      -1.45
-     ],
-     "size": [
-      1.1,
-      2.3,
-      0.2
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Left",
-     "centre": [
-      -1.45,
-      1.05,
-      0.0
-     ],
-     "size": [
-      0.2,
-      2.3,
-      3.1
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Right",
-     "centre": [
-      1.45,
-      1.05,
-      0.0
-     ],
-     "size": [
-      0.2,
-      2.3,
-      3.1
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Roof",
-     "centre": [
-      0.0,
-      2.6416,
-      0.0627
-     ],
-     "size": [
-      3.18,
-      0.16,
-      3.4428
-     ],
-     "euler": [
-      -14.0362,
-      0.0,
-      0.0
-     ]
-    }
-   ],
-   "notWalkable": [],
-   "lanterns": [],
-   "lights": [],
-   "goods": [],
-   "district": "warren",
-   "half": [
-    1.5,
-    1.5
-   ],
-   "eave": 2.2,
-   "lift": 0.0,
-   "door": [
-    0.0,
-    1.05
-   ],
-   "mirrored": false,
-   "roofReach": [
-    1.59,
-    1.67
-   ],
-   "top": 3.13
-  },
-  {
-   "name": "Hut_Moss_C",
-   "position": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "yaw": 0.0,
-   "meshes": [
-    {
-     "object": "Hut_Moss_C_Walls",
-     "part": "Walls",
-     "nav": "walk"
-    },
-    {
-     "object": "Hut_Moss_C_Frame",
-     "part": "Frame",
-     "nav": "walk"
-    },
-    {
-     "object": "Hut_Moss_C_Roof",
-     "part": "Roof",
-     "nav": "notWalkable"
-    },
-    {
-     "object": "Hut_Moss_C_Moss",
-     "part": "Moss",
      "nav": "notWalkable"
     }
    ],
@@ -5666,6 +5527,7 @@
    "lanterns": [],
    "lights": [],
    "goods": [],
+   "ladders": [],
    "district": "warren",
    "half": [
     1.5,
@@ -5680,262 +5542,9 @@
    "mirrored": true,
    "roofReach": [
     1.59,
-    1.67
+    1.7
    ],
-   "top": 3.15
-  },
-  {
-   "name": "Hut_Moss_D",
-   "position": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "yaw": 0.0,
-   "meshes": [
-    {
-     "object": "Hut_Moss_D_Walls",
-     "part": "Walls",
-     "nav": "walk"
-    },
-    {
-     "object": "Hut_Moss_D_Frame",
-     "part": "Frame",
-     "nav": "walk"
-    },
-    {
-     "object": "Hut_Moss_D_Roof",
-     "part": "Roof",
-     "nav": "notWalkable"
-    },
-    {
-     "object": "Hut_Moss_D_Moss",
-     "part": "Moss",
-     "nav": "notWalkable"
-    }
-   ],
-   "walk": [],
-   "colliders": [
-    {
-     "name": "Front",
-     "centre": [
-      -1.275,
-      1.14,
-      1.45
-     ],
-     "size": [
-      0.45,
-      2.48,
-      0.2
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Front_Head",
-     "centre": [
-      -0.525,
-      2.26,
-      1.45
-     ],
-     "size": [
-      1.05,
-      0.24,
-      0.2
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Front",
-     "centre": [
-      0.75,
-      1.14,
-      1.45
-     ],
-     "size": [
-      1.5,
-      2.48,
-      0.2
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Rear",
-     "centre": [
-      -0.975,
-      1.14,
-      -1.45
-     ],
-     "size": [
-      1.05,
-      2.48,
-      0.2
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Rear_Sill",
-     "centre": [
-      -0.025,
-      0.475,
-      -1.45
-     ],
-     "size": [
-      0.85,
-      1.15,
-      0.2
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Rear_Head",
-     "centre": [
-      -0.025,
-      2.165,
-      -1.45
-     ],
-     "size": [
-      0.85,
-      0.43,
-      0.2
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Rear",
-     "centre": [
-      0.95,
-      1.14,
-      -1.45
-     ],
-     "size": [
-      1.1,
-      2.48,
-      0.2
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Left",
-     "centre": [
-      -1.45,
-      1.14,
-      0.0
-     ],
-     "size": [
-      0.2,
-      2.48,
-      3.1
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Right",
-     "centre": [
-      1.45,
-      1.14,
-      0.0
-     ],
-     "size": [
-      0.2,
-      2.48,
-      3.1
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Roof_A",
-     "centre": [
-      0.0,
-      2.683,
-      -0.8103
-     ],
-     "size": [
-      3.18,
-      0.16,
-      1.7027
-     ],
-     "euler": [
-      -20.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Roof_B",
-     "centre": [
-      0.0,
-      2.6611,
-      0.8703
-     ],
-     "size": [
-      3.18,
-      0.16,
-      1.8304
-     ],
-     "euler": [
-      20.0,
-      0.0,
-      0.0
-     ]
-    }
-   ],
-   "notWalkable": [],
-   "lanterns": [],
-   "lights": [],
-   "goods": [],
-   "district": "warren",
-   "half": [
-    1.5,
-    1.5
-   ],
-   "eave": 2.38,
-   "lift": 0.0,
-   "door": [
-    -1.05,
-    -0.0
-   ],
-   "mirrored": true,
-   "roofReach": [
-    1.59,
-    1.79
-   ],
-   "top": 3.09
+   "top": 3.07
   },
   {
    "name": "Hut_Log_A",
@@ -6172,6 +5781,7 @@
    "lanterns": [],
    "lights": [],
    "goods": [],
+   "ladders": [],
    "district": "east-court",
    "half": [
     1.5,
@@ -6425,6 +6035,7 @@
    "lanterns": [],
    "lights": [],
    "goods": [],
+   "ladders": [],
    "district": "east-court",
    "half": [
     1.5,
@@ -6678,6 +6289,7 @@
    "lanterns": [],
    "lights": [],
    "goods": [],
+   "ladders": [],
    "district": "east-court",
    "half": [
     1.5,
@@ -6695,6 +6307,768 @@
     1.7
    ],
    "top": 3.49
+  },
+  {
+   "name": "Hut_Log_D",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "meshes": [
+    {
+     "object": "Hut_Log_D_Logs",
+     "part": "Logs",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Hut_Log_D_Frame",
+     "part": "Frame",
+     "nav": "walk"
+    },
+    {
+     "object": "Hut_Log_D_Roof",
+     "part": "Roof",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Hut_Log_D_Bark",
+     "part": "Bark",
+     "nav": "notWalkable"
+    }
+   ],
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Front",
+     "centre": [
+      -0.75,
+      1.2,
+      1.45
+     ],
+     "size": [
+      1.5,
+      2.6,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Front_Head",
+     "centre": [
+      0.525,
+      2.32,
+      1.45
+     ],
+     "size": [
+      1.05,
+      0.36,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Front",
+     "centre": [
+      1.275,
+      1.2,
+      1.45
+     ],
+     "size": [
+      0.45,
+      2.6,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rear",
+     "centre": [
+      -0.975,
+      1.2,
+      -1.45
+     ],
+     "size": [
+      1.05,
+      2.6,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rear_Sill",
+     "centre": [
+      -0.025,
+      0.475,
+      -1.45
+     ],
+     "size": [
+      0.85,
+      1.15,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rear_Head",
+     "centre": [
+      -0.025,
+      2.225,
+      -1.45
+     ],
+     "size": [
+      0.85,
+      0.55,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rear",
+     "centre": [
+      0.95,
+      1.2,
+      -1.45
+     ],
+     "size": [
+      1.1,
+      2.6,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Left",
+     "centre": [
+      -1.45,
+      1.2,
+      0.0
+     ],
+     "size": [
+      0.2,
+      2.6,
+      3.1
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Right",
+     "centre": [
+      1.45,
+      1.2,
+      0.0
+     ],
+     "size": [
+      0.2,
+      2.6,
+      3.1
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Roof_A",
+     "centre": [
+      -0.8095,
+      2.937,
+      0.03
+     ],
+     "size": [
+      1.8179,
+      0.16,
+      3.34
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      29.0
+     ]
+    },
+    {
+     "name": "Roof_B",
+     "centre": [
+      0.8095,
+      2.937,
+      0.03
+     ],
+     "size": [
+      1.8179,
+      0.16,
+      3.34
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      -29.0
+     ]
+    }
+   ],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "district": "east-court",
+   "half": [
+    1.5,
+    1.5
+   ],
+   "eave": 2.5,
+   "lift": 0.0,
+   "door": [
+    0.0,
+    1.05
+   ],
+   "mirrored": false,
+   "roofReach": [
+    1.65,
+    1.7
+   ],
+   "top": 3.53
+  },
+  {
+   "name": "Hut_Log_E",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "meshes": [
+    {
+     "object": "Hut_Log_E_Logs",
+     "part": "Logs",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Hut_Log_E_Frame",
+     "part": "Frame",
+     "nav": "walk"
+    },
+    {
+     "object": "Hut_Log_E_Roof",
+     "part": "Roof",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Hut_Log_E_Bark",
+     "part": "Bark",
+     "nav": "notWalkable"
+    }
+   ],
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Front",
+     "centre": [
+      -1.275,
+      1.2,
+      1.45
+     ],
+     "size": [
+      0.45,
+      2.6,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Front_Head",
+     "centre": [
+      -0.525,
+      2.32,
+      1.45
+     ],
+     "size": [
+      1.05,
+      0.36,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Front",
+     "centre": [
+      0.75,
+      1.2,
+      1.45
+     ],
+     "size": [
+      1.5,
+      2.6,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rear",
+     "centre": [
+      -0.975,
+      1.2,
+      -1.45
+     ],
+     "size": [
+      1.05,
+      2.6,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rear_Sill",
+     "centre": [
+      -0.025,
+      0.475,
+      -1.45
+     ],
+     "size": [
+      0.85,
+      1.15,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rear_Head",
+     "centre": [
+      -0.025,
+      2.225,
+      -1.45
+     ],
+     "size": [
+      0.85,
+      0.55,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rear",
+     "centre": [
+      0.95,
+      1.2,
+      -1.45
+     ],
+     "size": [
+      1.1,
+      2.6,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Left",
+     "centre": [
+      -1.45,
+      1.2,
+      0.0
+     ],
+     "size": [
+      0.2,
+      2.6,
+      3.1
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Right",
+     "centre": [
+      1.45,
+      1.2,
+      0.0
+     ],
+     "size": [
+      0.2,
+      2.6,
+      3.1
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Roof_A",
+     "centre": [
+      -0.8105,
+      2.9693,
+      0.03
+     ],
+     "size": [
+      1.8549,
+      0.16,
+      3.34
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      31.0
+     ]
+    },
+    {
+     "name": "Roof_B",
+     "centre": [
+      0.8105,
+      2.9693,
+      0.03
+     ],
+     "size": [
+      1.8549,
+      0.16,
+      3.34
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      -31.0
+     ]
+    }
+   ],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "district": "east-court",
+   "half": [
+    1.5,
+    1.5
+   ],
+   "eave": 2.5,
+   "lift": 0.0,
+   "door": [
+    -1.05,
+    -0.0
+   ],
+   "mirrored": true,
+   "roofReach": [
+    1.65,
+    1.7
+   ],
+   "top": 3.61
+  },
+  {
+   "name": "Hut_Log_F",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "meshes": [
+    {
+     "object": "Hut_Log_F_Logs",
+     "part": "Logs",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Hut_Log_F_Frame",
+     "part": "Frame",
+     "nav": "walk"
+    },
+    {
+     "object": "Hut_Log_F_Roof",
+     "part": "Roof",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Hut_Log_F_Bark",
+     "part": "Bark",
+     "nav": "notWalkable"
+    }
+   ],
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Front",
+     "centre": [
+      -1.275,
+      1.2,
+      1.45
+     ],
+     "size": [
+      0.45,
+      2.6,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Front_Head",
+     "centre": [
+      -0.525,
+      2.32,
+      1.45
+     ],
+     "size": [
+      1.05,
+      0.36,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Front",
+     "centre": [
+      0.75,
+      1.2,
+      1.45
+     ],
+     "size": [
+      1.5,
+      2.6,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rear",
+     "centre": [
+      -0.975,
+      1.2,
+      -1.45
+     ],
+     "size": [
+      1.05,
+      2.6,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rear_Sill",
+     "centre": [
+      -0.025,
+      0.475,
+      -1.45
+     ],
+     "size": [
+      0.85,
+      1.15,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rear_Head",
+     "centre": [
+      -0.025,
+      2.225,
+      -1.45
+     ],
+     "size": [
+      0.85,
+      0.55,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rear",
+     "centre": [
+      0.95,
+      1.2,
+      -1.45
+     ],
+     "size": [
+      1.1,
+      2.6,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Left",
+     "centre": [
+      -1.45,
+      1.2,
+      0.0
+     ],
+     "size": [
+      0.2,
+      2.6,
+      3.1
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Right",
+     "centre": [
+      1.45,
+      1.2,
+      0.0
+     ],
+     "size": [
+      0.2,
+      2.6,
+      3.1
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Roof_A",
+     "centre": [
+      -0.8113,
+      3.003,
+      0.03
+     ],
+     "size": [
+      1.8959,
+      0.16,
+      3.34
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      33.0
+     ]
+    },
+    {
+     "name": "Roof_B",
+     "centre": [
+      0.8113,
+      3.003,
+      0.03
+     ],
+     "size": [
+      1.8959,
+      0.16,
+      3.34
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      -33.0
+     ]
+    }
+   ],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "district": "east-court",
+   "half": [
+    1.5,
+    1.5
+   ],
+   "eave": 2.5,
+   "lift": 0.0,
+   "door": [
+    -1.05,
+    -0.0
+   ],
+   "mirrored": true,
+   "roofReach": [
+    1.65,
+    1.7
+   ],
+   "top": 3.67
   },
   {
    "name": "Hut_Tar_A",
@@ -6721,8 +7095,18 @@
      "nav": "notWalkable"
     },
     {
+     "object": "Hut_Tar_A_Feet",
+     "part": "Feet",
+     "nav": "walk"
+    },
+    {
      "object": "Hut_Tar_A_Roof",
      "part": "Roof",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Hut_Tar_A_Awning",
+     "part": "Awning",
      "nav": "notWalkable"
     }
    ],
@@ -6927,6 +7311,24 @@
      ]
     },
     {
+     "name": "Awning",
+     "centre": [
+      -0.525,
+      2.5419,
+      1.8435
+     ],
+     "size": [
+      1.53,
+      0.16,
+      1.0424
+     ],
+     "euler": [
+      16.372,
+      0.0,
+      0.0
+     ]
+    },
+    {
      "name": "Chimney",
      "centre": [
       0.55,
@@ -6949,6 +7351,7 @@
    "lanterns": [],
    "lights": [],
    "goods": [],
+   "ladders": [],
    "district": "pitside",
    "half": [
     1.5,
@@ -6962,8 +7365,8 @@
    ],
    "mirrored": true,
    "roofReach": [
-    1.61,
-    1.64
+    1.6,
+    2.4
    ],
    "top": 4.62
   },
@@ -6992,8 +7395,18 @@
      "nav": "notWalkable"
     },
     {
+     "object": "Hut_Tar_B_Feet",
+     "part": "Feet",
+     "nav": "walk"
+    },
+    {
      "object": "Hut_Tar_B_Roof",
      "part": "Roof",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Hut_Tar_B_Awning",
+     "part": "Awning",
      "nav": "notWalkable"
     }
    ],
@@ -7198,6 +7611,24 @@
      ]
     },
     {
+     "name": "Awning",
+     "centre": [
+      -0.525,
+      2.5419,
+      1.8435
+     ],
+     "size": [
+      1.53,
+      0.16,
+      1.0424
+     ],
+     "euler": [
+      16.372,
+      0.0,
+      0.0
+     ]
+    },
+    {
      "name": "Chimney",
      "centre": [
       -0.6,
@@ -7220,6 +7651,7 @@
    "lanterns": [],
    "lights": [],
    "goods": [],
+   "ladders": [],
    "district": "pitside",
    "half": [
     1.5,
@@ -7233,8 +7665,8 @@
    ],
    "mirrored": true,
    "roofReach": [
-    1.61,
-    1.64
+    1.6,
+    2.4
    ],
    "top": 4.77
   },
@@ -7261,6 +7693,11 @@
      "object": "Hut_Shop_Plinth",
      "part": "Plinth",
      "nav": "notWalkable"
+    },
+    {
+     "object": "Hut_Shop_Feet",
+     "part": "Feet",
+     "nav": "walk"
     },
     {
      "object": "Hut_Shop_Roof",
@@ -7550,6 +7987,7 @@
    "lanterns": [],
    "lights": [],
    "goods": [],
+   "ladders": [],
    "district": "pitside",
    "half": [
     1.5,
@@ -7566,7 +8004,7 @@
     1.62,
     1.64
    ],
-   "top": 3.43
+   "top": 3.42
   },
   {
    "name": "Hut_LowTar",
@@ -7593,14 +8031,19 @@
      "nav": "walk"
     },
     {
-     "object": "Hut_LowTar_Roof",
-     "part": "Roof",
+     "object": "Hut_LowTar_Plinth",
+     "part": "Plinth",
      "nav": "notWalkable"
     },
     {
-     "object": "Hut_LowTar_Patch",
-     "part": "Patch",
-     "nav": "ignore"
+     "object": "Hut_LowTar_Feet",
+     "part": "Feet",
+     "nav": "walk"
+    },
+    {
+     "object": "Hut_LowTar_Roof",
+     "part": "Roof",
+     "nav": "notWalkable"
     }
    ],
    "walk": [],
@@ -7826,6 +8269,7 @@
    "lanterns": [],
    "lights": [],
    "goods": [],
+   "ladders": [],
    "district": "pitside",
    "half": [
     1.5,
@@ -7840,7 +8284,7 @@
    "mirrored": false,
    "roofReach": [
     1.59,
-    1.83
+    1.82
    ],
    "top": 2.98
   }

@@ -39,6 +39,16 @@ LITTER = {
     "worker-hut-14 (2)": straw(0.1, 0.1, 200, 0.45), "worker-hut-26": straw(0.0, 0.12, 93, 0.36), "worker-hut-27": chips(-0.15, 0.65, 75, 0.5),
 }
 
+# The two tall huts of the Warren have a room under the roof, up a ladder (build_district_huts.py, upper_floor): what lies there, in the
+# hut's own frame as it stands (never turned round). Keep the hatch, x 0.5..1.28 on the doorway's side, and the way from it clear: with a crate
+# and a sack in the middle the room had no NavMesh left.
+UPPER = 2.66
+UPSTAIRS = {
+    "worker-hut-02 (7)": (("Clutter_Straw", -0.7, UPPER, 0.1, 70, 0.27), ("SM_Sack_02", -0.85, UPPER, -0.89, 20), ("SM_WickedBasket_01a", 0.1, UPPER, -1.0, 40),
+                          ("Candle_Dish", -0.16, UPPER, 0.75, 0)),
+    "worker-hut-02 (9)": (("SM_Sack_01", 0.95, UPPER, 0.96, 35), ("Clutter_Straw", 0.45, UPPER, 0.0, 20, 0.27)),
+}
+
 
 SETS = {
     # one man: bed, stool with a candle, his box by the back wall
@@ -119,10 +129,13 @@ def main():
     pieces, containers, anchors = [], [], {}
     for path, mirrored, kind, hangs, box in HUTS:
         name = path.rsplit("/", 1)[1]
-        goods = [good(*g[:5], *g[5:], mirrored=mirrored) for g in SETS[kind] + ((LITTER[name],) if name in LITTER else ())] + rail(kind, hangs, mirrored)
+        goods = [good(*g[:5], *g[5:], mirrored=mirrored) for g in SETS[kind] + ((LITTER[name],) if name in LITTER else ())] + rail(kind, hangs, mirrored) \
+            + [good(*g, ground=False) for g in UPSTAIRS.get(name, ())]
         pieces.append({"name": name, "stands": path, "position": [0, 0, 0], "yaw": 0, "meshes": [], "walk": [], "colliders": [], "notWalkable": [],
                        "lanterns": [], "lights": [], "door": -DOOR if mirrored else DOOR, "goods": goods})
-        anchors[name] = [-1.35, 1.35, -0.3, 2.4, -1.35, 1.35]
+        if name in UPSTAIRS:
+            pieces[-1]["upper"] = UPPER        # the daylight tool gives the room its own window light
+        anchors[name] = [-1.35, 1.35, -0.3, UPPER + 2.0 if name in UPSTAIRS else 2.4, -1.35, 1.35]
         if box:
             x, z, yaw, prefab, items = BOXES[kind]
             containers.append({"name": box, "kind": prefab, "room": name, "position": [-x if mirrored else x, 0.0, z], "yaw": (-yaw if mirrored else yaw) % 360,

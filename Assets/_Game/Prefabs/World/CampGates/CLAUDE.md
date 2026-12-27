@@ -81,6 +81,7 @@ the layout as the script builds it, not hand-moved pieces.
 
 ## Known limits
 
+- The boardwalk up to `Tower_S`'s doorway is a groundworks piece, `Arrival_TowerPath` (`Prefabs/World/Groundworks/CLAUDE.md`): it stays when the tower is moved.
 - Moving an arrival tower by hand leaves the palisade clip behind: Camp Edge cuts the logs where the layout puts the tower.
 - The fort gate's leaves open into the camp (downhill): outward they would hit the rising ramp.
 - The fort lintel's pointed logs stand apart: a picket rather than A3's logs pressed together.

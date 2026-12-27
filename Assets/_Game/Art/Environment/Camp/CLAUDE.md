@@ -43,6 +43,8 @@
 > `WARREN_CONCEPTS.md`; its model and prefab pipeline: `Prefabs/World/Warren/CLAUDE.md`. The six other camp gates
 > (arrival towers, compound, fort, fields, quarry toll gate, wood gate; captures, prompts, build brief, as built):
 > `GATES_CONCEPTS.md`; their model and prefab pipeline: `Prefabs/World/CampGates/CLAUDE.md`.
+> The camp's square (stage, flags, inner gate, the log wall towards the East Court and the goods along it; captures, prompts, build brief, as
+> built): `SQUARE_CONCEPTS.md`; its model and prefab pipeline: `Prefabs/World/CampSquare/CLAUDE.md`.
 > Rainer's forge and the Company store round one court (workshop, store, two private rooms, loft over a cart passage;
 > captures, prompts, build brief, as built): `FORGE_STORE_CONCEPTS.md`; its model and prefab pipeline:
 > `Prefabs/World/ForgeStore/CLAUDE.md`.
@@ -67,8 +69,8 @@
 Camp/
 ├── Concepts/                — image-to-3D input sheets rendered from the Blender models
 ├── Generated/               — tarp and rope meshes written by `Editor/World/CampClothMesh` (rebuilt by the dresser)
-├── Source~/                 — `make_wood_textures.py`: the district woods
-├── Textures/                — the district woods and the moss it writes
+├── Source~/                 — `make_wood_textures.py`: the bark wood (and the retired district woods)
+├── Textures/                — the woods and the moss it writes; only the bark ones are in use
 ├── Materials/               — `M_Camp_*`: URP Lit materials on kit textures, for custom camp pieces and the hut shell
 └── models/<piece name>/     — FBX + model prefab; `Source~/` holds the .blend (Unity ignores `~` folders)
 ```
@@ -103,7 +105,9 @@ its script loads the Wretches' Shelves'; see `Prefabs/World/Warren/CLAUDE.md`),
 loads the garrison's; see `Prefabs/World/TimberYard/CLAUDE.md`),
 `farm` (four models, each an FBX with a parts file: barn, yard, house, fields; `farm_lib.py` holds the shared thatch, wattle,
 sheaves and crops; its library is the garrison's; see `Prefabs/World/Farm/CLAUDE.md`),
-`groundworks` (linings, stairs, terrace, deck and planks of the ground shapes; see `Prefabs/World/Groundworks/CLAUDE.md`),
+`groundworks` (linings, stairs, deck, planks and boardwalk of the ground shapes; see `Prefabs/World/Groundworks/CLAUDE.md`),
+`camp square` (stage, flags, inner gate, split-log wall and goods in one FBX with a parts file; its script loads the camp gates'; see
+`Prefabs/World/CampSquare/CLAUDE.md`),
 `district huts` (30 huts in 13 shapes, one FBX with a parts file; see `Prefabs/World/Huts/CLAUDE.md` → District huts),
 `wilderness gate` (the dock gate's gateway alone: its script loads the
 dock gate's and exports two of its parts).
@@ -141,10 +145,10 @@ Targets: `Art/Artworks/Starting area/Camp/H1 home yard day`, `H2 hut interior`, 
   base colours above 1 are intended (boards 1.3, poles 1.2, the frame deliberately darker at 0.95). Keep boards and
   poles within about 10% of each other. The Inspector's colour picker clamps to 1: set these values by script or in
   the `.mat` file.
-- **One wood a district** (`spec-camp-district-huts-and-ground`). The five camp districts wear their own: `M_Camp_{Dry,Bleached,Damp,Bark,Tar}{Board,Frame}`,
-  `M_Camp_BarkSlab` (roofs) and `M_Camp_Moss`, on `Textures/` made from `T_ModularWood` by `Source~/make_wood_textures.py` (so the ten-plank mapping holds).
-  Table: `Editor/World/DistrictWoods.Woods`. Everything outside the districts keeps the shell's wood. Lightness steps them apart (tar darkest, bleached
-  lightest): keep the order when tuning one, and never use Company red.
+- **One wood for the whole camp** (`spec-camp-districts-lore-looks`), but the East Court's and the log huts' (`M_Camp_Bark{Board,Frame}`, `M_Camp_BarkSlab`). A district is told
+  by its builders and its state of repair, never by a tint: the user found a green and a black quarter unrealistic. Mismatched boards come from the shell's own
+  wood, darker (`HutShellDark`) or paler (`M_Camp_HutShellPale`). `M_Camp_{Dry,Bleached,Damp,Tar}{Board,Frame}`, `M_Camp_Moss` and `Marks/M_Tally_Stroke_Soot` are left
+  over and used by nothing (`DistrictWoods.For` maps the woods back to the common one).
 - **Timbers wider than a plank.** The warehouse's posts and beams (0.26 m) use the same texture: `build_warehouse.py`
   squeezes the mapping across the grain so the piece stays inside one plank (no seam; the grain reads a little
   finer across). Its other materials are also kit textures in own URP Lit materials: `M_Camp_Shingle` and
@@ -205,5 +209,5 @@ Targets: `Art/Artworks/Starting area/Camp/H1 home yard day`, `H2 hut interior`, 
 
 ## Quest props (`models/quest props/`)
 
-Script-built props of the free worker path, sources in `Source~/`: crutches, scythe, beer crate, Walter's purse, plank stack. Their item icons are renders of
+Script-built props of the free worker path, sources in `Source~/`: crutches, scythe (and `ScytheHeld`, as a mower holds it), beer crate, Walter's purse, plank stack. Their item icons are renders of
 them (`QuestItemWriter`), until painted ones replace the PNGs.

@@ -56,7 +56,7 @@ public class GroundworksPrefabTests
                 foreach (Material material in part.GetComponent<MeshRenderer>().sharedMaterials)
                 {
                     Assert.IsTrue(material != null && SiteInteriors.IsCampOrKit(material.name), $"{name}/{part.name}: camp material");
-                    if (part.name == GroundworksBuilder.LOGS) Assert.AreEqual(DistrictWoods.Woods[DistrictWoods.OfPiece(name)].frame, material.name, $"{name}/{part.name}");
+                    if (part.name == GroundworksBuilder.LOGS) Assert.AreEqual(DistrictWoods.For(DistrictWoods.OfPiece(name), DistrictWoods.FRAME), material.name, $"{name}/{part.name}");
                 }
             }
             SameBoxes(token["colliders"], piece.Find("Colliders"), name, b => (b.GetComponent<BoxCollider>().center, b.GetComponent<BoxCollider>().size));
@@ -119,7 +119,7 @@ public class GroundworksPrefabTests
     public void EveryStair_CanBeWalked()
     {
         JObject parts = Parts();
-        CollectionAssert.AreEquivalent(new[] { "EastCourt_North_Stair", "EastCourt_South_Stair", "EastCourt_West_Stair", "Pitside_Terrace", "Warren_Stair" },
+        CollectionAssert.AreEquivalent(new[] { "EastCourt_North_Stair", "EastCourt_South_Stair", "EastCourt_West_Stair", "Warren_Stair" },
             parts["stairs"].Select(s => (string)s["piece"]).ToArray());
         foreach (JToken stair in parts["stairs"])
         {
@@ -165,10 +165,30 @@ public class GroundworksPrefabTests
             float beyond = Mathf.Max(Mathf.Max(x.x - cx.x, cx.y - x.y), Mathf.Max(z.x - cz.x, cz.y - z.y));
             Assert.AreEqual(CELL, beyond, 0.001f, $"{cut.Id}: one row of samples outside the square, no more");
         }
-        // the fire and the seats of the east court's own prefab stand on that floor
+        // the fire of the east court's own prefab stands on that floor, and its seats lie on the lining's lower tier
         JObject court = JObject.Parse(File.ReadAllText(EastCourtBuilder.PARTS_PATH));
-        foreach (string name in new[] { "Fire", "Seat_A", "Seat_B", "Seat_C", "Stool", "Firewood" })
+        foreach (string name in new[] { "Fire", "Firewood" })
             Assert.AreEqual(square.Y - (float)floor["yard"], (float)Piece(court, name)["position"][1], 0.001f, name);
+        foreach (string side in new[] { "North", "East", "South", "West" })
+        {
+            JToken tier = Piece(Parts(), $"EastCourt_{side}_Lining")["colliders"].First(c => (string)c["name"] == "Seat");
+            Assert.AreEqual(SeatAndToolPrefabBuilder.LEDGE, (float)tier["centre"][1] + (float)tier["size"][1] * 0.5f, 0.001f, $"{side}: the tier Seat_PitLedge lies on");
+        }
+    }
+
+    [Test]
+    public void TheTowerPath_IsFittedToTheGroundThatIsThere()   // moved ground there needs arrival-tower-ground.json read again, then the script
+    {
+        JObject read = JObject.Parse(File.ReadAllText("docs/World/Areas/area-001/arrival-tower-ground.json"));
+        var data = AssetDatabase.LoadAssetAtPath<TerrainData>("Assets/_Game/Art/Terrain/StartingTownTerrain.asset");
+        var rows = (JArray)read["heights"];
+        int count = rows.Count;
+        float[,] now = data.GetHeights((int)read["first"][0], (int)read["first"][1], count, count);
+        for (int z = 0; z < count; z++)
+            for (int x = 0; x < count; x++) Assert.AreEqual((float)rows[z][x], now[z, x] * data.size.y - 30f, 0.03f, $"sample {x}, {z}");
+        JToken[] treads = Piece(Parts(), "Arrival_TowerPath")["colliders"].Where(c => ((string)c["name"]).StartsWith("Tread_")).ToArray();
+        float[] tops = treads.Select(t => (float)t["centre"][1] + (float)t["size"][1] * 0.5f).ToArray();
+        for (int i = 1; i < tops.Length; i++) Assert.That(tops[i - 1] - tops[i], Is.InRange(0f, PLAYER_STEP - 0.05f), $"step {i}");
     }
 
     private static Vector2 Samples(float min, float max) =>
@@ -244,7 +264,7 @@ public class GroundworksPrefabTests
             foreach (JToken box in piece["colliders"])
             {
                 string name = (string)box["name"];
-                if (name.Contains("Kerb") || name.Contains("Post") || name == "Planks") continue;   // loose planks run into the bank at their ends
+                if (name.Contains("Kerb") || name.Contains("Post") || name.StartsWith("Rail") || name == "Planks") continue;   // loose planks run into the bank at their ends
                 Vector3 centre = V(box["centre"]), half = V(box["size"]) * 0.5f;
                 float back = name == "Ledge" ? 0.09f : 0f;   // the ledge's box starts behind the seat's back logs
                 float front = centre.z - half.z + back;

@@ -19,7 +19,7 @@ MonoBehaviour:
   _npc: {fileID: 0}
   _foundFact: {fileID: 11400000, guid: 66082e5c993823040b4c12d1397ea4e8, type: 2}
   _introducedBy: []
-  _note: A worker hut in Kettle Yard, next to Hobb's. Four walls and a bed, and the Company says I owe it for both.
+  _note: A worker hut in Washing Yard, next to Hobb's. Four walls and a bed, and the Company says I owe it for both.
   _laterNote: 
   _laterNoteFact: {fileID: 0}
   _appearsIn: []

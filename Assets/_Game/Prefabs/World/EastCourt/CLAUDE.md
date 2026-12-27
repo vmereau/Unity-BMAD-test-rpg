@@ -18,8 +18,8 @@ session: `runpy.run_path(path, run_name="east_court_lib")`, then `ns["main"]()`.
 - **The district's wood** (`DistrictWoods`, bark): the library's wood slots are remapped to `M_Camp_BarkBoard` / `M_Camp_BarkFrame`; parts named
   `Cloth`, `Bark` take `M_Camp_Tarp`,
   `M_Camp_PalisadeLog` (`EastCourtBuilder.PartMaterials`).
-- **Pieces** (`Root/Pieces/<name>`, 23; about 22,200 triangles): `Bunkhouse`, `TwinHut`, `LongHut`,
-  `SleepingShed`, `Fire`, `Firewood`, `Seat_A/B/C`, `Stool`, `LanternPole`, `Woodpile`, `ChoppingBlock`, `Barrel_Shed`,
+- **Pieces** (`Root/Pieces/<name>`, 19; about 22,200 triangles): `Bunkhouse`, `TwinHut`, `LongHut`,
+  `SleepingShed`, `Fire`, `Firewood`, `LanternPole`, `Woodpile`, `ChoppingBlock`, `Barrel_Shed`,
   `Barrel_LongHut`, `Gateway`, `Passage`, `Gap_LongTwin_W/E`, `Gap_Bunk_W/E`. Each
   carries its meshes, colliders, Not Walkable volumes and lights, built by `GuardPostBuilder.BuildPiece`.
 - **Lights:** the fire, the pole's lantern and `ShedLantern` in the sleeping shed (black at night without it), all `ClockNightLight`.
@@ -46,8 +46,9 @@ An authoring command on the hand-owned `TentCamp` (it uses `GameObject.Find`); r
 
 ## Known limits
 
-- **The yard round the fire is a sunk square** (floor y −0.38, 0.85 m under the court; `Prefabs/World/Groundworks/CLAUDE.md`). `Fire`, `Firewood`,
-  `Seat_A/B/C` and `Stool` stand on its floor (`SQUARE_DROP` in the script). `ChoppingBlock` moved to the open yard south of it (13.2, 13.2): between the
+- **The yard round the fire is a sunk square** (floor y −0.38, 0.85 m under the court; `Prefabs/World/Groundworks/CLAUDE.md`). `Fire` and `Firewood`
+  stand on its floor (`SQUARE_DROP` in the script). **People sit on the lining itself** (`spec-east-court-ledge-seats`): eight `Seat_PitLedge` under the scene's
+  `Camp/EastCourt/Seats`; the loose log seats and the stool are gone. `ChoppingBlock` moved to the open yard south of it (13.2, 13.2): between the
   woodpile and the lining there is no room for a man on the NavMesh. These poses were written into the prefab in place, without a rebuild.
 - The shed's west bed (17.2, 10.9) is Nando's NPC bed: its `NpcApproach` (north side, on the NavMesh) and `NpcSleepAnchor`
   are scene children added by hand (spec-arena-fights-4-one-fight), copied from `KetchBed`. A rerun of the place command
@@ -58,8 +59,8 @@ An authoring command on the hand-owned `TentCamp` (it uses `GameObject.Find`); r
 - The twin hut's east room opens north, onto the lane: the long hut stands before its south wall.
 - The gateway's clear way is about 2.2 m: `Flag_3`'s pole and the log crate stand in its south part.
 - `YardFire`'s light sits 1.5 m up: at fire height the stone ring shadows the yard.
-- **No pot on this fire**: of the five district fires only Kettle Yard's has one (`docs/World/Areas/area-001/camp-districts.md`). Its own thing is `Firewood`, a cartwheel on a
-  wood stack behind `Seat_B` (its Not Walkable box takes 0.35 m more behind the seat at the next bake); the district's landmark is the wheel on `LanternPole` (5.5 m).
+- **No pot on this fire**: of the five district fires only Washing Yard's has one (`docs/World/Areas/area-001/camp-districts.md`). Its own thing is `Firewood`, a cartwheel on a
+  wood stack in the north-east corner of the square (18.85, 21.31); the district's landmark is the wheel on `LanternPole` (5.5 m).
 - What the script no longer draws is still drawn into a throwaway `Mesh(self.rng)`, or every later piece changes shape.
 - The landmark change was made by hand in the prefab (`LoadPrefabContents`: collider, new piece, meshes from the FBX), not by a rebuild:
   the scene's bed anchors and references stay.

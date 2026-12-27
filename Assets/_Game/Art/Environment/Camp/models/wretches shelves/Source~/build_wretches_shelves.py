@@ -1024,6 +1024,51 @@ def _site():
     return ShelvesSite, dr["straw_material"]
 
 
+def planks(mesh):
+    """The faces of each separate timber of a mesh, in the order they were laid."""
+    root = list(range(len(mesh.verts)))
+
+    def find(v):
+        while root[v] != v:
+            root[v] = root[root[v]]
+            v = root[v]
+        return v
+
+    for face in mesh.faces:
+        for v in face[1:]:
+            root[find(v)] = find(face[0])
+    found = {}
+    for i, face in enumerate(mesh.faces):
+        found.setdefault(find(face[0]), []).append(i)
+    return list(found.values())
+
+
+def bounds(mesh, faces):
+    """(lowest, highest) corner of some faces in the piece's own frame (x, up, z), the one `box` and `framed` take: the points are kept in Blender's."""
+    points = [(-x, z, -y) for x, y, z in (mesh.verts[v] for v in {v for i in faces for v in mesh.faces[i]})]
+    return [min(p[k] for p in points) for k in range(3)], [max(p[k] for p in points) for k in range(3)]
+
+
+def wear(pieces, share=0.2):
+    """Boards gone from the walls and slabs from the roofs, never two laid one after the other: the state the poorest live in
+    (spec-camp-districts-lore-looks). Drawn after everything, with its own random row: no box, bed or doorway moves."""
+    rng = random.Random(4711)
+    for piece in pieces:
+        for part in ("Walls", "Bark"):
+            mesh = piece["meshes"].get(part)
+            if mesh is None or not mesh.faces:
+                continue
+            gone, last = set(), False
+            for faces in planks(mesh):
+                lo, hi = bounds(mesh, faces)
+                loose = part == "Bark" or hi[1] - lo[1] > 0.8          # an upright board, not a withy of the wattle
+                last = loose and not last and rng.random() < share
+                if last:
+                    gone.update(faces)
+            for attr in ("faces", "uvs", "mats", "smooth"):
+                setattr(mesh, attr, [v for i, v in enumerate(getattr(mesh, attr)) if i not in gone])
+
+
 def main():
     out = os.path.dirname(_HERE)
     with open(os.path.join(_HERE, "wretches_shelves_ground.json")) as f:
@@ -1031,6 +1076,7 @@ def main():
     ShelvesSite, straw = _site()
     shelves = ShelvesSite(ground)
     shelves.build()
+    wear(shelves.pieces.values())
 
     name = "WretchesShelves"
     old = bpy.data.collections.get(name)

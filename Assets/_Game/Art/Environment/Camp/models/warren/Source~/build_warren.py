@@ -25,6 +25,7 @@ in the bank's frame: B(u, v) is the world point u metres along the bank's foot a
 import json
 import math
 import os
+import random
 import runpy
 
 import bpy
@@ -768,11 +769,49 @@ def _site():
     return WarrenSite, dr["straw_material"]
 
 
+def nail(mesh, faces, rng):
+    """A short board over a wall board, a little proud of it on both sides and not quite level."""
+    lo, hi = _SHELVES["bounds"](mesh, faces)
+    size = [b - a for a, b in zip(lo, hi)]
+    n, across, along = sorted(range(3), key=lambda k: size[k])
+    if n == 1 or size[along] < 0.9 or size[across] < 0.08:
+        return
+    length = min(size[along] * 0.6, rng.uniform(0.5, 1.0))
+    centre = [(a + b) * 0.5 for a, b in zip(lo, hi)]
+    centre[along] += rng.uniform(-1.0, 1.0) * (size[along] - length) * 0.4
+    tilt = rng.choice((-1, 1)) * rng.uniform(0.03, 0.08)
+    axis = lambda k, s=1.0: [s if i == k else 0.0 for i in range(3)]
+    u, v = axis(along, math.cos(tilt)), axis(across, math.cos(tilt))
+    u[across], v[along] = math.sin(tilt), -math.sin(tilt)
+    w = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]   # right-handed with u, v
+    mesh.framed(centre, u, v, w, (length * 0.5, size[across] * 0.55, size[n] * 0.5 + 0.014), 0, PALE if rng.random() < 0.5 else FRAME)
+
+
+def mismatch(pieces, walls=0.3, roofs=0.16):
+    """Boards of other trees among the walls' and roofs' own, darker or paler: each man built with what he found
+    (spec-camp-districts-lore-looks), and short boards nailed over the bad ones. Drawn after everything, with its own random row; every
+    mend stays inside the length of its own board, so none reaches into a doorway."""
+    rng = random.Random(1907)
+    for piece in pieces:
+        for part in ("Walls", "Roof"):
+            mesh = piece["meshes"].get(part)
+            if mesh is None or not mesh.faces:
+                continue
+            for faces in _SHELVES["planks"](mesh):
+                other = (FRAME if rng.random() < 0.5 else PALE) if rng.random() < (walls if part == "Walls" else roofs) else None
+                for i in faces:
+                    if other is not None and mesh.mats[i] == WOOD:
+                        mesh.mats[i] = other
+                if part == "Walls" and mesh.mats[faces[0]] != FRAME and rng.random() < 0.09:
+                    nail(mesh, faces, rng)
+
+
 def main():
     out = os.path.dirname(_HERE)
     WarrenSite, straw = _site()
     warren = WarrenSite()
     warren.build()
+    mismatch(warren.pieces.values())
     # two boxes of one piece never share a name (the two wall stretches beside a doorway): a prefab save renumbers
     # objects of one name, which loses a hand-moved pose (Editor/World/CLAUDE.md -> Ownership)
     for piece in warren.pieces.values():

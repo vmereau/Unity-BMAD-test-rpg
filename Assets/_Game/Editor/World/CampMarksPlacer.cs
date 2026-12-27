@@ -44,6 +44,8 @@ namespace Game.Editor.World
         private const float BOARD_TAIL = 0.17f;   // the board's short end behind the post
         private const float POST_FOOT = 0.4f;     // in the ground
         private const int POST_SIDES = 10;
+        private const float POST_KEEP_OFF = 0.4f; // square round the pole that the NavMesh leaves out
+        private const int NOT_WALKABLE = 1;       // Unity's built-in area
         private const string INTERACTION_CONFIG = "Assets/_Game/Data/Config/InteractionConfig.asset";
         private const string LABEL_FONT = "Assets/_Game/Art/UI/Fonts/BarlowCondensed-SemiBold SDF.asset";
         private const string LABEL_SHADOW = "Assets/_Game/Art/UI/Fonts/BarlowCondensed-SemiBold SDF Shadow.mat";
@@ -296,7 +298,11 @@ namespace Game.Editor.World
             root.position = at;
 
             GameObject pole = Drawn("Pole", root, at, Quaternion.identity, PoleMesh(post), postWood, true);
-            // Solid for the player. NPCs keep off by themselves: it stands in the strip along the stage that the NavMesh leaves out.
+            // Solid for the player, and out of the NavMesh for NPCs: the root is ignored by the bake, and a pole is too thin for it anyway.
+            var keepOff = pole.AddComponent<NavMeshModifierVolume>();
+            keepOff.area = NOT_WALKABLE;
+            keepOff.size = new Vector3(POST_KEEP_OFF, 2f, POST_KEEP_OFF);
+            keepOff.center = Vector3.up * 0.9f;
             var body = pole.AddComponent<CapsuleCollider>();
             body.radius = post.radius;
             body.height = post.height + POST_FOOT;
@@ -305,7 +311,7 @@ namespace Game.Editor.World
             foreach (Rules.Board b in post.boards)
             {
                 // Local +X along the board to its point, +Z its front: nailed on the post's side, so two opposite boards share a height.
-                Quaternion turn = Quaternion.Euler(0f, Rules.Yaw(post, b) - 90f, 0f) * Quaternion.Euler(0f, 0f, b.lean);
+                Quaternion turn = Quaternion.Euler(0f, b.yaw - 90f, 0f) * Quaternion.Euler(0f, 0f, b.lean);
                 Vector3 middle = at + Vector3.up * b.height + turn * new Vector3(0f, 0f, -(post.radius * 0.8f + BOARD_THICKNESS * 0.5f));
                 Transform board = Drawn($"Board_{b.mark}", root, middle, turn, BoardMesh(b, post.boardHeight), boardWood, true).transform;
                 signs.Add(new SignNames.Sign

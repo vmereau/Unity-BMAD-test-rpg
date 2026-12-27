@@ -17,7 +17,7 @@ gaps between boards. Four more are graybox. The buildings made for each district
 
 | District | Copies of the one hut | Graybox huts | Its own buildings | Tied to the huts that would be replaced |
 |---|---|---|---|---|
-| Kettle Yard | 12 | 4 | none | Tam's and Bren's beds and boxes, 2 marks, 3 washing-line poles, the tarps hung from three huts |
+| Washing Yard | 12 | 4 | none | Tam's and Bren's beds and boxes, 2 marks, 3 washing-line poles, the tarps hung from three huts |
 | Wretches' Corner | 2 | 0 | 4 shelf rooms, 3 alcoves, burrow, 4 hovels, lean-to | one quarryman's bed, 1 mark, the rag pole |
 | The Warren | 8 | 0 | gallery with 3 huts, loft house, stilt hut, den, shed, lean-to | two timber workers' beds, 2 marks, the ox skull |
 | East Court | 3 | 0 | bunkhouse, twin hut, long hut, shed | 1 real door, a bark roof and a canvas patch |
@@ -31,7 +31,7 @@ Every hut also has its own furniture under `Camp/WorkerHuts/Interior`.
 
 | District | Range today | Floor within 10 cm of one height | Range, recommended | Floor within 10 cm, recommended |
 |---|---|---|---|---|
-| Kettle Yard | 0.26 m | 98 % | 0.83 m | 85 % |
+| Washing Yard | 0.26 m | 98 % | 0.83 m | 85 % |
 | Wretches' Corner | 0.98 m | 79 % | 1.42 m | 54 % |
 | The Warren | 0.67 m | 93 % | 1.53 m | 46 % |
 | East Court | 0.07 m | 100 % | 0.89 m | 81 % |
@@ -44,13 +44,16 @@ y 0.5 to 0.6. The square and the canteen lie half a metre lower, at y 0.
 
 The camp was dug into the hill, and each group of men dealt with the ground in its own way. Each district gets **one ground shape** and **one way of building**.
 
+> **The "Wood" column is history:** since `spec-camp-districts-lore-looks` (2026-12-27) the whole camp has one wood, and the districts differ by how their huts are built and kept
+> ([camp-districts.md](camp-districts.md)). The moss huts and one loft hut gave way to two patched low huts and three log huts.
+
 | | Ground | What it does for the player | Huts | Wood |
 |---|---|---|---|---|
-| **A Kettle Yard** | A round hollow, 0.6 m deep, with the kettle at the bottom. Soft slopes, no steps | The fire is the lowest point, and every door looks down on it | *Row* (3), *Porch* (4), *Loft* (3); three kept | Dry brown, sackcloth patches, lightness 46 |
-| **B Wretches' Corner** | Heaps of spoil under the hovels, 0.75 m up; a rain gully from the bank to the square, crossed by planks | Rough ground nobody levelled. The gully leads from the square to the shelf | *Slant* (1), *Prop* (1) | Bleached grey, 59 |
+| **A Washing Yard** | A round hollow, 0.6 m deep, with the kettle at the bottom. Soft slopes, no steps | The fire is the lowest point, and every door looks down on it | *Row* (3), *Porch* (4), *Loft* (3); three kept | Dry brown, sackcloth patches, lightness 46 |
+| **B Wretches' Corner** | Heaps of spoil under the hovels, 0.75 m up; a shallow rain gully from the bank to the square, crossed by planks level with the paths | The gully leads from the square to the shelf | *Slant* (1), *Prop* (1) | Bleached grey, 59 |
 | **C The Warren** | The lane from the canteen sinks 0.65 m; the huts on its north side stand on banks, 1.4 m over it | You walk in a trench between walls, under the bridges | *Stack* (2), *Stilt* (2), *Moss* (4) | Damp, mossy roofs, 28 |
-| **D East Court** | A sunk square, 0.85 m deep, lined with logs in two tiers that serve as seats; three stairs | The one regular, well-made place. You step down into it from the gateway | *Log* (3), round logs, bark roofs | Warm bark, 37 |
-| **E Pitside** | A rubble-faced terrace, 1.1 m up, with one stair. The gang fire lies between it and the boss's plateau | The gang looks down on whoever comes in | *Tar* (2), *Shop* (1), *Low tar* (1) | Tar, 18 |
+| **D East Court** | A sunk square, 0.85 m deep, lined with logs in two tiers; people sit on the lower one, a stool high; three stairs | The one regular, well-made place. You step down into it from the gateway | *Log* (3), round logs, bark roofs | Warm bark, 37 |
+| **E Pitside** | Level (the rubble terrace was taken away after a playtest, 2026-12-27) | The gang fire lies under the boss's plateau | *Tar* (2), *Shop* (1), *Low tar* (1) | Tar, 18 |
 
 30 of the 33 old huts go and 27 new ones take their plots. **Kept as they stand:** the player's hut, Hobb's, and Pim and Gerrit's. The districts' own buildings keep
 their shape and place and only take the new wood. The square, the stage, the canteen and the gates do not change.
@@ -65,7 +68,7 @@ their shape and place and only take the new wood. The square, the stage, the can
 | **Recommended** | 1.4 m | 183 m³ raised, 97 m³ lowered | Medium; the big buildings stay where they are |
 | Strong | 2.2 m | 290 m³ raised, 153 m³ lowered | High: the Warren's and Pitside's own buildings need new stairs and posts, and roofs come within a jump of the log wall |
 
-**2. The Kettle Yard**
+**2. The Washing Yard**
 
 - **Recommended: the hollow only.** It moves the fire, its props and one pickup. No bed moves with the ground.
 - **Hollow and raised back row** (0.5 m under the player's, Hobb's, and Pim and Gerrit's huts). It gives a better view from the player's door. It also moves four beds with a
@@ -93,7 +96,7 @@ their shape and place and only take the new wood. The square, the stage, the can
 
 | District | Beds | Of these, with a sleeper | Seats | Chests | Pickups | Fire |
 |---|---|---|---|---|---|---|
-| Kettle Yard | 0 | 0 | 0 | 0 | 1 | 1 |
+| Washing Yard | 0 | 0 | 0 | 0 | 1 | 1 |
 | Wretches' Corner | 6 | 5 | 1 | 1 | 4 | 0 |
 | The Warren | 5 | 2 | 3 | 2 | 3 | 0 |
 | East Court | 0 | 0 | 1 | 0 | 2 | 1 |
@@ -108,7 +111,7 @@ their shape and place and only take the new wood. The square, the stage, the can
 | Rebuilding a generated prefab silently breaks beds and seats | The new wood is set in the existing prefabs, not by a rebuild; every bed, seat and spot is compared with `HEAD` afterwards |
 | The terrain has one point a metre, so it cannot draw a sharp edge | Logs, boards or rubble stand in front of every steep edge and hide the slope |
 | Taller huts hide a landmark | The 298 lane points are measured again. The *Stack* huts stand just north of the ox skull, so that pole may need to grow |
-| The arrival walk crosses the Wretches' Corner and Kettle Yard | Both are done last, and the walk is played through each time |
+| The arrival walk crosses the Wretches' Corner and Washing Yard | Both are done last, and the walk is played through each time |
 
 ## Build order
 
@@ -116,7 +119,7 @@ Each step ends with before and after captures from the same viewpoints, in colou
 
 1. **East Court, ground:** the relief tool, the sunk square, its lining and stairs, bake, paths checked.
 2. **East Court, huts:** the *Log* hut three times, the district's wood on its four buildings.
-3. **Pitside**, 4. **the Warren**, 5. **Wretches' Corner**, 6. **Kettle Yard**: ground, then huts, one spec for each district.
+3. **Pitside**, 4. **the Warren**, 5. **Wretches' Corner**, 6. **Washing Yard**: ground, then huts, one spec for each district.
 7. **Whole camp:** landmarks measured again, a night walk for the sleepers, all EditMode tests, docs.
 
 ### Step 1 as built (2026-12-27)
@@ -140,12 +143,11 @@ Each step ends with before and after captures from the same viewpoints, in colou
 
 **Different from the plan:**
 
-- **Pitside's terrace** stands at the south end, under the low tar hut and the card players, and faces the gang fire. On the west side it would have buried the exit of
-  the East Court's hidden passage.
+- **Pitside's terrace** was built at the south end, then removed: it was in the way and led nowhere.
 - **The Warren's bank** carries only the two tall huts. The second mound is left out: the stilt huts give the height there. A deck and a stair lead up from the lane.
 - **Wretches' Corner:** the heaps stand under three hovels only, not under the two huts by the square.
 - **The ox skull** moved to the front of the tall hut, over the canteen way in.
-- **The Wretches' mark** is drawn in soot: white paint was lost on the pale boards.
+- **The Wretches' mark** was drawn in soot while the boards were pale; it is limewash again.
 - **The east yard's porch tarp** is gone: the hut there has its own porch.
 
 Specs: `spec-camp-relief-east-court-ground`, `spec-camp-district-huts-and-ground`.

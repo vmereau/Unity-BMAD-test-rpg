@@ -6,25 +6,35 @@ using UnityEngine;
 namespace Game.Editor.World
 {
     /// <summary>
-    /// The five districts' own woods (<c>Art/Environment/Camp/Textures/T_Camp_Wood*</c>): which material stands in for the
-    /// camp's common one. The builders of the districts' own sites name the same materials, so a rebuild keeps them;
-    /// <see cref="ApplyTo"/> sets them in a prefab in place, because a rebuild would renumber objects the scene points to.
+    /// The camp's wood, by district. The whole camp is built of one common wood; only the East Court, whose timber workers bring
+    /// home logs and bark, has its own. The other districts are told apart by who built their huts and how well they are kept
+    /// (<c>build_district_huts.py</c>), never by a colour (spec-camp-districts-lore-looks). <see cref="ApplyTo"/> sets the wood in a
+    /// site's prefab in place, because a rebuild would renumber objects the scene points to.
     /// </summary>
     public static class DistrictWoods
     {
         private const string TAG = "[DistrictWoods]";
         private const string MATERIALS = "Assets/_Game/Art/Environment/Camp/Materials/";
         public const string KETTLE = "kettle-yard", WRETCHES = "wretches-corner", WARREN = "warren", EAST_COURT = "east-court", PITSIDE = "pitside";
+        /// <summary>No district: the Company's own ground, in the camp's common wood.</summary>
+        public const string COMPANY = "company";
         public const string BOARD = "M_Camp_HutShell", FRAME = "M_Camp_HutShellDark", POLE = "M_Camp_PoleWood", LOG = "M_Camp_PalisadeLog", BARK = "M_Camp_BarkSlab";
 
         /// <summary>District to the names of its board and frame materials.</summary>
         public static readonly IReadOnlyDictionary<string, (string board, string frame)> Woods = new Dictionary<string, (string, string)>
         {
-            [KETTLE] = ("M_Camp_DryBoard", "M_Camp_DryFrame"),
-            [WRETCHES] = ("M_Camp_BleachedBoard", "M_Camp_BleachedFrame"),
-            [WARREN] = ("M_Camp_DampBoard", "M_Camp_DampFrame"),
+            [KETTLE] = (BOARD, FRAME),
+            [WRETCHES] = (BOARD, FRAME),
+            [WARREN] = (BOARD, FRAME),
             [EAST_COURT] = ("M_Camp_BarkBoard", "M_Camp_BarkFrame"),
-            [PITSIDE] = ("M_Camp_TarBoard", "M_Camp_TarFrame"),
+            [PITSIDE] = (BOARD, FRAME),
+        };
+
+        /// <summary>The woods four districts wore before, to the common wood of the same use: a prefab still on one is put right by <see cref="Dress"/>.</summary>
+        private static readonly IReadOnlyDictionary<string, string> Retired = new Dictionary<string, string>
+        {
+            ["M_Camp_DryBoard"] = BOARD, ["M_Camp_BleachedBoard"] = BOARD, ["M_Camp_DampBoard"] = BOARD, ["M_Camp_TarBoard"] = BOARD,
+            ["M_Camp_DryFrame"] = FRAME, ["M_Camp_BleachedFrame"] = FRAME, ["M_Camp_DampFrame"] = FRAME, ["M_Camp_TarFrame"] = FRAME,
         };
 
         /// <summary>The districts' own sites. The huts and the groundworks take their wood when they are built.</summary>
@@ -38,10 +48,10 @@ namespace Game.Editor.World
 
         private static readonly (string prefix, string district)[] Prefixes =
         {
-            ("Kettle_", KETTLE), ("Wretches_", WRETCHES), ("Warren_", WARREN), ("EastCourt_", EAST_COURT), ("Pitside_", PITSIDE),
+            ("Kettle_", KETTLE), ("Wretches_", WRETCHES), ("Warren_", WARREN), ("EastCourt_", EAST_COURT), ("Pitside_", PITSIDE), ("Arrival_", COMPANY),
         };
 
-        /// <summary>The district a groundworks piece is named after, or null.</summary>
+        /// <summary>The district a groundworks piece is named after (<see cref="COMPANY"/> outside them), or null.</summary>
         public static string OfPiece(string piece)
         {
             foreach ((string prefix, string district) in Prefixes)
@@ -49,12 +59,13 @@ namespace Game.Editor.World
             return null;
         }
 
-        /// <summary>The name of the material a district uses where the camp's common one is <paramref name="common"/>; the same name when it has no own.</summary>
+        /// <summary>The name of the material a district uses where <paramref name="common"/> stands; the same name when it has no own.</summary>
         public static string For(string district, string common)
         {
-            if (!Woods.TryGetValue(district, out (string board, string frame) wood)) return common;
-            if (common == LOG && district == EAST_COURT) return BARK;
-            return common == BOARD ? wood.board : common == FRAME || common == POLE || common == LOG ? wood.frame : common;
+            if (common != null && Retired.TryGetValue(common, out string now)) common = now;
+            if (district == null || !Woods.TryGetValue(district, out (string board, string frame) own) || own.board == BOARD) return common;
+            if (common == LOG) return BARK;
+            return common == BOARD ? own.board : common == FRAME || common == POLE ? own.frame : common;
         }
 
         /// <summary>Swaps the common woods for the district's on every renderer under <paramref name="root"/> that is not part of a nested prefab. Returns how many slots changed.</summary>
@@ -69,7 +80,8 @@ namespace Game.Editor.World
                 for (int i = 0; i < materials.Length; i++)
                 {
                     if (materials[i] == null) continue;
-                    string name = For(district, materials[i].name);
+                    string old = materials[i].name;
+                    string name = For(district, renderer.name == "Bark" && Retired.ContainsKey(old) ? LOG : old);   // bark slabs wore the retired frame wood too
                     if (name == materials[i].name) continue;
                     Material own = Load(name);
                     if (own == null) continue;

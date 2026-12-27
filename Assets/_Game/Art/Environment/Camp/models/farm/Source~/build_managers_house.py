@@ -226,7 +226,7 @@ class House(Farm):
                 (-3.3, 1.55, (("Seat_KitStool", 0.0, 0.0, 0.0, 270.0),)),
                 (-0.55, -0.95, (("Table_Round", 0.0, 0.0, 0.0, 30.0), ("Seat_Chair", -0.74, 0.0, 0.02, 90.0), ("Seat_Chair", 0.05, 0.0, 0.74, 180.0), ("Candle_Dish", 0.06, T, -0.1, 0.0),
                                 ("Meal_Plate", -0.24, T, 0.04, 0.0), ("Meal_BreadChunk", -0.24, T + 0.013, 0.04, 30.0), ("Meal_Mug", -0.1, T, 0.26, 0.0), ("Meal_Jug", 0.22, T, 0.12, 0.0))),
-                (3.72, -1.6, (("Bed_Good_Rust", 0.0, 0.0, 0.0, 0.0),)),
+                (3.17, -1.6, (("Bed_Good_Rust", 0.0, 0.0, 0.0, 0.0),)),
                 (4.02, 2.25, (("WashStand", 0.0, 0.0, 0.0, 270.0),))):
             self.goods(tuple((kit, x0 + x, y, z0 + z, yaw) for kit, x, y, z, yaw in things))
 

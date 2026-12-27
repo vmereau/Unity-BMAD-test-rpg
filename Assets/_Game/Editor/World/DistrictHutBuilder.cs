@@ -23,6 +23,8 @@ namespace Game.Editor.World
         private const string MODEL_PATH = MODEL_FOLDER + "DistrictHuts.fbx";
         public const string PARTS_PATH = MODEL_FOLDER + "DistrictHuts.json";
         private const string SCRIPT = "build_district_huts.py";
+        private const string LADDER_CONFIG = "Assets/_Game/Data/Config/LadderConfig.asset";
+        private const string LADDER_EVENT = "Assets/_Game/Data/Events/OnLadderRequested.asset";
         internal const string CAMP = "/Area1_Blockout/TentCamp/";
         private const float INSET = 0.22f;      // wall centre line to the boards' inner face, as in the script
         public const int VERSION = 1;
@@ -30,7 +32,9 @@ namespace Game.Editor.World
         /// <summary>Parts that take one material of their own, whatever slot the script modelled them on.</summary>
         public static readonly (string part, string material)[] PartMaterials =
         {
-            ("Moss", "M_Camp_Moss"), ("Bark", "M_Camp_BarkSlab"), ("Patch", "M_Camp_SackCloth"),
+            ("Bark", "M_Camp_BarkSlab"), ("Patch", "M_Camp_SackCloth"), ("Rag", "M_Camp_Rag"),
+            ("Odd", "M_Camp_HutShellPale"),     // boards of another tree or a newer cut
+            ("Feet", "M_Camp_TarredWood"),      // tar brushed on the foot of a post
         };
 
         /// <summary>A plot of the camp: the scene's hut object and the hut that stands there. <see cref="At"/>: world x, z and yaw it takes when it first replaces the old hut, if not that hut's; moved by hand later, it stays there.</summary>
@@ -52,6 +56,10 @@ namespace Game.Editor.World
 
         private const string PLAYERS = "PlayersZone/worker-hut-", MAFIA = "MafiaZone/worker-hut-", OLD = "WretchesCorner/worker-hut-";
 
+        /// <summary>
+        /// A plot belongs to a district; a hut names its builders. The timber workers of the East Court also put up two log huts in the Warren
+        /// and one in the Washing Yard.
+        /// </summary>
         public static readonly Plot[] Plots =
         {
             new Plot(DistrictWoods.EAST_COURT, PLAYERS + "13", "Hut_Log_A"),
@@ -65,10 +73,10 @@ namespace Game.Editor.World
             new Plot(DistrictWoods.WARREN, PLAYERS + "02 (9)", "Hut_Stack_B"),
             new Plot(DistrictWoods.WARREN, PLAYERS + "02 (8)", "Hut_Stilt_A"),
             new Plot(DistrictWoods.WARREN, PLAYERS + "02 (12)", "Hut_Stilt_B"),
-            new Plot(DistrictWoods.WARREN, PLAYERS + "02 (6)", "Hut_Moss_A"),
-            new Plot(DistrictWoods.WARREN, PLAYERS + "02 (10)", "Hut_Moss_B"),
-            new Plot(DistrictWoods.WARREN, PLAYERS + "02 (11)", "Hut_Moss_C"),
-            new Plot(DistrictWoods.WARREN, PLAYERS + "02 (13)", "Hut_Moss_D"),
+            new Plot(DistrictWoods.WARREN, PLAYERS + "02 (6)", "Hut_Low_A"),
+            new Plot(DistrictWoods.WARREN, PLAYERS + "02 (10)", "Hut_Log_D"),
+            new Plot(DistrictWoods.WARREN, PLAYERS + "02 (11)", "Hut_Low_B"),
+            new Plot(DistrictWoods.WARREN, PLAYERS + "02 (13)", "Hut_Log_E"),
             new Plot(DistrictWoods.WRETCHES, PLAYERS + "02 (3)", "Hut_Slant"),
             new Plot(DistrictWoods.WRETCHES, PLAYERS + "02 (4)", "Hut_Prop"),
             // Two rooms under one roof: the halves stand 2 x their half width apart, on one line.
@@ -83,7 +91,7 @@ namespace Game.Editor.World
             new Plot(DistrictWoods.KETTLE, PLAYERS + "06", "Hut_Porch_C"),
             new Plot(DistrictWoods.KETTLE, OLD + "18", "Hut_PorchSmall", new Vector3(-3.75f, 48.1f, 243.5f)),
             new Plot(DistrictWoods.KETTLE, PLAYERS + "02 (2)", "Hut_Loft_A"),
-            new Plot(DistrictWoods.KETTLE, PLAYERS + "02 (5)", "Hut_Loft_B"),
+            new Plot(DistrictWoods.KETTLE, PLAYERS + "02 (5)", "Hut_Log_F"),
             new Plot(DistrictWoods.KETTLE, OLD + "16", "Hut_LoftSmall", new Vector3(-4.6f, 36.2f, 274.5f)),
         };
 
@@ -101,6 +109,14 @@ namespace Game.Editor.World
                     if (!(piece[pair] is JArray { Count: 2 } two) || !GuardPostBuilder.AllNumbers(two)) { problem = $"hut '{name}': '{pair}' must be two numbers"; return false; }
                 foreach (string number in new[] { "eave", "lift", "top" })
                     if (!GuardPostBuilder.IsNumber(piece[number])) { problem = $"hut '{name}': no number '{number}'"; return false; }
+                if (!(piece["ladders"] is JArray ladders)) { problem = $"hut '{name}': no list 'ladders'"; return false; }
+                foreach (JToken ladder in ladders)
+                    if (!(ladder is JObject) || ladder["name"]?.Type != JTokenType.String || !(ladder["position"] is JArray { Count: 3 } at) || !GuardPostBuilder.AllNumbers(at)
+                        || !GuardPostBuilder.IsNumber(ladder["yaw"]) || !GuardPostBuilder.IsNumber(ladder["height"]) || !GuardPostBuilder.IsNumber(ladder["half"]))
+                    {
+                        problem = $"hut '{name}': a ladder needs name, position, yaw, height and half";
+                        return false;
+                    }
                 if (piece["mirrored"]?.Type != JTokenType.Boolean) { problem = $"hut '{name}': no 'mirrored'"; return false; }
                 foreach (string list in new[] { "goods", "lights", "lanterns" })
                     if (piece[list] is JArray { Count: > 0 }) { problem = $"hut '{name}': this builder does not build '{list}'"; return false; }
@@ -155,6 +171,11 @@ namespace Game.Editor.World
             foreach ((string _, string material) in PartMaterials)
                 if (DistrictWoods.Load(material) == null) return Refuse($"{material} is missing");
 
+            var ladderConfig = AssetDatabase.LoadAssetAtPath<Game.World.LadderConfigSO>(LADDER_CONFIG);
+            var ladderEvent = AssetDatabase.LoadAssetAtPath<GameEventSO_LadderRequest>(LADDER_EVENT);
+            var ladderSkin = AssetDatabase.LoadAssetAtPath<Game.World.LadderSkinSO>(LadderVisualBuilder.HUT_SKIN);
+            if (ladderConfig == null || ladderEvent == null || ladderSkin == null) return Refuse($"{LADDER_CONFIG}, {LADDER_EVENT} or {LadderVisualBuilder.HUT_SKIN} is missing");
+
             AssetDatabase.ImportAsset(MODEL_PATH, ImportAssetOptions.ForceSynchronousImport);
             GuardPostBuilder.Remap(MODEL_PATH);
             GroundworksBuilder.RemapWood(MODEL_PATH);
@@ -174,6 +195,7 @@ namespace Game.Editor.World
                     GuardPostBuilder.BuildPiece(stage.transform, source.transform, (JObject)piece, null, null, null, null);
                     Transform hut = stage.transform.Find((string)piece["name"]);
                     Finish(hut, piece);
+                    foreach (JToken ladder in piece["ladders"]) CampGatesBuilder.BuildLadder(hut, (JObject)ladder, ladderConfig, ladderEvent, ladderSkin);
                     PrefabUtility.SaveAsPrefabAsset(hut.gameObject, PrefabPath(hut.name), out bool ok);
                     if (!ok) 
                     {

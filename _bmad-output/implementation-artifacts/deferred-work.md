@@ -3161,3 +3161,8 @@ The *Combat readability* idea (`docs/IDEAS.md`, archived) was cut to the NPC swi
 
 - **`SignNames.IsHidden` tests only the first collider hit:** when that is the signpost's own pole, a wall behind it hides nothing. Low.
 - **The guard post's yard fire**, outside the log wall, still has a pot on a spit. Nobody is sent there by "the kettle" today.
+
+## From spec-farm-manager-bed-clear-of-wall (2026-12-27)
+
+- **Other beds stand a little in a wall**, measured on all 87: `ShortMeasure/Interior/Dormitory/Bed_WorkerPallet_2` 0.20 m into the kitchen
+  partition; ten others 0.07–0.10 m (Warren, East Court bunkhouse, fort keep, gang house, the tavern keeper's bed). Not looked at from the far side.

@@ -4,20 +4,20 @@
   "EastCourt_North_Stair_Steps": 500,
   "EastCourt_North_Stair_Logs": 2312,
   "EastCourt_North_Stair_Boards": 96,
-  "EastCourt_North_Lining_Logs": 492,
-  "EastCourt_North_Lining_Boards": 60,
+  "EastCourt_North_Lining_Logs": 592,
+  "EastCourt_North_Lining_Boards": 72,
   "EastCourt_South_Stair_Steps": 500,
   "EastCourt_South_Stair_Logs": 2312,
   "EastCourt_South_Stair_Boards": 96,
-  "EastCourt_South_Lining_Logs": 506,
-  "EastCourt_South_Lining_Boards": 60,
-  "EastCourt_East_Lining_Logs": 1160,
-  "EastCourt_East_Lining_Boards": 120,
+  "EastCourt_South_Lining_Logs": 592,
+  "EastCourt_South_Lining_Boards": 72,
+  "EastCourt_East_Lining_Logs": 1438,
+  "EastCourt_East_Lining_Boards": 144,
   "EastCourt_West_Stair_Steps": 500,
   "EastCourt_West_Stair_Logs": 2312,
   "EastCourt_West_Stair_Boards": 96,
-  "EastCourt_West_Lining_Logs": 492,
-  "EastCourt_West_Lining_Boards": 60,
+  "EastCourt_West_Lining_Logs": 592,
+  "EastCourt_West_Lining_Boards": 72,
   "EastCourt_Corner_NE_Logs": 1132,
   "EastCourt_Corner_NE_Boards": 72,
   "EastCourt_Corner_SE_Logs": 1000,
@@ -26,9 +26,6 @@
   "EastCourt_Corner_SW_Boards": 72,
   "EastCourt_Corner_NW_Logs": 1000,
   "EastCourt_Corner_NW_Boards": 72,
-  "Pitside_Terrace_Rubble": 3864,
-  "Pitside_Terrace_Flags": 948,
-  "Pitside_Terrace_Steps": 144,
   "Warren_Deck_Logs": 1376,
   "Warren_Deck_Deck": 252,
   "Warren_Deck_Rail": 372,
@@ -37,9 +34,12 @@
   "Wretches_Planks_Lane_Logs": 184,
   "Wretches_Planks_Lane_Deck": 48,
   "Wretches_Planks_Huts_Logs": 184,
-  "Wretches_Planks_Huts_Deck": 60
+  "Wretches_Planks_Huts_Deck": 60,
+  "Arrival_TowerPath_Deck": 300,
+  "Arrival_TowerPath_Risers": 2218,
+  "Arrival_TowerPath_Logs": 768
  },
- "total": 24698,
+ "total": 23652,
  "floors": {
   "east-court-square": {
    "x": [
@@ -75,13 +75,6 @@
    "rise": 0.85,
    "run": 1.9531,
    "risers": 5
-  },
-  {
-   "piece": "Pitside_Terrace",
-   "width": 1.4066,
-   "rise": 1.13,
-   "run": 1.8,
-   "risers": 6
   },
   {
    "piece": "Warren_Stair",
@@ -303,13 +296,13 @@
      "name": "Seat",
      "centre": [
       0.0,
-      0.065,
-      0.2341
+      0.03,
+      0.1853
      ],
      "size": [
       1.9531,
-      0.73,
-      0.5083
+      0.66,
+      0.4106
      ],
      "euler": [
       0.0,
@@ -322,12 +315,12 @@
      "centre": [
       0.0,
       0.29,
-      0.6874
+      0.6386
      ],
      "size": [
       1.9531,
       1.18,
-      0.5783
+      0.6759
      ],
      "euler": [
       0.0,
@@ -601,13 +594,13 @@
      "name": "Seat",
      "centre": [
       0.0,
-      0.065,
-      0.2341
+      0.03,
+      0.1853
      ],
      "size": [
       1.9531,
-      0.73,
-      0.5083
+      0.66,
+      0.4106
      ],
      "euler": [
       0.0,
@@ -620,12 +613,12 @@
      "centre": [
       0.0,
       0.29,
-      0.6874
+      0.6386
      ],
      "size": [
       1.9531,
       1.18,
-      0.5783
+      0.6759
      ],
      "euler": [
       0.0,
@@ -702,13 +695,13 @@
      "name": "Seat",
      "centre": [
       0.0,
-      0.065,
-      0.2341
+      0.03,
+      0.1853
      ],
      "size": [
       5.8594,
-      0.73,
-      0.5083
+      0.66,
+      0.4106
      ],
      "euler": [
       0.0,
@@ -721,12 +714,12 @@
      "centre": [
       0.0,
       0.29,
-      0.6874
+      0.6386
      ],
      "size": [
       5.8594,
       1.18,
-      0.5783
+      0.6759
      ],
      "euler": [
       0.0,
@@ -1000,13 +993,13 @@
      "name": "Seat",
      "centre": [
       0.0,
-      0.065,
-      0.2341
+      0.03,
+      0.1853
      ],
      "size": [
       1.9531,
-      0.73,
-      0.5083
+      0.66,
+      0.4106
      ],
      "euler": [
       0.0,
@@ -1019,12 +1012,12 @@
      "centre": [
       0.0,
       0.29,
-      0.6874
+      0.6386
      ],
      "size": [
       1.9531,
       1.18,
-      0.5783
+      0.6759
      ],
      "euler": [
       0.0,
@@ -1528,184 +1521,6 @@
    ]
   },
   {
-   "name": "Pitside_Terrace",
-   "position": [
-    34.2,
-    0.5,
-    13.0
-   ],
-   "yaw": 0.0,
-   "walk": [
-    {
-     "name": "Stair_Walk",
-     "centre": [
-      -1.5002,
-      0.6168,
-      1.6984
-     ],
-     "size": [
-      1.4066,
-      0.1,
-      2.1253
-     ],
-     "euler": [
-      -32.12,
-      180.0,
-      0.0
-     ]
-    }
-   ],
-   "colliders": [
-    {
-     "name": "West",
-     "centre": [
-      -2.5067,
-      0.415,
-      -0.9975
-     ],
-     "size": [
-      1.1866,
-      1.43,
-      4.245
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "WestCheek",
-     "centre": [
-      -2.6517,
-      0.415,
-      1.875
-     ],
-     "size": [
-      0.8966,
-      1.43,
-      1.5
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "South",
-     "centre": [
-      -0.0203,
-      0.415,
-      -2.1706
-     ],
-     "size": [
-      3.7862,
-      1.43,
-      1.8987
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "East",
-     "centre": [
-      2.4161,
-      0.415,
-      -0.2475
-     ],
-     "size": [
-      1.0866,
-      1.43,
-      5.745
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "NorthEast",
-     "centre": [
-      0.538,
-      0.415,
-      2.0867
-     ],
-     "size": [
-      2.6697,
-      1.43,
-      1.0766
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Landing",
-     "centre": [
-      -1.3552,
-      0.415,
-      0.875
-     ],
-     "size": [
-      1.1166,
-      1.43,
-      0.5
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "EastCheek",
-     "centre": [
-      -0.3586,
-      0.415,
-      1.0867
-     ],
-     "size": [
-      0.8766,
-      1.43,
-      0.9234
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    }
-   ],
-   "notWalkable": [],
-   "lanterns": [],
-   "lights": [],
-   "goods": [],
-   "meshes": [
-    {
-     "object": "Pitside_Terrace_Rubble",
-     "part": "Rubble",
-     "nav": "notWalkable"
-    },
-    {
-     "object": "Pitside_Terrace_Flags",
-     "part": "Flags",
-     "nav": "walk"
-    },
-    {
-     "object": "Pitside_Terrace_Steps",
-     "part": "Steps",
-     "nav": "walk"
-    }
-   ]
-  },
-  {
    "name": "Warren_Deck",
    "position": [
     -23.9,
@@ -1932,7 +1747,7 @@
    "name": "Wretches_Planks_Lane",
    "position": [
     -13.45,
-    0.66,
+    0.65,
     38.05
    ],
    "yaw": 0.0,
@@ -1978,7 +1793,7 @@
    "name": "Wretches_Planks_Huts",
    "position": [
     -15.75,
-    0.64,
+    0.63,
     43.0
    ],
    "yaw": 0.0,
@@ -2017,6 +1832,255 @@
      "object": "Wretches_Planks_Huts_Deck",
      "part": "Deck",
      "nav": "walk"
+    }
+   ]
+  },
+  {
+   "name": "Arrival_TowerPath",
+   "position": [
+    -38.6877,
+    2.648,
+    32.2064
+   ],
+   "yaw": 47.045,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Tread_0",
+     "centre": [
+      -0.205,
+      -0.1619,
+      -1.41
+     ],
+     "size": [
+      1.61,
+      1.0038,
+      1.38
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Tread_1",
+     "centre": [
+      0.06,
+      -0.0456,
+      -0.44
+     ],
+     "size": [
+      1.08,
+      0.6405,
+      0.56
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Tread_2",
+     "centre": [
+      0.06,
+      -0.0969,
+      0.12
+     ],
+     "size": [
+      1.08,
+      0.708,
+      0.56
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Tread_3",
+     "centre": [
+      0.06,
+      -0.201,
+      0.68
+     ],
+     "size": [
+      1.08,
+      0.7318,
+      0.56
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Tread_4",
+     "centre": [
+      0.06,
+      -0.4,
+      1.24
+     ],
+     "size": [
+      1.08,
+      0.7298,
+      0.56
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Tread_5",
+     "centre": [
+      0.06,
+      -0.5257,
+      1.8
+     ],
+     "size": [
+      1.08,
+      0.5812,
+      0.56
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Tread_6",
+     "centre": [
+      0.06,
+      -0.5725,
+      2.36
+     ],
+     "size": [
+      1.08,
+      0.5065,
+      0.56
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rail_End",
+     "centre": [
+      -0.15,
+      0.805,
+      -2.12
+     ],
+     "size": [
+      1.72,
+      0.93,
+      0.16
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rail_0",
+     "centre": [
+      0.63,
+      0.79,
+      -1.42
+     ],
+     "size": [
+      0.14,
+      0.9,
+      1.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rail_1",
+     "centre": [
+      0.63,
+      0.7247,
+      -0.54
+     ],
+     "size": [
+      0.14,
+      0.9,
+      0.56
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rail_2",
+     "centre": [
+      0.63,
+      0.7072,
+      0.02
+     ],
+     "size": [
+      0.14,
+      0.9,
+      0.56
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rail_3",
+     "centre": [
+      0.63,
+      0.6149,
+      0.58
+     ],
+     "size": [
+      0.14,
+      0.9,
+      0.56
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "Arrival_TowerPath_Deck",
+     "part": "Deck",
+     "nav": "walk"
+    },
+    {
+     "object": "Arrival_TowerPath_Risers",
+     "part": "Risers",
+     "nav": "ignore"
+    },
+    {
+     "object": "Arrival_TowerPath_Logs",
+     "part": "Logs",
+     "nav": "notWalkable"
     }
    ]
   }
