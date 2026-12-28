@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>competitive research: quest design in RPGs acclaimed for their quests</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1f1d1a;--muted:#6b665e;--line:#e4e0d8;--accent:#8a5a2b;--card:#fff;
+--ver:#2f6b3a;--med:#7a6a1f;--low:#9a4b16;--unv:#a8251f;--dis:#6d2a8a}
+@media (prefers-color-scheme:dark){:root{--bg:#16140f;--fg:#ece7de;--muted:#a59d90;--line:#2f2b24;--accent:#d39b5e;--card:#1e1b15;
+--ver:#7fc78c;--med:#d8c56a;--low:#e79a5e;--unv:#ff7b72;--dis:#d39af0}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:2rem 1.25rem 1rem;max-width:1100px;margin:auto;border-bottom:1px solid var(--line)}
+header h1{margin:.2rem 0 .6rem;font-size:1.6rem;line-height:1.25}
+.meta{display:flex;flex-wrap:wrap;gap:.4rem 1rem;color:var(--muted);font-size:.88rem}
+.meta b{color:var(--fg);font-weight:600}
+.wrap{max-width:1100px;margin:auto;display:grid;grid-template-columns:230px 1fr;gap:2rem;padding:1rem 1.25rem 4rem}
+nav{position:sticky;top:1rem;align-self:start;font-size:.88rem}nav ul{list-style:none;padding:0;margin:0}
+nav li{margin:.35rem 0}nav a{color:var(--muted);text-decoration:none}nav a:hover{color:var(--accent)}
+main{min-width:0}h2{margin-top:2.4rem;padding-top:.4rem;border-top:1px solid var(--line);font-size:1.3rem}
+.card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:.2rem 1.4rem 1rem}
+.card h2{border:0;margin-top:1rem}
+a{color:var(--accent)}a.cite{font-size:.8em;text-decoration:none;vertical-align:super;line-height:0}
+table{border-collapse:collapse;width:100%;font-size:.88rem;margin:1rem 0}th,td{border:1px solid var(--line);padding:.4rem .55rem;text-align:left;vertical-align:top}
+th{background:var(--card)}.tbl{overflow-x:auto}
+details summary{cursor:pointer;color:var(--accent);font-weight:600;margin:.5rem 0}
+.badge{display:inline-block;border:1px solid currentColor;border-radius:4px;padding:0 .3rem;font-size:.82em;font-weight:600;line-height:1.4}
+.b-ver{color:var(--ver)}.b-med{color:var(--med)}.b-low{color:var(--low)}
+.b-unv{color:#fff;background:var(--unv);border-color:var(--unv)}.b-dis{color:#fff;background:var(--dis);border-color:var(--dis)}
+.legend{font-size:.85rem;color:var(--muted);margin:.8rem 0 0}.legend .badge{margin-right:.3rem}
+code{font-size:.9em}
+@media (max-width:820px){.wrap{grid-template-columns:1fr}nav{position:static}}
+</style></head><body>
+<header><div class="meta">competitive research · 2026-12-28</div><h1>Quest design in RPGs acclaimed for their quests</h1>
+<div class="meta"><span><b>Decision:</b> Set 10 to 20 checkable quest design rules for the quests:design command</span></div>
+<div class="meta"><span><b>Depth:</b> preset standard, 2 rounds</span><span><b>Validation:</b> normal</span><span><b>Ledger:</b> 8 verified · 14 unverified · 2 disputed</span><span><b>Status:</b> complete</span></div>
+<p class="legend"><span class="badge b-ver">verified / strong</span><span class="badge b-med">medium / moderate</span><span class="badge b-low">low / opinion</span><span class="badge b-unv">unverified</span><span class="badge b-dis">disputed</span> Claims without a badge rest on a source graded high.</p></header>
+<div class="wrap"><nav><ul><li><a href="#executive-summary">Executive summary</a></li><li><a href="#candidate-rules-at-a-glance">Candidate rules at a glance</a></li><li><a href="#how-to-read-this-report">How to read this report</a></li><li><a href="#1-quest-structure-and-hooks">1. Quest structure and hooks</a></li><li><a href="#2-choices-consequences-and-what-they-cost">2. Choices, consequences and what they cost</a></li><li><a href="#3-guidance-without-quest-markers">3. Guidance without quest markers</a></li><li><a href="#4-objective-variety-fetch-and-kill-quests">4. Objective variety, fetch and kill quests</a></li><li><a href="#5-rewards-and-links-between-quests-npcs-and-factions">5. Rewards, and links between quests, NPCs and factions</a></li><li><a href="#6-reception-what-is-praised-and-blamed">6. Reception: what is praised and blamed</a></li><li><a href="#cross-dimension-insights">Cross-dimension insights</a></li><li><a href="#recommendations">Recommendations</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#source-appendix">Source appendix</a></li><li><a href="#staleness-map">Staleness map</a></li></ul></nav><main><p><strong>Decision this research serves:</strong> set 10 to 20 checkable quest design rules that the <code>quests:design</code> command will apply to every quest.</p>
+<p><strong>Scope:</strong> Gothic 1 and 2 (with the 2026 Gothic 1 Remake), The Chronicles of Myrtana: Archolos, The Witcher 3, Kingdom Come: Deliverance (KCD) 1 and 2,
+Fallout: New Vegas, Disco Elysium, Baldur's Gate 3 (BG3). Counter-examples: Dragon Age: Inquisition and Starfield. No game was swapped.
+Small-team RPGs (Pentiment, Drova, Esoteric Ebb, The Age of Decadence, Citizen Sleeper) were added in round 2 as evidence on cost.</p>
+<p>Labels, checked statements and recurring names are explained in <strong>How to read this report</strong>, below the rules table.</p>
+<section class="card"><h2 id="executive-summary">Executive summary</h2>
+<p><strong>What to do:</strong> choose from the 19 candidate rules below, detailed in <strong>Recommendations</strong>. Test these seven first: R1 (a turn), R3 (goal, not method), R4 (broken-state table), R6 (a visible
+consequence), R7 (shared core), R9 (directions that stay available) and R12 (failure is an outcome). They have the best evidence and most cost writing time, not new systems.</p>
+<p>Four findings drive this:</p>
+<ol>
+<li><strong>Context decides, not the type of objective.</strong> CD Projekt's "no fetch quests" rule bans the shopping list, not carrying things <a class="cite" href="#src-1">[1]</a>. In one Dragon Age: Inquisition
+   zone, the same reviewer accepted killing ten rams for refugees and rejected killing three bears because of a stranger's note <a class="cite" href="#src-2">[2]</a>. But a written reason is not
+   enough: five herbs that a clan supposedly needed to survive grew ten steps from the woman asking for them <a class="cite" href="#src-3">[3]</a>, and players forget context when many errands are given at once
+   <a class="cite" href="#src-4">[4]</a>. The errand needs a turn, a character or a visible effect.</li>
+<li><strong>Consequences must be seen and traced, and they do not need branches.</strong> Sasko (The Witcher 3) calls an untelegraphed consequence mostly not worth the investment <a class="cite" href="#src-5">[5]</a>. The cheap
+   forms found are a stored flag with a changed line <a class="cite" href="#src-6">[6]</a>, a hidden score read once <a class="cite" href="#src-7">[7]</a>, new occupants in a place, with a few barks (short lines spoken in passing) <a class="cite" href="#src-8">[8]</a> and a trader who is
+   gone <span class="badge b-med">(medium)</span> <a class="cite" href="#src-9">[9]</a>. Long exclusive branches are what a freelance designer <a class="cite" href="#src-10">[10]</a> and a critic of one small team's game <a class="cite" href="#src-11">[11]</a> warn about.</li>
+<li><strong>Quests without markers fail in a few specific, checkable ways.</strong> The complaints name an ambiguous landmark, a kill-all count with no hint of where the rest are <a class="cite" href="#src-12">[12]</a>, no
+   way to ask the obvious question <a class="cite" href="#src-13">[13]</a>, a location written too late <span class="badge b-med">(medium)</span> <a class="cite" href="#src-14">[14]</a>, wrong compass words <span class="badge b-med">(medium)</span> <a class="cite" href="#src-15">[15]</a>, and a direction heard once and
+   gone <span class="badge b-med">(medium)</span> <a class="cite" href="#src-16">[16]</a>. Praise goes to the same games when places are distinctive and information stays available.</li>
+<li><strong>Every quest needs an answer to a broken state.</strong> Larian scripts against dead NPCs, stolen items and steps done out of order <a class="cite" href="#src-17">[17]</a>; Obsidian required New Vegas to survive
+   killing everyone or no one <a class="cite" href="#src-18">[18]</a>. A 2026 review faults a game for quests silently lost by order of play <a class="cite" href="#src-19">[19]</a>. A clear, acknowledged failure is a valid and
+   cheap answer. This matters most in a world where deaths are permanent.</li>
+</ol>
+<p><strong>Biggest caveat:</strong> rewards and faction links have the thinnest evidence. No developer explanation of reward size, of New Vegas's reputation system or of KCD's
+per-town reputation was found, so R16 to R18 lean mostly on critics, guides and players. Two popular beliefs did not survive checking as stated: that delayed consequences impress <em>most</em>,
+and that exclusive branches are <em>always</em> a waste.</p>
+</section>
+<h2 id="candidate-rules-at-a-glance">Candidate rules at a glance</h2>
+<p><strong>Evidence labels:</strong> <strong>Strong</strong> = developer statements plus an independent source. <strong>Moderate</strong> = one developer or several critics. <strong>Opinion</strong> = isolated cases or our inference.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Candidate rule</th>
+<th>Evidence</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>Every quest has a turn</td>
+<td><span class="badge b-ver">Strong</span></td>
+<td>Low</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>The world agrees with the stated need</td>
+<td><span class="badge b-med">Moderate</span></td>
+<td>Low</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>The objective names the goal, not the method, and two routes reach it</td>
+<td><span class="badge b-ver">Strong</span></td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>Every quest answers the broken states</td>
+<td><span class="badge b-ver">Strong</span></td>
+<td>Low to medium</td>
+</tr>
+<tr>
+<td>R5</td>
+<td>Every option has a reason to be chosen</td>
+<td><span class="badge b-ver">Strong</span></td>
+<td>Low</td>
+</tr>
+<tr>
+<td>R6</td>
+<td>Every outcome leaves a visible, traceable mark</td>
+<td><span class="badge b-ver">Strong</span></td>
+<td>Low</td>
+</tr>
+<tr>
+<td>R7</td>
+<td>One shared core, short exclusive parts</td>
+<td><span class="badge b-ver">Strong</span> for a small team</td>
+<td>Saves cost</td>
+</tr>
+<tr>
+<td>R8</td>
+<td>Someone acknowledges the result</td>
+<td><span class="badge b-med">Moderate</span></td>
+<td>Low</td>
+</tr>
+<tr>
+<td>R9</td>
+<td>Directions are true, unique and stay available</td>
+<td><span class="badge b-ver">Strong</span></td>
+<td>Low</td>
+</tr>
+<tr>
+<td>R10</td>
+<td>Someone can be asked</td>
+<td><span class="badge b-med">Moderate</span></td>
+<td>Low</td>
+</tr>
+<tr>
+<td>R11</td>
+<td>No hidden precondition, no blind count</td>
+<td><span class="badge b-low">Opinion</span></td>
+<td>Low</td>
+</tr>
+<tr>
+<td>R12</td>
+<td>Failure is an outcome</td>
+<td><span class="badge b-ver">Strong</span></td>
+<td>Low</td>
+</tr>
+<tr>
+<td>R13</td>
+<td>Time limits are announced and rare</td>
+<td><span class="badge b-med">Moderate</span></td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>R14</td>
+<td>A kill quest gives a reason, useful knowledge or a decision</td>
+<td><span class="badge b-med">Moderate</span></td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>R15</td>
+<td>No repeated pattern nearby</td>
+<td><span class="badge b-med">Moderate</span></td>
+<td>Free</td>
+</tr>
+<tr>
+<td>R16</td>
+<td>The reward fits the solution and never punishes kindness</td>
+<td><span class="badge b-low">Opinion</span></td>
+<td>Low</td>
+</tr>
+<tr>
+<td>R17</td>
+<td>A faction quest says which doors it closes</td>
+<td><span class="badge b-low">Opinion</span></td>
+<td>Low</td>
+</tr>
+<tr>
+<td>R18</td>
+<td>Every quest touches another quest, NPC or faction</td>
+<td><span class="badge b-med">Moderate</span></td>
+<td>Low</td>
+</tr>
+<tr>
+<td>R19</td>
+<td>No recap scenes; key facts stand alone</td>
+<td><span class="badge b-med">Moderate</span></td>
+<td>Saves cost</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="how-to-read-this-report">How to read this report</h2>
+<p><strong>Reading the labels:</strong> an unmarked claim rests on a source graded high, which means the source clearly says it, not that it is proven. "<span class="badge b-med">(medium)</span>" and "<span class="badge b-low">(low)</span>" mark
+weaker sources. Most evidence here is what designers and critics <em>say</em> works. Nothing found measures it. In the Source appendix, a source carries the lowest grade given to any claim taken from it.</p>
+<p>Eleven statements were checked against independent sources (<code>digests/verification-r2.md</code>). "Verified" means supported, "<span class="badge b-ver">narrowed</span>" true in a smaller form, "<span class="badge b-dis">disputed</span>" that sources disagree, "<span class="badge b-unv">unverified</span>" not enough evidence:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>Statement as first worded</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V1</td>
+<td>An errand is fine if it carries story</td>
+<td><span class="badge b-ver">Verified</span></td>
+</tr>
+<tr>
+<td>V2</td>
+<td>Delayed consequences impress most, if the cause is visible</td>
+<td><span class="badge b-dis">Disputed</span></td>
+</tr>
+<tr>
+<td>V3</td>
+<td>Exclusive story branches are a poor investment</td>
+<td><span class="badge b-dis">Disputed</span></td>
+</tr>
+<tr>
+<td>V4</td>
+<td>Every quest needs an answer to broken states</td>
+<td>Verified, <span class="badge b-ver">narrowed</span></td>
+</tr>
+<tr>
+<td>V5</td>
+<td>Quests without markers need precise directions and known facts</td>
+<td>Verified, <span class="badge b-ver">narrowed</span></td>
+</tr>
+<tr>
+<td>V6</td>
+<td>Timers are accepted if announced, resented if hidden</td>
+<td>Verified, <span class="badge b-ver">narrowed</span></td>
+</tr>
+<tr>
+<td>V7</td>
+<td>Missing acknowledgement is resented more than missing branches</td>
+<td><span class="badge b-unv">Unverified</span></td>
+</tr>
+<tr>
+<td>V8</td>
+<td>Exclusive faction joining is a strength that thins out later</td>
+<td><span class="badge b-ver">Verified</span></td>
+</tr>
+<tr>
+<td>V9</td>
+<td>Dense skill checks early; failure leads somewhere</td>
+<td>Early density <span class="badge b-unv">unverified</span>; failure <span class="badge b-ver">verified</span></td>
+</tr>
+<tr>
+<td>V10</td>
+<td>Filler harms even a good RPG</td>
+<td>Verified, <span class="badge b-ver">narrowed</span></td>
+</tr>
+<tr>
+<td>V11</td>
+<td>Kill quests need investigation, a named target and a decision</td>
+<td><span class="badge b-ver">Narrowed</span>, thin</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Names used often:</strong> Sasko (CD Projekt, quest designer on The Witcher 3), Sawyer (Obsidian, director of New Vegas and Pentiment), Kostov (Larian, scripter), Keenan and Kurvitz (ZA/UM, writers of Disco Elysium),
+Pankratz (Piranha Bytes, director on Gothic, Risen and Elex). Studios: Alkimia (Gothic 1 Remake), Warhorse (KCD), inkle (80 Days).</p>
+<h2 id="1-quest-structure-and-hooks">1. Quest structure and hooks</h2>
+<p><strong>Finding a quest.</strong> In the cases found, the praised hooks come from a person or from something the player has just seen. The Witcher 3's notice boards mix contracts with mundane notices useless to the player, which
+makes them a quest hub that does not feel built for the hero <span class="badge b-med">(medium)</span> <a class="cite" href="#src-20">[20]</a>. Night of the Raven, Gothic 2's expansion, plants its content from the start: Xardas mentions a threat in his second sentence,
+Cavalorn stands a few steps from the tower, and disappearances and earthquakes point at the new area <a class="cite" href="#src-21">[21]</a>. The weak version is Starfield's: quests enter the log from
+overheard chatter and mean nothing until the player follows the marker <a class="cite" href="#src-22">[22]</a>. The same critic's rule of thumb is that a job from a terminal, not a person, is probably bad <a class="cite" href="#src-22">[22]</a>.</p>
+<p><strong>Opening.</strong> Sasko's GDC 2023 talk advises withholding key information on purpose: "We want the players to want the story" <a class="cite" href="#src-5">[5]</a>. The Bloody Baron does this:
+he will not say what he knows about Ciri until Geralt finds his family, and the search of his own house reveals why they fled <a class="cite" href="#src-23">[23]</a>. Keenan (Disco Elysium) describes the opposite failure: players see at once that an
+NPC in crisis will hand out a task, and stop listening. ZA/UM made characters strange and particular first, and functional second <a class="cite" href="#src-6">[6]</a>.</p>
+<p><strong>Turning.</strong> The praised quests break the expectation they set:</p>
+<ul>
+<li>Starfield's UC Vanguard supply run becomes a monster siege <a class="cite" href="#src-24">[24]</a>.</li>
+<li>KCD1's <em>Masquerade</em> has you collect real Cuman armour, then learn it is no use because villagers expect a caricature <a class="cite" href="#src-25">[25]</a>.</li>
+<li>Planescape: Torment's cursed box "starts out like a standard fedex quest" until nobody wants it and the player returns to confront the giver <a class="cite" href="#src-26">[26]</a>.</li>
+<li>KCD2's <em>The Thunderstone</em> is one plain objective whose holder keeps changing, and ends in a dilemma between two needy families <a class="cite" href="#src-27">[27]</a>.</li>
+</ul>
+<p>The Witcher 3's writers also avoided repeating one trick, so that players could not predict the pattern <span class="badge b-med">(pre-release, medium)</span> <a class="cite" href="#src-28">[28]</a>.</p>
+<p><strong>Structuring a group of quests.</strong> In the Gothic 1 Remake, admission to the Old Camp bundles small jobs from different residents under one goal, impressing the camp's Shadows, and at least one job can be skipped <span class="badge b-med">(medium)</span> <a class="cite" href="#src-29">[29]</a>.
+The New Camp's admission ends in a collective test, a rank and armour; its guide calls the process "very long-winded", with much running back and forth <a class="cite" href="#src-30">[30]</a>.</p>
+<p><strong>Closing.</strong> Sasko advises cutting the conversations where several characters in turn repeat what just happened, and giving key information in quiet, focused moments <a class="cite" href="#src-5">[5]</a>. He now says the almost
+four-hour Baron quest needed better pacing; later practice was beats of about 40 minutes, then a breather <a class="cite" href="#src-31">[31]</a>. A Starfield reviewer names the missing close as the fault: "promising starts frequently come to
+disappointing conclusions" <a class="cite" href="#src-32">[32]</a>.</p>
+<p><strong>Surviving the player.</strong> Larian's stated goals are that the game can always be finished and that the story stays consistent <a class="cite" href="#src-17">[17]</a>. Its quest logic stores arrival, not route: "We just know that you arrived
+at B" <a class="cite" href="#src-33">[33]</a>. When a needed NPC is dead, Larian uses one the player has met, then another, then a new one <a class="cite" href="#src-17">[17]</a>. Substitutes have a cost: one stand-in later speaks as if the dead man were
+alive <a class="cite" href="#src-34">[34]</a>. The cheaper form is an object: if both leads to Act 2 die, a journal appears on the last body <a class="cite" href="#src-35">[35]</a>.</p>
+<h2 id="2-choices-consequences-and-what-they-cost">2. Choices, consequences and what they cost</h2>
+<p><strong>What makes a choice feel real</strong></p>
+<ul>
+<li><em>Every option has a reason to be picked.</em> Sawyer's test for an option is "Why would anyone want to pick c?" <a class="cite" href="#src-36">[36]</a>. Sasko asks for dilemmas that match what the player would naturally want to do, with stakes set up first <a class="cite" href="#src-5">[5]</a>.</li>
+<li><em>There is something between the extremes.</em> One reviewer blamed a Starfield crime investigation for offering only killing the culprit or taking a bribe, with no way back to the quest giver to discuss it <a class="cite" href="#src-37">[37]</a>.</li>
+<li><em>The game does not label the right answer.</em> A BG3 critic praised it for having "the confidence to let you simply not know" <a class="cite" href="#src-38">[38]</a>.</li>
+<li><em>The choice has an aftermath.</em> BG3's launch evil ending lasted seconds and was called "a choice for choice's sake" <a class="cite" href="#src-39">[39]</a>. Larian's later epilogue, added for the abrupt ending in general, was mostly talk and paper: a reunion party, letters and newspaper clippings <a class="cite" href="#src-40">[40]</a>.</li>
+<li><em>It can matter with no later effect.</em> One critic valued Avowed's choices that led nowhere else, and disliked The Veilguard's pop-ups proving that choices mattered <a class="cite" href="#src-41">[41]</a>.</li>
+</ul>
+<p><strong>Delay and visibility (V2, <span class="badge b-dis">disputed</span> as first worded).</strong> Sasko says delayed consequences make the biggest impression and must be visible <a class="cite" href="#src-5">[5]</a>; Cyberpunk's discreet ones went unnoticed, while The Witcher 3 had
+Geralt recap the link <a class="cite" href="#src-42">[42]</a>. An independent case supports the effect: a town in Avowed burns hours after a missed hint, and the writer could work out why <a class="cite" href="#src-16">[16]</a>. Nothing found
+shows delayed consequences impress <em>most</em>. How to signal is also contested. Sawyer always tells the player that something counted, without saying who or how <a class="cite" href="#src-43">[43]</a>, while Gearbox removed its
+"will remember that" message on purpose <span class="badge b-med">(medium)</span> <a class="cite" href="#src-44">[44]</a>. The common ground is that the player can trace the cause inside the fiction.</p>
+<p><strong>What it costs.</strong> The figures below are the ones found:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Figure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Letting the player pick one of four call signs (Disco Elysium)</td>
+<td>428 new dialogue cards, all voiced and localized <a class="cite" href="#src-6">[6]</a></td>
+</tr>
+<tr>
+<td>All of Disco Elysium's writing</td>
+<td>one million words, five years, about 70% rewritten once and 50% twice <a class="cite" href="#src-45">[45]</a></td>
+</tr>
+<tr>
+<td>New Vegas</td>
+<td>18 months, about 65,000 lines; "It's triage." <a class="cite" href="#src-46">[46]</a></td>
+</tr>
+<tr>
+<td>A big Witcher 3 quest script</td>
+<td>one to two weeks for a first draft, then months of iteration <a class="cite" href="#src-42">[42]</a></td>
+</tr>
+<tr>
+<td>A Witcher 3 open-world side quest</td>
+<td>mostly built around existing assets; target of at most 15 lines, often broken <a class="cite" href="#src-47">[47]</a></td>
+</tr>
+<tr>
+<td>Pentiment</td>
+<td>about 15 people, three years, "as scrappy as possible" <a class="cite" href="#src-48">[48]</a></td>
+</tr>
+<tr>
+<td>Esoteric Ebb</td>
+<td>one writer, 2018 to 2026, over 1.25 million words written <span class="badge b-med">(medium)</span> <a class="cite" href="#src-49">[49]</a>, 700,000 shipped <a class="cite" href="#src-50">[50]</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Branch or share the core? (V3, <span class="badge b-dis">disputed</span> in general, sound for a small team.)</strong> CD Projekt's co-CEO calls The Witcher 2's split middle act "a waste of resources" from a production view <a class="cite" href="#src-51">[51]</a>. Cannon, a freelance narrative
+designer, says consequence-driven branching costs "so much time, money, crunch, and wasted content" <a class="cite" href="#src-10">[10]</a>. An essay on The Age of Decadence blames multiplying branches for a late game that feels "short and curiously empty", partly fixed by later patches <a class="cite" href="#src-11">[11]</a>.
+On the other side, inkle saw 80 Days' unseen content as an advantage <a class="cite" href="#src-52">[52]</a>, and Larian invests in content that "maybe 0.001% of the audience will see" <a class="cite" href="#src-53">[53]</a>. inkle's content was made of short city episodes, with only a few variables
+tracked between them <a class="cite" href="#src-54">[54]</a>, and Larian was approaching 500 people <a class="cite" href="#src-55">[55]</a>. Our reading: exclusive content works when it is short and self-contained, or when the studio is very large.</p>
+<p><strong>Cheap reactivity, from cheapest to dearest</strong> (the order is ours)</p>
+<ol>
+<li><em>A changed line.</em> One stored yes/no, read by a later line: Disco Elysium's shaved beard <a class="cite" href="#src-6">[6]</a>. In Gothic 2, the bully who bars the port tavern shows respect if you return as a mage <a class="cite" href="#src-26">[26]</a>.</li>
+<li><em>A shared history score.</em> Pentiment adds up what an NPC liked and disliked, reads it at one moment, and shows what the NPC remembers (from a student paper) <a class="cite" href="#src-7">[7]</a>.</li>
+<li><em>Who stands in a place.</em> Obsidian's design document for a site in The Outer Worlds 2 lets the cleared site fill with the winning faction's troops: "a few of these troops should have barks, but that's it" <a class="cite" href="#src-8">[8]</a>. In Kenshi, handing in a leader empties their camp <a class="cite" href="#src-56">[56]</a>.</li>
+<li><em>One object, two recipients.</em> In the Gothic 1 Remake, Diego's list can go to the rival camp, which opens a new quest with a falsified list <a class="cite" href="#src-30">[30]</a>.</li>
+<li><em>Simulation reused.</em> KCD1's theft quest draws on routines, noise and dogs, not scripted options <a class="cite" href="#src-57">[57]</a>. The hidden bill was large: almost 14 months of finishing work after launch <a class="cite" href="#src-58">[58]</a>.</li>
+</ol>
+<p>The form to avoid is a recurring variable that every speaker must use, such as the call sign above.</p>
+<p>Two warnings. Micro-reactivity raises expectations: "The player starts noticing when it's not happening" <a class="cite" href="#src-45">[45]</a>. And acknowledgement does not rescue a dull choice <a class="cite" href="#src-41">[41]</a>. The claim that
+players resent missing acknowledgement <em>more</em> than missing branches stays <strong><span class="badge b-unv">unverified</span></strong> (V7); that small acknowledgements are noticed is supported <a class="cite" href="#src-26">[26]</a><a class="cite" href="#src-59">[59]</a>.</p>
+<p><strong>Failure and time.</strong> CD Projekt never fails a main quest because of a choice: "We treat those things as outcomes" <a class="cite" href="#src-60">[60]</a>. In KCD1, most quests bend when an appointment is missed <a class="cite" href="#src-61">[61]</a>, and one quest lets a failed objective be won back because the
+fugitive really is on the road <a class="cite" href="#src-62">[62]</a>. A critic praised Disco Elysium because failures are "not dead-ends" <a class="cite" href="#src-63">[63]</a>. On time limits (V6, <span class="badge b-ver">narrowed</span>), quests cut off by story progress without warning felt "rather unfair" in Hell is Us <a class="cite" href="#src-64">[64]</a>, and a guide warns players of the same in The Veilguard <a class="cite" href="#src-65">[65]</a>, while KCD2's audible
+twelve-bell countdown was called "deeply memorable" after three game-overs <a class="cite" href="#src-66">[66]</a>. In KCD1, timers start only on acceptance <a class="cite" href="#src-61">[61]</a>, but no independent source says that this is what makes them fair.</p>
+<h2 id="3-guidance-without-quest-markers">3. Guidance without quest markers</h2>
+<p><strong>The remake changed the journal, not the principle.</strong> Alkimia refused a minimap even as an option, but judged that the original's guidance "just wasn't enough". It added a diary and an objective view, written as
+"what would the hero know" (pre-release) <a class="cite" href="#src-67">[67]</a>. Disco Elysium's journal needed "a complete overhaul one year before release" <a class="cite" href="#src-45">[45]</a>.</p>
+<p><strong>What works</strong></p>
+<ul>
+<li><em>A place relative to something visible.</em> Assassin's Creed Odyssey's exploration mode has the giver place the target by landmark, and the clue stays on screen <a class="cite" href="#src-68">[68]</a>. KCD1 marks an area, never the answer, though some find the areas too large <a class="cite" href="#src-57">[57]</a>.</li>
+<li><em>Being walked there.</em> Some Gothic Remake NPCs lead the way <a class="cite" href="#src-12">[12]</a>.</li>
+<li><em>Someone to ask.</em> KCD2's hardcore mode replaces position markers with NPCs who say roughly where you are, plus sun, moon and stars <a class="cite" href="#src-69">[69]</a>. Warhorse also placed a beggar as a "road sign" where the player is set free <a class="cite" href="#src-70">[70]</a>.</li>
+<li><em>A map to find or buy, and a record of people met</em> <a class="cite" href="#src-67">[67]</a><a class="cite" href="#src-71">[71]</a>. Elden Ring's lack of an NPC record was a major frustration, and a patch added map icons within weeks <a class="cite" href="#src-72">[72]</a>.</li>
+<li><em>A compact, distinctive world.</em> PC Games credits Khorinis's dense, memorable places <a class="cite" href="#src-73">[73]</a>. Vague trails worked in FromSoftware's small worlds and failed on Elden Ring's map <a class="cite" href="#src-74">[74]</a>.</li>
+</ul>
+<p><strong>How it fails</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Landmark that fits several places</td>
+<td>"the cave near the pond" in the Gothic Remake <a class="cite" href="#src-12">[12]</a></td>
+</tr>
+<tr>
+<td>Kill-all count with no hint of what is left</td>
+<td>bloodflies "within 20 paces" <a class="cite" href="#src-12">[12]</a></td>
+</tr>
+<tr>
+<td>No option to ask an NPC who clearly knows</td>
+<td>the free bed in the Old Camp <a class="cite" href="#src-13">[13]</a></td>
+</tr>
+<tr>
+<td>Location written only at a later state <span class="badge b-med">(medium)</span></td>
+<td>"I need to talk to Lester", who stood outside the mine <a class="cite" href="#src-14">[14]</a></td>
+</tr>
+<tr>
+<td>Word in the text differs from the item <span class="badge b-med">(medium)</span></td>
+<td>"swampweed", when only one named variety counted <a class="cite" href="#src-14">[14]</a></td>
+</tr>
+<tr>
+<td>Unstated precondition <span class="badge b-med">(medium)</span></td>
+<td>Klaasje's window in Disco Elysium <a class="cite" href="#src-75">[75]</a></td>
+</tr>
+<tr>
+<td>Wrong direction <span class="badge b-med">(medium)</span></td>
+<td>two wrong compass words and one wrong place name in Morrowind <a class="cite" href="#src-15">[15]</a></td>
+</tr>
+<tr>
+<td>Overshoot cue missed (our reading; a reply says the journal gives one)</td>
+<td>six in-game days past the ruins in Morrowind <a class="cite" href="#src-76">[76]</a></td>
+</tr>
+<tr>
+<td>Solution that contradicts the brief</td>
+<td>recruiting Old Camp people without going there <a class="cite" href="#src-13">[13]</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>V5 is <span class="badge b-ver">verified</span> in a narrower form: without markers, facts must stay available after the conversation and places must be readable. Precise text is not the only way. Hell is Us mostly works with no stated
+objectives, but going back for a missed spot "can become tedious", with no way to place your own marks <a class="cite" href="#src-64">[64]</a>. The uncounted kill-all rests on one review only.</p>
+<p><strong>The limit.</strong> Directions must be written in from the start: a critic argues that Skyrim is unplayable with markers off because nobody says where things are <a class="cite" href="#src-77">[77]</a>. Many players still could not find Morrowind's first contact despite a full briefing <span class="badge b-med">(medium, the author's impression)</span> <a class="cite" href="#src-77">[77]</a>.
+The Elder Scrolls Online's director says very few people would play a game with such directions today <a class="cite" href="#src-78">[78]</a>. Archolos draws both verdicts, a superb journal <span class="badge b-med">(medium)</span> <a class="cite" href="#src-79">[79]</a> and "vague" logs <span class="badge b-med">(medium)</span> <a class="cite" href="#src-80">[80]</a>.</p>
+<h2 id="4-objective-variety-fetch-and-kill-quests">4. Objective variety, fetch and kill quests</h2>
+<p><strong>Fetch.</strong> The banned form is "get me 10 bear pelts, 5 eggs, 6 candles"; carrying one object is fine if it leads to a conversation, a choice or a secret <a class="cite" href="#src-1">[1]</a>. Kotaku's critics say of the Baron quest that the play is ordinary and "the context it's wrapped in" is
+everything <a class="cite" href="#src-81">[81]</a>. V1 is <span class="badge b-ver">verified</span> by designers from other studios <a class="cite" href="#src-4">[4]</a><a class="cite" href="#src-26">[26]</a>. Techniques seen:</p>
+<ul>
+<li><em>Temptation.</em> Whistler gives you 100 ore to buy back his sword for 110, and you may keep the money; Diego is impressed by the swindle <a class="cite" href="#src-29">[29]</a>.</li>
+<li><em>Several verbs on one small problem.</em> New Vegas's <em>Flags of Our Foul-Ups</em> can be solved with Speech, Science, training or drugs <a class="cite" href="#src-82">[82]</a>.</li>
+<li><em>First rung of a job.</em> Starfield's Ryujin line starts with fetching coffee and moves to spying <a class="cite" href="#src-24">[24]</a>.</li>
+<li><em>A weak hero.</em> Turnip picking in Gothic 2 is welcome because every early fight can kill you <a class="cite" href="#src-83">[83]</a>. The model breaks when safe quests run out <a class="cite" href="#src-12">[12]</a>.</li>
+</ul>
+<p><strong>Kill (V11, <span class="badge b-ver">narrowed</span>, thin evidence).</strong> The Witcher 3 dropped generated contracts because the result was "very unsatisfying" <a class="cite" href="#src-47">[47]</a>. The handmade <em>Devil by the Well</em> goes from notice to haggling, a search of the village and well, the bestiary, a ritual, the fight,
+then the report <a class="cite" href="#src-84">[84]</a>. The research gives both the weakness and the victim's past, which gave one critic "a real sense of empathy" <a class="cite" href="#src-85">[85]</a>. It also has to pay off in play: Kotaku's reviewer says it matters because equipment cannot change
+during the fight, but that the mysteries rarely need the player's own deduction <a class="cite" href="#src-86">[86]</a>. Another way is to make the target a decision, such as Avowed's traitor <span class="badge b-med">(medium)</span> <a class="cite" href="#src-41">[41]</a>. Nothing found shows that a <em>named</em> target is what does it.</p>
+<p><strong>Variety.</strong> Repetition is blamed even in the best games: The Witcher 3's clue trails were "overcooked" <a class="cite" href="#src-87">[87]</a>, and Starfield's temples are "interesting exactly once" <a class="cite" href="#src-32">[32]</a>. Assassin's Creed Origins
+allowed only one "eradicate" quest per hub <a class="cite" href="#src-88">[88]</a>. Tailing is the worst case found: following Bullit for slow laps with no risk of being noticed tests only patience <a class="cite" href="#src-13">[13]</a>.</p>
+<p><strong>Filler (V10, <span class="badge b-ver">narrowed</span>).</strong> Inquisition's Hinterlands holds fifty-four side quests, but the designer who counted them blames lost momentum, not the number <a class="cite" href="#src-89">[89]</a>. Its creative director admits "We underestimated, to some degree, the completionist drive"
+<a class="cite" href="#src-90">[90]</a>. Light quests are useful "buffers" between heavy ones <a class="cite" href="#src-3">[3]</a>.</p>
+<h2 id="5-rewards-and-links-between-quests-npcs-and-factions">5. Rewards, and links between quests, NPCs and factions</h2>
+<p><em>This is the thinnest dimension: mostly critics, guides and players.</em></p>
+<p><strong>Rewards that carry meaning</strong></p>
+<ul>
+<li><em>A person.</em> Gothic's learning points are worthless without a teacher, so players remember who teaches what <a class="cite" href="#src-91">[91]</a>. KCD1's miller turns a debt into a fence, a lockpicking teacher and a questline <a class="cite" href="#src-92">[92]</a>.</li>
+<li><em>A reward that fits the solution.</em> Cass's bonus in New Vegas depends on a bloody or a peaceful ending <span class="badge b-med">(medium)</span> <a class="cite" href="#src-93">[93]</a>.</li>
+<li><em>A lasting cost.</em> The unique rifle This Machine is available on both paths, but turning in the smuggler removes a trader <span class="badge b-med">(medium)</span> <a class="cite" href="#src-9">[9]</a>.</li>
+<li><em>Reporting back pays.</em> In <em>Devil by the Well</em>, the return visit gives as much XP as the kill <a class="cite" href="#src-84">[84]</a>.</li>
+<li><em>A refused reward.</em> Citizen Sleeper's creator still recalls a Witcher 3 quest in which an old man, shown that his dragon is a wyvern, "won't be paying you the dragon money" <a class="cite" href="#src-94">[94]</a>.</li>
+</ul>
+<p><strong>Economy.</strong> CD Projekt put most XP in quests and little in kills, to predict the player's strength, and kept Geralt poor so that payment matters <a class="cite" href="#src-95">[95]</a>. Two Kotaku critics still out-levelled the game <a class="cite" href="#src-86">[86]</a><a class="cite" href="#src-81">[81]</a>. Two player reports show rewards going wrong: Archolos's
+kind solution to a family quarrel became a net loss <span class="badge b-med">(medium)</span> <a class="cite" href="#src-80">[80]</a>, and in Drova better gear lying on the main path made side quests feel wasted <span class="badge b-med">(medium)</span> <a class="cite" href="#src-96">[96]</a>.</p>
+<p><strong>Links.</strong> Asked what made him proudest in Gothic and Risen, Pankratz named "a network of missions and NPCs that depend on each other, who know each other" <a class="cite" href="#src-97">[97]</a>. The hinge quests between Gothic's camps are the concrete form: ordered to remove Mordrag, you can let him walk you to his
+own camp instead <a class="cite" href="#src-30">[30]</a>. Sharing NPCs also creates bugs: one KCD1 side quest was blocked if the main story moved first <span class="badge b-med">(medium)</span> <a class="cite" href="#src-25">[25]</a>.</p>
+<p><strong>Factions.</strong> V8 is <span class="badge b-ver">verified</span>: exclusive joining is a strength, and its payoff then thins out. In the Gothic 1 Remake, PC Games' templar had nothing to do in the Swamp Camp from early chapter 3 of 6 <a class="cite" href="#src-98">[98]</a>. The same is reported for Risen <a class="cite" href="#src-99">[99]</a>, Risen 3 <a class="cite" href="#src-100">[100]</a> and Fallout 4 <span class="badge b-med">(medium)</span> <a class="cite" href="#src-101">[101]</a>, though the Risen 3 reviewer remembers Risen 1's choice as a real commitment. In
+Gothic 1 one of its makers reported the production cause: about 80% of the game was built in the last four months, and late camp quests were cut <a class="cite" href="#src-102">[102]</a>. Other findings:</p>
+<ul>
+<li>New Vegas gives a warning quest before lock-out and one pardon for earlier crimes <span class="badge b-med">(medium, one player's account)</span> <a class="cite" href="#src-103">[103]</a>.</li>
+<li>Factions convince when members disagree with each other <a class="cite" href="#src-104">[104]</a>.</li>
+<li>Lasting membership is liked: a finished Starfield questline keeps giving extra dialogue options <a class="cite" href="#src-22">[22]</a>.</li>
+<li>Reputation per settlement (KCD1) keeps trouble local <a class="cite" href="#src-105">[105]</a>.</li>
+</ul>
+<h2 id="6-reception-what-is-praised-and-blamed">6. Reception: what is praised and blamed</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Game</th>
+<th>Praised in the quests</th>
+<th>Blamed in the quests</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gothic 1 Remake</td>
+<td>People and places you learn by heart <a class="cite" href="#src-71">[71]</a>; the admission web of small jobs</td>
+<td>Unclear directions <a class="cite" href="#src-12">[12]</a>, no one to ask <a class="cite" href="#src-13">[13]</a>, empty home camp late <a class="cite" href="#src-98">[98]</a>. 83% positive on Steam at launch <a class="cite" href="#src-106">[106]</a></td>
+</tr>
+<tr>
+<td>Archolos</td>
+<td>98% positive on Steam in its first two weeks <a class="cite" href="#src-107">[107]</a>; several solutions per quest <span class="badge b-med">(medium)</span> <a class="cite" href="#src-79">[79]</a></td>
+<td>Backtracking, vague logs <span class="badge b-med">(medium)</span> <a class="cite" href="#src-80">[80]</a>; an ending that ignores deeds <span class="badge b-med">(medium)</span> <a class="cite" href="#src-108">[108]</a></td>
+</tr>
+<tr>
+<td>The Witcher 3</td>
+<td>Context and characters <a class="cite" href="#src-81">[81]</a></td>
+<td>Question marks, repeated clue trails <a class="cite" href="#src-81">[81]</a></td>
+</tr>
+<tr>
+<td>KCD1 / KCD2</td>
+<td>KCD2: alternate endings in nearly every quest <a class="cite" href="#src-27">[27]</a>; investigations <a class="cite" href="#src-109">[109]</a></td>
+<td>KCD1's monastery timetable and missing NPCs <a class="cite" href="#src-62">[62]</a>; KCD2's linear story stretches <span class="badge b-med">(medium)</span> <a class="cite" href="#src-110">[110]</a></td>
+</tr>
+<tr>
+<td>Fallout: New Vegas</td>
+<td>Depth of missions; one faction can close another's <a class="cite" href="#src-111">[111]</a></td>
+<td>Entry gate felt like "a mandatory fetch quest hunt" <span class="badge b-med">(medium)</span> <a class="cite" href="#src-112">[112]</a></td>
+</tr>
+<tr>
+<td>Disco Elysium</td>
+<td>Failure that opens scenes <a class="cite" href="#src-63">[63]</a>; dialogue <a class="cite" href="#src-113">[113]</a></td>
+<td>Little lasting consequence <a class="cite" href="#src-113">[113]</a>, a railroaded last act <a class="cite" href="#src-114">[114]</a></td>
+</tr>
+<tr>
+<td>Baldur's Gate 3</td>
+<td>Uncertain moral choices <a class="cite" href="#src-38">[38]</a></td>
+<td>Act 3 bugs and reactions that never fired <a class="cite" href="#src-115">[115]</a>; no aftermath to the evil ending <a class="cite" href="#src-39">[39]</a></td>
+</tr>
+<tr>
+<td>DA: Inquisition</td>
+<td>Main missions, "distinct, memorable" <a class="cite" href="#src-2">[2]</a></td>
+<td>Collect / kill / find filler in every zone <a class="cite" href="#src-3">[3]</a></td>
+</tr>
+<tr>
+<td>Starfield</td>
+<td>UC Vanguard, Ryujin, Crimson Fleet <a class="cite" href="#src-24">[24]</a></td>
+<td>Extreme options, skills ignored by scripts <a class="cite" href="#src-37">[37]</a>; repeated temples <a class="cite" href="#src-32">[32]</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Weak last acts are a pattern, and it has production causes.</strong> Gothic 1 ran out of time <a class="cite" href="#src-102">[102]</a>. Larian notes that the beginning is what testers play most <a class="cite" href="#src-33">[33]</a>. Starfield's team found its missing
+finale only once the whole game could be played, and saved it cheaply by revisiting earlier places <a class="cite" href="#src-116">[116]</a>.</p>
+<h2 id="cross-dimension-insights">Cross-dimension insights</h2>
+<ol>
+<li><strong>The cheapest fixes and the most-blamed faults meet in the text.</strong> Most failures in sections 3 and 5 are missing or wrong sentences: a direction, a precondition, a warning, a line after the event. They can be checked on a spec before anything is built.</li>
+<li><strong>Open solutions fight precise journals.</strong> Larian could not make its log more precise "because there are so many ways you can approach things" <a class="cite" href="#src-33">[33]</a>. A way out is to write what the hero knows and wants, not the route. This is our inference; it matches the remake's "what would the hero know" principle.</li>
+<li><strong>Permanent deaths raise the value of clean failure.</strong> Large studios answer a dead NPC with understudies. A small one can answer with a failure that is acknowledged, or with a journal on the body. The evidence for that option is Larian's journal <a class="cite" href="#src-35">[35]</a>, CD Projekt's "outcomes" <a class="cite" href="#src-60">[60]</a> and the resentment of <em>silent</em> locks <a class="cite" href="#src-19">[19]</a>.</li>
+<li><strong>Do not promise what later chapters cannot keep.</strong> Early density of skill checks makes a promise <a class="cite" href="#src-117">[117]</a> (early faction content does too, in our reading), and The Age of Decadence and the Gothic line are both blamed for not meeting it later <a class="cite" href="#src-11">[11]</a><a class="cite" href="#src-98">[98]</a>. A rule on the <em>last</em> act is worth more than one more early branch.</li>
+<li><strong>Consequence as occupancy suits a persistent world.</strong> Who stands in a place, who no longer trades and what is said there are the low-cost forms that recur in Obsidian's games and Kenshi, and they can use facts and memories, not cutscenes.</li>
+</ol>
+<h2 id="recommendations">Recommendations</h2>
+<p>These feed the <code>quests:design</code> command and <code>QUEST_SPEC_TEMPLATE.md</code>, once the user has chosen which to adopt. "Fit" judges cost for this project (project context, not evidence).
+The overview table and the evidence labels are at the top, after the executive summary.</p>
+<h3 id="story-and-objective">Story and objective</h3>
+<p><strong>R1. Every quest has a turn: something the player learns, or that changes, which the offer did not announce (or a real choice or story effect in its place).</strong> <em>Evidence: <span class="badge b-ver">strong</span> (V1 <span class="badge b-ver">verified</span>).</em></p>
+<ul>
+<li><em>Why:</em> context without a twist, a character or an effect fades, and the same task can be loved or hated for it.</li>
+<li><em>Example:</em> KCD2's <em>The Thunderstone</em>, where each holder has lost the stone in a new way <a class="cite" href="#src-27">[27]</a>; Torment's cursed box <a class="cite" href="#src-26">[26]</a>.</li>
+<li><em>Check:</em> the spec has a "Turn" line in one sentence. The line may be replaced by a named choice (R5) or a visible effect on the story (R6). Fails if there is none of the three; a link (R18) is not enough. A failing quest is cut or merged.</li>
+<li><em>Fit:</em> low cost, writing only.</li>
+</ul>
+<p><strong>R2. The world agrees with the stated need.</strong> <em>Evidence: <span class="badge b-med">moderate</span> (two critics, one game).</em></p>
+<ul>
+<li><em>Why:</em> the fiction collapses when the world contradicts the request.</li>
+<li><em>Example:</em> bad, five "vital" herbs growing beside the woman who needs them, in Inquisition <a class="cite" href="#src-3">[3]</a>.</li>
+<li><em>Check:</em> the spec states why the giver cannot do it alone; which person wants it (or, if it comes from a note, what mystery the note starts); and where the nearest copy of the item is, marked "checked in scene" or "to check". Fails if one is missing.</li>
+<li><em>Fit:</em> low cost; needs a look at the scene.</li>
+</ul>
+<p><strong>R3. The objective names the goal, not the method, and at least two routes reach it, one through an existing system (theft, trade, talk, fight).</strong> <em>Evidence: <span class="badge b-ver">strong</span>.</em></p>
+<ul>
+<li><em>Why:</em> a critic praises it in KCD2 <a class="cite" href="#src-27">[27]</a>, New Vegas's director describes it as his team's practice <a class="cite" href="#src-82">[82]</a>, and Starfield is blamed for the opposite <a class="cite" href="#src-37">[37]</a>. Storing the arrival, not the route, keeps it affordable <a class="cite" href="#src-33">[33]</a>.</li>
+<li><em>Example:</em> <em>Flags of Our Foul-Ups</em>, one small problem and four verbs <a class="cite" href="#src-82">[82]</a>.</li>
+<li><em>Check:</em> the completing fact is about the result ("has the ledger"), never the route. List the routes, each with the system it uses.</li>
+<li><em>Fit:</em> medium cost; low when the second route is stealing or buying. Exception: a quest of one or two steps may have one route if the spec says why (our number).</li>
+</ul>
+<p><strong>R4. Every quest answers the broken states: giver dead, target dead, item already held, item lost, steps out of order.</strong> <em>Evidence: <span class="badge b-ver">strong</span> (V4 <span class="badge b-ver">verified</span>, <span class="badge b-ver">narrowed</span>).</em></p>
+<ul>
+<li><em>Why:</em> players do all of these, and a silent lock is resented <a class="cite" href="#src-19">[19]</a>.</li>
+<li><em>Example:</em> Kostov's edge-case list <a class="cite" href="#src-17">[17]</a>; the journal placed on the last dead lead in BG3 <a class="cite" href="#src-35">[35]</a>.</li>
+<li><em>Check:</em> a five-line table in the spec. Each cell is "continues", "changes to…" or "fails, with this journal line". No empty cell.</li>
+<li><em>Fit:</em> low cost with clean failure, medium with substitutes. The project already fails a quest when its giver dies and asks about a goal already in hand; the table adds the other cases.</li>
+</ul>
+<h3 id="choice-and-consequence">Choice and consequence</h3>
+<p><strong>R5. Every option has a reason to be chosen, and no option is marked as the right one.</strong> <em>Evidence: <span class="badge b-ver">strong</span> (developers at two studios, critics on two games).</em></p>
+<ul>
+<li><em>Why:</em> an option nobody would take is wasted work; a labelled one is not a dilemma.</li>
+<li><em>Example:</em> Sawyer's "Why would anyone want to pick c?" <a class="cite" href="#src-36">[36]</a>; Starfield's kill-or-bribe as the failure <a class="cite" href="#src-37">[37]</a>.</li>
+<li><em>Check:</em> for each option, write "a player picks this because…" with a gain <em>and</em> a cost. The stakes are stated before the choice. No dialogue, journal or reward text says which option is right.</li>
+<li><em>Fit:</em> low cost. Not every quest needs a choice.</li>
+</ul>
+<p><strong>R6. Every outcome leaves one visible mark that the player can trace to what they did.</strong> <em>Evidence: <span class="badge b-ver">strong</span> on visibility; the primacy of delay is <span class="badge b-dis">disputed</span> (V2).</em></p>
+<ul>
+<li><em>Why:</em> an untelegraphed consequence is mostly wasted investment <a class="cite" href="#src-5">[5]</a>.</li>
+<li><em>Example:</em> Avowed's town, whose cause the player could rebuild from an earlier hint <a class="cite" href="#src-16">[16]</a>; a camp that changes occupants <a class="cite" href="#src-8">[8]</a>.</li>
+<li><em>Check:</em> for each outcome: what is seen, where, when, and which earlier line lets the player link them. Optional: one mark comes later, in another act. A quest without one does not fail.</li>
+<li><em>Fit:</em> low cost with a line, a missing trader or a changed occupant.</li>
+</ul>
+<p><strong>R7. One shared core: outcomes differ in scenes and lines, and exclusive parts are short and self-contained.</strong> <em>Evidence: <span class="badge b-ver">strong</span> for a small team, <span class="badge b-dis">disputed</span> as a general truth (V3).</em></p>
+<ul>
+<li><em>Why:</em> branches multiply in cost <a class="cite" href="#src-10">[10]</a>. By a critic's account, they left one small team's late game thin, until later patches <a class="cite" href="#src-11">[11]</a>.</li>
+<li><em>Example:</em> bad, The Witcher 2's split act, judged "a waste of resources" by its own studio <a class="cite" href="#src-51">[51]</a>; good, 80 Days, where short exclusive episodes work, although its three months became nine and one region shipped thin <a class="cite" href="#src-54">[54]</a>.</li>
+<li><em>Check:</em> count the steps seen by only one path and the facts that later quests must read. Set a ceiling (for instance two steps and two facts; the numbers are ours) and justify anything above it.</li>
+<li><em>Fit:</em> it saves cost.</li>
+</ul>
+<p><strong>R8. Someone acknowledges the result: the giver, and one other person it concerns.</strong> <em>Evidence: <span class="badge b-med">moderate</span> (small acknowledgements are noticed; V7's comparison is <span class="badge b-unv">unverified</span>).</em></p>
+<ul>
+<li><em>Why:</em> a missing reaction reads as missing content; Larian found this in BG3 <a class="cite" href="#src-115">[115]</a>.</li>
+<li><em>Example:</em> Gothic 2's tavern bully, who changes tone when you return as a mage <a class="cite" href="#src-26">[26]</a>.</li>
+<li><em>Check:</em> per outcome, name two NPCs and their new line. For a big event, list who should have heard of it.</li>
+<li><em>Fit:</em> low cost with NPC memories; count voice lines. One changed line can satisfy both R6 and R8 if the player will meet it.</li>
+</ul>
+<h3 id="guidance">Guidance</h3>
+<p><strong>R9. Directions are true, unique, and stay available after the conversation.</strong> <em>Evidence: <span class="badge b-ver">strong</span> (V5 <span class="badge b-ver">verified</span>, <span class="badge b-ver">narrowed</span>).</em></p>
+<ul>
+<li><em>Why:</em> in our reading, most of the failures in section 3 come from breaking one of these three words; R10 and R11 cover the others.</li>
+<li><em>Example:</em> bad, "the cave near the pond", when there are several <a class="cite" href="#src-12">[12]</a>, and Morrowind's wrong compass words <span class="badge b-med">(medium)</span> <a class="cite" href="#src-15">[15]</a>.</li>
+<li><em>Check:</em> on the spec: the location is in the first journal entry; the text uses the item's exact in-game name; long routes have a "you have gone too far" cue. In the scene, each marked "checked" or "to check": the landmark fits only one place; the compass words are right.</li>
+<li><em>Fit:</em> low cost. The template's six direction rules already cover much of this; the new parts are uniqueness, exact item names and the overshoot cue.</li>
+</ul>
+<p><strong>R10. For each search step, someone in the world can be asked.</strong> <em>Evidence: <span class="badge b-med">moderate</span>.</em></p>
+<ul>
+<li><em>Why:</em> if dialogue is the compass, the question must exist.</li>
+<li><em>Example:</em> bad, only one NPC in the Old Camp could say where the free bed was <a class="cite" href="#src-13">[13]</a>; good, KCD2 hardcore relies on asking <a class="cite" href="#src-69">[69]</a>.</li>
+<li><em>Check:</em> for each search step, name one person other than the giver with a "where is…?" line, or say what sign replaces them.</li>
+<li><em>Fit:</em> low cost with a generic line per district.</li>
+</ul>
+<p><strong>R11. No hidden precondition and no blind count.</strong> <em>Evidence: <span class="badge b-low">opinion</span> (one review and one player thread; no independent source on counts).</em></p>
+<ul>
+<li><em>Why:</em> a player who follows the text and sees nothing happen thinks the quest is broken.</li>
+<li><em>Example:</em> both bad, the bloodflies that could not be found <a class="cite" href="#src-12">[12]</a> and Klaasje's window <span class="badge b-med">(medium)</span> <a class="cite" href="#src-75">[75]</a>.</li>
+<li><em>Check:</em> if a step needs something first, its text says so. For "clear" steps, show the count and tell where the last ones are, or stop at "enough".</li>
+<li><em>Fit:</em> low cost; the project's progress toasts already show counts.</li>
+</ul>
+<h3 id="failure-and-time">Failure and time</h3>
+<p><strong>R12. Failure is an outcome: a lost fight, a failed check or a missed step leads to another scene, or closes the quest with its own line.</strong> <em>Evidence: <span class="badge b-ver">strong</span>.</em></p>
+<ul>
+<li><em>Why:</em> it is content the player remembers and, in our view, it discourages reloading.</li>
+<li><em>Example:</em> KCD1's fugitive, who can still be caught on the road after the objective has failed <a class="cite" href="#src-62">[62]</a>; Disco Elysium's failures <a class="cite" href="#src-63">[63]</a>.</li>
+<li><em>Check:</em> each failure cause has a journal line in the hero's voice, and counts as an outcome for R6, so it also leaves a visible mark. Fails if a failure cause has no journal line.</li>
+<li><em>Fit:</em> low cost, and close to the project's permanent consequences.</li>
+</ul>
+<p><strong>R13. A time limit is stated in the dialogue and the journal, has a cause in the story, and is rare.</strong> <em>Evidence: <span class="badge b-med">moderate</span> (V6 <span class="badge b-ver">verified</span>, <span class="badge b-ver">narrowed</span>).</em></p>
+<ul>
+<li><em>Why:</em> cut-offs the player was not told about feel unfair <a class="cite" href="#src-64">[64]</a>; stated clocks can make the most memorable quests <a class="cite" href="#src-66">[66]</a>.</li>
+<li><em>Example:</em> KCD2's twelve-bell countdown, a clock you hear <a class="cite" href="#src-66">[66]</a>.</li>
+<li><em>Check:</em> the spec quotes the dialogue line and the journal line that state the limit, its cause in the story, and what happens at zero. The clock starts only after the player has read or heard the limit. Across quests, at most two timed quests per act (our number).</li>
+<li><em>Fit:</em> medium cost (clock-driven facts). Some players skip timed quests, as a Prey reviewer did <span class="badge b-med">(medium)</span> <a class="cite" href="#src-120">[120]</a>, so do not put one on the main path lightly.</li>
+</ul>
+<h3 id="objectives">Objectives</h3>
+<p><strong>R14. A kill quest gives a personal reason, knowledge that helps in the fight, or a decision about the target.</strong> <em>Evidence: <span class="badge b-med">moderate</span> and thin (V11 <span class="badge b-ver">narrowed</span>).</em></p>
+<ul>
+<li><em>Why:</em> the fight itself is rarely new; one of the three makes it matter.</li>
+<li><em>Example:</em> <em>Devil by the Well</em> <a class="cite" href="#src-84">[84]</a>, where the search gives the weakness and the victim's story <a class="cite" href="#src-85">[85]</a>.</li>
+<li><em>Check:</em> which of the three does the quest use? If it is knowledge, name its effect in combat.</li>
+<li><em>Fit:</em> medium cost. With no respawn, each target is unique and its death is permanent, so scarcity already helps.</li>
+</ul>
+<p><strong>R15. No objective pattern repeats back to back, and "clear the place" is limited to one per area.</strong> <em>Evidence: <span class="badge b-med">moderate</span>.</em></p>
+<ul>
+<li><em>Why:</em> repetition is blamed even in acclaimed games <a class="cite" href="#src-87">[87]</a><a class="cite" href="#src-81">[81]</a>.</li>
+<li><em>Example:</em> one "eradicate" quest per hub in Assassin's Creed Origins <a class="cite" href="#src-88">[88]</a>.</li>
+<li><em>Check:</em> the spec gives one main verb (carry, find, persuade, steal, kill, escort, watch), compared with the list of quests of the same area and act. Fails if the quest expected just before or after it has the same verb, if the area already has a "clear the place" quest, or if the player must follow someone with no risk of being noticed.</li>
+<li><em>Fit:</em> free; it needs a list of quests by verb.</li>
+</ul>
+<h3 id="rewards-and-links">Rewards and links</h3>
+<p><strong>R16. The reward fits the solution, and the decent solution is never a net loss unless the quest says so.</strong> <em>Evidence: <span class="badge b-low">opinion</span> (guides, single players, one developer on economy).</em></p>
+<ul>
+<li><em>Why:</em> rewards tell the player what the game values.</li>
+<li><em>Example:</em> good, Cass's two bonuses <span class="badge b-med">(medium)</span> <a class="cite" href="#src-93">[93]</a>; bad, Archolos's peacemaker who loses money <span class="badge b-med">(medium)</span> <a class="cite" href="#src-80">[80]</a>.</li>
+<li><em>Check:</em> total each path's gains and costs. At least one reward in the quest is not gold or XP: a teacher, access, a trader, information, a relationship.</li>
+<li><em>Fit:</em> low cost. An unpaid reward is allowed when it is the point ("dragon money") <a class="cite" href="#src-94">[94]</a>.</li>
+</ul>
+<p><strong>R17. A faction quest says which doors it closes before it closes them.</strong> <em>Evidence: <span class="badge b-low">opinion</span> (one player's account and one developer's principle); the fault is only partly sourced.</em></p>
+<ul>
+<li><em>Why:</em> exclusivity is a strength only if the player understands it. Pankratz accepts hidden consequences on one condition, that the player can understand what the faction believes <span class="badge b-med">(pre-release, medium)</span> <a class="cite" href="#src-97">[97]</a>.</li>
+<li><em>Example:</em> good, New Vegas's warning quests <span class="badge b-med">(medium)</span> <a class="cite" href="#src-103">[103]</a>.</li>
+<li><em>Check:</em> the spec lists the quests this one closes and quotes the line that says so beforehand, or states "closes nothing".</li>
+<li><em>Fit:</em> low cost, one line. The expensive part, keeping factions alive in later acts, is a plan for the whole game (see below).</li>
+</ul>
+<p><strong>R18. Every quest reads or feeds something outside itself: another quest, an NPC's memory or a faction.</strong> <em>Evidence: <span class="badge b-med">moderate</span> (one developer, several cases).</em></p>
+<ul>
+<li><em>Why:</em> the web of people who know each other is what Gothic's own director was proudest of <a class="cite" href="#src-97">[97]</a>.</li>
+<li><em>Example:</em> Diego's list, which works for two camps <a class="cite" href="#src-30">[30]</a>; the KCD1 miller <a class="cite" href="#src-92">[92]</a>.</li>
+<li><em>Check:</em> the "Quest Dependencies" section has at least one entry, and an object or person useful to a rival has a planned second use. For each shared NPC, say what happens if the other quest moves first.</li>
+<li><em>Fit:</em> low cost with facts, but each link adds a state to R4.</li>
+</ul>
+<p><strong>R19. No recap scenes, and key facts stand alone.</strong> <em>Evidence: <span class="badge b-med">moderate</span> (one studio).</em></p>
+<ul>
+<li><em>Why:</em> repeated summaries waste lines, and facts get lost in noise <a class="cite" href="#src-5">[5]</a>.</li>
+<li><em>Example:</em> Sasko's own case: in many questlines several characters in turn summarise the same events, and most of those talks can go <a class="cite" href="#src-5">[5]</a>. As a yardstick, The Witcher 3 aimed for 15 lines at most per open-world quest and often broke the target <a class="cite" href="#src-47">[47]</a>.</li>
+<li><em>Check:</em> no line repeats what the player just did or read. The direction or the clue is alone in its line, not inside a joke or a list. The spec gives its line count; above 15 for a side quest, it says why.</li>
+<li><em>Fit:</em> it saves writing and voice cost.</li>
+</ul>
+<h3 id="kept-out-of-the-per-quest-rules">Kept out of the per-quest rules</h3>
+<ul>
+<li><strong>Skill checks early and steady.</strong> Sawyer front-loads checks and later has them counted per skill <a class="cite" href="#src-117">[117]</a><a class="cite" href="#src-118">[118]</a>. This comes from one studio and concerns the whole game, so track it as a count across quests (V9: early density <span class="badge b-unv">unverified</span>).</li>
+<li><strong>The last act first (strong, V8 <span class="badge b-ver">verified</span>).</strong> Late thinning is a repeated criticism of the Gothic line <a class="cite" href="#src-98">[98]</a><a class="cite" href="#src-99">[99]</a><a class="cite" href="#src-100">[100]</a>, and weak endings have production causes (section 6). Keep a table by faction and act, with at least one quest or main-quest variation in each cell, and fill the late acts before adding early faction quests.</li>
+<li><strong>Loot on the main path.</strong> Better gear lying free on the way made one player's side quests feel wasted <span class="badge b-med">(medium)</span> <a class="cite" href="#src-96">[96]</a>. This is a level design check.</li>
+<li><strong>XP in quests more than kills</strong> <a class="cite" href="#src-95">[95]</a>. An economy decision for the GDD, not a quest rule.</li>
+</ul>
+<p><strong>How to adopt:</strong> try the seven starting rules (R1, R3, R4, R6, R7, R9, R12) on three existing specs of different kinds before writing them into the command. A rule that cannot be answered in one line of the spec is not checkable yet.</p>
+<h2 id="open-questions">Open questions</h2>
+<ul>
+<li><strong>How are rewards sized?</strong> No developer figure was found. It would take developer interviews or a count from game data.</li>
+<li><strong>How did New Vegas and KCD design reputation?</strong> Sawyer's GDC talk on choice architecture is members-only on GDC Vault; only its abstract could be read.</li>
+<li><strong>How does Gothic steer the player through dialogue?</strong> GameStar's language analysis is the most relevant article found, but the site refused access, so only a search excerpt was seen <span class="badge b-low">(low)</span> <a class="cite" href="#src-119">[119]</a>. Reading it by hand is worth the time.</li>
+<li><strong>How does the Archolos team design quests?</strong> No interview was found on a readable site. Its evidence here is votes, scores, player reviews and short forum posts.</li>
+<li><strong>How did Drova's six-person team keep scope?</strong> Interviews exist on hosts this run could not open.</li>
+<li><strong>Do "clock starts at acceptance" and "uncounted kill-all" hold beyond single cases?</strong> Playtests of the project's own quests would answer this faster than more reading.</li>
+</ul>
+<p><strong>Access limits.</strong> YouTube, Reddit, Eurogamer and Rock Paper Shotgun could not be read, and age-gated Steam threads were left closed. Talks were read through written reports, except one slide deck. Several PC Gamer and GamesRadar pieces re-report a podcast or video that was not checked. PC Gamer, GamesRadar and Kotaku supply a large share of the sources, so publisher diversity is limited.</p>
+<h2 id="source-appendix">Source appendix</h2>
+<details><summary>Show the sources</summary><div class="tbl"><table class="sources"><tbody><tr id="src-1"><td>[1]</td><td>Fetch-quest rule</td><td><a href="https://mcvuk.com/development-news/the-witcher-3-quest-designers-talk-balancing-story-with-gameplay-and-declaring-war-on-fetch-quests/" target="_blank" rel="noopener">MCV/Develop (type: developer interview)</a></td><td>2016-05</td><td>2026-12-28</td><td>high</td></tr><tr id="src-2"><td>[2]</td><td>DA:I review: rams, bears, main missions</td><td><a href="https://www.pcgamer.com/dragon-age-inquisition-review/" target="_blank" rel="noopener">PC Gamer (type: criticism)</a></td><td>2014-11</td><td>2026-12-28</td><td>high</td></tr><tr id="src-3"><td>[3]</td><td>DA:I filler, the five herbs, buffers</td><td><a href="https://kotaku.com/dragon-age-inquisition-has-a-filler-problem-1667277518" target="_blank" rel="noopener">Kotaku (type: criticism)</a></td><td>2014-12</td><td>2026-12-28</td><td>high</td></tr><tr id="src-4"><td>[4]</td><td>Collecting needs an effect; stacked quests are forgotten</td><td><a href="https://www.gamedeveloper.com/pc/gdc-learning-from-i-world-of-warcraft-i-s-quest-design-mistakes" target="_blank" rel="noopener">Game Developer (type: developer talk, reported)</a></td><td>2009-03</td><td>2026-12-28</td><td>high</td></tr><tr id="src-5"><td>[5]</td><td>Ten lessons from The Witcher 3 and Cyberpunk 2077</td><td><a href="https://www.gamedeveloper.com/marketing/10-key-takeaways-from-the-quest-design-of-cyberpunk-2077-and-the-witcher-3" target="_blank" rel="noopener">Game Developer (type: developer talk)</a></td><td>2023-03</td><td>2026-12-28</td><td>high</td></tr><tr id="src-6"><td>[6]</td><td>Micro-reactivity, quest givers, call sign cost</td><td><a href="https://www.gamedeveloper.com/business/understanding-the-meaningless-micro-reactive-and-marvellous-writing-of-i-disco-elysium-i-" target="_blank" rel="noopener">Game Developer (type: developer talk, GDC 2021 write-up)</a></td><td>2021-07</td><td>2026-12-28</td><td>high</td></tr><tr id="src-7"><td>[7]</td><td>Pentiment&#x27;s hidden score</td><td><a href="https://media.gdcvault.com/gdc2025/GNR/Papers/CrisseyNoah_DIGIPEN_GNR2024.pdf" target="_blank" rel="noopener">GDC Vault, Game Narrative Review (type: criticism, student paper)</a></td><td>2024</td><td>2026-12-28</td><td>medium</td></tr><tr id="src-8"><td>[8]</td><td>Occupants and barks as consequence</td><td><a href="https://media.gdcvault.com/gdc2026/Slides/Qiao_Dan_Designing+POIs+(Points+of+Interest" target="_blank" rel="noopener">GDC Vault (type: developer talk)</a>+for++%E2%80%98The+Outer+Worlds+2%E2%80%99.pdf)</td><td>2026-03</td><td>2026-12-28</td><td>high</td></tr><tr id="src-9"><td>[9]</td><td>This Machine, two paths</td><td><a href="https://www.gamesradar.com/fallout-new-vegas-unique-weapons-guide/" target="_blank" rel="noopener">GamesRadar+ (type: criticism, guide)</a></td><td>2011-01</td><td>2026-12-28</td><td>medium</td></tr><tr id="src-10"><td>[10]</td><td>Cost of consequence-driven branching</td><td><a href="https://www.gamedeveloper.com/design/how-to-build-branching-narrative-when-you-don-t-have-a-big-budget-" target="_blank" rel="noopener">Game Developer (type: developer talk, reported)</a></td><td>2024-04</td><td>2026-12-28</td><td>high</td></tr><tr id="src-11"><td>[11]</td><td>The Age of Decadence&#x27;s thin later acts</td><td><a href="https://www.gamedeveloper.com/design/the-fanatic-and-his-rpg" target="_blank" rel="noopener">Game Developer (type: criticism)</a></td><td>2015-11</td><td>2026-12-28</td><td>medium</td></tr><tr id="src-12"><td>[12]</td><td>Gothic Remake review: pond, bloodflies, escorts</td><td><a href="https://www.pcgamer.com/games/rpg/gothic-1-remake-review/" target="_blank" rel="noopener">PC Gamer (type: criticism)</a></td><td>2026-06</td><td>2026-12-28</td><td>high</td></tr><tr id="src-13"><td>[13]</td><td>Gothic Remake review: asking, tailing</td><td><a href="https://www.gamesradar.com/games/rpg/gothic-1-remake-review/" target="_blank" rel="noopener">GamesRadar+ (type: criticism)</a></td><td>2026-06</td><td>2026-12-28</td><td>medium</td></tr><tr id="src-14"><td>[14]</td><td>&quot;Where is Lester?!&quot;, swampweed</td><td><a href="https://steamcommunity.com/app/1297900/discussions/0/563658656216005788/" target="_blank" rel="noopener">Steam (type: player)</a></td><td>2026-06</td><td>2026-12-28</td><td>medium</td></tr><tr id="src-15"><td>[15]</td><td>Morrowind&#x27;s wrong directions</td><td><a href="https://steamcommunity.com/app/22320/discussions/0/613938575208094687/" target="_blank" rel="noopener">Steam Community (type: player)</a></td><td>2014-10</td><td>2026-12-28</td><td>medium</td></tr><tr id="src-16"><td>[16]</td><td>A town burned after a missed hint</td><td><a href="https://kotaku.com/avowed-steel-garrote-cave-fior-mes-iverno-burns-1851767974" target="_blank" rel="noopener">Kotaku (type: criticism)</a></td><td>unknown</td><td>2026-12-28</td><td>medium</td></tr><tr id="src-17"><td>[17]</td><td>Larian&#x27;s edge-case list and fallbacks</td><td><a href="https://www.gamesradar.com/games/rpg/baldurs-gate-3-dev-explains-in-painstaking-detail-how-and-why-players-get-to-break-the-game-the-easy-thing-would-be-to-block-players-but-we-dont-like-that-at-larian/" target="_blank" rel="noopener">GamesRadar (type: developer talk, Sofia Game Jam write-up)</a></td><td>2024-07</td><td>2026-12-28</td><td>high</td></tr><tr id="src-18"><td>[18]</td><td>New Vegas must survive killing everyone</td><td><a href="https://www.pcgamer.com/games/fallout/fallout-new-vegas-lead-writer-loved-writing-yes-man-but-thinks-his-questline-may-have-been-a-mistake-it-lets-you-get-through-the-game-without-getting-your-hands-dirty/" target="_blank" rel="noopener">PC Gamer (type: developer interview)</a></td><td>2026-01</td><td>2026-12-28</td><td>high</td></tr><tr id="src-19"><td>[19]</td><td>Quests silently broken by order of play</td><td><a href="https://kotaku.com/phantom-blade-zero-the-kotaku-review-2000756640" target="_blank" rel="noopener">Kotaku (type: criticism)</a></td><td>2026-11</td><td>2026-12-28</td><td>high</td></tr><tr id="src-20"><td>[20]</td><td>Notice boards</td><td><a href="https://www.gamedeveloper.com/design/opinion-breaking-down-the-success-of-i-the-witcher-3-i-s-open-world" target="_blank" rel="noopener">Game Developer (type: criticism)</a></td><td>2015-05</td><td>2026-12-28</td><td>medium</td></tr><tr id="src-21"><td>[21]</td><td>Night of the Raven&#x27;s hooks</td><td><a href="https://www.pcgames.de/Gothic-2-Die-Nacht-des-Raben-Spiel-4363/Specials/erweiterung-retro-addon-mods-jharkendar-piranha-bytes-1451014/2/" target="_blank" rel="noopener">PC Games (type: criticism)</a></td><td>2024-07</td><td>2026-12-28</td><td>high</td></tr><tr id="src-22"><td>[22]</td><td>Starfield: overheard quests, terminals, membership</td><td><a href="https://www.pcgamer.com/like-all-bethesda-rpgs-starfield-is-a-lot-more-fun-once-you-get-off-the-main-quest/" target="_blank" rel="noopener">PC Gamer (type: criticism)</a></td><td>2023-09</td><td>2026-12-28</td><td>high</td></tr><tr id="src-23"><td>[23]</td><td>Bloody Baron hook and turn</td><td><a href="https://www.pcgamer.com/how-the-witcher-3s-best-quest-was-made/" target="_blank" rel="noopener">PC Gamer (type: developer interview)</a></td><td>2015</td><td>2026-12-28</td><td>high</td></tr><tr id="src-24"><td>[24]</td><td>Starfield&#x27;s praised quests</td><td><a href="https://www.pcgamer.com/the-best-starfield-quests-from-corporate-espionage-to-alien-inspired-horror/" target="_blank" rel="noopener">PC Gamer (type: criticism)</a></td><td>2023-09</td><td>2026-12-28</td><td>high</td></tr><tr id="src-25"><td>[25]</td><td>KCD1 Masquerade and its blocked NPC</td><td><a href="https://www.rpgsite.net/feature/6860-kingdom-come-deliverance-masquerade-quest-guide" target="_blank" rel="noopener">RPG Site (type: criticism)</a></td><td>2018-03</td><td>2026-12-28</td><td>medium</td></tr><tr id="src-26"><td>[26]</td><td>Side quests that work: Mar&#x27;s Box, Gothic 2&#x27;s bully</td><td><a href="https://www.gamedeveloper.com/design/designing-side-quests-study-these-7-games-and-some-chris-avellone-pointers-" target="_blank" rel="noopener">Game Developer (type: developer interview)</a></td><td>2018-02</td><td>2026-12-28</td><td>high</td></tr><tr id="src-27"><td>[27]</td><td>The Thunderstone; alternate endings</td><td><a href="https://www.pcgamer.com/games/rpg/kingdom-come-deliverance-2s-masterful-quest-design-can-be-summed-up-by-one-wonderfully-weird-search-for-a-magic-stone/" target="_blank" rel="noopener">PC Gamer (type: criticism)</a></td><td>2025-03</td><td>2026-12-28</td><td>high</td></tr><tr id="src-28"><td>[28]</td><td>Avoiding a predictable trick</td><td><a href="https://www.pcgamer.com/the-witcher-3-preview-how-to-build-an-rpg-with-36-endings/2/" target="_blank" rel="noopener">PC Gamer (type: developer interview)</a></td><td>2014-05</td><td>2026-12-28</td><td>medium</td></tr><tr id="src-29"><td>[29]</td><td>Old Camp admission, Whistler&#x27;s sword</td><td><a href="https://www.pcgamer.com/games/rpg/gothic-1-remake-casting-shadows-admission-to-the-old-camp/" target="_blank" rel="noopener">PC Gamer (type: criticism, guide)</a></td><td>2026-06</td><td>2026-12-28</td><td>medium</td></tr><tr id="src-30"><td>[30]</td><td>New Camp admission, Mordrag, Diego&#x27;s list</td><td><a href="https://www.pcgamer.com/games/rpg/gothic-1-remake-new-camp/" target="_blank" rel="noopener">PC Gamer (type: criticism, guide)</a></td><td>2026-06</td><td>2026-12-28</td><td>high</td></tr><tr id="src-31"><td>[31]</td><td>Pacing of the Baron, 40-minute beats</td><td><a href="https://kotaku.com/a-witcher-3-dev-reflects-on-its-most-memorable-quest-the-bloody-baron-quest-i-made-so-many-mistakes-2000730612" target="_blank" rel="noopener">Kotaku (type: developer interview)</a></td><td>2026-09</td><td>2026-12-28</td><td>high</td></tr><tr id="src-32"><td>[32]</td><td>Starfield review: conclusions, temples</td><td><a href="https://www.pcgamer.com/starfield-review/" target="_blank" rel="noopener">PC Gamer (type: criticism)</a></td><td>2023-08</td><td>2026-12-28</td><td>high</td></tr><tr id="src-33"><td>[33]</td><td>Store arrival, not route; journal precision; testing</td><td><a href="https://www.pcgamer.com/how-larian-revised-divinity-original-sin-2s-final-act/" target="_blank" rel="noopener">PC Gamer (type: developer interview)</a></td><td>2018-09</td><td>2026-12-28</td><td>high</td></tr><tr id="src-34"><td>[34]</td><td>BG3 understudies and wrong lines</td><td><a href="https://www.pcgamer.com/just-in-case-you-murder-everyone-baldurs-gate-3-has-back-up-npcsand-even-back-ups-for-its-back-ups/" target="_blank" rel="noopener">PC Gamer (type: criticism, from a player&#x27;s tests)</a></td><td>2023-09</td><td>2026-12-28</td><td>high</td></tr><tr id="src-35"><td>[35]</td><td>The journal placed on the last body</td><td><a href="https://www.pcgamer.com/games/baldurs-gate/baldurs-gate-3s-offscreen-secrets-include-an-asylum-for-plot-critical-npcs-and-a-magical-teleporting-death-journal-to-help-particularly-murderous-players-find-act-2/" target="_blank" rel="noopener">PC Gamer (type: criticism, from a player&#x27;s video)</a></td><td>2024-11</td><td>2026-12-28</td><td>high</td></tr><tr id="src-36"><td>[36]</td><td>&quot;Why would anyone want to pick c?&quot;</td><td><a href="https://www.gamesradar.com/games/fallout/rpg-legend-behind-fallout-new-vegas-does-everything-he-can-to-stop-save-scumming-but-he-wishes-hed-been-more-cynical-about-player-behavior-in-pillars-of-eternity/" target="_blank" rel="noopener">GamesRadar (type: developer interview, reporting a Bluesky thread)</a></td><td>2026-10</td><td>2026-12-28</td><td>high</td></tr><tr id="src-37"><td>[37]</td><td>Starfield review: extreme options, ignored skills</td><td><a href="https://kotaku.com/starfield-the-kotaku-review-1850883627" target="_blank" rel="noopener">Kotaku (type: criticism)</a></td><td>2023-09</td><td>2026-12-28</td><td>high</td></tr><tr id="src-38"><td>[38]</td><td>Uncertain choices in BG3</td><td><a href="https://kotaku.com/baldurs-gate-3-larian-rpg-pc-steam-story-choices-dnd-1850743459" target="_blank" rel="noopener">Kotaku (type: criticism)</a></td><td>2023-08</td><td>2026-12-28</td><td>medium</td></tr><tr id="src-39"><td>[39]</td><td>The evil ending at launch</td><td><a href="https://kotaku.com/baldurs-gate-3-evil-ending-control-netherbrain-betray-1850813355" target="_blank" rel="noopener">Kotaku (type: criticism)</a></td><td>2023-09</td><td>2026-12-28</td><td>high</td></tr><tr id="src-40"><td>[40]</td><td>The epilogue patch</td><td><a href="https://kotaku.com/baldurs-gate-3-bg3-new-ending-epilogue-patch-5-1851063292" target="_blank" rel="noopener">Kotaku (type: criticism)</a></td><td>2023-11</td><td>2026-12-28</td><td>high</td></tr><tr id="src-41"><td>[41]</td><td>Choices that matter without effects</td><td><a href="https://www.pcgamer.com/games/rpg/too-many-rpgs-dont-get-that-choices-that-matter-isnt-just-about-cause-and-effect-but-avowed-does/" target="_blank" rel="noopener">PC Gamer (type: criticism)</a></td><td>2025-02</td><td>2026-12-28</td><td>medium</td></tr><tr id="src-42"><td>[42]</td><td>Visible links, script time</td><td><a href="https://www.gamepressure.com/editorials/interview-with-cd-projekt-reds-lead-quest-designer-pawel-sasko/zd661" target="_blank" rel="noopener">Gamepressure (type: developer interview)</a></td><td>2023-06</td><td>2026-12-28</td><td>high</td></tr><tr id="src-43"><td>[43]</td><td>&quot;This will be remembered&quot;</td><td><a href="https://www.gamesradar.com/how-a-parchment-of-ideas-evolved-into-the-rpg-work-of-art-that-is-pentiment/" target="_blank" rel="noopener">GamesRadar+/Edge (type: developer interview)</a></td><td>2023-12</td><td>2026-12-28</td><td>high</td></tr><tr id="src-44"><td>[44]</td><td>Dropping the &quot;will remember&quot; message</td><td><a href="https://www.gamesradar.com/new-tales-from-the-borderlands-keeps-the-best-and-cuts-the-worst-of-the-telltale-formula/" target="_blank" rel="noopener">GamesRadar (type: developer interview)</a></td><td>2022-09</td><td>2026-12-28</td><td>medium</td></tr><tr id="src-45"><td>[45]</td><td>Disco Elysium&#x27;s writing cost and journal</td><td><a href="https://www.gcores.com/articles/158712" target="_blank" rel="noopener">GCORES (type: developer essay, English original with Chinese translation)</a></td><td>unknown</td><td>2026-12-28</td><td>high</td></tr><tr id="src-46"><td>[46]</td><td>New Vegas triage and scale</td><td><a href="https://www.pcgamesn.com/fallout-new-vegas/making-of" target="_blank" rel="noopener">PCGamesN (type: developer interview / postmortem)</a></td><td>2017-10</td><td>2026-12-28</td><td>medium</td></tr><tr id="src-47"><td>[47]</td><td>15-line target, generated contracts dropped</td><td><a href="https://kotaku.com/how-the-witcher-3s-developers-ensured-their-open-world-1735034176" target="_blank" rel="noopener">Kotaku (type: developer interview)</a></td><td>2015-10</td><td>2026-12-28</td><td>high</td></tr><tr id="src-48"><td>[48]</td><td>Pentiment team and method</td><td><a href="https://www.gamedeveloper.com/production/pentiment-director-offers-advice-to-develop-games-quicker" target="_blank" rel="noopener">Game Developer (type: developer interview, reporting Bloomberg)</a></td><td>2026-03</td><td>2026-12-28</td><td>high</td></tr><tr id="src-49"><td>[49]</td><td>Esoteric Ebb&#x27;s timeline</td><td><a href="https://en.wikipedia.org/wiki/Esoteric_Ebb" target="_blank" rel="noopener">Wikipedia (type: criticism, tertiary; start year from the developer&#x27;s Steam FAQ)</a></td><td>unknown</td><td>2026-12-28</td><td>medium</td></tr><tr id="src-50"><td>[50]</td><td>Esoteric Ebb&#x27;s 700,000 words</td><td><a href="https://www.pcgamer.com/games/rpg/esoteric-ebbs-creator-reckons-most-players-only-saw-half-the-game-and-thats-fine-by-him-youve-got-to-miss-stuff-in-order-to-feel-like-the-world-is-bigger/" target="_blank" rel="noopener">PC Gamer (type: developer interview)</a></td><td>2026-04</td><td>2026-12-28</td><td>high</td></tr><tr id="src-51"><td>[51]</td><td>The Witcher 2&#x27;s split act</td><td><a href="https://www.pcgamer.com/games/rpg/cd-projekts-co-ceo-says-the-witcher-2s-momentous-midgame-choice-was-an-experiment-and-now-regards-it-as-a-waste-of-resources/" target="_blank" rel="noopener">PC Gamer (type: developer interview)</a></td><td>2025-11</td><td>2026-12-28</td><td>high</td></tr><tr id="src-52"><td>[52]</td><td>80 Days: unseen content as an advantage</td><td><a href="https://www.gamedeveloper.com/design/narrative-and-design-insights-from-i-80-days-i-writing-lead" target="_blank" rel="noopener">Game Developer (type: developer talk, reported)</a></td><td>2015-03</td><td>2026-12-28</td><td>high</td></tr><tr id="src-53"><td>[53]</td><td>Content for 0.001% of players</td><td><a href="https://www.gamesradar.com/like-the-best-dandd-dms-baldurs-gate-3-devs-obsessed-over-things-that-maybe-0001-of-the-audience-will-see/" target="_blank" rel="noopener">GamesRadar (type: developer interview, reporting the D&amp;D YouTube channel)</a></td><td>2023-09</td><td>2026-12-28</td><td>high</td></tr><tr id="src-54"><td>[54]</td><td>80 Days: few variables, slipped scope</td><td><a href="https://www.gamedeveloper.com/business/postmortem-inkle-s-i-80-days-i-" target="_blank" rel="noopener">Game Developer (type: developer postmortem)</a></td><td>2015-10</td><td>2026-12-28</td><td>high</td></tr><tr id="src-55"><td>[55]</td><td>Larian approaching 500 people</td><td><a href="https://www.pcgamer.com/games/baldurs-gate/i-call-it-chaos-at-scale-for-the-first-anniversary-of-baldurs-gate-3-we-spoke-exclusively-to-swen-vincke-about-the-past-present-and-future-of-larian-studios/" target="_blank" rel="noopener">PC Gamer (type: developer interview)</a></td><td>2024-08</td><td>2026-12-28</td><td>high</td></tr><tr id="src-56"><td>[56]</td><td>Bounties and camps in Kenshi</td><td><a href="https://media.gdcvault.com/GDC+2022/Game+Narrative+Poster+Review/Knezek+Paper.pdf" target="_blank" rel="noopener">GDC Vault, Game Narrative Review (type: criticism, student paper)</a></td><td>2022</td><td>2026-12-28</td><td>high</td></tr><tr id="src-57"><td>[57]</td><td>KCD1 review: areas, theft quest</td><td><a href="https://www.pcgamer.com/kingdom-come-deliverance-review/" target="_blank" rel="noopener">PC Gamer (type: criticism)</a></td><td>2018-02</td><td>2026-12-28</td><td>high</td></tr><tr id="src-58"><td>[58]</td><td>KCD1&#x27;s 14 months of repairs</td><td><a href="https://www.pcgamer.com/games/rpg/warhorses-new-creative-director-tells-us-why-the-secret-sauce-for-kingdom-come-deliverance-is-making-things-difficult-for-players-the-usual-answer-is-ok-lets-get-rid-of-the-friction-we-dont-work-like-that/" target="_blank" rel="noopener">PC Gamer (type: developer interview)</a></td><td>2026-05</td><td>2026-12-28</td><td>high</td></tr><tr id="src-59"><td>[59]</td><td>Companion comments in Avowed</td><td><a href="https://kotaku.com/avowed-xbox-pc-rpg-game-pass-skyrim-review-kotaku-1851761525" target="_blank" rel="noopener">Kotaku (type: criticism)</a></td><td>2025-02</td><td>2026-12-28</td><td>high</td></tr><tr id="src-60"><td>[60]</td><td>Choices are outcomes, not failures</td><td><a href="https://www.gamedeveloper.com/design/from-i-the-witcher-3-i-to-i-cyberpunk-i-the-evolution-of-cd-projekt-s-quest-design" target="_blank" rel="noopener">Game Developer (type: developer interview)</a></td><td>2019-06</td><td>2026-12-28</td><td>high</td></tr><tr id="src-61"><td>[61]</td><td>KCD1 partial failure and timers</td><td><a href="https://www.gamepressure.com/kingdom-come-deliverance/why-did-i-fail-a-quest/z3aa01" target="_blank" rel="noopener">Gamepressure (type: criticism)</a></td><td>2018-02</td><td>2026-12-28</td><td>high</td></tr><tr id="src-62"><td>[62]</td><td>KCD1 review: fugitive, monastery, bugs</td><td><a href="https://kotaku.com/kingdom-come-deliverance-the-kotaku-review-1823606430" target="_blank" rel="noopener">Kotaku (type: criticism)</a></td><td>2018-03</td><td>2026-12-28</td><td>high</td></tr><tr id="src-63"><td>[63]</td><td>Failure in Disco Elysium</td><td><a href="https://www.pcgamer.com/why-i-love-failing-in-disco-elysium/" target="_blank" rel="noopener">PC Gamer (type: criticism)</a></td><td>2020-01</td><td>2026-12-28</td><td>high</td></tr><tr id="src-64"><td>[64]</td><td>Hell is Us: no objectives, hidden limits</td><td><a href="https://www.gamesradar.com/games/action/hell-is-us-review/" target="_blank" rel="noopener">GamesRadar (type: criticism)</a></td><td>2025-09</td><td>2026-12-28</td><td>high</td></tr><tr id="src-65"><td>[65]</td><td>The Veilguard&#x27;s unannounced cut-offs</td><td><a href="https://www.pcgamer.com/games/dragon-age/veilguard-point-of-no-return-quests/" target="_blank" rel="noopener">PC Gamer (type: criticism)</a></td><td>2024-11</td><td>2026-12-28</td><td>high</td></tr><tr id="src-66"><td>[66]</td><td>For Whom the Bell Tolls</td><td><a href="https://www.gamesradar.com/games/rpg/getting-too-drunk-in-kingdom-come-deliverance-2-led-to-one-of-the-most-stressful-quests-ive-ever-played-in-an-rpg/" target="_blank" rel="noopener">GamesRadar (type: criticism)</a></td><td>2025-02</td><td>2026-12-28</td><td>high</td></tr><tr id="src-67"><td>[67]</td><td>The remake&#x27;s journal, no minimap</td><td><a href="https://www.pcgamer.com/games/rpg/gothic-remake-is-committed-to-the-originals-immersive-open-world-you-dont-have-a-minimap-we-very-strictly-kept-that/" target="_blank" rel="noopener">PC Gamer (type: developer interview, pre-release)</a></td><td>2026-04</td><td>2026-12-28</td><td>high</td></tr><tr id="src-68"><td>[68]</td><td>Odyssey&#x27;s exploration mode</td><td><a href="https://www.pcgamer.com/assassins-creed-odysseys-exploration-mode-kills-quest-markers-and-its-about-damn-time/" target="_blank" rel="noopener">PC Gamer (type: criticism)</a></td><td>2018-10</td><td>2026-12-28</td><td>high</td></tr><tr id="src-69"><td>[69]</td><td>KCD2 hardcore mode</td><td><a href="https://www.pcgamesn.com/kingdom-come-deliverance-2/hardcore-mode" target="_blank" rel="noopener">PCGamesN (type: criticism)</a></td><td>2025-04</td><td>2026-12-28</td><td>high</td></tr><tr id="src-70"><td>[70]</td><td>The beggar as a road sign</td><td><a href="https://www.gamesradar.com/games/rpg/instant-gratification-in-gaming-has-become-a-problem-kingdom-come-deliverance-2-dev-says-the-rpg-is-meant-to-feel-like-a-spiritual-successor-to-oblivion-and-morrowind/" target="_blank" rel="noopener">GamesRadar+ (type: developer interview)</a></td><td>2025-02</td><td>2026-12-28</td><td>high</td></tr><tr id="src-71"><td>[71]</td><td>Gothic Remake review: memory, glossary</td><td><a href="https://www.rpgsite.net/review/20727-gothic-1-remake-review" target="_blank" rel="noopener">RPG Site (type: criticism)</a></td><td>2026-06</td><td>2026-12-28</td><td>high</td></tr><tr id="src-72"><td>[72]</td><td>Elden Ring&#x27;s NPC icons</td><td><a href="https://kotaku.com/elden-ring-update-patch-nerf-npc-fromsoftware-namcoband-1848665226" target="_blank" rel="noopener">Kotaku (type: criticism / patch notes)</a></td><td>2022-03</td><td>2026-12-28</td><td>high</td></tr><tr id="src-73"><td>[73]</td><td>Khorinis&#x27;s distinctive places</td><td><a href="https://www.pcgames.de/Gothic-2-Spiel-4360/Specials/retro-rueckschau-rollenspiel-piranha-bytes-khorinis-minental-xardas-1408146/4/" target="_blank" rel="noopener">PC Games (type: criticism)</a></td><td>2022-11</td><td>2026-12-28</td><td>high</td></tr><tr id="src-74"><td>[74]</td><td>Vague NPC trails and world size</td><td><a href="https://www.pcgamer.com/elden-rings-npc-quest-markers-are-just-a-band-aid/" target="_blank" rel="noopener">PC Gamer (type: criticism)</a></td><td>2022-03</td><td>2026-12-28</td><td>high</td></tr><tr id="src-75"><td>[75]</td><td>Klaasje&#x27;s window</td><td><a href="https://steamcommunity.com/app/632470/discussions/0/1744512563930095409/" target="_blank" rel="noopener">Steam Community (type: player)</a></td><td>2019-12</td><td>2026-12-28</td><td>medium</td></tr><tr id="src-76"><td>[76]</td><td>Overshooting the ruins</td><td><a href="https://steamcommunity.com/app/22320/discussions/0/2962796621645956476/" target="_blank" rel="noopener">Steam Community (type: player)</a></td><td>2021-09</td><td>2026-12-28</td><td>high</td></tr><tr id="src-77"><td>[77]</td><td>History of the quest compass</td><td><a href="https://www.gamedeveloper.com/business/the-history-of-the-quest-compass-its-dreadful-convenience" target="_blank" rel="noopener">Game Developer (community blog) (type: criticism)</a></td><td>2016-04</td><td>2026-12-28</td><td>medium</td></tr><tr id="src-78"><td>[78]</td><td>&quot;Very few people would play it&quot;</td><td><a href="https://www.pcgamer.com/games/the-elder-scrolls/very-few-people-would-play-a-morrowind-style-rpg-with-no-compass-no-map-and-a-reliance-on-quest-text-says-eso-director-which-is-kind-of-sad/" target="_blank" rel="noopener">PC Gamer (quoting Rock Paper Shotgun) (type: developer interview)</a></td><td>2024-07</td><td>2026-12-28</td><td>high</td></tr><tr id="src-79"><td>[79]</td><td>Archolos: positive Steam reviews</td><td><a href="https://steamcommunity.com/app/1467450/positivereviews/?browsefilter=toprated" target="_blank" rel="noopener">Steam (type: player)</a></td><td>unknown</td><td>2026-12-28</td><td>medium</td></tr><tr id="src-80"><td>[80]</td><td>Archolos: negative Steam reviews</td><td><a href="https://steamcommunity.com/app/1467450/negativereviews/?l=english&amp;browsefilter=toprated" target="_blank" rel="noopener">Steam (type: player)</a></td><td>2026</td><td>2026-12-28</td><td>medium</td></tr><tr id="src-81"><td>[81]</td><td>Why The Witcher 3&#x27;s quests work, and complaints</td><td><a href="https://kotaku.com/we-talk-about-the-witcher-3s-awesome-quests-1720490972" target="_blank" rel="noopener">Kotaku (type: criticism)</a></td><td>2015-07</td><td>2026-12-28</td><td>medium</td></tr><tr id="src-82"><td>[82]</td><td>Flags of Our Foul-Ups</td><td><a href="https://www.pcgamer.com/games/fallout/a-minor-fallout-new-vegas-quest-got-its-own-ending-slide-because-the-team-was-transfixed-by-the-choice-where-you-make-the-ncrs-worst-soldiers-take-psycho/" target="_blank" rel="noopener">PC Gamer (type: developer interview, reporting Sawyer&#x27;s own video)</a></td><td>2026-04</td><td>2026-12-28</td><td>high</td></tr><tr id="src-83"><td>[83]</td><td>Humble work when weak</td><td><a href="https://www.pcgames.de/Gothic-2-Spiel-4360/Specials/retro-rueckschau-rollenspiel-piranha-bytes-khorinis-minental-xardas-1408146/2/" target="_blank" rel="noopener">PC Games (type: criticism)</a></td><td>2022-11</td><td>2026-12-28</td><td>high</td></tr><tr id="src-84"><td>[84]</td><td>Devil by the Well, step by step</td><td><a href="https://www.gamepressure.com/thewitcher3/witcher-contracts-devil-by-the-well-walkt/z277d0" target="_blank" rel="noopener">gamepressure (type: criticism, walkthrough)</a></td><td>2021-12</td><td>2026-12-28</td><td>high</td></tr><tr id="src-85"><td>[85]</td><td>Empathy for the noonwraith</td><td><a href="https://www.pcgamer.com/the-witcher-3-best-quests/" target="_blank" rel="noopener">PC Gamer (type: criticism)</a></td><td>2020-08</td><td>2026-12-28</td><td>high</td></tr><tr id="src-86"><td>[86]</td><td>The Witcher 3 review: preparation, over-levelling</td><td><a href="https://kotaku.com/the-witcher-3-wild-hunt-the-kotaku-review-1703766283" target="_blank" rel="noopener">Kotaku (type: criticism)</a></td><td>2015-05</td><td>2026-12-28</td><td>high</td></tr><tr id="src-87"><td>[87]</td><td>Witcher sense overused</td><td><a href="https://www.gamesradar.com/games/rpg/cd-projekt-dev-defends-the-witcher-3s-overdone-witcher-sense-clue-mechanic-at-the-time-it-was-really-fresh-even-if-weve-kind-of-overcooked-it-by-the-end/" target="_blank" rel="noopener">GamesRadar+ (type: developer interview)</a></td><td>2024-07</td><td>2026-12-28</td><td>high</td></tr><tr id="src-88"><td>[88]</td><td>One &quot;eradicate&quot; quest per hub</td><td><a href="https://kotaku.com/three-rules-the-makers-of-assassins-creed-origins-used-1828425785" target="_blank" rel="noopener">Kotaku, quoting the AIAS Game Maker&#x27;s Notebook podcast (type: developer interview)</a></td><td>2018-08</td><td>2026-12-28</td><td>high</td></tr><tr id="src-89"><td>[89]</td><td>Fifty-four side quests, lost momentum</td><td><a href="https://www.gamedeveloper.com/design/open-world-rpgs-and-the-hinterlands-problem" target="_blank" rel="noopener">Game Developer (community blog) (type: criticism)</a></td><td>2017-10</td><td>2026-12-28</td><td>high</td></tr><tr id="src-90"><td>[90]</td><td>&quot;We underestimated… the completionist drive&quot;</td><td><a href="https://www.pcgamer.com/the-making-of-dragon-age-inquisition/" target="_blank" rel="noopener">PC Gamer (type: developer interview)</a></td><td>2015-05</td><td>2026-12-28</td><td>medium</td></tr><tr id="src-91"><td>[91]</td><td>Trainers tie rewards to people</td><td><a href="https://www.pcgames.de/Gothic-Spiel-4359/Specials/retro-rueckschau-history-minental-Khorinis-1536709/3/" target="_blank" rel="noopener">PC Games (type: criticism)</a></td><td>2026-06</td><td>2026-12-28</td><td>high</td></tr><tr id="src-92"><td>[92]</td><td>The miller, trainers, town reputation</td><td><a href="https://www.pcgamer.com/kingdom-come-deliverance-beginners-guide/" target="_blank" rel="noopener">PC Gamer (type: criticism)</a></td><td>2018-02</td><td>2026-12-28</td><td>high</td></tr><tr id="src-93"><td>[93]</td><td>Cass&#x27;s two bonuses</td><td><a href="https://www.gamesradar.com/fallout-new-vegas-companion-guide/" target="_blank" rel="noopener">GamesRadar+ (type: criticism, guide)</a></td><td>2010-10</td><td>2026-12-28</td><td>medium</td></tr><tr id="src-94"><td>[94]</td><td>&quot;Dragon money&quot;</td><td><a href="https://www.pcgamer.com/games/rpg/i-played-citizen-sleeper-2-starward-vector-and-talked-to-its-creator-about-quests-that-don-t-give-you-the-dragon-money-mass-effect-2-as-an-anti-reference-and-making-rpgs-that-aren-t-based-on-d-d/" target="_blank" rel="noopener">PC Gamer (type: developer interview)</a></td><td>2024-06</td><td>2026-12-28</td><td>high</td></tr><tr id="src-95"><td>[95]</td><td>XP in quests, a poor hero</td><td><a href="https://www.gamesradar.com/witcher-3s-world-building-and-quest-design-explained-cd-projekt-red-2/" target="_blank" rel="noopener">GamesRadar+/Edge (type: developer interview)</a></td><td>2015-06</td><td>2026-12-28</td><td>high</td></tr><tr id="src-96"><td>[96]</td><td>Drova: gear on the main path</td><td><a href="https://steamcommunity.com/app/1585180/negativereviews/?browsefilter=toprated" target="_blank" rel="noopener">Steam reviews (type: player)</a></td><td>unknown</td><td>2026-12-28</td><td>medium</td></tr><tr id="src-97"><td>[97]</td><td>The inter-connected quest system</td><td><a href="https://www.gamepressure.com/editorials/elex-interview-if-we-were-to-do-another-gothic-title-we-feel-like/z94e" target="_blank" rel="noopener">Gamepressure (type: developer interview)</a></td><td>2015-08</td><td>2026-12-28</td><td>medium</td></tr><tr id="src-98"><td>[98]</td><td>Empty home camp from chapter 3</td><td><a href="https://www.pcgames.de/Gothic-Remake-Spiel-73829/Tests/review-wertung-fazit-minental-khorinis-1539846/5/" target="_blank" rel="noopener">PC Games (type: criticism)</a></td><td>2026-06</td><td>2026-12-28</td><td>high</td></tr><tr id="src-99"><td>[99]</td><td>Risen&#x27;s faction choice fades</td><td><a href="https://www.pcgames.de/Risen-Spiel-30275/Tests/Risen-Review-696003/" target="_blank" rel="noopener">PC Games (type: criticism)</a></td><td>2009-10</td><td>2026-12-28</td><td>high</td></tr><tr id="src-100"><td>[100]</td><td>Risen 3&#x27;s faction choice</td><td><a href="https://www.gamebanshee.com/reviews/114248-risen-3-titan-lords-review/page-2.html" target="_blank" rel="noopener">GameBanshee (type: criticism)</a></td><td>unknown</td><td>2026-12-28</td><td>high</td></tr><tr id="src-101"><td>[101]</td><td>Fallout 4&#x27;s factions after the story</td><td><a href="https://www.gamedeveloper.com/design/what-makes-fallout-new-vegas-factions-feel-more-alive-then-fallout-4-s-" target="_blank" rel="noopener">Game Developer (type: criticism, contributor article)</a></td><td>unknown</td><td>2026-12-28</td><td>medium</td></tr><tr id="src-102"><td>[102]</td><td>80% of Gothic 1 in four months</td><td><a href="https://www.pcgames.de/Gothic-Spiel-4359/Specials/retro-rueckschau-history-minental-Khorinis-1536709/5/" target="_blank" rel="noopener">PC Games (type: criticism, with developer testimony)</a></td><td>2026-06</td><td>2026-12-28</td><td>high</td></tr><tr id="src-103"><td>[103]</td><td>Warning quests and pardon</td><td><a href="https://steamcommunity.com/app/22380/discussions/0/3953658554139584145/" target="_blank" rel="noopener">Steam Community (type: player)</a></td><td>2023-11</td><td>2026-12-28</td><td>medium</td></tr><tr id="src-104"><td>[104]</td><td>Factions whose members disagree</td><td><a href="https://www.pcgamer.com/games/fallout/fallout-new-vegas-director-josh-sawyer-says-the-ncr-and-caesars-legion-feel-so-real-because-their-members-disagree-and-challenge-each-other-you-have-to-wrestle-with-the-fact-that-it-contains-multitudes/" target="_blank" rel="noopener">PC Gamer (type: developer interview, reporting The Examined Game podcast)</a></td><td>2026-06</td><td>2026-12-28</td><td>high</td></tr><tr id="src-105"><td>[105]</td><td>Reputation per settlement</td><td><a href="https://www.gamepressure.com/kingdom-come-deliverance/world-exploration-npcs/z7a886" target="_blank" rel="noopener">gamepressure (type: criticism, guide)</a></td><td>2022-10</td><td>2026-12-28</td><td>high</td></tr><tr id="src-106"><td>[106]</td><td>Remake Steam rating</td><td><a href="https://automaton-media.com/articles/newsjp/20260609-448488/" target="_blank" rel="noopener">Automaton (type: criticism, news)</a></td><td>2026-06</td><td>2026-12-28</td><td>high</td></tr><tr id="src-107"><td>[107]</td><td>Archolos&#x27;s Steam score</td><td><a href="https://www.gamepressure.com/games/the-chronicles-of-myrtana-archolos/ze61a6" target="_blank" rel="noopener">Gamepressure (type: news)</a></td><td>2021-12</td><td>2026-12-28</td><td>high</td></tr><tr id="src-108"><td>[108]</td><td>Archolos&#x27;s forced ending</td><td><a href="https://steamcommunity.com/app/1467450/discussions/0/600775554275230896/" target="_blank" rel="noopener">Steam (type: player)</a></td><td>2025-04</td><td>2026-12-28</td><td>medium</td></tr><tr id="src-109"><td>[109]</td><td>The Fifth Commandment</td><td><a href="https://www.gamesradar.com/games/rpg/kingdom-come-deliverance-2s-best-side-quest-transformed-the-rpg-into-medieval-la-noire-and-now-i-wish-henry-could-keep-on-solving-crimes/" target="_blank" rel="noopener">GamesRadar+ (type: criticism)</a></td><td>2025-09</td><td>2026-12-28</td><td>high</td></tr><tr id="src-110"><td>[110]</td><td>KCD2 player review</td><td><a href="https://steamcommunity.com/id/soulmyr/recommended/1771300/" target="_blank" rel="noopener">Steam review (type: player)</a></td><td>2025-02</td><td>2026-12-28</td><td>medium</td></tr><tr id="src-111"><td>[111]</td><td>New Vegas launch reviews</td><td><a href="https://www.gamedeveloper.com/pc/critical-reception-bethesda-s-i-fallout-new-vegas-i-" target="_blank" rel="noopener">Game Developer (type: criticism, review round-up)</a></td><td>2010-10</td><td>2026-12-28</td><td>high</td></tr><tr id="src-112"><td>[112]</td><td>New Vegas entry gate complaint</td><td><a href="https://steamcommunity.com/app/22380/discussions/0/3282573272835980567/" target="_blank" rel="noopener">Steam Community (type: player)</a></td><td>unknown</td><td>2026-12-28</td><td>medium</td></tr><tr id="src-113"><td>[113]</td><td>Disco Elysium review: little consequence</td><td><a href="https://www.rpgsite.net/review/9157-disco-elysium-review" target="_blank" rel="noopener">RPG Site (type: criticism)</a></td><td>2019-11</td><td>2026-12-28</td><td>high</td></tr><tr id="src-114"><td>[114]</td><td>Disco Elysium review: last act</td><td><a href="https://kotaku.com/disco-elysium-the-kotaku-review-1839723176" target="_blank" rel="noopener">Kotaku (type: criticism)</a></td><td>2019-11</td><td>2026-12-28</td><td>high</td></tr><tr id="src-115"><td>[115]</td><td>Act 3 and missing reactions</td><td><a href="https://www.gamesradar.com/baldurs-gate-3-devs-address-act-3-criticism-including-cut-content-and-performance-and-promise-a-better-ending-for-karlach/" target="_blank" rel="noopener">GamesRadar (type: developer statement, reporting a Larian blog post)</a></td><td>2023-08</td><td>2026-12-28</td><td>high</td></tr><tr id="src-116"><td>[116]</td><td>Starfield&#x27;s missing finale</td><td><a href="https://www.pcgamer.com/games/rpg/starfields-lead-quest-designer-had-absolutely-no-time-and-had-to-hit-the-panic-button-so-the-game-would-have-a-satisfying-final-quest/" target="_blank" rel="noopener">PC Gamer (type: developer talk (GDC 2024, reported))</a></td><td>2024-03</td><td>2026-12-28</td><td>high</td></tr><tr id="src-117"><td>[117]</td><td>Skill checks in the first area</td><td><a href="https://www.gamesradar.com/games/fallout/fallout-new-vegas-director-josh-sawyer-explains-why-the-rpgs-opening-is-a-perfect-example-of-respecting-the-players-skill-choices/" target="_blank" rel="noopener">GamesRadar (type: developer interview, reporting Sawyer&#x27;s own video)</a></td><td>2024-08</td><td>2026-12-28</td><td>high</td></tr><tr id="src-118"><td>[118]</td><td>Counting checks per skill</td><td><a href="https://www.pcgamer.com/games/fallout/fallout-new-vegas-director-josh-sawyer-says-obsidian-has-karma-police-who-go-through-the-game-making-sure-every-skill-gets-enough-cool-stuff-to-do-were-not-gonna-leave-you-out-to-dry/" target="_blank" rel="noopener">PC Gamer (type: developer interview, reporting the Human Can Opener podcast)</a></td><td>2026-06</td><td>2026-12-28</td><td>high</td></tr><tr id="src-119"><td>[119]</td><td>Gothic&#x27;s language analysis (excerpt only)</td><td><a href="https://www.gamestar.de/artikel/gothic-dialoge-open-world-sprachanalyse,3365886.html" target="_blank" rel="noopener">GameStar (type: criticism)</a></td><td>unknown</td><td>2026-12-28</td><td>low</td></tr><tr id="src-120"><td>[120]</td><td>Errands as a chore; timed quests skipped</td><td><a href="https://kotaku.com/prey-the-kotaku-review-1795167006" target="_blank" rel="noopener">Kotaku (type: criticism)</a></td><td>2017-05</td><td>2026-12-28</td><td>medium</td></tr></tbody></table></div></details>
+<h2 id="staleness-map">Staleness map</h2>
+<p>Per the brief, design lessons are dated but do not expire. Only claims about games still being patched need a re-check (six-month window, computed with <code>recon_kit.py staleness</code>).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Class</th>
+<th>Published</th>
+<th>Re-check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gothic 1 Remake: no option to ask NPCs, tailing quest <a class="cite" href="#src-13">[13]</a></td>
+<td>live game</td>
+<td>2026-06</td>
+<td>2026-12-01, already due</td>
+</tr>
+<tr>
+<td>Gothic 1 Remake: 83% positive on Steam <a class="cite" href="#src-106">[106]</a></td>
+<td>live game</td>
+<td>2026-06</td>
+<td>2026-12-01, already due</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Earliest re-check:</strong> now. Look at the remake's later patch notes for changes to quest directions. The round 1 search found bug fixes, but no rewritten directions, in the notes for 1.0.4. The other Gothic 1 Remake review claims (section 3) age the same way.</p></main></div><script>addEventListener("click",e=>{const a=e.target.closest("a.cite");if(a)document.querySelectorAll("details").forEach(d=>d.open=true)})</script></body></html>

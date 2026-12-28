@@ -1,0 +1,122 @@
+[
+ {
+  "claim": "[1] V1 a simple errand is fine if it carries a twist, a character or a visible effect; text alone is not enough",
+  "class": "design-lesson",
+  "pub_date": "2016-05"
+ },
+ {
+  "claim": "[5] V2 delayed consequences impress most if visible: 'most' unsupported and explicit signalling contested; traceability holds",
+  "class": "design-lesson",
+  "pub_date": "2023-03"
+ },
+ {
+  "claim": "[51] V3 exclusive branches are a poor investment: sound on cost for a small team, not a general truth",
+  "class": "design-lesson",
+  "pub_date": "2025-11"
+ },
+ {
+  "claim": "[17] V4 a quest needs an answer to dead NPC, item in hand, wrong order (narrowed: acknowledged failure is valid)",
+  "class": "design-lesson",
+  "pub_date": "2024-07"
+ },
+ {
+  "claim": "[12] V5 marker-less quests need facts that stay available and readable places (narrowed; uncounted kill-all rests on one review)",
+  "class": "design-lesson",
+  "pub_date": "2026-06"
+ },
+ {
+  "claim": "[66] V6 stated time limits are accepted, hidden ones resented (narrowed; clock at acceptance not independently supported)",
+  "class": "design-lesson",
+  "pub_date": "2025-02"
+ },
+ {
+  "claim": "[115] V7 missing acknowledgement is resented more than missing branches",
+  "class": "design-lesson",
+  "pub_date": "2023-08"
+ },
+ {
+  "claim": "[98] V8 exclusive joining is a strength whose payoff thins out in later chapters",
+  "class": "design-lesson",
+  "pub_date": "2026-06"
+ },
+ {
+  "claim": "[63] V9a failure should lead somewhere",
+  "class": "design-lesson",
+  "pub_date": "2020-01"
+ },
+ {
+  "claim": "[117] V9b skill checks dense early (one studio)",
+  "class": "design-lesson",
+  "pub_date": "2024-08"
+ },
+ {
+  "claim": "[89] V10 filler without effort, discovery or consequence harms an RPG (narrowed: quantity alone is not the cause)",
+  "class": "design-lesson",
+  "pub_date": "2017-10"
+ },
+ {
+  "claim": "[84] V11 kill quests gain from useful investigation, a reason or a decision (narrowed, thin; named target unsupported)",
+  "class": "design-lesson",
+  "pub_date": "2021-12"
+ },
+ {
+  "claim": "[33] store arrival, not route",
+  "class": "design-lesson",
+  "pub_date": "2018-09"
+ },
+ {
+  "claim": "[36] every option needs a reason to be picked",
+  "class": "design-lesson",
+  "pub_date": "2026-10"
+ },
+ {
+  "claim": "[6] one flag plus a changed line is the cheapest reactivity; 428 cards for a recurring variable",
+  "class": "design-lesson",
+  "pub_date": "2021-07"
+ },
+ {
+  "claim": "[8] changed occupants with a few barks as consequence",
+  "class": "design-lesson",
+  "pub_date": "2026-03"
+ },
+ {
+  "claim": "[7] a hidden score read once",
+  "class": "design-lesson",
+  "pub_date": "2024-01"
+ },
+ {
+  "claim": "[102] about 80% of Gothic 1 built in the last four months",
+  "class": "design-lesson",
+  "pub_date": "2026-06"
+ },
+ {
+  "claim": "[97] inter-connected quest system",
+  "class": "design-lesson",
+  "pub_date": "2015-08"
+ },
+ {
+  "claim": "[95] XP in quests more than kills",
+  "class": "design-lesson",
+  "pub_date": "2015-06"
+ },
+ {
+  "claim": "[103] New Vegas warns before lock-out (one player)",
+  "class": "design-lesson",
+  "pub_date": "2023-11"
+ },
+ {
+  "claim": "[67] remake journal limited to what the hero knows",
+  "class": "design-lesson",
+  "pub_date": "2026-04"
+ },
+ {
+  "claim": "[13] Gothic Remake: no option to ask NPCs, tailing quest (patches may change it)",
+  "class": "live-game",
+  "pub_date": "2026-06"
+ },
+ {
+  "claim": "[106] Gothic Remake 83% positive at launch",
+  "class": "live-game",
+  "pub_date": "2026-06"
+ }
+]
