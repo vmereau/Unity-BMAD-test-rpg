@@ -4,6 +4,7 @@
 > Gothic-style: the player starts weaker than almost everything, levels slowly, and steers the build with
 > learning points; a completionist ends overpowered against everything except late-game challenges.
 > **Authoring rule:** pick a creature / item's tier first, then keep every value inside that tier's band.
+> Creatures also follow `docs/World/Creatures/bestiary-rules.md`; their XP per area is counted in `creature-index.md` there.
 
 ---
 

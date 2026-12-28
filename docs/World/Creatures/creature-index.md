@@ -1,0 +1,34 @@
+# Creature index
+
+One row per creature. Rules: [bestiary-rules.md](bestiary-rules.md).
+
+## What each creature asks (R2)
+
+No two rows may give the same answer.
+
+| Creature | Tier | What the player must do | Best tools | What doesn't work |
+|---|---|---|---|---|
+| [Giant rat](GiantRat.md) | T0 | Keep your back covered: five come at once | a slope or a rock behind you | standing in the open |
+| [Wolf](Wolf.md) | T1 | Never take a bite unready: it knocks you down, and the second one is behind you | block, coming from above | crossing the straw in the open |
+| [Darkness spider](DarknessSpider.md) | T1 | *Nothing of its own yet* | any | |
+
+*Best tools* and *What doesn't work* are read from the data and from Esteban's advice, not played.
+
+Data without a creature: `EnemyType_GiantViper` (T1, level 4) has stats and an old override controller, but no prefab and no place in the game. The
+brood mother is a marker in the spider cave. Each needs a sheet before it is built.
+
+## Creatures and XP per area (R17)
+
+Kill XP = level × 10. Update this when a group is added, moved or removed.
+
+### Area 1 (`StartingTown`)
+
+| Group | Creature | Count | Why there | XP |
+|---|---|---|---|---|
+| `Enemies/ShoreRats` | Giant rat | 5 | eat what Esteban's snares catch (*Rats on the Shore*) | 50 |
+| `Enemies/MeadowWolves` | Wolf | 2 | guard the den and the farmhand's body (*One Calf Short*) | 100 |
+| `Enemies/CaveSpiders` | Darkness spider | 3 | guard the cave, the way to its ancient side | 90 |
+| `SealedPassage/GoatTrack` | Darkness spider | 3 | guard the other way into the ring | 90 |
+| **Total** | | **13** | | **330** |
+
+Without quests, that is two level-ups (100, then 300 XP in total).

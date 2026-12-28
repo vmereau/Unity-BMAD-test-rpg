@@ -61,6 +61,9 @@ Hurtbox contract (trigger on Layer 7, no Rigidbody, explicit-mask sweep, size to
 
 ## Adding New Monster Types
 
+Design first: `/creatures:design` → a sheet in `docs/World/Creatures/` (rules: `bestiary-rules.md` there). The `Warning` state of
+`EntityBase.controller` uses the same clip as `Idle`: an override can't give a monster its own warning pose until that state has its own slot.
+
 Checklist when creating a new monster prefab (as a variant of `Entity_base`):
 
 - [ ] Hurtbox collider on a child GO sized to the visible body (Box for wide/flat bodies, Capsule for upright ones) — never inflated
