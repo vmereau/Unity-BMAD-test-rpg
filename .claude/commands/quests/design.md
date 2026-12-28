@@ -60,7 +60,8 @@ Ask:
 >
 > For each step, I need:
 > 1. A short **title** (shown in the log)
-> 2. An **objective description**
+> 2. An **objective description**: where it happens, something to see there, how to get there from a known point, and the
+>    hours if the person moves
 > 3. The **fact(s)** that mark it complete — all must be true for the step to be done; any one true shows it as active
 >
 > List your steps, or say 'none'."
@@ -68,6 +69,11 @@ Ask:
 For each fact mentioned, note whether it already exists or needs to be created. Kill objectives need **one KilledFact
 per enemy** (each enemy is a part). If the description mentions a count ("kill five"), the step should have that
 many parts (V13).
+
+**Directions:** apply the six rules of the template's *Directions* part to every step description. A quest with no steps
+gives its direction in the start entry instead: once the user answers "none", ask for it here. Propose the wording yourself with the names of
+`docs/World/Areas/area-001/camp-districts.md`, and check it in the scene when Unity runs (route on the NavMesh, the
+person's `NpcRoutine` hours, landmark in view). Say which directions could not be checked.
 
 ---
 

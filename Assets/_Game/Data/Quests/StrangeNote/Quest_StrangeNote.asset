@@ -18,7 +18,7 @@ MonoBehaviour:
   description: 'I found a note in a chest in the canteen store: "If you read this, come see me. Aldo." Do I mention the note to Aldo, the camp''s cook?'
   startPart:
     fact: {fileID: 11400000, guid: 0db9bdc9474aa184d89294fe3b3b6e2a, type: 2}
-    entry: I took a note from a chest in the canteen store. Aldo wants to see whoever reads it.
+    entry: I took a note from a chest in the canteen store. Aldo wants to see whoever reads it. By day he stands outside the canteen, the slate roof beside the stage.
   completedParts:
   - fact: {fileID: 11400000, guid: 63c1bc775abefe84fbe88655ee78e0ef, type: 2}
     entry: I told Aldo about his note. He has a use for quick hands, and he's willing to teach me.

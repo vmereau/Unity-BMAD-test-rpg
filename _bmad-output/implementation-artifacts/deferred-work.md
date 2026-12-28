@@ -3166,3 +3166,27 @@ The *Combat readability* idea (`docs/IDEAS.md`, archived) was cut to the NPC swi
 
 - **Other beds stand a little in a wall**, measured on all 87: `ShortMeasure/Interior/Dormitory/Bed_WorkerPallet_2` 0.20 m into the kitchen
   partition; ten others 0.07–0.10 m (Warren, East Court bunkhouse, fort keep, gang house, the tavern keeper's bed). Not looked at from the far side.
+
+## Split from spec-quest-directions (2026-12-27)
+
+Source: `docs/World/Areas/area-001/quest-directions.md` → *Texts outside the quests*. Reuse the place wording settled in `spec-quest-directions`; each is its own spec.
+
+- **Vague directions in dialogue:** the lines that say "by the fire", "the Corner", "the gang's tent" or "down there" with nothing else (Marten, Gerrit, Hobb, Aldo).
+  New lines need the user's approval. Hobb's are recorded: a changed one is a subtitle until recorded again (ElevenLabs credits, ask first).
+- **Glossary places:** clarify *Walter*, *Pascal*, *Ansel*, *Night guard* and *Wretches' perch*; add the canteen, The Short Measure, the garrison, the timber yard, the
+  sick house and the Company store.
+
+## From spec-quest-directions review (2026-12-28)
+
+Found by the review, older than the change unless marked *(new text)*. All are journal texts or quest wiring; new wording needs the user's approval.
+
+- **The Sweepings** *(new text)*: step 1 says "Walter or Pascal", but Pascal takes the grain only once Walter has been taken to the fort (`Mem_Jory_Sweepings`).
+- **The Sealed Passage** *(new text)*: "south wall", where every other text says "south face".
+- **Hours missing** *(new text)*: Marten (*Lighter Work* step 1), Basile (*Something for the Shakes*; the warehouse is restricted 21-06), Walter (sits 06-22, in bed when Zoller fishes).
+- **Hand-in people with no place:** Ansel (*The Snoring Guard*), Rocco (*Five a Boat*), Florian (arena quests: after a loss or a missed evening the player must pay him again).
+- **The Warden's Errand:** before the player has spoken to Brossard, NEXT already says to hand out the notices, and nothing says where he is.
+- **A Pair of Crutches:** once Walter is taken, NEXT still sends the player to him; Pascal takes the crutches.
+- **Counted Twice, Lighter Work:** a later step done first leaves NEXT on step 1 (Pim and Vogel close their topic once the thief is caught), so the later leads never show.
+- **Lighter Work step 2:** joining the Company is not enough to enter the ledger room: it is legal only during Brossard's book errand.
+- **Down at the Docks, Five a Boat:** no failed part for Basile's or Emil's death, so NEXT or the entry keeps pointing to a dead man.
+- **`WardensErrand.md`, `HiddenStash.md`** quote no journal texts, so `/quests:audit` cannot compare them.

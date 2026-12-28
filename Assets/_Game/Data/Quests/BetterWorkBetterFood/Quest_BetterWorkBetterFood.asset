@@ -31,13 +31,13 @@ MonoBehaviour:
   joinChainClosedEntry: 
   steps:
   - title: Ask around
-    description: 'Ask two people about the men who went up to the fort: Stefan at the quarry, Marten the carpenter at the timber yard, or the doctor at the sick house.'
+    description: 'Ask two people about the men who went up to the fort. Stefan works at the quarry by day, and stands at the fire in the Wretches'' Corner from nine to eleven in the evening. Marten''s shop is in the timber yard: through the inner gate, then right, by the wood gate. The doctor is in the sick house at the back of that yard, the one with a white cloth on the porch.'
     progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: 6632f232ffbaed845970cd3f6a8ca49c, type: 2}
       entry: Nobody has seen those men again. The Company keeps their names in the staff house, by the garrison.
   - title: The list
-    description: Find the list of names. The Company keeps it in the staff house, in the garrison. I can sneak in, or earn a place with the Company and walk in.
+    description: 'Find the list of names. The Company keeps it in the staff house, in the garrison: down the fort road, through the gate under the bell tower. It''s the house with the barred pay hatch. I can sneak in, or earn a place with the Company and walk in.'
     progressLabel: The fort's list
     parts:
     - fact: {fileID: 11400000, guid: cf50be0ea9b92164fb847410428ab4fe, type: 2}
@@ -45,7 +45,7 @@ MonoBehaviour:
     - fact: {fileID: 11400000, guid: 56d8da5e4e048ac438cdb99ab6d2647a, type: 2}
       entry: The last man on the list hasn't been taken up yet. I decided what to do about his name.
   - title: In under the keep
-    description: The list says the men are taken in under the keep. Look at the archway in the bank, facing the garrison.
+    description: The list says the men are taken in under the keep. Look at the archway in the rock under the fort, across the road from the garrison. A guard stands there day and night.
     progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: 804cb62203f0bf445a604f129e15ecfa, type: 2}

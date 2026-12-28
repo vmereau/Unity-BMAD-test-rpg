@@ -111,12 +111,12 @@ failedParts:
 ```
 steps:
   - title: "What Zoller took"
-    description: "Get Walter's purse back from Zoller. From nine to midnight he's alone at the fishing spot on the lake, past the quarry gate."
+    description: "Get Walter's purse back from Zoller. From nine to midnight he fishes alone on the lake: out by the quarry gate, along the road, over the stream, then down beside the water. He has a small fire there."
     parts:
       - fact:  HasItemFact_WatsPurse
         entry: "I had the purse. It was light, with a W stitched on it in red thread."
   - title: "Back to the Corner"
-    description: "Give Walter his purse. He sits by the fire in the Wretches' Corner."
+    description: "Give Walter his purse. He sits on a log by the fire in the Wretches' Corner: just inside the arrival gate, on the left. A crooked pole with pale rags stands over it."
     parts:
       - fact:  DialogueFact_Wat_Returned
         entry: "I gave Walter his purse back."

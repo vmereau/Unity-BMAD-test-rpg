@@ -18,7 +18,7 @@ MonoBehaviour:
   description: Florian runs the fight pit for the Kingpin. I paid him ten to fight Nando, a porter off the quay who fights because he owes money. Knock him out in the ring and Florian pays twenty-five.
   startPart:
     fact: {fileID: 11400000, guid: b738e386515b3fe489790afa328f832c, type: 2}
-    entry: 'I paid Florian ten to fight Nando in the pit. Fists only: no armor, no weapon. Between seven and eleven at night I talk to Nando in the ring and we fight.'
+    entry: 'I paid Florian ten to fight Nando in the pit. It''s by the lake, at the east end of the camp, past Pitside. Fists only: no armor, no weapon. Between seven and eleven at night I talk to Nando in the ring and we fight.'
   completedParts:
   - fact: {fileID: 11400000, guid: c589a82f0c20d664188771539ebfa8eb, type: 2}
     entry: I knocked Nando out in the pit. Florian owes me twenty-five.

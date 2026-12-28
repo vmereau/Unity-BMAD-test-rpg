@@ -106,10 +106,10 @@ take them again after a reload. The hand-in choice shows red while the player ha
 ```
 steps:
   - title: Paper from Basile's desk
-    description: Basile keeps the Company's blank paper in his desk in the tally room. He watches the barge from the ramp twice a day, and at night he sleeps like a drunk.
+    description: "Basile keeps the Company's blank paper in his desk in the tally room: up the long ramp beside the Washing Yard to the warehouse, then the small room on the right. He goes out to watch the barge at ten and at four, an hour each time, and at night he sleeps like a drunk."
     parts:
       - fact:  HasItemFact_LadingSlips
-        entry: "I have the paper from Basile's desk: a handful of blank bills, the Company's mark at the top. Now to put them in Rocco's hands."
+        entry: "I have the paper from Basile's desk: a handful of blank bills, the Company's mark at the top. Now to put them in Rocco's hands. By day he's in the gang house on the lake shore, and from six in the evening he's at the gang's fire in Pitside."
 ```
 
 ---

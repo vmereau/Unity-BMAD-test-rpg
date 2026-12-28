@@ -61,7 +61,7 @@ Nothing is pocketable: the door has no key, and the note is in a chest, not on a
 ```
 startPart:
   fact:  WorldFact_Cook_NoteTaken
-  entry: "I took a note from a chest in the canteen store. Aldo wants to see whoever reads it."
+  entry: "I took a note from a chest in the canteen store. Aldo wants to see whoever reads it. By day he stands outside the canteen, the slate roof beside the stage."
 
 completedParts:     # ANY true → completed
   - fact:  DialogueFact_Cook_Note_Mentioned

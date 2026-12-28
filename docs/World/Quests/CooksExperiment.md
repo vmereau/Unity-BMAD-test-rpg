@@ -78,7 +78,7 @@ failedParts:        # the giver's death (validator V24)
 ```
 steps:
   - title: "Find a new dish"
-    description: "At a fire, put ingredients together in the Experiment tab until something new comes out. Tonio's hint: onion and pork, with something from the woods."
+    description: "At a fire, put ingredients together in the Experiment tab until something new comes out. The cauldron under the canteen's porch will do. Tonio's hint: onion and pork, with something from the woods."
     parts:
       - fact:  WorldFact_Cooking_MealDiscovered
         entry: "I discovered a new dish."

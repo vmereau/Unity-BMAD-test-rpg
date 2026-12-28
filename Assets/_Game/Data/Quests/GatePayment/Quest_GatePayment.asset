@@ -18,7 +18,7 @@ MonoBehaviour:
   description: Rocco wants to see if he can trust me with his money. He gave me ten coins for Emil Maurer, the night guard of the wilderness gate, who watches the road while the gang's boats go by on the lake. I hand it over after dark, then tell Rocco it's done.
   startPart:
     fact: {fileID: 11400000, guid: ea28b258c211a4b4293c8f1d3ff4f995, type: 2}
-    entry: Rocco gave me ten coin for Emil Maurer at the wilderness gate. After dark, not in the yard.
+    entry: Rocco gave me ten coin for Emil Maurer. After dark, not in the yard. Emil stands at the wilderness gate from nine in the evening until six. It's at the lake end of the camp, beside the gang house.
   completedParts:
   - fact: {fileID: 11400000, guid: a18e2e513a7312946953602c3b78547c, type: 2}
     entry: Emil got all ten, and he told Rocco so. Now Rocco knows I don't steal from him.

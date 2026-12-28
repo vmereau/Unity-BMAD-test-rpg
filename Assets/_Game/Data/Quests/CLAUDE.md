@@ -41,6 +41,10 @@ on a step without a reward. Rules: `Scripts/UI/HUD/CLAUDE.md` → Quest progress
 hero's voice (first person, past tense): start entry, step part entries, notes, outcome entry, with no step titles.
 Write each `entry` so it reads on from the one before, and each step `description` as the next thing to do.
 
+**Directions** (spec-quest-directions): each step `description` (or the start entry of a quest with no steps) says where to go. Rules:
+`docs/World/Quests/QUEST_SPEC_TEMPLATE.md` → *Directions*; `QuestDirectionsDataTests` refuses a fire with no place. Moving an NPC,
+their hours or a landmark means rereading the texts that name them.
+
 **Notes** (spec-pickpocket-consequence-notes): `QuestSO.notes` entries show as journal paragraphs while the
 quest is started and the note's fact is true (a fact set before the start shows once the quest starts). They never
 complete a step, never complete / fail the quest, raise no quest event and no toast. Main use: the consequence of an

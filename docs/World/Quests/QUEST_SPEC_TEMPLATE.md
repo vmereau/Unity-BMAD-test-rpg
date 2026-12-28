@@ -1,6 +1,6 @@
 # Quest Spec — {QuestId}
 
-> Template version: 1.1
+> Template version: 1.2
 > Status: `draft` | `ready` | `implemented`
 > Spec path: `docs/World/Quests/{QuestId}.md`
 > Design with `/quests:design`, build with `/quests:implement {QuestId}`, check with `/quests:audit {QuestId}`.
@@ -81,6 +81,24 @@ Each step part the player makes true shows a quest progress toast: "<label>: k/n
 "<label>: n/n" (counted step) or "<step title> — done", with the step's reward XP. The quest's start fact and its own
 `QuestFact`s are not counted. Give each separate player action its own part fact: one fact set by several actions, or a
 count kept outside facts, gives the player no progress feedback.
+
+### Directions
+
+The Journal shows the entries reached so far and the `description` of the next open step, never the quest's own
+`description`. So the direction goes in each **step `description`**, or in the **`startPart.entry`** of a quest with no
+steps. Once the last step is done there is no NEXT, so where to hand the quest in goes in that step's last part `entry`.
+Rules and examples: `docs/World/Areas/area-001/quest-directions.md`.
+
+1. Who or what + place + something to see + how to get there from a known point.
+2. Known points (Area 1): the stage on the square, the arrival gate, the inner gate, the canteen, the warehouse ramp, the
+   fort. Nothing else counts as known.
+3. "By the fire" is never enough: name the district and what stands at that fire.
+4. If the person moves, give the hours and both places.
+5. What the player must find out stays hidden, but the text says where to start.
+6. The hero's voice, two or three short sentences. The giver says the same direction once in dialogue.
+
+Use one name per place (`docs/World/Areas/area-001/camp-districts.md`). Check each direction in the scene: the route, the
+person's `NpcRoutine` hours, and that the landmark is seen from the known point.
 
 ---
 

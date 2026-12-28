@@ -29,7 +29,7 @@ MonoBehaviour:
   joinChainClosedEntry: 
   steps:
   - title: Eat the soup
-    description: Ask Tonio for my daily ration and eat a bowl of the Worker's Soup.
+    description: Ask Tonio for my daily ration and eat a bowl of the Worker's Soup. He serves in the canteen, the slate roof beside the stage, from seven in the morning to nine at night.
     progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: 88e642d4cfbdb124abcb84a6937c362a, type: 2}

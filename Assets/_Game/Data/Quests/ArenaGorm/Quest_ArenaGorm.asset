@@ -18,7 +18,7 @@ MonoBehaviour:
   description: Next in Florian's book is Gregor, a quarryman whose blows break a man's guard. I paid twenty to fight him. A win pays fifty.
   startPart:
     fact: {fileID: 11400000, guid: dac6aa21ef1223d47a6b5b41fd1f3407, type: 2}
-    entry: 'I paid Florian twenty to fight Gregor, the quarryman. They say his blows go straight through a guard, so I''d better not stand there and block. Same rules: fists only, in the ring, between seven and eleven at night.'
+    entry: 'I paid Florian twenty to fight Gregor, the quarryman. They say his blows go straight through a guard, so I''d better not stand there and block. Same rules: fists only, in the pit by the lake, past Pitside, between seven and eleven at night.'
   completedParts:
   - fact: {fileID: 11400000, guid: b53ff8bf759cc954daa83135a921dc61, type: 2}
     entry: Gregor is down. I kept out of the way of his hands and he went over like a felled tree. Florian owes me fifty.

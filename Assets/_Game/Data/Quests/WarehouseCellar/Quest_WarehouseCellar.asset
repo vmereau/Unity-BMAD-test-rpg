@@ -29,13 +29,13 @@ MonoBehaviour:
   joinChainClosedEntry: 
   steps:
   - title: Basile's books
-    description: Talk to Basile Perrin about the missing goods. He's at the tally desk in the warehouse.
+    description: 'Talk to Basile Perrin about the missing goods. By day he''s at his desk in the tally room: up the long ramp beside the Washing Yard to the warehouse, then the small room on the right.'
     progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: dbe90e58c97780f49b140e2a8476709a, type: 2}
       entry: Basile says his books are right. The goods wait in the warehouse cellar before they go out on the barges, and he keeps it locked.
   - title: Into the cellar
-    description: Look around the warehouse cellar. Basile lends the key to people he trusts. Without it, I'd have to pick the lock or find another key.
+    description: Look around the warehouse cellar. Its door is under the warehouse, on the river side. Basile lends the key to people he trusts. Without it, I'd have to pick the lock or find another key.
     progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: 9e841b8555f9ae842ac709e670bb5f9c, type: 2}

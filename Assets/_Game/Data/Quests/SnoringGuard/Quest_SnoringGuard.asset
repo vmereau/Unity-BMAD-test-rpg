@@ -33,7 +33,7 @@ MonoBehaviour:
   joinChainClosedEntry: 
   steps:
   - title: A quiet night
-    description: Get the guard out of the East Court bunkhouse, then tell Ansel. The guard is there from nine in the evening until six.
+    description: 'Get the guard out of the bunkhouse, then tell Ansel. The bunkhouse is in the East Court: from the square, through the gap in the log wall, under the cartwheel. It''s the first building on the right. The guard is there from nine in the evening until six.'
     progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: 3a55a47c421019848bb396de86e15556, type: 2}

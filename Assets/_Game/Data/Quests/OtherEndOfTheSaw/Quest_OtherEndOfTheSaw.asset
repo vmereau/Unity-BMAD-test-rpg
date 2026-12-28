@@ -33,7 +33,7 @@ MonoBehaviour:
   joinChainClosedEntry: 
   steps:
   - title: An afternoon's work
-    description: Tell Sylvain at the timber yard when I'm ready to saw. He starts between seven in the morning and three.
+    description: 'Tell Sylvain when I''m ready to saw. He''s in the timber yard: through the inner gate, then right, by the wood gate. He starts between seven in the morning and three.'
     progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: 32196c5533192124798c028a75f6a74d, type: 2}

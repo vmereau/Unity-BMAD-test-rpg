@@ -18,7 +18,7 @@ MonoBehaviour:
   description: Jean has fought in the pit for years and gives nothing away. I paid Florian thirty to face him. A win pays eighty.
   startPart:
     fact: {fileID: 11400000, guid: 21b36c95c88695947bf6c44a734b9ac2, type: 2}
-    entry: I paid Florian thirty to fight Jean. He waits behind his guard and lets the other man tire himself out. I'll have to break that guard to beat him.
+    entry: I paid Florian thirty to fight Jean. He waits behind his guard and lets the other man tire himself out. I'll have to break that guard to beat him. We fight in the pit by the lake, past Pitside, between seven and eleven at night.
   completedParts:
   - fact: {fileID: 11400000, guid: 4d395e218245401488b5a330f6daf996, type: 2}
     entry: I beat Jean in the pit. He got up, looked at me and nodded. Florian owes me eighty.

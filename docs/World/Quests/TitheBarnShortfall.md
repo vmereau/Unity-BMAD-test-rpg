@@ -161,7 +161,7 @@ completed (deferred-work, sealed-passage review).
 ```
 steps:
   - title: "Ask around the farm"
-    description: "Tellier wants me to ask the field gang, who work next to the barn every day, and Vogel, the guard on the fields gate."
+    description: "Tellier wants me to ask Pim and Gerrit, who work next to the barn every day, and Vogel, the guard on the fields gate. The barn is the longest roof on the farm, past Tellier's house. By day Vogel stands just outside the gate."
     parts:
       - fact:  DialogueFact_FieldHand_BarnTalk
         entry: "Pim says nobody watches the barn once the gang is out. Anyone hungry enough could slip in."
@@ -173,7 +173,7 @@ steps:
     # (same as Pim's), so a player who skips him leaves this step unfinished. That's accepted for optional steps.
 
   - title: "A man with a key"
-    description: "Aldo the cook hears what sells in the camp after dark. He might know where Tellier's grain goes."
+    description: "Aldo the cook hears what sells in the camp after dark. He might know where Tellier's grain goes. By day he stands outside the canteen, the slate roof beside the stage."
     parts:
       - fact:  DialogueFact_Cook_BarnTip
         entry: "Aldo says barn sacks turn up at the gang's tent after midnight. The man who brings them walks the fields road as if he were on duty."

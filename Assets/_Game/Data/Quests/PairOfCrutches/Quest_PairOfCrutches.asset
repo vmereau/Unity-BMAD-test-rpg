@@ -35,7 +35,7 @@ MonoBehaviour:
   joinChainClosedEntry: 
   steps:
   - title: Crutches for Walter
-    description: Take the crutches to Walter. He sits by the fire in the Wretches' Corner.
+    description: 'Take the crutches to Walter. He sits on a log by the fire in the Wretches'' Corner: just inside the arrival gate, on the left. A crooked pole with pale rags stands over it.'
     progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: d1b61a73ea458534191c2ee0edd11c04, type: 2}

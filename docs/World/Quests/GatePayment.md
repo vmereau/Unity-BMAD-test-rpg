@@ -66,7 +66,7 @@ None. Gold-cost choices (`ChoiceOption.goldCost`) and hour-window memory conditi
 ```
 startPart:
   fact:  DialogueFact_StashOwner_Gate_Accepted
-  entry: "Rocco gave me ten coin for Emil Maurer at the wilderness gate. After dark, not in the yard."
+  entry: "Rocco gave me ten coin for Emil Maurer. After dark, not in the yard. Emil stands at the wilderness gate from nine in the evening until six. It's at the lake end of the camp, beside the gang house."
 
 completedParts:
   - fact:  DialogueFact_StashOwner_Gate_Clean

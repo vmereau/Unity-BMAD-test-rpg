@@ -70,7 +70,7 @@ the hungry men of the Wretches' Corner, or sells it to Aldo at the canteen.
 ```
 startPart:
   fact:  DialogueFact_BarnWorker_Sweepings_Accepted
-  entry: "Gerrit gave me a sack of grain that Tellier wanted thrown away. It's for the men in the Wretches' Corner. Walter, by the fire, will share it out."
+  entry: "Gerrit gave me a sack of grain that Tellier wanted thrown away. It's for the men in the Wretches' Corner."
 
 completedParts:
   - fact:  DialogueFact_Wat_Sweepings_Given
@@ -92,7 +92,7 @@ failedParts:
 ```
 steps:
   - title: "Dirty grain"
-    description: "Take the sack to Walter, by the fire of the Wretches' Corner."
+    description: "Take the sack to Walter or Pascal, and they'll share it out. They sit on the logs by the fire in the Wretches' Corner: just inside the arrival gate, on the left. A crooked pole with pale rags stands over it."
     parts:
       - fact:  DialogueFact_Sweepings_Settled
         entry: ""

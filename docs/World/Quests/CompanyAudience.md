@@ -27,7 +27,7 @@ Company's join chain, so an exclusive rival join (the gang, story 8) closes it.
 
 | Part | Fact | Entry |
 |---|---|---|
-| Start | `DialogueFact_Warden_Audience_Heard` (both answers of `Choice_Warden_Audience`) | Brossard offered me a place as a Company runner. If I take it, I can't work for any gang in this camp. The offer stands until he changes his mind. |
+| Start | `DialogueFact_Warden_Audience_Heard` (both answers of `Choice_Warden_Audience`) | Brossard offered me a place as a Company runner. If I take it, I can't work for any gang in this camp. The offer stands until he changes his mind. By day he's on the square, by the inner gate. |
 | Completed | `DialogueFact_Warden_Audience_Joined` ("I'll serve.", `extraFacts`) | I took the Company's offer. I'm a runner now, and the armor that goes with it is mine. |
 | Failed | `KilledFact_Warden` | Brossard is dead. Nobody is left to take me into the Company. |
 | Failed | `QuestFact_ManagersBottle_Failed` / `_WarehouseInventory_Failed` / `_WarehouseCellar_Failed` / `_TitheBarnShortfall_Failed` (spec-faction-9) | One line per gate quest ("I can't finish Basile's errand any more, so he can't recommend me to Brossard.") |

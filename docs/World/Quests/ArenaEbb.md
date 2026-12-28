@@ -48,7 +48,7 @@ None (created with the arena data of spec-arena-fights-6-full-ladder).
 ```
 startPart:
   fact:  DialogueFact_Silas_SignUp_Ebb_Paid
-  entry: "I paid Florian ten to fight Nando in the pit. Fists only: no armor, no weapon. Between seven and eleven at night I talk to Nando in the ring and we fight."
+  entry: "I paid Florian ten to fight Nando in the pit. It's by the lake, at the east end of the camp, past Pitside. Fists only: no armor, no weapon. Between seven and eleven at night I talk to Nando in the ring and we fight."
 
 completedParts:
   - fact:  WorldFact_Arena_Won_Ebb

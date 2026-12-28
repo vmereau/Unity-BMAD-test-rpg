@@ -94,7 +94,7 @@ failedParts:
 ```
 steps:
   - title: "A quiet night"
-    description: "Get the guard out of the East Court bunkhouse, then tell Ansel. The guard is there from nine in the evening until six."
+    description: "Get the guard out of the bunkhouse, then tell Ansel. The bunkhouse is in the East Court: from the square, through the gap in the log wall, under the cartwheel. It's the first building on the right. The guard is there from nine in the evening until six."
     parts:
       - fact:  DialogueFact_NightGuard_Bunk_Dealt
         entry: "I talked to the guard. I should tell Ansel in the morning."

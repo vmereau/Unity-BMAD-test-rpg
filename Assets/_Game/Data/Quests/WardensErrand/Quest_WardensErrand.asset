@@ -29,7 +29,7 @@ MonoBehaviour:
   joinChainClosedEntry: 
   steps:
   - title: Deliver the Warden's notices
-    description: Hand each manager their notice in person.
+    description: 'Hand each manager their notice in person. Krantz, at the quarry: through the inner gate, left, out by the quarry gate and up the road. Ulrich, at the wood camp: through the inner gate, right, out by the wood gate and west. Tellier, at the farm: down the fort road and through the fields gate. Esteban, at the hunting camp: out by the wilderness gate near the lake, over the bridge and north.'
     progressLabel: Errand progress
     parts:
     - fact: {fileID: 11400000, guid: 05a797baa5a499740bf21cc8e22f0eab, type: 2}
@@ -43,7 +43,7 @@ MonoBehaviour:
     - fact: {fileID: 11400000, guid: d8ab2624234f50a47a1a635a532fb7dd, type: 2}
       entry: Delivered the notice to Reeve Tellier at the farm.
   - title: Report back to Brossard
-    description: Tell the Warden the notices are delivered.
+    description: Tell Brossard the notices are delivered. From six in the morning to nine at night he stands on the square, by the inner gate.
     progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: 25c62c6b97cbaf0469d825fb8fad0fa2, type: 2}

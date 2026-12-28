@@ -33,7 +33,7 @@ MonoBehaviour:
   joinChainClosedEntry: 
   steps:
   - title: The cellar's other door
-    description: Find out how the gang gets its goods out of the camp. The Company's cargo leaves from the warehouse, so start with its cellar.
+    description: Find out how the gang gets its goods out of the camp. The Company's cargo leaves from the warehouse, so start with its cellar. The door is under the warehouse, on the river side.
     progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: 38d633ea0d0479741b9f6d61bdf2e5f8, type: 2}

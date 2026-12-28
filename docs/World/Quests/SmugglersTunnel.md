@@ -164,7 +164,7 @@ failedParts:        # only the giver's death (validator V24)
 ```
 steps:
   - title: "The cellar's other door"
-    description: "Find out how the gang gets its goods out of the camp. The Company's cargo leaves from the warehouse, so start with its cellar."
+    description: "Find out how the gang gets its goods out of the camp. The Company's cargo leaves from the warehouse, so start with its cellar. The door is under the warehouse, on the river side."
     parts:
       - fact:  WorldFact_Smuggling_CellarEndFound
         entry: "In the cellar's side room there's a door with a gang lock on it, not a Company one."

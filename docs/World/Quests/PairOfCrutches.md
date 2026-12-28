@@ -84,7 +84,7 @@ failedParts:
 ```
 steps:
   - title: "Crutches for Walter"
-    description: "Take the crutches to Walter. He sits by the fire in the Wretches' Corner."
+    description: "Take the crutches to Walter. He sits on a log by the fire in the Wretches' Corner: just inside the arrival gate, on the left. A crooked pole with pale rags stands over it."
     parts:
       - fact:  DialogueFact_Wat_Crutches_Delivered
         entry: ""

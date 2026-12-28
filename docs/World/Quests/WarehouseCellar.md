@@ -79,12 +79,12 @@ failedParts:        # the giver's death (validator V24)
 ```
 steps:
   - title: "Basile's books"
-    description: "Talk to Basile Perrin about the missing goods. He's at the tally desk in the warehouse."
+    description: "Talk to Basile Perrin about the missing goods. By day he's at his desk in the tally room: up the long ramp beside the Washing Yard to the warehouse, then the small room on the right."
     parts:
       - fact:  CountFact_OsgarOnTheMissingGoods_1
         entry: "Basile says his books are right. The goods wait in the warehouse cellar before they go out on the barges, and he keeps it locked."
   - title: "Into the cellar"
-    description: "Look around the warehouse cellar. Basile lends the key to people he trusts. Without it, I'd have to pick the lock or find another key."
+    description: "Look around the warehouse cellar. Its door is under the warehouse, on the river side. Basile lends the key to people he trusts. Without it, I'd have to pick the lock or find another key."
     parts:
       - fact:  WorldFact_WarehouseCellar_Entered
         entry: "I'm in the warehouse cellar: casks, crates, sacks, all the Company's."

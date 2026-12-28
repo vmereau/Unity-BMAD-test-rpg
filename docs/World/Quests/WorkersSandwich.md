@@ -88,7 +88,7 @@ steps:
       - fact:  RecipeFact_WorkersSandwich
         entry: "I know how to make the Worker's Sandwich."
   - title: "Cook it"
-    description: "Get onion and salt pork (Tonio sells them), then cook them at a fire."
+    description: "Get onion and salt pork (Tonio sells them), then cook them at a fire. The cauldron under the canteen's porch will do."
     parts:
       - fact:  CraftedFact_WorkersSandwich
         entry: "I cooked a Worker's Sandwich."

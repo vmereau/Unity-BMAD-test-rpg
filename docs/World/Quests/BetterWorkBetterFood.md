@@ -133,19 +133,19 @@ failedParts:
 ```
 steps:
   - title: "Ask around"
-    description: "Ask two people about the men who went up to the fort: Stefan at the quarry, Marten the carpenter at the timber yard, or the doctor at the sick house."
+    description: "Ask two people about the men who went up to the fort. Stefan works at the quarry by day, and stands at the fire in the Wretches' Corner from nine to eleven in the evening. Marten's shop is in the timber yard: through the inner gate, then right, by the wood gate. The doctor is in the sick house at the back of that yard, the one with a white cloth on the porch."
     parts:
       - fact:  CountFact_FortWitnesses_2
         entry: "Nobody has seen those men again. The Company keeps their names in the staff house, by the garrison."
   - title: "The list"
-    description: "Find the list of names. The Company keeps it in the staff house, in the garrison. I can sneak in, or earn a place with the Company and walk in."
+    description: "Find the list of names. The Company keeps it in the staff house, in the garrison: down the fort road, through the gate under the bell tower. It's the house with the barred pay hatch. I can sneak in, or earn a place with the Company and walk in."
     parts:
       - fact:  DialogueFact_MovingList_Read
         entry: "Twenty-three men went up to the fort. The column for coming back was empty."
       - fact:  DialogueFact_MovingList_Decided
         entry: "The last man on the list hasn't been taken up yet. I decided what to do about his name."
   - title: "In under the keep"
-    description: "The list says the men are taken in under the keep. Look at the archway in the bank, facing the garrison."
+    description: "The list says the men are taken in under the keep. Look at the archway in the rock under the fort, across the road from the garrison. A guard stands there day and night."
     parts:
       - fact:  WorldFact_Archway_Seen
         entry: "Their bedding was piled on a handcart outside the archway. Nobody had taken it in for them."

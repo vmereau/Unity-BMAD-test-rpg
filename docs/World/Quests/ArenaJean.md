@@ -48,7 +48,7 @@ None (created with the arena data of spec-arena-fights-6-full-ladder).
 ```
 startPart:
   fact:  DialogueFact_Silas_SignUp_Jean_Paid
-  entry: "I paid Florian thirty to fight Jean. He waits behind his guard and lets the other man tire himself out. I'll have to break that guard to beat him."
+  entry: "I paid Florian thirty to fight Jean. He waits behind his guard and lets the other man tire himself out. I'll have to break that guard to beat him. We fight in the pit by the lake, past Pitside, between seven and eleven at night."
 
 completedParts:
   - fact:  WorldFact_Arena_Won_Jean

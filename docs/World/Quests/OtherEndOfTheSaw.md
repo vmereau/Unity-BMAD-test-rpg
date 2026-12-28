@@ -91,7 +91,7 @@ failedParts:
 ```
 steps:
   - title: "An afternoon's work"
-    description: "Tell Sylvain when I'm ready to saw. He starts between seven in the morning and three."
+    description: "Tell Sylvain when I'm ready to saw. He's in the timber yard: through the inner gate, then right, by the wood gate. He starts between seven in the morning and three."
     parts:
       - fact:  WorldFact_Saw_PlanksCut
         entry: "Four hours under the saw. We cut every plank they owed."

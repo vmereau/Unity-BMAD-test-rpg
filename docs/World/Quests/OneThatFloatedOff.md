@@ -81,12 +81,12 @@ failedParts:
 ```
 steps:
   - title: "The crate"
-    description: "Swim out to Jordi's crate. It's stuck on the rocks near the far bank, downstream of the pier."
+    description: "Swim out to Jordi's crate. From the end of the pier behind the warehouse, it's downstream, to the left, stuck on the rocks near the far bank."
     parts:
       - fact:  HasItemFact_BeerCrate
         entry: "I got the crate off the rocks. Six bottles, and none of them broken."
   - title: "Back to the quay"
-    description: "Bring the crate back to Jordi. He works on the quay by day, and drinks in the tavern in the evening."
+    description: "Bring the crate back to Jordi. By day he works along the river, between the warehouse and the fishery. From seven to ten in the evening he's at The Short Measure, the tavern on the fort road."
     parts:
       - fact:  DialogueFact_Colm_Crate_Settled
         entry: ""

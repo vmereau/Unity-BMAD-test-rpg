@@ -84,6 +84,11 @@ dialogue lines (the `Text_` / `Choice_` nodes of every involved memory), its jou
 8. **Stolen outcome.** For each key or item the quest relies on, is it in an NPC's pockets (*Pickpocket
    consequences* in `quest_report audit`)? If so, check its note reads well in the journal, and whether the quest
    should also branch when it is stolen (a step done another way, a failure, an NPC line). V26 only checks the note.
+9. **Directions.** Read each step description (or the start entry of a quest with no steps) as a player who doesn't know
+   the camp, against the six rules of `QUEST_SPEC_TEMPLATE.md` → *Directions*. Flag a place with no landmark or no route
+   from a known point, "by the fire" with no district, a person who moves with no hours, a place name that differs from
+   `camp-districts.md`, and a direction that gives away what the player must find out. Compare the hours with the
+   person's `NpcRoutine` in the scene.
 
 Report these as **Design notes**, after the validator issues, with the player-facing effect of each. They are design
 calls: propose wording or wiring, but ask before changing anything.

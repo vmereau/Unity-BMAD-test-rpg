@@ -18,7 +18,7 @@ MonoBehaviour:
   description: 'One name is left in Florian''s book: Cesare, the Kingpin''s champion. I paid fifty to fight him. Beat him and the pit has a new champion, and Florian pays a hundred and fifty.'
   startPart:
     fact: {fileID: 11400000, guid: 12883df721791a64f8516d98e1b6918e, type: 2}
-    entry: I paid Florian fifty to fight Cesare, the Kingpin's champion. He kicks, he drinks, and he comes at you the moment you step back. If I back off, I lose.
+    entry: I paid Florian fifty to fight Cesare, the Kingpin's champion. He kicks, he drinks, and he comes at you the moment you step back. If I back off, I lose. We fight in the pit by the lake, past Pitside, between seven and eleven at night.
   completedParts:
   - fact: {fileID: 11400000, guid: e0957dd275f01844fa1f43b5b8d80a8f, type: 2}
     entry: Cesare is on his back in the dirt and the whole pit saw it. I'm the champion now. Florian owes me a hundred and fifty.

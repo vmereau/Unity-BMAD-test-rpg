@@ -85,7 +85,7 @@ failedParts:        # the giver's death (validator V24)
 ```
 steps:
   - title: "Eat the soup"
-    description: "Ask Tonio for my daily ration and eat a bowl of the Worker's Soup."
+    description: "Ask Tonio for my daily ration and eat a bowl of the Worker's Soup. He serves in the canteen, the slate roof beside the stage, from seven in the morning to nine at night."
     parts:
       - fact:  MealEatenFact_WorkersSoup
         entry: "I ate my first bowl of the Worker's Soup."

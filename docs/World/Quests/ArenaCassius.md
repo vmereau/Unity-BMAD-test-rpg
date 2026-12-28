@@ -48,7 +48,7 @@ None (created with the arena data of spec-arena-fights-6-full-ladder).
 ```
 startPart:
   fact:  DialogueFact_Silas_SignUp_Cassius_Paid
-  entry: "I paid Florian fifty to fight Cesare, the Kingpin's champion. He kicks, he drinks, and he comes at you the moment you step back. If I back off, I lose."
+  entry: "I paid Florian fifty to fight Cesare, the Kingpin's champion. He kicks, he drinks, and he comes at you the moment you step back. If I back off, I lose. We fight in the pit by the lake, past Pitside, between seven and eleven at night."
 
 completedParts:
   - fact:  WorldFact_Arena_Won_Cassius

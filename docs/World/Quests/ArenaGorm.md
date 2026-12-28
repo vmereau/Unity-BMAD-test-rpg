@@ -48,7 +48,7 @@ None (created with the arena data of spec-arena-fights-6-full-ladder).
 ```
 startPart:
   fact:  DialogueFact_Silas_SignUp_Gorm_Paid
-  entry: "I paid Florian twenty to fight Gregor, the quarryman. They say his blows go straight through a guard, so I'd better not stand there and block. Same rules: fists only, in the ring, between seven and eleven at night."
+  entry: "I paid Florian twenty to fight Gregor, the quarryman. They say his blows go straight through a guard, so I'd better not stand there and block. Same rules: fists only, in the pit by the lake, past Pitside, between seven and eleven at night."
 
 completedParts:
   - fact:  WorldFact_Arena_Won_Gorm

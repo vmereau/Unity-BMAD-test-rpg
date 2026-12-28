@@ -18,7 +18,7 @@ MonoBehaviour:
   description: Gerrit has a sack of grain swept off the threshing floor. Reeve Tellier wants it thrown on the dung heap. Gerrit wants it to go to the men of the Wretches' Corner, who don't have enough to eat, but he's out in the fields all day and can't take it himself.
   startPart:
     fact: {fileID: 11400000, guid: dd3a47d4f46956743902e2e460940821, type: 2}
-    entry: Gerrit gave me a sack of grain that Tellier wanted thrown away. It's for the men in the Wretches' Corner. Walter, by the fire, will share it out.
+    entry: Gerrit gave me a sack of grain that Tellier wanted thrown away. It's for the men in the Wretches' Corner.
   completedParts:
   - fact: {fileID: 11400000, guid: 508086a54352f3843884a880e700ef88, type: 2}
     entry: I gave the grain to Walter. Six men will eat tonight. Carefully, because of the stones.
@@ -35,7 +35,7 @@ MonoBehaviour:
   joinChainClosedEntry: 
   steps:
   - title: Dirty grain
-    description: Take the sack to Walter, by the fire of the Wretches' Corner.
+    description: 'Take the sack to Walter or Pascal, and they''ll share it out. They sit on the logs by the fire in the Wretches'' Corner: just inside the arrival gate, on the left. A crooked pole with pale rags stands over it.'
     progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: ab5f04a1a7995ea479a05977af44b358, type: 2}

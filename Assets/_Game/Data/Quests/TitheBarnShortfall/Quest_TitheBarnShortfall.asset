@@ -33,7 +33,7 @@ MonoBehaviour:
   joinChainClosedEntry: 
   steps:
   - title: Ask around the farm
-    description: Tellier wants me to ask the field gang, who work next to the barn every day, and Vogel, the guard on the fields gate.
+    description: Tellier wants me to ask Pim and Gerrit, who work next to the barn every day, and Vogel, the guard on the fields gate. The barn is the longest roof on the farm, past Tellier's house. By day Vogel stands just outside the gate.
     progressLabel: People asked
     parts:
     - fact: {fileID: 11400000, guid: 6f38602beba8a6945bd7869fc97d4ee5, type: 2}
@@ -43,7 +43,7 @@ MonoBehaviour:
     - fact: {fileID: 11400000, guid: 34e97a5740a4dab4ca7a7995a34e071c, type: 2}
       entry: I asked Vogel at the fields gate about Tellier's grain. He says he's seen nothing, and that it must be one of the field workers.
   - title: A man with a key
-    description: Aldo the cook hears what sells in the camp after dark. He might know where Tellier's grain goes.
+    description: Aldo the cook hears what sells in the camp after dark. He might know where Tellier's grain goes. By day he stands outside the canteen, the slate roof beside the stage.
     progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: a6f60fe3c7e29b24b86e9d053a369f8e, type: 2}

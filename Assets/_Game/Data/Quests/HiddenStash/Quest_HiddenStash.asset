@@ -31,7 +31,7 @@ MonoBehaviour:
   joinChainClosedEntry: 
   steps:
   - title: 'Optional: Rocco''s supplies'
-    description: Rocco keeps food in a chest in the gang house by the lake. He leaves for the gang fire at six.
+    description: 'Rocco keeps food in a chest in the gang house: the big lodge on the lake shore, next to the wilderness gate. From six in the evening until six in the morning he''s at the gang''s fire in Pitside.'
     progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: 5f34ce168f54de643ba99ea684ac6c2a, type: 2}
