@@ -1,6 +1,6 @@
 # Quest Spec — {QuestId}
 
-> Template version: 1.2
+> Template version: 1.3
 > Status: `draft` | `ready` | `implemented`
 > Spec path: `docs/World/Quests/{QuestId}.md`
 > Design with `/quests:design`, build with `/quests:implement {QuestId}`, check with `/quests:audit {QuestId}`.
@@ -14,6 +14,40 @@
 | `questId` | Unique PascalCase key — e.g. `FindHerbalist` (asset `Quest_{questId}`) |
 | `title` | Display name shown in Quest Log |
 | `description` | Full quest description shown in Quest Log (2–4 sentences). Counts in it ("kill five") should match a step's part count (validator V13) |
+
+---
+
+## Design
+
+Fill this in before the facts. Rules, limits and examples: `docs/World/Quests/quest-design-rules.md`. A rule broken on purpose
+gets one line saying why.
+
+```
+weight:  full | light        # light = a short errand with no turn; say why
+turn:    "<what the player learns, or the choice they make, that the offer did not announce>"
+routes:                      # two or more; one is enough for a quest of one or two steps, say why
+  - <route>: <system it uses: talk, trade, theft, pickpocket, stealth, fight, craft>
+exclusive_steps:  0          # steps only one path sees (ceiling 2)
+facts_read_later: 0          # facts made for this quest that another quest reads (ceiling 2)
+```
+
+**Broken states** (no empty cell; each answer is *continues*, *changes to* or *fails*):
+
+| Case | Answer |
+|---|---|
+| Giver dead, before the offer / during the quest | |
+| Each other person the quest needs, one row each (target, hand-in, seller, teacher, key holder) | |
+| Goal already met before the offer | |
+| Goal item lost (eaten, sold, stored, taken back) | |
+| Steps out of order | |
+
+**Outcomes** (one row per completed / failed part, and per version of the ending):
+
+| Outcome | Mark: what the player sees, where, when | Earlier line that lets them link it |
+|---|---|---|
+| | | |
+
+The giver's reply at the hand-in is not a mark. Each mark also appears in *NPC Involvement*, *Quest Dependencies* or the scene work.
 
 ---
 
@@ -86,7 +120,9 @@ count kept outside facts, gives the player no progress feedback.
 
 The Journal shows the entries reached so far and the `description` of the next open step, never the quest's own
 `description`. So the direction goes in each **step `description`**, or in the **`startPart.entry`** of a quest with no
-steps. Once the last step is done there is no NEXT, so where to hand the quest in goes in that step's last part `entry`.
+steps. Once the last step is done there is no NEXT, so where to hand the quest in goes in that step's last part `entry`. If
+that step has several parts that can come true in any order (five rats, six snares), no entry is surely the last one: add a
+separate last step for the hand-in, with its own direction.
 Rules and examples: `docs/World/Areas/area-001/quest-directions.md`.
 
 1. Who or what + place + something to see + how to get there from a known point.
@@ -96,6 +132,10 @@ Rules and examples: `docs/World/Areas/area-001/quest-directions.md`.
 4. If the person moves, give the hours and both places.
 5. What the player must find out stays hidden, but the text says where to start.
 6. The hero's voice, two or three short sentences. The giver says the same direction once in dialogue.
+7. The landmark fits one place only.
+8. An item has its exact in-game name.
+9. A long route says what the player sees if they have gone too far.
+10. The hand-in has a direction too, even when it is the giver.
 
 Use one name per place (`docs/World/Areas/area-001/camp-districts.md`). Check each direction in the scene: the route, the
 person's `NpcRoutine` hours, and that the landmark is seen from the known point.

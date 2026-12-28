@@ -25,6 +25,7 @@
 | **GDD / architecture / narrative** | `_bmad-output/gdd.md`, `game-architecture.md`, `narrative-design.md` |
 | **Area spatial design (landmarks, vistas, sightlines)** | `docs/World/Areas/area-001/spatial-design.md` + `spatial.json`; checks: `python3 Tools/World/area_views.py check` |
 | **Names of people and places** (rules, cast, old name → new name) | `docs/World/naming-rules.md` — read before naming anybody; files and ids keep the old names |
+| **Quest design rules** (seven, for every new quest; used by `quests:design` and `quests:audit`) | `docs/World/Quests/quest-design-rules.md` |
 | **Obsolete plan (history only)** | `_bmad-output/epics.md`, `implementation-artifacts/sprint-status.yaml` |
 | **Ideas inbox (notes / ideas / suggestions for later)** | `docs/IDEAS.md` — see rule below |
 | **Playtest notes (bugs / improvements from F8 voice notes)** | `docs/Playtest/<date>/` — written by `perso:playtest-triage` |

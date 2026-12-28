@@ -21,6 +21,9 @@ The Journal page shows the entries reached so far, plus the description of **the
 5. **What the player must find out stays hidden,** but the text says where to start.
 6. The hero's voice, two or three short sentences. The giver says the same direction once in dialogue.
 
+Four more rules (7 to 10) were added after this audit, on 2026-12-28: see `docs/World/Quests/QUEST_SPEC_TEMPLATE.md` → *Directions*. The texts below were
+written before them.
+
 ## Audit: 34 quests, 26 to rewrite
 
 **Fine as they are (8):** Shut the Door, Rats on the Shore, The Snare Line, Left in the Meadow, One Calf Short, Before the Count, Counted Once More, and What Was Sent

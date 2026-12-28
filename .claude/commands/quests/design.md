@@ -5,6 +5,7 @@ Your task is to design a quest interactively with the user and save the result a
 
 Read these files before asking anything:
 - `docs/World/Quests/QUEST_SPEC_TEMPLATE.md`
+- `docs/World/Quests/quest-design-rules.md` (the seven rules every new quest answers)
 - `docs/World/Quests/Quest.md`
 - `Assets/_Game/Data/Quests/CLAUDE.md`
 - `Assets/_Game/Data/Facts/CLAUDE.md`
@@ -32,6 +33,24 @@ Ask:
 
 Check `quest_report list` for a duplicate questId and whether `docs/World/Quests/{QuestId}.md` already exists. If it
 does, warn the user and ask whether to redesign it or cancel.
+
+---
+
+## Step 1b — Turn and routes
+
+Ask, with your own proposals for both when the idea already suggests them:
+
+> "Before the wiring, two things about the design:
+>
+> 1. **The turn** — what does the player learn on the way, or have to choose, that the offer didn't announce?
+> 2. **The routes** — what result does the giver want, and which ways lead to it (talk, trade, theft, stealth, fight, craft)?"
+
+Fill the spec's *Design* block (rules R1, R3 and R7 of `quest-design-rules.md`):
+- **No turn:** offer two or three ideas that reuse people and places already in the game. If the user wants a plain errand, mark it
+  `weight: light` with the reason, and check its limits. The same giver's previous quest must not be light too: read its spec, and if that has no
+  *Design* block, judge from its story.
+- **A choice as the turn:** each option needs a reason to pick it and a cost. If you can't write "a player picks this because…" for one, say so.
+- **Routes:** the step's fact must be about the result, not the route.
 
 ---
 
@@ -70,7 +89,7 @@ For each fact mentioned, note whether it already exists or needs to be created. 
 per enemy** (each enemy is a part). If the description mentions a count ("kill five"), the step should have that
 many parts (V13).
 
-**Directions:** apply the six rules of the template's *Directions* part to every step description. A quest with no steps
+**Directions:** apply the ten rules of the template's *Directions* part to every step description, the hand-in included. A quest with no steps
 gives its direction in the start entry instead: once the user answers "none", ask for it here. Propose the wording yourself with the names of
 `docs/World/Areas/area-001/camp-districts.md`, and check it in the scene when Unity runs (route on the NavMesh, the
 person's `NpcRoutine` hours, landmark in view). Say which directions could not be checked.
@@ -89,6 +108,10 @@ Ask:
 Project rule (validator V24): the quest **fails when its giver dies**, and when the NPC who takes the hand-in dies.
 Always add their `KilledFact_<Npc>` (from `NPCEntity._killedFact`) as failed parts, and propose the entry yourself
 ("Stefan is dead. There is no one left to tell.") without asking whether the quest can fail.
+
+**Broken states (R4).** Fill the *Broken states* table yourself, one row per person the quest needs (also whoever sells, teaches or holds
+something for it), then show it and ask only about the cells that need a decision. Come back to it after Step 6: new people mean new
+rows. No cell stays empty.
 
 ---
 
@@ -169,7 +192,21 @@ Ask:
 
 ---
 
+## Step 7b — Outcomes and marks
+
+Fill the *Outcomes* table (R6, R12): one row per completed and failed part, and per version of the ending. Propose the cheapest mark that fits,
+usually a later line from someone the player will meet again, and ask:
+
+> "For each ending, here is what the player will see afterwards, and the earlier line that lets them link it to what they did. Does this work?"
+
+Add each agreed mark where it will be built: a memory in *NPC Involvement*, a line in *Quest Dependencies*, or the scene work.
+
+---
+
 ## Step 8 — Review and confirm
+
+First check the seven rules of `quest-design-rules.md` against the filled spec and show the result as a short table: rule, met / broken on purpose
+(why) / gap. Propose a fix for each gap. Say which directions were checked in the scene and which were not.
 
 Present the full filled spec in the template format for the user to review. Walk through the flow once, in order,
 as the player would experience it (which NPC line → which fact → which step / memory changes) and point out any

@@ -12,6 +12,7 @@ and fix the ones the user approves.
 ## Step 0 — Load context
 
 Read `Assets/_Game/Editor/QuestExplorer/CLAUDE.md` (rules V1–V26 and gotchas) and `Assets/_Game/Data/Facts/CLAUDE.md`.
+For a single-quest target, also read `docs/World/Quests/quest-design-rules.md`.
 
 ## Step 1 — Run the report
 
@@ -85,10 +86,16 @@ dialogue lines (the `Text_` / `Choice_` nodes of every involved memory), its jou
    consequences* in `quest_report audit`)? If so, check its note reads well in the journal, and whether the quest
    should also branch when it is stolen (a step done another way, a failure, an NPC line). V26 only checks the note.
 9. **Directions.** Read each step description (or the start entry of a quest with no steps) as a player who doesn't know
-   the camp, against the six rules of `QUEST_SPEC_TEMPLATE.md` → *Directions*. Flag a place with no landmark or no route
+   the camp, against the ten rules of `QUEST_SPEC_TEMPLATE.md` → *Directions*. Flag a place with no landmark or no route
    from a known point, "by the fire" with no district, a person who moves with no hours, a place name that differs from
    `camp-districts.md`, and a direction that gives away what the player must find out. Compare the hours with the
-   person's `NpcRoutine` in the scene.
+   person's `NpcRoutine` in the scene. Read the journal once more as it stands when the last step is done: does it still say who to go
+   back to, and where?
+10. **Design rules.** Check the seven rules of `docs/World/Quests/quest-design-rules.md` and show one line per rule: met, broken on purpose
+   (with the spec's reason), or gap. Use the assets for what they can show, not only the spec's *Design* block: a mark (R6) counts only if a
+   memory, a scene reader or another quest really uses it. In the *Broken states* table, look for a person or an item the quest needs that has no row.
+   A spec with a template version before 1.3 has no *Design* block: judge it from its story and assets, list the gaps the player would feel, and don't
+   ask for the block to be filled in.
 
 Report these as **Design notes**, after the validator issues, with the player-facing effect of each. They are design
 calls: propose wording or wiring, but ask before changing anything.

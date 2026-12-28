@@ -5,7 +5,7 @@
 > (see `Assets/_Game/Editor/QuestExplorer/CLAUDE.md`). Fact types: `Assets/_Game/Data/Facts/CLAUDE.md`.
 > **Claude:** read quest data with the MCP `quest_report` tool (`list` / `audit` / quest / fact / memory) instead of
 > parsing `.asset` YAML. Workflow: `/quests:design` → `/quests:implement` → `/quests:audit`. Specs live in
-> `docs/World/Quests/{QuestId}.md`. New quests go in `Data/Quests/{QuestId}/Quest_{QuestId}.asset`.
+> `docs/World/Quests/{QuestId}.md`; the seven design rules every new quest answers: `docs/World/Quests/quest-design-rules.md`. New quests go in `Data/Quests/{QuestId}/Quest_{QuestId}.asset`.
 
 ---
 
