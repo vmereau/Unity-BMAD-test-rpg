@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>competitive research: Bestiary and creature design in RPGs</title><style>
+:root{--bg:#fbfaf7;--fg:#1f1d1a;--muted:#6b665e;--card:#fff;--line:#e4e0d8;--accent:#8a4b1c;
+--ok:#2f6b3a;--okbg:#e3f1e5;--warn:#8a5a00;--warnbg:#fff1d0;--bad:#9b1c1c;--badbg:#fde2e2}
+@media (prefers-color-scheme:dark){:root{--bg:#17161a;--fg:#e9e6e0;--muted:#a39d93;--card:#211f25;--line:#3a3740;
+--accent:#e0a16b;--ok:#9fd8a8;--okbg:#1f3424;--warn:#f2c46b;--warnbg:#3a2f14;--bad:#f5a3a3;--badbg:#3f1d1d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:2rem 1.25rem 1rem;max-width:1100px;margin:auto}header h1{margin:.2rem 0;font-size:1.7rem}
+.meta{color:var(--muted);font-size:.92rem}.meta b{color:var(--fg)}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:1.5rem;max-width:1100px;margin:auto;padding:0 1.25rem 3rem}
+nav{position:sticky;top:1rem;align-self:start;font-size:.9rem}nav a{display:block;color:var(--muted);text-decoration:none;padding:.2rem 0}
+nav a:hover{color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.4rem;margin-bottom:1.2rem}
+.summary{border-left:5px solid var(--accent)}
+h2{margin-top:.2rem;font-size:1.3rem}h3{font-size:1.08rem;margin-top:1.4rem}
+a{color:var(--accent)}a.cite{text-decoration:none;font-size:.82em;vertical-align:super}
+code{background:var(--bg);padding:0 .25rem;border-radius:4px;font-size:.9em}
+.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88rem;margin:.6rem 0}
+th,td{border:1px solid var(--line);padding:.4rem .5rem;text-align:left;vertical-align:top}th{background:var(--bg)}
+.badge{display:inline-block;padding:0 .45rem;border-radius:999px;font-size:.78rem;font-weight:600;border:1px solid}
+.badge.unverified{color:var(--warn);background:var(--warnbg);border-color:var(--warn)}
+.badge.low,.badge.disputed{color:var(--bad);background:var(--badbg);border-color:var(--bad)}
+.badge.verified{color:var(--ok);background:var(--okbg);border-color:var(--ok)}
+.legend{font-size:.85rem;color:var(--muted)}
+details summary{cursor:pointer;color:var(--accent)}
+ul,ol{padding-left:1.3rem}li{margin:.15rem 0}
+@media (max-width:820px){.layout{grid-template-columns:1fr}nav{position:static}}
+
+.badge.strong{color:var(--ok);background:var(--okbg);border-color:var(--ok)}
+.badge.moderate{color:var(--warn);background:var(--warnbg);border-color:var(--warn)}
+.badge.opinion{color:var(--bad);background:var(--badbg);border-color:var(--bad)}
+.badge.excerpt,.badge.medium{color:var(--warn);background:var(--warnbg);border-color:var(--warn)}
+.badge.high{color:var(--ok);background:var(--okbg);border-color:var(--ok)}
+main{min-width:0}.rule{border-top:1px solid var(--line);padding-top:.7rem;margin-top:.9rem}tr:target{outline:2px solid var(--accent)}td{overflow-wrap:anywhere}
+</style></head>
+<body><header><div class="meta">Competitive research · 2026-12-28</div><h1>Bestiary and creature design in RPGs</h1>
+<div class="meta"><b>Decision:</b> Set 10 to 20 checkable bestiary rules for choosing, designing and placing creatures, for a later creature design command<br><b>Depth:</b> standard preset, 2 rounds · <b>Verification:</b> normal · <b>Claims:</b>
+<span class="badge verified">8 verified</span> <span class="badge unverified">11 unverified</span> <span class="badge disputed">1 disputed</span></div>
+<p class="legend">Badges after a source number are warnings about the main claim taken from it: <span class="badge unverified">unverified</span> one source only · <span class="badge disputed">disputed</span> sources disagree · <span class="badge excerpt">excerpt</span> only a search result was read. Claims that a second independent source <span class="badge verified">verified</span> are listed under Verification status. A number without a badge has its confidence in the source appendix.</p></header>
+<div class="layout"><nav><a href="#executive-summary">Executive summary</a><a href="#d1-readability">D1 — Readability</a><a href="#d2-ecology-and-behaviour">D2 — Ecology and behaviour</a><a href="#d3-combat-role">D3 — Combat role</a><a href="#d4-danger-progression">D4 — Danger progression</a><a href="#d5-variety-on-a-small-budget">D5 — Variety on a small budget</a><a href="#d6-creatures-in-the-world-and-the-story">D6 — Creatures in the world and the story</a><a href="#d7-reception">D7 — Reception</a><a href="#cross-dimension-insights">Cross-dimension insights</a><a href="#recommendations">Recommendations</a><a href="#open-questions">Open questions</a><a href="#source-appendix">Source appendix</a><a href="#verification-status">Verification status</a><a href="#staleness-map">Staleness map</a></nav><main><p><strong>Decision this research serves:</strong> set 10 to 20 checkable bestiary rules for choosing, designing and placing creatures, for a later creature design command.</p>
+<p><strong>Games covered:</strong> Gothic 1 and 2 and the Gothic 1 Remake (2026), The Witcher 3, Elden Ring and Dark Souls, Dragon's Dogma 1 and 2, Monster Hunter (World, Iceborne, Wilds).</p>
+<p><strong>Counter-examples:</strong> God of War (2018), for visible reuse, and Oblivion, for level scaling. Each has both the criticism and a developer's comment on it. God of War is an action-adventure game, not a pure RPG. Avowed was checked and dropped, because only criticism was found. Lords of the Fallen (2023) was not researched.</p><section id="executive-summary" class="card summary"><h2>Executive summary</h2><p><strong>What the evidence says to do:</strong> build few bodies and give each a distinct behaviour, a home and a clear warning. Keep each species at a fixed strength. The 18 candidate rules in the Recommendations turn this into checks for a creature sheet or an area. If only five are kept, keep R5 (warning), R2 (one question each), R4 (a variant changes behaviour), R9 (a home) and R14 (fixed strength).</p>
+<p>Four findings drive that answer:</p>
+<ol>
+<li><strong>Warn first.</strong> Gothic's animals threaten before they attack, and that pause lets the player retreat, or draw one animal from a pack <a class="cite" href="#src-1">[1]</a><a class="cite" href="#src-2">[2]</a>. In the 2026 Remake, some players call the attacks without a warning "cheap" <a class="cite" href="#src-12">[12]</a><a class="cite" href="#src-12"><span class="badge unverified">unverified</span></a>.</li>
+<li><strong>Reuse is fine. Sameness is not.</strong> Capcom limits its skeletons on purpose so it can have more monsters <a class="cite" href="#src-15">[15]</a><a class="cite" href="#src-15"><span class="badge unverified">unverified</span></a>. Players and critics object to a creature that behaves the same each time, changes only its colour, or appears everywhere on the map: Dragon's Dogma 2, repeated Elden Ring bosses and God of War's trolls <a class="cite" href="#src-26">[26]</a><a class="cite" href="#src-42">[42]</a><a class="cite" href="#src-63">[63]</a>.</li>
+<li><strong>Decide the job before the animal.</strong> Capcom sets the roles it needs, then finds monsters for them <a class="cite" href="#src-16">[16]</a><a class="cite" href="#src-16"><span class="badge unverified">unverified</span></a>. The small team behind Death of a Wish checks that every enemy adds a behaviour that the others lack <a class="cite" href="#src-48">[48]</a>.</li>
+<li><strong>Fixed strength makes growth visible.</strong> Gothic's dangerous creatures stay dangerous until the player outgrows them <a class="cite" href="#src-6">[6]</a>. Oblivion scaled its creatures, and one of its former designers now calls that a mistake <a class="cite" href="#src-58">[58]</a>.</li>
+</ol>
+<p><strong>Biggest caveats:</strong></p>
+<ul>
+<li>No developer statement was found on why Gothic's creatures behave as they do. That evidence comes from guides, critics and players.</li>
+<li>No small 3D RPG was found that published what its creatures cost. The production figures come from large studios.</li>
+<li>Attack timings and pack sizes are rules of thumb. They need playtests in this game.</li>
+</ul></section>
+<section id="d1-readability" class="card"><h2>D1 — Readability</h2><p><strong>Before the fight: warn, then attack.</strong> Gothic's signature is the threat display.</p>
+<ul>
+<li>A 2001 guide says almost all enemies make a threat gesture before attacking <a class="cite" href="#src-1">[1]</a>. A Gothic 2 review adds that animals attack only if you do not back off <a class="cite" href="#src-2">[2]</a>.</li>
+<li>The pause is also a tool: the guide tells players to draw one enemy out of a group, step back and fight it alone <a class="cite" href="#src-1">[1]</a>.</li>
+<li>The 2026 Remake shows the cost of losing it. Some players say animals no longer "bark" before attacking, or do so too quietly. Others still see a warning of one or two seconds (disputed, forum excerpts) <a class="cite" href="#src-11">[11]</a><a class="cite" href="#src-11"><span class="badge disputed">disputed</span></a>. A separate thread calls three attacks "cheap" because they come without a tell (the movement or sound that announces an attack): the wolf's charge, the scavenger's charge and the lurker's headbutt <a class="cite" href="#src-12">[12]</a><a class="cite" href="#src-12"><span class="badge unverified">unverified</span></a>.</li>
+<li>CD Projekt Red (CDPR), the studio behind The Witcher, states the same aim for The Witcher 4: anticipate a monster "by environmental awareness, by the sounds, by the scent" <a class="cite" href="#src-32">[32]</a><a class="cite" href="#src-32"><span class="badge unverified">unverified</span></a>. That is an intention, not a shipped result.</li>
+</ul>
+<p><strong>During the fight: one tell per attack, and no two alike.</strong></p>
+<ul>
+<li>A combat designer warns that the signs of two attacks must not overlap. Two attacks with the same claw and similar sounds look like one, because peripheral vision only registers that the claw moved <a class="cite" href="#src-46">[46]</a>.</li>
+<li>DmC layered its tells: a preparation pose, a glint with a sound, then a second small wind-up <a class="cite" href="#src-45">[45]</a>.</li>
+<li>Published timings are personal or inferred, not studio standards:</li>
+<li>1 to 1.5 s of wind-up for bosses, 2 s at most <a class="cite" href="#src-46">[46]</a>;</li>
+<li>at least about 340 ms from signal to hit for a move the player already knows in Dark Souls 3, longer for a new one <a class="cite" href="#src-36">[36]</a><a class="cite" href="#src-36"><span class="badge unverified">unverified</span></a>.</li>
+<li>Very fast attacks exist, but on fragile enemies that are easy to stagger <a class="cite" href="#src-36">[36]</a><a class="cite" href="#src-36"><span class="badge unverified">unverified</span></a>.</li>
+<li>Similar tells can be a deliberate choice. Dark Souls 3 uses close opening poses with different durations to raise the difficulty <a class="cite" href="#src-36">[36]</a><a class="cite" href="#src-36"><span class="badge unverified">unverified</span></a>. Elden Ring goes further: its held attacks became a meme, and are described as far more numerous than in earlier games <a class="cite" href="#src-37">[37]</a>.</li>
+<li>A shapeless body can hide its own attacks: PC Gamer makes that complaint about Dark Souls 3's Pus of Man <a class="cite" href="#src-38">[38]</a>.</li>
+</ul>
+<p><strong>Sound carries identity and state.</strong> The evidence comes mostly from Monster Hunter Wilds. Its team wants each cry distinctive enough to be written as an onomatopoeia, and uses a chart to keep monsters' voices apart <a class="cite" href="#src-23">[23]</a>. According to a search excerpt, calm and angry calls differ, and quieter noises are muted so the growl before an attack stays audible <a class="cite" href="#src-22">[22]</a>. No developer source was found on creature sound in Gothic, The Witcher or the Souls games.</p></section>
+<section id="d2-ecology-and-behaviour" class="card"><h2>D2 — Ecology and behaviour</h2><p><strong>Start from the place and the food chain.</strong> The team of Yuya Tokuda, the game's director, built Monster Hunter: World's Ancient Forest from the bottom up: insects, herbivores, a weak predator, a stronger one, then Rathalos at the top. The map was then redesigned to match <a class="cite" href="#src-17">[17]</a>. The test for Wilds is that creatures should feel as if they live there "regardless of whether there's a hunter" <a class="cite" href="#src-19">[19]</a>.</p>
+<p><strong>A few readable drives are enough.</strong> In World, an enraged monster chases the player all the way, and a hungry one sees any living thing as food. Players can exploit both <a class="cite" href="#src-17">[17]</a>. In Wilds, one storm triggers three reactions: some species group together, some come out to hunt, some hide <a class="cite" href="#src-19">[19]</a>.</p>
+<p><strong>Creatures react to each other.</strong></p>
+<ul>
+<li>In Gothic 2, wolf packs attack weaker animals as well as the player <a class="cite" href="#src-3">[3]</a>. A 2002 walkthrough makes an orc chase the weak hero past a shadowbeast, so that the beast does the work <a class="cite" href="#src-5">[5]</a>.</li>
+<li>The Remake's director describes bait, a relationship table and a "prey-and-predator system" <a class="cite" href="#src-8">[8]</a>.</li>
+<li>Dragon's Dogma 2 replaced scripted monster fights with fights that arise from the monsters' habits <a class="cite" href="#src-25">[25]</a>. PC Gamer's reviewer praises monsters that "have their own lives" <a class="cite" href="#src-27">[27]</a>. A review of Monster Hunter: World says turf wars keep any quest from playing the same twice <span class="badge excerpt">excerpt</span> <a class="cite" href="#src-67">[67]</a>.</li>
+</ul>
+<p><strong>Idle states change what a creature is.</strong> Seeing fire lizards stand, eat and sleep made a PC Games writer read them as real wildlife and "not just bloodthirsty monsters" <a class="cite" href="#src-13">[13]</a>.</p>
+<p><strong>Placement can undo all this.</strong> One Dragon's Dogma 2 player complained that saurians and harpies used to have known places, "but now it seems they are just everywhere/randomly together" <a class="cite" href="#src-26">[26]</a>.</p></section>
+<section id="d3-combat-role" class="card"><h2>D3 — Combat role</h2><p><strong>Role first, creature second.</strong> Capcom sets "what kind of monster is going to be needed at each stage of the game" before deciding which monster fills each slot <a class="cite" href="#src-16">[16]</a><a class="cite" href="#src-16"><span class="badge unverified">unverified</span></a>. Harvey Smith gave the same advice in 1999: decide an enemy's function before its identity <a class="cite" href="#src-47">[47]</a>.</p>
+<p><strong>Each creature asks one new question.</strong></p>
+<ul>
+<li>The small team behind Death of a Wish keeps a list of each enemy's behaviours, to check that each brings something unique. Its tutorial enemy has only three: a combo, a chase attack and a punishment for passive play <a class="cite" href="#src-48">[48]</a>.</li>
+<li>God of War Ragnarök's combat designer compares enemies to chess pieces: each has "its own theme and its own use" <a class="cite" href="#src-56">[56]</a>.</li>
+<li>Smith's example animal, a crocodile, is distinct through three traits rather than higher numbers. One of them, fast in a line but slow to turn, teaches the player to zigzag. It is a thought experiment, not a shipped creature <a class="cite" href="#src-47">[47]</a>.</li>
+</ul>
+<p><strong>First creatures are lessons.</strong> Monster Hunter's first monsters have "relatively simple attacks, easy tells", and later ones are placed to break a habit, such as attacking all the time <a class="cite" href="#src-16">[16]</a><a class="cite" href="#src-16"><span class="badge unverified">unverified</span></a>.</p>
+<p><strong>Groups need limits.</strong> In the melee games Bart Vossen studied, enemies attack every 2 to 3 seconds on average and not at the same time. Most use attack slots, and several keep a near group and a waiting far group <a class="cite" href="#src-45">[45]</a>. He excluded the Souls games from his key references. When the limits fail, players notice: a Dragon's Dogma 2 review complains of being "unreasonably swamped by gangs of enemies" <a class="cite" href="#src-28">[28]</a>.</p>
+<p><strong>Mix creatures that cover each other's weaknesses</strong> <a class="cite" href="#src-48">[48]</a>. Then escalate by adding enemy types and terrain features <a class="cite" href="#src-49">[49]</a>. Preferring this to higher statistics is our reading.</p>
+<p><strong>The gap for this project:</strong> no source analyses packs against a player who has stamina and a block. The nearest evidence is about combat with a stamina budget in general.</p></section>
+<section id="d4-danger-progression" class="card"><h2>D4 — Danger progression</h2><p><strong>Fixed danger makes growth visible.</strong></p>
+<ul>
+<li>Gothic's ladder is fixed per species: scavengers and molerats first, then bloodflies, then wolves and lizards. Snappers, lurkers and shadowbeasts are to be avoided at first <a class="cite" href="#src-1">[1]</a>.</li>
+<li>PC Games' retrospective says some monsters stay the same all game and do not level with the player. You remember a place that is too dangerous, and coming back later feels like a huge personal step <a class="cite" href="#src-6">[6]</a>.</li>
+<li>Oblivion did the reverse. Some animals vanished once out-levelled <a class="cite" href="#src-57">[57]</a>, and late bandits wore "super rare armor" <a class="cite" href="#src-59">[59]</a>. Former designer Bruce Nesmith now says: "I think the world leveling with you was a mistake" <a class="cite" href="#src-58">[58]</a>. Todd Howard said that in Skyrim "the easier things stay around as well" <a class="cite" href="#src-64">[64]</a>.</li>
+</ul>
+<p><strong>A gate should be avoidable.</strong></p>
+<ul>
+<li>In Gothic 2, orcs hold the pass to the Valley of Mines, but a side route and an old tunnel lead around them <a class="cite" href="#src-5">[5]</a>.</li>
+<li>CDPR rejected the idea of a very high-level monster that you must defeat to pass, calling it "a bad idea for our game" <a class="cite" href="#src-31">[31]</a>.</li>
+<li>FromSoftware's Hidetaka Miyazaki wants players to be able to "come back to something later" rather than "bang their head against a wall" <a class="cite" href="#src-40">[40]</a>. The Dark Souls 2 ogre near the start is strong, optional and can wait <a class="cite" href="#src-38">[38]</a>.</li>
+</ul>
+<p><strong>Coming back works when something changed.</strong> For the Wilds expansion, Capcom says returning monsters get new and changed actions, not only higher numbers <a class="cite" href="#src-20">[20]</a><a class="cite" href="#src-20"><span class="badge unverified">unverified</span></a>. Dark Souls brings back early bosses as weaker regular enemies <a class="cite" href="#src-44">[44]</a>, which shows the player's growth cheaply. In a Gothic 2 walkthrough, a late cave troll has no defence against a strong two-handed weapon <a class="cite" href="#src-5">[5]</a>.</p>
+<p><strong>The story can move creatures.</strong> Later in Gothic 2, monsters from the mining colony spread across the green starting land <a class="cite" href="#src-4">[4]</a>. Only player posts say that each chapter adds new monsters and that dead ones do not come back <a class="cite" href="#src-7">[7]</a><a class="cite" href="#src-7"><span class="badge unverified">unverified</span></a>. The Remake respawns some monsters, but not reliably <a class="cite" href="#src-10">[10]</a><a class="cite" href="#src-10"><span class="badge unverified">unverified</span></a>.</p>
+<p><strong>Finite creatures cut both ways.</strong> RPG Site found that scarcity made four wolves near a cave worth a detour <a class="cite" href="#src-10">[10]</a><a class="cite" href="#src-10"><span class="badge unverified">unverified</span></a>. PC Gamer's reviewer warns that you will probably run out of safe quests, and end up looking for molerats to kill for XP <a class="cite" href="#src-9">[9]</a>. A mod adds chapter-based respawns for players who find the world empty <a class="cite" href="#src-14">[14]</a>.</p></section>
+<section id="d5-variety-on-a-small-budget" class="card"><h2>D5 — Variety on a small budget</h2><p><strong>What a creature costs in a large studio.</strong> These figures show where the cost sits, not what a small team would spend.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Figure</th>
+<th>Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CDPR <a class="cite" href="#src-29">[29]</a></td>
+<td>1 to 2 months of sculpting; 2 to 6 months with gameplay iteration</td>
+<td>One monster</td>
+</tr>
+<tr>
+<td>CDPR <a class="cite" href="#src-62">[62]</a></td>
+<td>About 3 months of animation for most boss fights, 6 for the hardest</td>
+<td>One Witcher 3 boss</td>
+</tr>
+<tr>
+<td>Capcom <a class="cite" href="#src-18">[18]</a><a class="cite" href="#src-18"><span class="badge unverified">unverified</span></a></td>
+<td>About one year of elapsed time, several made in parallel</td>
+<td>One Monster Hunter monster, planning to animation</td>
+</tr>
+<tr>
+<td>Bethesda <a class="cite" href="#src-61">[61]</a></td>
+<td>About three months</td>
+<td>Skyrim's first dragon</td>
+</tr>
+<tr>
+<td>Santa Monica <a class="cite" href="#src-54">[54]</a></td>
+<td>15 to 20 people for one to two years; another report says 30 people for a year and a half</td>
+<td>One God of War boss (excerpts only, exact page not confirmed)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The skeleton is the budget.</strong></p>
+<ul>
+<li>Capcom's Kaname Fujioka says that wanting "tons of monsters" means limiting "a number of base skeletal structures". Spiders were avoided because their leg movement could not be reused <a class="cite" href="#src-15">[15]</a><a class="cite" href="#src-15"><span class="badge unverified">unverified</span></a>.</li>
+<li>Lagiacrus was cut from World at launch over the cost of a long-necked skeleton <a class="cite" href="#src-17">[17]</a>.</li>
+<li>CDPR says every monster "starts from the beginning", skeleton and movement included, unlike humanoids <a class="cite" href="#src-29">[29]</a>.</li>
+</ul>
+<p><strong>What small teams do.</strong></p>
+<ul>
+<li>Gwen Frey, the self-described sole animator of The Flame in the Flood, covered its quadrupeds with a method that avoids transition animations <a class="cite" href="#src-50">[50]</a><a class="cite" href="#src-50"><span class="badge unverified">unverified</span></a>.</li>
+<li>Rogue Legacy tinted and rescaled enemies by difficulty tier <a class="cite" href="#src-51">[51]</a>.</li>
+<li>Ravenlok plays the same clip faster, slower or held at certain points <a class="cite" href="#src-52">[52]</a>.</li>
+<li>Crawl reused the frames of a scrapped attack as the wind-up of another <a class="cite" href="#src-53">[53]</a>.</li>
+</ul>
+<p>One large-studio habit also suits a small team: CDPR tests grey blockouts in the engine before final art, because even a good brief can fail in play <a class="cite" href="#src-29">[29]</a>.</p>
+<p>No small 3D RPG was found that published its number of species, skeletons or days per creature.</p>
+<p><strong>When reuse is accepted.</strong> The Omenkiller in Elden Ring is built on the Capra Demon's animations, and PC Gamer cites it as good reuse <a class="cite" href="#src-41">[41]</a>. A critic defends repeated dragons as "a believable species of creatures native to multiple regions", in a game that also has unique major bosses <a class="cite" href="#src-42">[42]</a>.</p>
+<p><strong>When it is resented.</strong></p>
+<ul>
+<li><em>A repeated spectacle:</em> a dragon with a new name and new fire colour "felt exactly like all the other dragons" <a class="cite" href="#src-42">[42]</a>. Repeats of the Ulcerated Tree Spirit are said to cheapen the first fight (excerpt, page not confirmed) <a class="cite" href="#src-43">[43]</a>.</li>
+<li><em>A special presentation for an ordinary enemy:</em> critics of God of War object to trolls used again and again as boss stand-ins, barely varied <a class="cite" href="#src-63">[63]</a>, and to reskinned boss fights <a class="cite" href="#src-55">[55]</a>.</li>
+<li><em>Familiarity:</em> Dragon's Dogma 2 players object to "the same enemies we've been fighting for the past 12 years", more than to the number of enemy types. Promises before launch made it worse <a class="cite" href="#src-26">[26]</a>. One review also cites reskinned or elemental versions <a class="cite" href="#src-65">[65]</a>. Opinion is not unanimous: Inverse found a good amount of variety <a class="cite" href="#src-66">[66]</a>.</li>
+<li><em>Body-plan sameness:</em> a critic says World's early quests offered mostly "lizards, dinosaurs, and dragons", and praises Wilds for opening with a frog-gorilla, a bird and a spider <a class="cite" href="#src-21">[21]</a>.</li>
+</ul></section>
+<section id="d6-creatures-in-the-world-and-the-story" class="card"><h2>D6 — Creatures in the world and the story</h2><ul>
+<li><strong>Knowledge that changes the fight.</strong> The Witcher 3's bestiary lets players prepare for a fight <a class="cite" href="#src-34">[34]</a>. One writer plays on the hardest difficulty because it makes them learn a foe's weaknesses <a class="cite" href="#src-31">[31]</a>. In Dragon's Dogma 2, a pawn told the reviewer that ogres target women first <a class="cite" href="#src-27">[27]</a>. This part of the evidence is thin.</li>
+<li><strong>Hunting as work.</strong> CDPR wanted hunts paid and haggled over, because Geralt "does it for money" <a class="cite" href="#src-30">[30]</a><a class="cite" href="#src-30"><span class="badge unverified">unverified</span></a>. In Gothic 2, a bowyer wants wolf skins, and a camp wants the snappers around it dead <a class="cite" href="#src-5">[5]</a>.</li>
+<li><strong>Trophies as a skill.</strong> In Gothic, taking skins, claws and teeth is taught. It pays well only with stronger creatures <a class="cite" href="#src-1">[1]</a>. Hunters in Gothic 2 teach these disciplines one by one, for learning points <a class="cite" href="#src-5">[5]</a>.</li>
+<li><strong>Design serves the story.</strong> The Witcher 3's producer says each monster's design was fitted to its quest <span class="badge excerpt">excerpt</span> <a class="cite" href="#src-33">[33]</a>.</li>
+<li><strong>Creatures as storytelling.</strong> PC Gamer praises Dark Souls creatures whose body and dress tell a place's history, such as an enslaved giant carrying its overseer <a class="cite" href="#src-38">[38]</a>.</li>
+<li><strong>Kills need a reason.</strong> Capcom frames hunts as "necessary violence", because realistic suffering can turn players against them <a class="cite" href="#src-16">[16]</a><a class="cite" href="#src-16"><span class="badge unverified">unverified</span></a>.</li>
+<li><strong>XP decides whether players hunt or farm.</strong> CDPR gave little XP for kills, to avoid "sitting in the bushes killing wolves" <a class="cite" href="#src-30">[30]</a><a class="cite" href="#src-30"><span class="badge unverified">unverified</span></a>.</li>
+</ul></section>
+<section id="d7-reception" class="card"><h2>D7 — Reception</h2><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Game</th>
+<th>Praised</th>
+<th>Blamed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gothic 1–2, Remake</td>
+<td>Fixed danger and the return visit <a class="cite" href="#src-6">[6]</a>; animals that behave like wildlife <a class="cite" href="#src-13">[13]</a></td>
+<td>Remake: attacks without a tell <a class="cite" href="#src-12">[12]</a><a class="cite" href="#src-12"><span class="badge unverified">unverified</span></a>; grind when safe quests run out <a class="cite" href="#src-9">[9]</a></td>
+</tr>
+<tr>
+<td>The Witcher 3</td>
+<td>No praise of its creatures was sourced in this run</td>
+<td>CDPR reportedly calls monster gameplay "a weaker element" <span class="badge excerpt">excerpt</span> <a class="cite" href="#src-35">[35]</a></td>
+</tr>
+<tr>
+<td>Elden Ring / Dark Souls</td>
+<td>Behaviour variety in the first hours <a class="cite" href="#src-39">[39]</a>; clever rig reuse <a class="cite" href="#src-41">[41]</a></td>
+<td>Repeated bosses, mostly in side dungeons: "one of the few minor negatives" in the launch discussion, as one critic recalls it <a class="cite" href="#src-42">[42]</a>, a glaring issue in another article <span class="badge excerpt">excerpt</span> <a class="cite" href="#src-43">[43]</a>; delayed attacks <a class="cite" href="#src-37">[37]</a></td>
+</tr>
+<tr>
+<td>Dragon's Dogma 2</td>
+<td>Monsters met by surprise, with their own lives <a class="cite" href="#src-27">[27]</a></td>
+<td>Same few enemies, everywhere <a class="cite" href="#src-26">[26]</a>; crowded fights <a class="cite" href="#src-28">[28]</a></td>
+</tr>
+<tr>
+<td>Monster Hunter</td>
+<td>Ecosystem <span class="badge excerpt">excerpt</span> <a class="cite" href="#src-67">[67]</a>; the roaming intruder Bazelgeuse <a class="cite" href="#src-21">[21]</a></td>
+<td>World: similar body plans in the early quests <a class="cite" href="#src-21">[21]</a></td>
+</tr>
+<tr>
+<td>God of War (2018)</td>
+<td>Not covered</td>
+<td>Repeated trolls and reskins <a class="cite" href="#src-55">[55]</a><a class="cite" href="#src-63">[63]</a>; the sequel's director says the team wanted more enemy types <a class="cite" href="#src-60">[60]</a></td>
+</tr>
+<tr>
+<td>Oblivion</td>
+<td>Not covered</td>
+<td>Level scaling made some animals vanish <a class="cite" href="#src-57">[57]</a> and gave late bandits rare armor <a class="cite" href="#src-59">[59]</a>; a former designer calls it a mistake <a class="cite" href="#src-58">[58]</a></td>
+</tr>
+</tbody>
+</table></div></section>
+<section id="cross-dimension-insights" class="card"><h2>Cross-dimension insights</h2><ol>
+<li><strong>Reuse is judged by behaviour and place, not by models.</strong> Capcom reuses skeletons by policy <a class="cite" href="#src-15">[15]</a><a class="cite" href="#src-15"><span class="badge unverified">unverified</span></a>. Its critics object only when body plans look alike <a class="cite" href="#src-21">[21]</a>. Dragon's Dogma 2 is blamed for repetition and random placement <a class="cite" href="#src-26">[26]</a>. A small game can afford few bodies if each one behaves differently and lives somewhere definite.</li>
+<li><strong>Threat displays serve four needs at once.</strong> They make danger readable, make animals believable, let the player pull one from a pack, and turn a strong creature into a gate that the player can refuse <a class="cite" href="#src-1">[1]</a><a class="cite" href="#src-2">[2]</a><a class="cite" href="#src-5">[5]</a>.</li>
+<li><strong>A world without respawn raises the value of each placement.</strong> It rewards placing by hand, but it also makes a shortage of beatable creatures a real risk <a class="cite" href="#src-9">[9]</a><a class="cite" href="#src-10">[10]</a><a class="cite" href="#src-10"><span class="badge unverified">unverified</span></a>.</li>
+<li><strong>New moves need new tells.</strong> The Remake gave known species more attacks, which PC Gamer noted as greater variety <a class="cite" href="#src-9">[9]</a>. The complaints target the ones without a warning <a class="cite" href="#src-12">[12]</a><a class="cite" href="#src-12"><span class="badge unverified">unverified</span></a>.</li>
+</ol></section>
+<section id="recommendations" class="card"><h2>Recommendations</h2><p><strong>Feeds:</strong> a future creature design command, and a possible bestiary section of the GDD. These are candidates. Turning any of them into project rules is a later decision.</p>
+<h3>How to read the evidence label</h3>
+<ul>
+<li><strong>Strong:</strong> at least two independent sources, or a developer's stated practice supported by criticism of games that broke it.</li>
+<li><strong>Moderate:</strong> one good source, or several weaker ones.</li>
+<li><strong>Opinion:</strong> a designer's rule of thumb, or our own inference from the evidence.</li>
+</ul>
+<p>These labels rate a whole rule. The verification table near the end rates single claims. A Strong rule can therefore cite a claim marked "unverified" there: one source was read, and no second source confirmed it.</p>
+<p>The "Fit" lines use the project frame (small team, melee with stamina and blocking, no respawn, story acts). That frame shapes the advice. It is not evidence.</p>
+<h3>Candidate rules</h3>
+<h4>Choosing a creature</h4>
+<p class="rule" id="R1"><strong>R1. Name the job before the animal.</strong> — <span class="badge strong">Strong evidence</span></p>
+<ul>
+<li><strong>Why:</strong> a creature chosen for its look often has no place in the fight or the progression.</li>
+<li><strong>Example:</strong> Capcom places the roles needed at each stage first, then assigns monsters to them <a class="cite" href="#src-16">[16]</a><a class="cite" href="#src-16"><span class="badge unverified">unverified</span></a>. Harvey Smith gave the same advice in 1999 <a class="cite" href="#src-47">[47]</a>.</li>
+<li><strong>Check:</strong> the sheet's first line reads "This creature exists to make the player ___, in area ___, in act ___", with no species name.</li>
+<li><strong>Fit:</strong> free. It prevents building a creature that is not needed.</li>
+</ul>
+<p class="rule" id="R2"><strong>R2. Each creature asks the player one question that no other creature asks.</strong> — <span class="badge strong">Strong evidence</span></p>
+<ul>
+<li><strong>Why:</strong> a different look with the same function is felt as the same enemy.</li>
+<li><strong>Example:</strong> Death of a Wish keeps a list of every enemy's behaviours to check this, and its tutorial enemy has only three <a class="cite" href="#src-48">[48]</a>. Ragnarök treats enemies as chess pieces <a class="cite" href="#src-56">[56]</a>.</li>
+<li><strong>Check:</strong> keep one table of creatures against player actions (block, dodge, bow, kick, lure, flee). No two rows are identical.</li>
+<li><strong>Fit:</strong> very cheap. Two or three behaviours per creature are enough.</li>
+</ul>
+<p class="rule" id="R3"><strong>R3. Choose the skeleton before the skin.</strong> — <span class="badge strong">Strong evidence</span></p>
+<ul>
+<li><strong>Why:</strong> skeleton and movement are the costly, reusable part.</li>
+<li><strong>Example:</strong> Capcom limits its base skeletons and long avoided spiders because their movement could not be reused <a class="cite" href="#src-15">[15]</a><a class="cite" href="#src-15"><span class="badge unverified">unverified</span></a>. A long neck cost Lagiacrus its place at launch <a class="cite" href="#src-17">[17]</a>. CDPR also names skeleton and movement as the reason monsters cost more than humanoids <a class="cite" href="#src-29">[29]</a>.</li>
+<li><strong>Check:</strong> the sheet names the rig, and lists at least two creatures (built or planned) that share it. A rig with only one user needs a written reason.</li>
+<li><strong>Fit:</strong> the main cost lever. Bought creatures with their own animations weaken the rule, but attack timing, hitboxes and behaviour still have to be made for each.</li>
+</ul>
+<p class="rule" id="R4"><strong>R4. A variant changes its look, its place and at least one behaviour.</strong> — <span class="badge strong">Strong evidence</span></p>
+<ul>
+<li><strong>Why:</strong> players see through a new name and colour.</li>
+<li><strong>Example:</strong> for the Wilds expansion, Capcom adds and changes actions on returning monsters <a class="cite" href="#src-20">[20]</a><a class="cite" href="#src-20"><span class="badge unverified">unverified</span></a>. The Ghostflame Dragon, a recolour, "felt exactly like all the other dragons" <a class="cite" href="#src-42">[42]</a>.</li>
+<li><strong>Check:</strong> the variant's sheet has a "what the player must do differently" line. If it is empty, it is the same creature: use the same name. The sheet also states the new look and place.</li>
+<li><strong>Fit:</strong> cheap. Retiming a clip <a class="cite" href="#src-52">[52]</a>, or reusing one attack's frames as another's wind-up <a class="cite" href="#src-53">[53]</a>, costs far less than a new rig.</li>
+</ul>
+<h4>Making it readable</h4>
+<p class="rule" id="R5"><strong>R5. Every wild creature warns before it attacks, and leaves time to back off.</strong> — <span class="badge strong">Strong evidence</span> (for Gothic-like games)</p>
+<ul>
+<li><strong>Why:</strong> it is fair, it looks like animal behaviour, and it gives the player a decision.</li>
+<li><strong>Example:</strong> Gothic's threat gesture <a class="cite" href="#src-1">[1]</a><a class="cite" href="#src-2">[2]</a>. In the Remake, attacks with no indicator are called "cheap" <a class="cite" href="#src-12">[12]</a><a class="cite" href="#src-12"><span class="badge unverified">unverified</span></a>.</li>
+<li><strong>Check:</strong> the sheet gives the warning's pose, sound, distance and duration, and what ends it. A tester who steps back during the warning is not attacked. An ambusher may skip the warning, but must leave a trace nearby (web, bones, burrow).</li>
+<li><strong>Fit:</strong> one clip and one sound per creature. Probably the best value in the list.</li>
+</ul>
+<p class="rule" id="R6"><strong>R6. Every attack has its own tell, and no two tells of a creature look or sound alike.</strong> — <span class="badge strong">Strong evidence</span></p>
+<ul>
+<li><strong>Why:</strong> the player reads the start of a movement from the corner of the eye.</li>
+<li><strong>Example:</strong> combat designer Mike Birkhead describes a crab whose two claw attacks merge <a class="cite" href="#src-46">[46]</a>. The game DmC layered pose, glint and sound <a class="cite" href="#src-45">[45]</a>.</li>
+<li><strong>Check:</strong> compare still frames of each wind-up as black silhouettes. Someone who does not know the creature can tell them apart. Charges and leaps count too. Late creatures may break this on purpose, as in Dark Souls 3 <a class="cite" href="#src-36">[36]</a><a class="cite" href="#src-36"><span class="badge unverified">unverified</span></a>.</li>
+<li><strong>Fit:</strong> easy with one or two attacks per creature, which is another reason to keep the list short.</li>
+</ul>
+<p class="rule" id="R7"><strong>R7. The faster the attack, the weaker the creature.</strong> — <span class="badge opinion">Opinion</span></p>
+<ul>
+<li><strong>Why:</strong> a hit that cannot be read is accepted only from something that dies quickly.</li>
+<li><strong>Example:</strong> the first Hollow of Lothric in Dark Souls 3 <a class="cite" href="#src-36">[36]</a><a class="cite" href="#src-36"><span class="badge unverified">unverified</span></a>. The numbers are one analyst's inference: about 340 ms at least for a known move. Another designer suggests 1 to 1.5 s for bosses <a class="cite" href="#src-46">[46]</a>.</li>
+<li><strong>Check:</strong> the sheet gives the time from tell to hit for each attack. Anything under about 0.4 s is reserved for the lowest tiers. Tune the threshold in playtests.</li>
+<li><strong>Fit:</strong> free. The timings already have to be set on each attack clip.</li>
+</ul>
+<p class="rule" id="R8"><strong>R8. Each creature has its own voice: one calm call and one warning call.</strong> — <span class="badge moderate">Moderate evidence</span></p>
+<ul>
+<li><strong>Why:</strong> sound announces what the camera cannot show.</li>
+<li><strong>Example:</strong> Monster Hunter Wilds keeps every monster's cry distinct <a class="cite" href="#src-23">[23]</a>, with different calm and angry calls <span class="badge excerpt">excerpt</span> <a class="cite" href="#src-22">[22]</a>.</li>
+<li><strong>Check:</strong> with eyes closed, a tester names the creature and its state from two sounds.</li>
+<li><strong>Fit:</strong> two sound cues per creature. Helps at night, when silhouettes fail.</li>
+</ul>
+<h4>Giving it a life</h4>
+<p class="rule" id="R9"><strong>R9. Each creature has a home, and is not found just anywhere.</strong> — <span class="badge moderate">Moderate evidence</span></p>
+<ul>
+<li><strong>Why:</strong> habitat makes danger predictable and gives areas an identity.</li>
+<li><strong>Example:</strong> Monster Hunter builds from the food chain and the terrain <a class="cite" href="#src-17">[17]</a><a class="cite" href="#src-19">[19]</a>. A Dragon's Dogma 2 player complains that enemies are "just everywhere/randomly together" <a class="cite" href="#src-26">[26]</a>.</li>
+<li><strong>Check:</strong> the sheet names one or two habitats and one place where it is never found. Each exception on the map has a story reason.</li>
+<li><strong>Fit:</strong> free. It is a placement rule.</li>
+</ul>
+<p class="rule" id="R10"><strong>R10. The player can watch it do one thing other than fight.</strong> — <span class="badge moderate">Moderate evidence</span></p>
+<ul>
+<li><strong>Why:</strong> it turns a target into an animal, and rewards observation.</li>
+<li><strong>Example:</strong> lizards that eat and sleep in the Gothic 1 Remake <a class="cite" href="#src-13">[13]</a>.</li>
+<li><strong>Check:</strong> from a safe distance, a tester sees at least one of these: eating, sleeping, digging, moving as a group.</li>
+<li><strong>Fit:</strong> one or two loops. Resting is the cheapest.</li>
+</ul>
+<p class="rule" id="R11"><strong>R11. It has a relation with at least one other creature.</strong> — <span class="badge strong">Strong evidence</span></p>
+<ul>
+<li><strong>Why:</strong> it gives a weak player a clever solution and makes the world look alive.</li>
+<li><strong>Example:</strong> the orc led into the shadowbeast in Gothic 2 <a class="cite" href="#src-5">[5]</a>. The Remake's bait and prey-and-predator system <a class="cite" href="#src-8">[8]</a>.</li>
+<li><strong>Check:</strong> the sheet has a "hunts / flees / ignores / shares ground with" line. At least one relation can be seen or used in the area where it lives.</li>
+<li><strong>Fit:</strong> medium. It needs creature-against-creature hostility. Bait can come later. In a world without respawn, decide what happens to the player's XP and loot when another creature makes the kill.</li>
+</ul>
+<h4>Placing it in fights</h4>
+<p class="rule" id="R12"><strong>R12. A pack applies pressure in turns, and its leader is recognisable.</strong> — <span class="badge moderate">Moderate evidence</span></p>
+<ul>
+<li><strong>Why:</strong> several bites at once cannot be blocked with a limited stamina bar.</li>
+<li><strong>Example:</strong> the melee games studied make enemies attack in turns, with the others waiting further out <a class="cite" href="#src-45">[45]</a>. In Wilds, the alpha is larger and differently coloured (excerpt, page not confirmed) <a class="cite" href="#src-24">[24]</a>. Gothic lets you pull one animal at a time <a class="cite" href="#src-1">[1]</a>.</li>
+<li><strong>Check:</strong> in a pack of three, count simultaneous attacks: one, or two at most in a late area. One animal can be lured away from the edge.</li>
+<li><strong>Fit:</strong> medium: an attack-turn system shared by all packs. The effect on stamina and blocking is our inference, so playtest it.</li>
+</ul>
+<p class="rule" id="R13"><strong>R13. Make a fight harder by adding a role or terrain, not by raising numbers.</strong> — <span class="badge moderate">Moderate evidence</span></p>
+<ul>
+<li><strong>Why:</strong> a new combination is a new problem made from existing creatures.</li>
+<li><strong>Example:</strong> Death of a Wish pairs enemies that cover each other's weaknesses <a class="cite" href="#src-48">[48]</a>. Another designer, Mike Stout, makes fights harder by adding enemy types and ledges <a class="cite" href="#src-49">[49]</a>. The contrast with raising numbers is ours.</li>
+<li><strong>Check:</strong> each planned encounter names its roles. Two encounters in one area never have the same roles and the same terrain.</li>
+<li><strong>Fit:</strong> cheap variety. Too many mixed groups swamp the player <a class="cite" href="#src-28">[28]</a>, so limit the number of roles per fight to two at first.</li>
+</ul>
+<h4>Pacing the danger</h4>
+<p class="rule" id="R14"><strong>R14. A species has a fixed strength. It never scales with the player.</strong> — <span class="badge strong">Strong evidence</span></p>
+<ul>
+<li><strong>Why:</strong> the player's growth is visible only against something that stays still.</li>
+<li><strong>Example:</strong> Gothic <a class="cite" href="#src-1">[1]</a><a class="cite" href="#src-6">[6]</a>. The counter-example is Oblivion, where a former designer calls the scaling "a mistake" <a class="cite" href="#src-58">[58]</a>.</li>
+<li><strong>Check:</strong> one species, one tier. A stronger version has its own name and look, and follows R4.</li>
+<li><strong>Fit:</strong> free, and already in line with the tier bands in <code>_bmad-output/balance.md</code>.</li>
+</ul>
+<p class="rule" id="R15"><strong>R15. A creature that guards an area can be seen first, refused, and walked around.</strong> — <span class="badge strong">Strong evidence</span></p>
+<ul>
+<li><strong>Why:</strong> a strong creature should be an invitation to return, not a wall.</li>
+<li><strong>Example:</strong> the orc-held pass of Gothic 2 and its side route <a class="cite" href="#src-5">[5]</a>. CDPR rejected the mandatory monster gate <a class="cite" href="#src-31">[31]</a>.</li>
+<li><strong>Check:</strong> in the area, the player sees or hears the creature before its attack range, has a retreat path, and has another way round or another goal.</li>
+<li><strong>Fit:</strong> cheap. It needs a view or a sound before the encounter, and a second route.</li>
+</ul>
+<p class="rule" id="R16"><strong>R16. Every dangerous creature met early comes back as proof of progress.</strong> — <span class="badge moderate">Moderate evidence</span></p>
+<ul>
+<li><strong>Why:</strong> this is the reward promised by fixed danger.</li>
+<li><strong>Example:</strong> early Dark Souls bosses return as weaker regular enemies <span class="badge excerpt">excerpt</span> <a class="cite" href="#src-44">[44]</a>. Gothic players remember a place that is too dangerous and return when ready <a class="cite" href="#src-6">[6]</a>.</li>
+<li><strong>Check:</strong> each creature of tier T2 or higher (level 7 and up, see <code>_bmad-output/balance.md</code>) has two planned meetings: one where the player should flee, one where they should win. The second differs in place or number.</li>
+<li><strong>Fit:</strong> reuses finished work. Do not repeat a unique, spectacular fight: that is what players and critics object to <a class="cite" href="#src-42">[42]</a><a class="cite" href="#src-43">[43]</a>.</li>
+</ul>
+<h4>Tying it to the world</h4>
+<p class="rule" id="R17"><strong>R17. Every group is placed by hand, for a reason, and counted.</strong> — <span class="badge moderate">Moderate evidence</span></p>
+<ul>
+<li><strong>Why:</strong> nothing comes back to fill a gap or correct a mistake.</li>
+<li><strong>Example:</strong> The Witcher 3's team says it placed every monster by hand, and rejected forcing one to appear after 20 quiet minutes <a class="cite" href="#src-30">[30]</a><a class="cite" href="#src-30"><span class="badge unverified">unverified</span></a>. In the Gothic 1 Remake, a reviewer warns that you will probably run out of safe quests and roam for easy kills <a class="cite" href="#src-9">[9]</a>.</li>
+<li><strong>Check:</strong> each group has a one-line reason (guards, feeds, blocks, hints at). For each act, add up the XP and the number of beatable creatures: the player must always have a target at their level.</li>
+<li><strong>Fit:</strong> a spreadsheet and discipline. New groups at each act can refill known places <a class="cite" href="#src-4">[4]</a>, but give them a story cause.</li>
+</ul>
+<p class="rule" id="R18"><strong>R18. Someone in the world knows this creature, wants something from it, and can teach something about it.</strong> — <span class="badge moderate">Moderate evidence</span></p>
+<ul>
+<li><strong>Why:</strong> it ties the bestiary to people, and turns knowledge into an advantage.</li>
+<li><strong>Example:</strong> Gothic 2's bowyer, hunters and taught trophies <a class="cite" href="#src-5">[5]</a>. The Dragon's Dogma 2 pawn who knows whom ogres attack first <a class="cite" href="#src-27">[27]</a>.</li>
+<li><strong>Check:</strong> the sheet names one person who speaks of it, one body part with a use or a buyer, and one fact that changes how to fight it. The fact is true in the game.</li>
+<li><strong>Fit:</strong> a few lines of dialogue and one item. The evidence that bestiary knowledge changes how people play is thin.</li>
+</ul>
+<h3>If only five are kept</h3>
+<p>R5 (warning), R2 (one question each), R4 (a variant changes behaviour), R9 (a home) and R14 (fixed strength). All five cost little. Four rest on strong evidence. R9 rests on moderate evidence: Capcom's method and one player's complaint.</p>
+<h3>Proposed creature sheet</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Fields</th>
+<th>Serves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Purpose</td>
+<td>One-line job without a species name; the question it asks; closest existing creature and the difference</td>
+<td>R1, R2</td>
+</tr>
+<tr>
+<td>Identity</td>
+<td>Name used by people; species or variant of; tier and level; act of first appearance</td>
+<td>R4, R14</td>
+</tr>
+<tr>
+<td>Build</td>
+<td>Rig and who shares it; source (bought, reused, new); clips needed; estimated days</td>
+<td>R3</td>
+</tr>
+<tr>
+<td>Readability</td>
+<td>Silhouette note (compared with others in the same area); calm call; warning call; warning pose, distance, duration, and what ends it</td>
+<td>R5, R8</td>
+</tr>
+<tr>
+<td>Attacks</td>
+<td>For each: name, tell (pose and sound), time from tell to hit, damage, answer expected from the player, opening left after it</td>
+<td>R6, R7</td>
+</tr>
+<tr>
+<td>Life</td>
+<td>Habitats; where it is never found; time of day; non-combat behaviours; hunts / flees / ignores / shares ground with</td>
+<td>R9, R10, R11</td>
+</tr>
+<tr>
+<td>Group</td>
+<td>Alone or group size; leader sign; attackers at once; flees or calls for help when</td>
+<td>R12</td>
+</tr>
+<tr>
+<td>Encounters</td>
+<td>Partner creatures and terrain; first meeting (flee or learn); later meeting (win)</td>
+<td>R13, R16</td>
+</tr>
+<tr>
+<td>Placement</td>
+<td>For each group: place, reason, seen or heard from where, way round, count, XP, act</td>
+<td>R15, R17</td>
+</tr>
+<tr>
+<td>World</td>
+<td>Who speaks of it; body parts, buyer, trainer; useful fact; quest; glossary text</td>
+<td>R18</td>
+</tr>
+<tr>
+<td>Check</td>
+<td>Rules passed, rules waived with a reason, playtest result</td>
+<td>all</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Suggested next steps</h3>
+<ol>
+<li>Fill in the sheet for the three existing monsters (wolf, giant rat, darkness spider) before using it for a new one. This tests the sheet and shows which rules they fail.</li>
+<li>Settle R12's number of simultaneous attackers and R7's threshold in a playtest: the sources do not settle them for this kind of combat.</li>
+<li>Decide which rules are mandatory and which are advice.</li>
+</ol></section>
+<section id="open-questions" class="card"><h2>Open questions</h2><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>What would answer it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How many creatures, and how many rigs, does a small 3D RPG need?</td>
+<td>No published figure found. Count species per hour in Gothic 1, Drova and Archolos</td>
+</tr>
+<tr>
+<td>How large can a pack be against a player with stamina and a block?</td>
+<td>A playtest with two, three and four wolves</td>
+</tr>
+<tr>
+<td>Did Piranha Bytes explain Gothic's threat displays?</td>
+<td>No statement found. worldofgothic.de, the main archive, has been offline since November 2026</td>
+</tr>
+<tr>
+<td>Did the Gothic 1 Remake keep the warnings?</td>
+<td>Players disagree. Play the released version</td>
+</tr>
+<tr>
+<td>Does a bestiary change how people play?</td>
+<td>One writer's opinion only. Test with playtesters</td>
+</tr>
+<tr>
+<td>How do animators build cheap quadrupeds?</td>
+<td>Watch Gwen Frey's GDC 2017 talk <a class="cite" href="#src-50">[50]</a><a class="cite" href="#src-50"><span class="badge unverified">unverified</span></a></td>
+</tr>
+</tbody>
+</table></div></section>
+<section id="source-appendix" class="card"><h2>Source appendix</h2><p>"Excerpt" means that only a search result was read, because the page was not reachable. Those sources rate medium at most. The confidence column rates how directly the source supports the statement. The verification table below says whether a second source agrees. Undated means that no date was seen on the page.</p><details open><summary>Show or hide the 67 sources</summary><div class="tablewrap"><table class="sources"><tbody><tr id="src-1"><td>[1]</td><td>Threat gesture before attack; danger ladder; pulling one enemy; taught trophies</td><td><a href="https://www.pcgames.de/Gothic-Spiel-4359/Tipps/Gothic-Allgemeine-Tipps-6697/" target="_blank" rel="noopener">PC Games — Gothic: Allgemeine Tipps</a></td><td>2001-03</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-2"><td>[2]</td><td>Gothic 2 animals warn first, attack if you stay (excerpt)</td><td><a href="https://www.gameswelt.de/gothic-2/test/gothic-2-3816/2" target="_blank" rel="noopener">Gameswelt — Gothic 2 test</a></td><td>undated</td><td>2026-12-28</td><td><span class="badge medium">medium</span></td></tr><tr id="src-3"><td>[3]</td><td>Wolf packs attack weaker animals; scavenger herds</td><td><a href="https://www.pcgames.de/Gothic-2-Spiel-4360/Specials/retro-rueckschau-rollenspiel-piranha-bytes-khorinis-minental-xardas-1408146/4/" target="_blank" rel="noopener">PC Games — Gothic 2: Die Welt und ihre Bewohner</a></td><td>2022-11</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-4"><td>[4]</td><td>Mining colony monsters spread over Khorinis later</td><td><a href="https://www.pcgames.de/Gothic-2-Spiel-4360/Specials/retro-rueckschau-rollenspiel-piranha-bytes-khorinis-minental-xardas-1408146/2/" target="_blank" rel="noopener">PC Games — Gothic 2: Khorinis ist ein fantastischer Spielplatz</a></td><td>2022-11</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-5"><td>[5]</td><td>Orc led to shadowbeast; orc pass and side route; cave troll; hunters, trophies, bounties</td><td><a href="https://www.pcgames.de/Gothic-2-Spiel-4360/Tipps/Gothic-2-Komplettloesung-des-Rollenspiels-von-Piranha-Bytes-115020/" target="_blank" rel="noopener">PC Games — Gothic 2: Komplettlösung</a></td><td>2002-12</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-6"><td>[6]</td><td>No level scaling; return to a dangerous place as a personal step</td><td><a href="https://www.pcgames.de/Gothic-Spiel-4359/Specials/Retro-Special-Piranha-Bytes-PC-RPG-1368043/" target="_blank" rel="noopener">PC Games — Was machte Gothic so besonders?</a></td><td>undated</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-7"><td>[7]</td><td>No respawn, new monsters per chapter (player post, excerpt)</td><td><a href="https://steamcommunity.com/app/39510/discussions/0/1479857071269408798" target="_blank" rel="noopener">Steam Community — Gothic II discussion</a></td><td>undated</td><td>2026-12-28</td><td><span class="badge low">low</span></td></tr><tr id="src-8"><td>[8]</td><td>Remake: bait, relationship system, prey and predator</td><td><a href="https://www.pcgamer.com/games/rpg/gothic-remake-will-be-just-as-strict-on-murder-as-the-original-and-if-you-get-caught-npcs-will-remember-youre-kind-of-a-rude-guy/" target="_blank" rel="noopener">PC Gamer — Gothic Remake interview</a></td><td>2026-04</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-9"><td>[9]</td><td>Remake: new attacks; young variants first; hunting molerats for XP</td><td><a href="https://www.pcgamer.com/games/rpg/gothic-1-remake-review/" target="_blank" rel="noopener">PC Gamer — Gothic 1 Remake review</a></td><td>2026-06</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-10"><td>[10]</td><td>Remake: unreliable respawn; scarcity makes a group worth a detour</td><td><a href="https://www.rpgsite.net/review/20727-gothic-1-remake-review" target="_blank" rel="noopener">RPG Site — Gothic 1 Remake review</a></td><td>2026-06</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-11"><td>[11]</td><td>Remake: warnings weakened or too quiet, disputed (players, excerpt)</td><td><a href="https://steamcommunity.com/app/1297900/discussions/0/564785190210214904/" target="_blank" rel="noopener">Steam Community — Creature behavior changes</a></td><td>undated</td><td>2026-12-28</td><td><span class="badge low">low</span></td></tr><tr id="src-12"><td>[12]</td><td>Remake: attacks without indicator called cheap (players, excerpt)</td><td><a href="https://steamcommunity.com/app/1297900/discussions/0/564785190210160137/" target="_blank" rel="noopener">Steam Community — The instant attacks from some of the animals</a></td><td>undated</td><td>2026-12-28</td><td><span class="badge medium">medium</span></td></tr><tr id="src-13"><td>[13]</td><td>Remake: lizards stand, eat, sleep and read as wildlife</td><td><a href="https://www.pcgames.de/Gothic-Remake-Spiel-73829/Kolumnen/gameplay-analyse-neues-lager-lee-myxir-1525008/3/" target="_blank" rel="noopener">PC Games — 10 Minuten Gothic Remake im Detail analysiert</a></td><td>2026-04</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-14"><td>[14]</td><td>Remake: mod adds chapter-based respawns (excerpt)</td><td><a href="https://www.nexusmods.com/gothic1remake/mods/323" target="_blank" rel="noopener">Nexus Mods — mod 323</a></td><td>undated</td><td>2026-12-28</td><td><span class="badge medium">medium</span></td></tr><tr id="src-15"><td>[15]</td><td>Limited base skeletons; spiders avoided</td><td><a href="https://www.vice.com/en/article/why-capcom-brought-creepy-spiders-back-to-monster-hunter" target="_blank" rel="noopener">Vice — Why Capcom Brought Creepy Spiders Back</a></td><td>2021-03</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-16"><td>[16]</td><td>Roles before monsters; early monsters teach; necessary violence</td><td><a href="https://www.vice.com/en/article/the-developers-of-monster-hunter-explain-what-its-like-to-build-monsters" target="_blank" rel="noopener">Vice — The Developers of Monster Hunter Explain</a></td><td>2019-06</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-17"><td>[17]</td><td>Food chain first; hunger and rage; Lagiacrus cut</td><td><a href="https://www.invenglobal.com/monsterhunterworld/articles/6549/creating-a-dense-open-world-a-lecture-from-yuya-tokuda-the-director-for-monster-hunter-world" target="_blank" rel="noopener">Inven Global — Tokuda lecture</a></td><td>2018-10</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-18"><td>[18]</td><td>About one year per monster</td><td><a href="https://www.gamesradar.com/games/monster-hunter/as-monster-hunter-wilds-finally-approaches-veteran-dev-says-making-a-new-monster-takes-about-one-year-and-thats-not-counting-small-detailed-adjustments" target="_blank" rel="noopener">GamesRadar+ — a new monster takes about one year</a></td><td>2024-12</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-19"><td>[19]</td><td>Creatures live there without the hunter; three reactions to a storm</td><td><a href="https://www.inverse.com/gaming/monster-hunter-wilds-interview-capcom-tokuda" target="_blank" rel="noopener">Inverse — Monster Hunter Wilds interview</a></td><td>2024-06</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-20"><td>[20]</td><td>Returning monsters get new and changed actions</td><td><a href="https://automaton-media.com/en/interviews/monster-hunter-wilds-ascendance-developers-talk-about-revisiting-lessons-learned-from-wilds-making-boost-bracers-work-across-14-weapon-types-and-evolving-returning-monsters/" target="_blank" rel="noopener">Automaton West — Wilds: Ascendance interview</a></td><td>undated (about 2026)</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-21"><td>[21]</td><td>Body-plan sameness in World; varied opening of Wilds; Bazelgeuse</td><td><a href="https://www.gamesradar.com/games/monster-hunter/monster-hunter-wilds-fixes-my-biggest-issue-with-world-the-monsters-themselves" target="_blank" rel="noopener">GamesRadar+ — Wilds fixes my biggest issue with World</a></td><td>2025-02</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-22"><td>[22]</td><td>Calm and angry calls; attack growl kept audible (excerpt)</td><td><a href="https://www.theesa.com/behind-the-scenes/designing-the-wilds-how-hideki-hosoi-created-the-soundscape-for-monster-hunter/" target="_blank" rel="noopener">ESA — Designing the Wilds</a></td><td>undated</td><td>2026-12-28</td><td><span class="badge medium">medium</span></td></tr><tr id="src-23"><td>[23]</td><td>Distinct cries; chart to avoid overlap (Japanese)</td><td><a href="https://automaton-media.com/articles/reportjp/monster-hunter-wilds-20241204-320369/" target="_blank" rel="noopener">Automaton — Wilds studio visit</a></td><td>2024-12</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-24"><td>[24]</td><td>Alpha is larger and coloured differently (excerpt)</td><td><a href="https://www.gamereactor.eu/now-they-go-in-packs-capcom-details-how-open-world-and-creature-population-will-change-player-strategy-in-monster-hunter-wilds-1400333/" target="_blank" rel="noopener">Gamereactor — Now they go in packs</a></td><td>undated (about 2024)</td><td>2026-12-28</td><td><span class="badge medium">medium</span></td></tr><tr id="src-25"><td>[25]</td><td>Habits, not scripts, cause monster fights</td><td><a href="https://www.inverse.com/gaming/dragons-dogma-2-director-hideaki-itsuno-interview" target="_blank" rel="noopener">Inverse — Dragon&#x27;s Dogma 2 interview</a></td><td>2024-03</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-26"><td>[26]</td><td>Same enemies for 12 years; random placement; promises</td><td><a href="https://www.gamesradar.com/dragons-dogma-2-players-pray-for-more-enemy-variety-in-the-rpg-after-fighting-a-million-of-the-same-wolves-saurians-and-god-forsaken-goblins" target="_blank" rel="noopener">GamesRadar+ — players pray for more enemy variety</a></td><td>2024-03</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-27"><td>[27]</td><td>Monsters with their own lives; pawn&#x27;s ogre lore</td><td><a href="https://www.pcgamer.com/games/rpg/dragons-dogma-2-review" target="_blank" rel="noopener">PC Gamer — Dragon&#x27;s Dogma 2 review</a></td><td>2024-03</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-28"><td>[28]</td><td>Swamped by converging groups</td><td><a href="https://www.gamesradar.com/dragons-dogma-2-review" target="_blank" rel="noopener">GamesRadar+ — Dragon&#x27;s Dogma 2 review</a></td><td>2024-03</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-29"><td>[29]</td><td>Skeleton from scratch; months per monster; blockouts first</td><td><a href="https://www.cdprojektred.com/en/blog/173/answered-podcast-episode-25-beyond-the-concept-giving-life-to-characters-and-monsters-transcript-included" target="_blank" rel="noopener">CD PROJEKT RED — AnsweRED podcast ep. 25</a></td><td>2026-01</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-30"><td>[30]</td><td>Hand placement; low kill XP; hunts for money</td><td><a href="https://www.gamesradar.com/witcher-3s-world-building-and-quest-design-explained-cd-projekt-red-2/" target="_blank" rel="noopener">GamesRadar+ (from Edge) — Witcher 3 world building</a></td><td>2015-06</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-31"><td>[31]</td><td>Monster gate rejected; learning weaknesses on hard</td><td><a href="https://www.gamesradar.com/games/the-witcher/even-though-it-works-for-all-fromsoft-games-the-witcher-3-devs-quickly-discovered-that-forcing-you-to-fight-ridiculously-strong-enemies-was-a-bad-idea/" target="_blank" rel="noopener">GamesRadar+ — forcing strong enemies was a bad idea</a></td><td>2025-05</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-32"><td>[32]</td><td>Witcher 4 aim: anticipate by sound and signs</td><td><a href="https://www.pcgamer.com/games/the-witcher/cd-projekt-will-introduce-whole-new-monsters-in-the-witcher-4-and-is-redesigning-the-old-ones-weve-made-the-entire-beauty-pass-over-them/" target="_blank" rel="noopener">PC Gamer — new monsters in The Witcher 4</a></td><td>2026-12</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-33"><td>[33]</td><td>Monster design fitted to its quest (excerpt)</td><td><a href="https://www.gamereactor.eu/the-witcher-3-the-art-of-the-wild-hunt/" target="_blank" rel="noopener">Gamereactor — The Art of the Wild Hunt</a></td><td>undated</td><td>2026-12-28</td><td><span class="badge medium">medium</span></td></tr><tr id="src-34"><td>[34]</td><td>Bestiary used to prepare fights</td><td><a href="https://en.wikipedia.org/wiki/The_Witcher_3:_Wild_Hunt" target="_blank" rel="noopener">Wikipedia — The Witcher 3</a></td><td>live page</td><td>2026-12-28</td><td><span class="badge medium">medium</span></td></tr><tr id="src-35"><td>[35]</td><td>CDPR: monster gameplay a weaker element (second hand, excerpt)</td><td><a href="https://tech4gamers.com/witcher-4-aiming-to-improve-combat" target="_blank" rel="noopener">Tech4Gamers — CDPR Admit Witcher 3 Gameplay Was Weak</a></td><td>undated</td><td>2026-12-28</td><td><span class="badge low">low</span></td></tr><tr id="src-36"><td>[36]</td><td>Attack phases; 340 ms floor; fast attacks on fragile foes</td><td><a href="https://www.gamedeveloper.com/game-platforms/anatomy-of-an-enemy-attack-in-dark-souls-3" target="_blank" rel="noopener">Game Developer — Anatomy of an Enemy Attack in Dark Souls 3</a></td><td>2022-05</td><td>2026-12-28</td><td><span class="badge medium">medium</span></td></tr><tr id="src-37"><td>[37]</td><td>Delayed attacks become a meme</td><td><a href="https://automaton-media.com/en/news/20220316-10577/" target="_blank" rel="noopener">Automaton West — Elden Ring&#x27;s delayed attacks</a></td><td>2022-03</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-38"><td>[38]</td><td>Unclear body-horror attacks; optional ogre; storytelling bodies</td><td><a href="https://www.pcgamer.com/the-good-the-dead-and-the-ugly-our-favorite-dark-souls-enemies/" target="_blank" rel="noopener">PC Gamer — our favorite Dark Souls enemies</a></td><td>2016-12</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-39"><td>[39]</td><td>Early behaviour variety in Dark Souls</td><td><a href="https://www.gamedeveloper.com/design/9-things-we-can-learn-about-game-design-from-dark-souls" target="_blank" rel="noopener">Game Developer — 9 things we can learn from Dark Souls</a></td><td>2011-10</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-40"><td>[40]</td><td>Come back later at an impasse</td><td><a href="https://blog.playstation.com/2022/01/28/an-interview-with-fromsoftwares-hidetaka-miyazki/" target="_blank" rel="noopener">PlayStation Blog — interview with Hidetaka Miyazaki</a></td><td>2022-01</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-41"><td>[41]</td><td>Omenkiller built on the Capra Demon</td><td><a href="https://www.pcgamer.com/games/rpg/one-of-elden-rings-nastiest-bosses-still-has-an-invisible-tail-left-over-from-the-dark-souls-freak-whose-assets-hes-built-on/" target="_blank" rel="noopener">PC Gamer — Elden Ring boss with an invisible tail</a></td><td>2024-04</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-42"><td>[42]</td><td>Ghostflame Dragon repeat; reuse defended as a species</td><td><a href="https://www.gamesradar.com/games/action-rpg/shadow-of-the-erdtree-has-some-recycled-bosses-but-im-not-worried-the-10-major-bosses-are-unique-and-there-are-definitely-greater-challenges-awaiting/" target="_blank" rel="noopener">GamesRadar+ — Shadow of the Erdtree recycled bosses</a></td><td>2024-06</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-43"><td>[43]</td><td>Repeated bosses cheapen the first fight (excerpt)</td><td><a href="https://screenrant.com/elden-ring-repeated-bosses-dungeons-fights-bad-repetitive/" target="_blank" rel="noopener">Screen Rant — Elden Ring&#x27;s repeated bosses</a></td><td>undated</td><td>2026-12-28</td><td><span class="badge medium">medium</span></td></tr><tr id="src-44"><td>[44]</td><td>Early bosses return as weaker enemies (excerpt)</td><td><a href="https://darksouls.wiki.fextralife.com/Minor+Capra+Demon" target="_blank" rel="noopener">Fextralife — Minor Capra Demon</a></td><td>live page</td><td>2026-12-28</td><td><span class="badge medium">medium</span></td></tr><tr id="src-45"><td>[45]</td><td>Attack slots, near and far groups, layered tells</td><td><a href="https://www.gamedeveloper.com/design/enemy-design-and-enemy-ai-for-melee-combat-systems" target="_blank" rel="noopener">Game Developer — Enemy design and enemy AI for melee combat</a></td><td>2015-05</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-46"><td>[46]</td><td>Reads must not overlap; 1 to 1.5 s wind-up</td><td><a href="https://www.gamedeveloper.com/design/opinion-boss-design---tips-from-a-combat-designer" target="_blank" rel="noopener">Game Developer — Boss Design tips (Birkhead)</a></td><td>2011-10</td><td>2026-12-28</td><td><span class="badge medium">medium</span></td></tr><tr id="src-47"><td>[47]</td><td>Function before identity; crocodile example</td><td><a href="https://www.gamedeveloper.com/design/designing-enemies-with-distinct-functions" target="_blank" rel="noopener">Game Developer — Designing Enemies With Distinct Functions</a></td><td>1999-04</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-48"><td>[48]</td><td>Behaviour list per enemy; cover each other&#x27;s weaknesses</td><td><a href="https://www.gamedeveloper.com/design/enemy-design-in-death-of-a-wish" target="_blank" rel="noopener">Game Developer — Enemy Design in Death of a Wish</a></td><td>2023-09</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-49"><td>[49]</td><td>Escalate with archetypes and terrain</td><td><a href="https://www.gamedeveloper.com/design/trinity-part-5-setups" target="_blank" rel="noopener">Game Developer — Trinity Part 5: Setups (Stout)</a></td><td>2015-07</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-50"><td>[50]</td><td>Sole animator, quadruped locomotion</td><td><a href="https://www.gamedeveloper.com/art/video-animating-pups-boars-other-quadrupeds-in-i-the-flame-in-the-flood-i-" target="_blank" rel="noopener">Game Developer — Animating quadrupeds in The Flame in the Flood</a></td><td>2017-07</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-51"><td>[51]</td><td>Tint and scale by tier</td><td><a href="https://www.gamedeveloper.com/art/the-art-of-rogue-legacy-or-quot-why-less-is-more-quot-" target="_blank" rel="noopener">Game Developer — The Art of Rogue Legacy</a></td><td>undated</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-52"><td>[52]</td><td>Clip timing changed per attack</td><td><a href="https://www.gamedeveloper.com/design/deep-dive-ravenlok-art-tech-production-pipeline" target="_blank" rel="noopener">Game Developer — Ravenlok pipeline</a></td><td>undated</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-53"><td>[53]</td><td>Scrapped frames reused as a wind-up</td><td><a href="https://www.gamedeveloper.com/design/game-design-deep-dive-creating-the-striking-pixel-art-of-i-crawl-i-" target="_blank" rel="noopener">Game Developer — pixel art of Crawl</a></td><td>undated</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-54"><td>[54]</td><td>Cost of a God of War boss, two figures (excerpts)</td><td><a href="https://gamingbolt.com/god-of-war-was-a-much-more-ambitious-crazier-game-barlog" target="_blank" rel="noopener">GamingBolt — Barlog interview</a></td><td>undated (about 2019)</td><td>2026-12-28</td><td><span class="badge medium">medium</span></td></tr><tr id="src-55"><td>[55]</td><td>Repeated trolls and reskinned bosses (excerpts, three outlets)</td><td><a href="https://www.powerpyx.com/god-of-war-2018-review/" target="_blank" rel="noopener">PowerPyx — God of War (2018) review</a></td><td>2018</td><td>2026-12-28</td><td><span class="badge medium">medium</span></td></tr><tr id="src-56"><td>[56]</td><td>Enemies as chess pieces</td><td><a href="https://www.gamesradar.com/god-of-war-ragnarok-combat-is-like-chess-dev-says/" target="_blank" rel="noopener">GamesRadar+ — God of War Ragnarok combat is like chess</a></td><td>2022-10</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-57"><td>[57]</td><td>Animals disappear once out-levelled</td><td><a href="https://www.pcgamer.com/the-evolution-of-the-elder-scrolls/4" target="_blank" rel="noopener">PC Gamer — The evolution of The Elder Scrolls</a></td><td>2016-11</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-58"><td>[58]</td><td>World levelling was a mistake (Nesmith)</td><td><a href="https://www.gamesradar.com/games/the-elder-scrolls/as-oblivion-remastered-introduces-new-fans-to-bethesdas-iconic-2006-rpg-ex-elder-scrolls-dev-admits-the-level-scaling-system-was-a-mistake-eventually-fixed-in-skyrim" target="_blank" rel="noopener">GamesRadar+ — ex-dev admits level scaling was a mistake</a></td><td>2025-04</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-59"><td>[59]</td><td>Bandits in super rare armor</td><td><a href="https://www.gamesradar.com/games/the-elder-scrolls/oblivion-remastered-still-has-one-disappointing-mechanic-fans-were-really-hoping-bethesda-changed-in-the-new-rpg-but-dont-worry-theres-already-a-mod-to-fix-it" target="_blank" rel="noopener">GamesRadar+ — Oblivion Remastered&#x27;s disappointing mechanic</a></td><td>2025-04</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-60"><td>[60]</td><td>Team wanted more enemy types (excerpt)</td><td><a href="https://comicbook.com/gaming/news/god-of-war-ragnarok-ps4-ps5-release-enermies" target="_blank" rel="noopener">ComicBook.com — God of War Ragnarok addresses criticism</a></td><td>2022</td><td>2026-12-28</td><td><span class="badge medium">medium</span></td></tr><tr id="src-61"><td>[61]</td><td>Three months for the first dragon</td><td><a href="https://www.gamesradar.com/how-skyrims-magnificent-dragons-were-created-and-why-they-could-never-fly/" target="_blank" rel="noopener">GamesRadar+ — How Skyrim&#x27;s dragons were created</a></td><td>undated</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-62"><td>[62]</td><td>Animation time for Witcher 3 boss fights</td><td><a href="https://www.pcgamer.com/the-witcher-3s-animators-created-7000-new-animations-in-one-year-for-the-dlc/" target="_blank" rel="noopener">PC Gamer — 7,000 new animations in one year</a></td><td>2017-02</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-63"><td>[63]</td><td>Trolls as boss stand-ins, barely varied (column, German)</td><td><a href="https://www.pcgames.de/God-of-War-2018-Spiel-57369/Kolumnen/Kolumne-Bosskaempfe-Baldur-Trolle-Kritik-1256063/" target="_blank" rel="noopener">PC Games — Baldur und die Trolle</a></td><td>2018-06</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-64"><td>[64]</td><td>Skyrim keeps easier enemies around (Todd Howard)</td><td><a href="https://www.pcgamer.com/todd-howard-on-the-lessons-skyrim-has-learned-from-fallout-3/" target="_blank" rel="noopener">PC Gamer — Lessons Skyrim learned from Fallout 3</a></td><td>2011-10</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-65"><td>[65]</td><td>Reskinned or elemental versions of the same monsters (excerpt)</td><td><a href="https://gameskinny.com/reviews/dragons-dogma-2-review-everything-the-dragon-coveted-and-more" target="_blank" rel="noopener">GameSkinny — Dragon&#x27;s Dogma 2 review</a></td><td>2024</td><td>2026-12-28</td><td><span class="badge medium">medium</span></td></tr><tr id="src-66"><td>[66]</td><td>Contrary view: a good amount of enemy variety</td><td><a href="https://www.inverse.com/gaming/dragons-dogma-2-review" target="_blank" rel="noopener">Inverse — Dragon&#x27;s Dogma 2 review</a></td><td>2024</td><td>2026-12-28</td><td><span class="badge high">high</span></td></tr><tr id="src-67"><td>[67]</td><td>Turf wars make hunts differ (excerpt)</td><td><a href="https://www.rpgfan.com/review/monster-hunter-world/" target="_blank" rel="noopener">RPGFan — Monster Hunter: World review</a></td><td>undated</td><td>2026-12-28</td><td><span class="badge medium">medium</span></td></tr></tbody></table></div></details></section>
+<section id="verification-status" class="card"><h2>Verification status</h2><p>Twenty claims carry most of the weight. <em>Verified</em> means that an independent source agrees. <em>Unverified</em> means that the claim rests on one source, or on player posts only. Nothing was overturned.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gothic: almost all enemies threaten before attacking <a class="cite" href="#src-1">[1]</a></td>
+<td><span class="badge verified">verified</span></td>
+</tr>
+<tr>
+<td>Gothic 1 and 2: no respawn, new monsters per chapter (players only) <a class="cite" href="#src-7">[7]</a><a class="cite" href="#src-7"><span class="badge unverified">unverified</span></a></td>
+<td><span class="badge unverified">unverified</span></td>
+</tr>
+<tr>
+<td>Gothic 1 Remake: some monsters respawn, not reliably <a class="cite" href="#src-10">[10]</a><a class="cite" href="#src-10"><span class="badge unverified">unverified</span></a></td>
+<td><span class="badge unverified">unverified</span></td>
+</tr>
+<tr>
+<td>Gothic 1 Remake: animal warnings weakened <a class="cite" href="#src-11">[11]</a><a class="cite" href="#src-11"><span class="badge disputed">disputed</span></a></td>
+<td><span class="badge disputed">disputed</span></td>
+</tr>
+<tr>
+<td>Gothic 1 Remake: some attacks have no tell (players) <a class="cite" href="#src-12">[12]</a><a class="cite" href="#src-12"><span class="badge unverified">unverified</span></a></td>
+<td><span class="badge unverified">unverified</span></td>
+</tr>
+<tr>
+<td>Capcom limits base skeletons to have more monsters <a class="cite" href="#src-15">[15]</a><a class="cite" href="#src-15"><span class="badge unverified">unverified</span></a></td>
+<td><span class="badge unverified">unverified</span></td>
+</tr>
+<tr>
+<td>About one year of elapsed time per Monster Hunter monster <a class="cite" href="#src-18">[18]</a><a class="cite" href="#src-18"><span class="badge unverified">unverified</span></a></td>
+<td><span class="badge unverified">unverified</span></td>
+</tr>
+<tr>
+<td>Capcom sets roles before choosing monsters <a class="cite" href="#src-16">[16]</a><a class="cite" href="#src-16"><span class="badge unverified">unverified</span></a></td>
+<td><span class="badge unverified">unverified</span></td>
+</tr>
+<tr>
+<td>Wilds expansion: returning monsters get new and changed actions <a class="cite" href="#src-20">[20]</a><a class="cite" href="#src-20"><span class="badge unverified">unverified</span></a></td>
+<td><span class="badge unverified">unverified</span></td>
+</tr>
+<tr>
+<td>Dragon's Dogma 2 often criticised for enemy variety <a class="cite" href="#src-26">[26]</a></td>
+<td><span class="badge verified">verified</span></td>
+</tr>
+<tr>
+<td>CDPR: own skeleton and movement per monster, months of work <a class="cite" href="#src-29">[29]</a></td>
+<td><span class="badge verified">verified</span></td>
+</tr>
+<tr>
+<td>Witcher 3: monsters placed by hand (developer statement) <a class="cite" href="#src-30">[30]</a><a class="cite" href="#src-30"><span class="badge unverified">unverified</span></a></td>
+<td><span class="badge unverified">unverified</span></td>
+</tr>
+<tr>
+<td>Witcher 4 aims to announce monsters by sound and signs <a class="cite" href="#src-32">[32]</a><a class="cite" href="#src-32"><span class="badge unverified">unverified</span></a></td>
+<td><span class="badge unverified">unverified</span></td>
+</tr>
+<tr>
+<td>Dark Souls 3: about 340 ms floor for known attacks (analyst) <a class="cite" href="#src-36">[36]</a><a class="cite" href="#src-36"><span class="badge unverified">unverified</span></a></td>
+<td><span class="badge unverified">unverified</span></td>
+</tr>
+<tr>
+<td>Elden Ring criticised for repeated bosses <a class="cite" href="#src-42">[42]</a></td>
+<td><span class="badge verified">verified</span></td>
+</tr>
+<tr>
+<td>Melee games limit simultaneous attackers <a class="cite" href="#src-45">[45]</a></td>
+<td><span class="badge verified">verified</span></td>
+</tr>
+<tr>
+<td>One self-described sole animator covered several quadrupeds <a class="cite" href="#src-50">[50]</a><a class="cite" href="#src-50"><span class="badge unverified">unverified</span></a></td>
+<td><span class="badge unverified">unverified</span></td>
+</tr>
+<tr>
+<td>Oblivion's level scaling criticised and later changed <a class="cite" href="#src-58">[58]</a></td>
+<td><span class="badge verified">verified</span></td>
+</tr>
+<tr>
+<td>God of War (2018) criticised for repeated trolls <a class="cite" href="#src-63">[63]</a></td>
+<td><span class="badge verified">verified</span></td>
+</tr>
+<tr>
+<td>Critics praise monsters fighting each other in World <a class="cite" href="#src-67">[67]</a></td>
+<td><span class="badge verified">verified</span></td>
+</tr>
+</tbody>
+</table></div></section>
+<section id="staleness-map" class="card"><h2>Staleness map</h2><p>Lessons from released older games have no expiry date here. Only three kinds of claim are tracked: patched games (re-check after 12 months), announced plans (12 months) and production practice (60 months). Forum posts about the Remake are dated from its June 2026 release, and the Wilds expansion interview from an estimate.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Class</th>
+<th>Published</th>
+<th>Re-check by</th>
+<th>Stale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gothic 1 Remake: some monsters respawn, not reliably <a class="cite" href="#src-10">[10]</a><a class="cite" href="#src-10"><span class="badge unverified">unverified</span></a></td>
+<td>live-game</td>
+<td>2026-06</td>
+<td>2027-06-01</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Gothic 1 Remake: animal warnings weakened <a class="cite" href="#src-11">[11]</a><a class="cite" href="#src-11"><span class="badge disputed">disputed</span></a></td>
+<td>live-game</td>
+<td>2026-06</td>
+<td>2027-06-01</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Gothic 1 Remake: some attacks have no tell (players) <a class="cite" href="#src-12">[12]</a><a class="cite" href="#src-12"><span class="badge unverified">unverified</span></a></td>
+<td>live-game</td>
+<td>2026-06</td>
+<td>2027-06-01</td>
+<td>no</td>
+</tr>
+<tr>
+<td>About one year of elapsed time per Monster Hunter monster <a class="cite" href="#src-18">[18]</a><a class="cite" href="#src-18"><span class="badge unverified">unverified</span></a></td>
+<td>production</td>
+<td>2024-12</td>
+<td>2029-12-01</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Wilds expansion: returning monsters get new and changed actions <a class="cite" href="#src-20">[20]</a><a class="cite" href="#src-20"><span class="badge unverified">unverified</span></a></td>
+<td>announced</td>
+<td>2026-06</td>
+<td>2027-06-01</td>
+<td>no</td>
+</tr>
+<tr>
+<td>CDPR: own skeleton and movement per monster, months of work <a class="cite" href="#src-29">[29]</a></td>
+<td>production</td>
+<td>2026-01</td>
+<td>2031-01-01</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Witcher 4 aims to announce monsters by sound and signs <a class="cite" href="#src-32">[32]</a><a class="cite" href="#src-32"><span class="badge unverified">unverified</span></a></td>
+<td>announced</td>
+<td>2026-12</td>
+<td>2027-12-01</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<p>Earliest re-check: 2027-06-01. Start with whether the Remake still has attacks without a warning.</p></section>
+</main></div></body></html>
