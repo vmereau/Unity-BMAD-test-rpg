@@ -1,0 +1,117 @@
+[
+ {
+  "claim": "[1] Story converges on fixed events with reactive surroundings (CD Projekt, Larian, Warhorse)",
+  "class": "design",
+  "pub_date": "2026-11"
+ },
+ {
+  "claim": "[6] Consequences must be noticed by the player (Sasko; Weekes)",
+  "class": "design",
+  "pub_date": "2023-06"
+ },
+ {
+  "claim": "[7] Weak finales come from late playability, late discovery (two studios); a Witcher 1 outro made apart contradicted its ending",
+  "class": "design",
+  "pub_date": "2018-08"
+ },
+ {
+  "claim": "[12] Urgent plots clash with open exploration (Sasko admission; critics of Fallout 4 and Baldurs Gate 3)",
+  "class": "reception",
+  "pub_date": "2023-08"
+ },
+ {
+  "claim": "[13] Personal hook before the larger conflict (Sawyer; Witcher 3 review; Torment premise)",
+  "class": "design",
+  "pub_date": "2010-05"
+ },
+ {
+  "claim": "[41] Factions need an argument and internal dissent (Sawyer, Gonzalez; Kotaku on Fallout 4)",
+  "class": "design",
+  "pub_date": "2026-06"
+ },
+ {
+  "claim": "[10] Gothic 1 late branching camp quests cut in the last four months",
+  "class": "history",
+  "pub_date": "2026-06"
+ },
+ {
+  "claim": "[3] Kingdom Come 2 has one main ending with varied remarks",
+  "class": "design",
+  "pub_date": "2025-02"
+ },
+ {
+  "claim": "[48] A larger Wild Hunt plot was planned and dropped in The Witcher 3",
+  "class": "history",
+  "pub_date": "2025-06"
+ },
+ {
+  "claim": "[49] The Eredin plotline was dropped as too big for one quest",
+  "class": "history",
+  "pub_date": "2019-03"
+ },
+ {
+  "claim": "[96] Baldurs Gate 3 epilogue of 3,589 lines followed criticism",
+  "class": "history",
+  "pub_date": "2023-11"
+ },
+ {
+  "claim": "[102] Pentiment third act rewritten in beta",
+  "class": "history",
+  "pub_date": "2026-03"
+ },
+ {
+  "claim": "[42] Yes Man keeps the main path open after any killing, at the cost of moral pressure",
+  "class": "design",
+  "pub_date": "2026-01"
+ },
+ {
+  "claim": "[73] Fallout 4 dialogue system judged a miss by Howard",
+  "class": "design",
+  "pub_date": "2025-11"
+ },
+ {
+  "claim": "[53] Veilguard criticised for lack of conflict among companions",
+  "class": "reception",
+  "pub_date": "2025-06"
+ },
+ {
+  "claim": "[57] Gothic 1 Remake camp choice matters mainly early",
+  "class": "live-game",
+  "pub_date": "2026-06"
+ },
+ {
+  "claim": "[64] Disco Elysium was reduced from a larger world to one small area",
+  "class": "history",
+  "pub_date": "2020-01"
+ },
+ {
+  "claim": "[69] 13 to 30 percent of Steam players finish the six RPGs checked",
+  "class": "live-stats",
+  "pub_date": "2026-12"
+ },
+ {
+  "claim": "[59] One four-way flag needed 428 dialogue cards",
+  "class": "design",
+  "pub_date": "2021-07"
+ },
+ {
+  "claim": "[29] Time-limited story divides players (Dawnwalker mod, 13,000 downloads)",
+  "class": "live-game",
+  "pub_date": "2026-09"
+ },
+ {
+  "claim": "[87] Veilguard late rewrite created tonal gaps",
+  "class": "history",
+  "pub_date": "2025-06"
+ },
+ {
+  "claim": "[80] Environmental storytelling is low certainty, high agency",
+  "class": "design",
+  "pub_date": "2017-03"
+ },
+ {
+  "claim": "[81] Two or three themes at most",
+  "class": "design",
+  "pub_date": "2010-10"
+ }
+]
