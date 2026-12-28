@@ -27,6 +27,7 @@
 | **Names of people and places** (rules, cast, old name → new name) | `docs/World/naming-rules.md` — read before naming anybody; files and ids keep the old names |
 | **Quest design rules** (seven, for every new quest; used by `quests:design` and `quests:audit`) | `docs/World/Quests/quest-design-rules.md` |
 | **Bestiary rules** (eight, for every new creature), creature sheets, creatures and XP per area | `docs/World/Creatures/bestiary-rules.md`, `creature-index.md` |
+| **Main story** (fixed events, open decisions, antagonist, mysteries, endings) and its eight rules | `docs/World/Story/story-spine.md`, `story-rules.md`: what is marked *Proposed* there is not canon |
 | **Obsolete plan (history only)** | `_bmad-output/epics.md`, `implementation-artifacts/sprint-status.yaml` |
 | **Ideas inbox (notes / ideas / suggestions for later)** | `docs/IDEAS.md` — see rule below |
 | **Playtest notes (bugs / improvements from F8 voice notes)** | `docs/Playtest/<date>/` — written by `perso:playtest-triage` |
@@ -82,6 +83,7 @@ The `bmad-cis-*` skills were added by hand and are not managed by the installer.
 | `NPC:shop-dialogue` | Create / edit an NPC shop: topic, stock (scene `InventorySystem` via `Editor/NPCs/NpcShopEditor`), visibility conditions |
 | `NPC:voice <NPC>` | Give an NPC a voice: design → an existing voice that fits, or candidates on ElevenLabs (free to listen to) → voice asset → its lines recorded with the user's credits (asks first) → link. Editor side: `VoiceCasting` |
 | `quests:design` → `quests:implement` → `quests:audit` | Quest spec, Unity assets, then validation (all use the MCP `quest_report` tool) |
+| `story:design [subject]` / `check` | Move the main story forward with the user, one decision at a time, and record it in `docs/World/Story/story-spine.md`, or check it against the story rules |
 | `creatures:design <idea>` / `check <creature>` | Design a creature (job, question, warning, attacks, home, placement) and save its sheet in `docs/World/Creatures/`, or check an existing one against the bestiary rules; the build then goes through `gds-quick-dev` |
 | `items:create <folder> [Name]` | Build a generic pickable item (`ItemSO` + world prefab + URP material + icon) from a Meshy FBX/texture folder via `Editor/Items/ItemAssetBuilder` |
 | `items:icon-prompt <item>` | Build a Gothic-style icon prompt for Tripo Studio from the `Art/UI/Items` template |

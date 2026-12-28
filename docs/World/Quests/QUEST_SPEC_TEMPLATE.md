@@ -1,6 +1,6 @@
 # Quest Spec — {QuestId}
 
-> Template version: 1.3
+> Template version: 1.4
 > Status: `draft` | `ready` | `implemented`
 > Spec path: `docs/World/Quests/{QuestId}.md`
 > Design with `/quests:design`, build with `/quests:implement {QuestId}`, check with `/quests:audit {QuestId}`.
@@ -24,6 +24,7 @@ gets one line saying why.
 
 ```
 weight:  full | light        # light = a short errand with no turn; say why
+story:   none | <event V.. or mystery clue of docs/World/Story/story-spine.md that this quest carries>
 turn:    "<what the player learns, or the choice they make, that the offer did not announce>"
 routes:                      # two or more; one is enough for a quest of one or two steps, say why
   - <route>: <system it uses: talk, trade, theft, pickpocket, stealth, fight, craft>

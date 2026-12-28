@@ -98,6 +98,9 @@ endings worth fighting for — but nothing is handed to the player.
 **TBD** — Final structure depends on game scope and system design. To be
 revisited after core gameplay systems are defined.
 
+> Since 2026-12-28 the structure is worked out in `docs/World/Story/story-spine.md` (fixed events, main antagonist, mysteries,
+> endings), with its rules in `story-rules.md`. Decisions taken there win over this document.
+
 ### Rough Story Beats
 
 **Opening — Arrival**

@@ -94,6 +94,7 @@ dialogue lines (the `Text_` / `Choice_` nodes of every involved memory), its jou
 10. **Design rules.** Check the seven rules of `docs/World/Quests/quest-design-rules.md` and show one line per rule: met, broken on purpose
    (with the spec's reason), or gap. Use the assets for what they can show, not only the spec's *Design* block: a mark (R6) counts only if a
    memory, a scene reader or another quest really uses it. In the *Broken states* table, look for a person or an item the quest needs that has no row.
+   Also flag a deadline that nothing enforces (S5 of `docs/World/Story/story-rules.md`) and, for a quest of the main story, a clue that `story-spine.md` doesn't list or contradicts.
    A spec with a template version before 1.3 has no *Design* block: judge it from its story and assets, list the gaps the player would feel, and don't
    ask for the block to be filled in.
 

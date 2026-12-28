@@ -51,6 +51,9 @@ Fill the spec's *Design* block (rules R1, R3 and R7 of `quest-design-rules.md`):
   *Design* block, judge from its story.
 - **A choice as the turn:** each option needs a reason to pick it and a cost. If you can't write "a player picks this because…" for one, say so.
 - **Routes:** the step's fact must be about the result, not the route.
+- **Story:** does the quest carry an event or a clue of `docs/World/Story/story-spine.md`? Then read that page and `story-rules.md`, and say in the spec who takes over if
+  a person it needs is dead (S4) and which clue it gives (S15). Never build on something marked *Proposed*: `/story:design` settles it first.
+- **Deadlines** (every quest, S5): a line or journal entry that says "tonight", "tomorrow" or "soon" names the fact or clock that enforces it, or gets reworded.
 
 ---
 
