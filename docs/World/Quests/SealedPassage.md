@@ -97,7 +97,7 @@ failedParts:        # ANY true → failed
 ```
 steps:
   - title: "Past the sealed crack"
-    description: "The crack is in the quarry's south wall, shut behind a Company door. I could pick its lock, or take the key from Krantz's hut, the shed standing alone on the quarry floor. Or I could brave the old goat track: it starts at a pile of stones in the forest, east of the quarry."
+    description: "The crack is in the quarry's south face, shut behind a Company door. I could pick its lock, or take the key from Krantz's hut, the shed standing alone on the quarry floor. Or I could brave the old goat track: it starts at a pile of stones in the forest, east of the quarry."
     parts:
       - fact:  WorldFact_SealedPassage_RingEntered
         entry: "I made it past the sealed crack."

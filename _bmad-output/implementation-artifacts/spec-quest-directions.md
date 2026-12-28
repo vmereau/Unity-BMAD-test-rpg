@@ -72,6 +72,11 @@ together, with the dialogue). Quest ids, titles, facts, rewards, step order. No 
 
 ## Spec Change Log
 
+- **2026-12-28, after the review, wording approved by the user:** *The Sweepings* step 1 names Walter only, because Pascal refuses the grain until
+  Walter is gone (this replaces the matrix row "Walter taken to the fort"); the note of that quest and of *A Pair of Crutches* gives Pascal's place.
+  *The Sealed Passage* says "south face". *Something for the Shakes* and *Lighter Work* step 1 give hours. *The Warden's Errand* gives Brossard's place
+  in its start entry, and step 1 waits for the notices. The table now has 38 rows.
+
 ## Verification
 
 **Commands:**

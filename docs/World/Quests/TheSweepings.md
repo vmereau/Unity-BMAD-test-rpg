@@ -92,7 +92,7 @@ failedParts:
 ```
 steps:
   - title: "Dirty grain"
-    description: "Take the sack to Walter or Pascal, and they'll share it out. They sit on the logs by the fire in the Wretches' Corner: just inside the arrival gate, on the left. A crooked pole with pale rags stands over it."
+    description: "Take the sack to Walter, and he'll share it out. He sits on a log by the fire in the Wretches' Corner: just inside the arrival gate, on the left. A crooked pole with pale rags stands over it."
     parts:
       - fact:  DialogueFact_Sweepings_Settled
         entry: ""

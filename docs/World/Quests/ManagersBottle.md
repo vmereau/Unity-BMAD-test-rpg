@@ -53,7 +53,7 @@ None.
 ```
 startPart:
   fact:  DialogueFact_WarehouseManager_Bottle_Accepted
-  entry: "Basile Perrin, the warehouse clerk, wants a beer from the canteen to steady his hands. Quietly. Aldo sells it. Basile's desk is in the tally room: up the long ramp beside the Washing Yard to the warehouse, then the small room on the right."
+  entry: "Basile Perrin, the warehouse clerk, wants a beer from the canteen to steady his hands. Quietly. Aldo sells it. Basile's desk is in the tally room: up the long ramp beside the Washing Yard to the warehouse, then the small room on the right. He's there from six in the morning to nine at night, except for an hour at ten and at four."
 
 completedParts:
   - fact:  DialogueFact_WarehouseManager_Bottle_Given

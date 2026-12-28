@@ -3180,12 +3180,13 @@ Source: `docs/World/Areas/area-001/quest-directions.md` → *Texts outside the q
 
 Found by the review, older than the change unless marked *(new text)*. All are journal texts or quest wiring; new wording needs the user's approval.
 
-- **The Sweepings** *(new text)*: step 1 says "Walter or Pascal", but Pascal takes the grain only once Walter has been taken to the fort (`Mem_Jory_Sweepings`).
-- **The Sealed Passage** *(new text)*: "south wall", where every other text says "south face".
-- **Hours missing** *(new text)*: Marten (*Lighter Work* step 1), Basile (*Something for the Shakes*; the warehouse is restricted 21-06), Walter (sits 06-22, in bed when Zoller fishes).
+- ~~**The Sweepings** *(new text)*: step 1 says "Walter or Pascal", but Pascal takes the grain only once Walter has been taken to the fort (`Mem_Jory_Sweepings`).~~ Fixed 2026-12-28.
+- ~~**The Sealed Passage** *(new text)*: "south wall", where every other text says "south face".~~ Fixed 2026-12-28.
+- **Hours missing** *(new text)*: ~~Marten (*Lighter Work* step 1), Basile (*Something for the Shakes*)~~ (fixed 2026-12-28), Walter (sits 06-22, in bed when Zoller fishes).
 - **Hand-in people with no place:** Ansel (*The Snoring Guard*), Rocco (*Five a Boat*), Florian (arena quests: after a loss or a missed evening the player must pay him again).
-- **The Warden's Errand:** before the player has spoken to Brossard, NEXT already says to hand out the notices, and nothing says where he is.
-- **A Pair of Crutches:** once Walter is taken, NEXT still sends the player to him; Pascal takes the crutches.
+- ~~**The Warden's Errand:** before the player has spoken to Brossard, NEXT already says to hand out the notices, and nothing says where he is.~~
+  Reworded 2026-12-28.
+- **A Pair of Crutches:** once Walter is taken, NEXT still sends the player to him. The note above it now says where Pascal is, but not that he takes the crutches.
 - **Counted Twice, Lighter Work:** a later step done first leaves NEXT on step 1 (Pim and Vogel close their topic once the thief is caught), so the later leads never show.
 - **Lighter Work step 2:** joining the Company is not enough to enter the ledger room: it is legal only during Brossard's book errand.
 - **Down at the Docks, Five a Boat:** no failed part for Basile's or Emil's death, so NEXT or the entry keeps pointing to a dead man.

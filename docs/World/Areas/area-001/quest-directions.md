@@ -28,21 +28,24 @@ Ahead (vague on purpose).
 
 ### The texts
 
-The whole new text of each field, by quest id. `start` is the start entry, `step N` the description of the N-th step, `step N part M` a journal entry. Fields not
+The whole new text of each field, by quest id. `start` is the start entry, `step N` the description of the N-th step, `step N part M` a journal entry, `note N` a note. Fields not
 listed stay as they are.
 
 | Quest | Field | Text |
 |---|---|---|
 | PairOfCrutches | step 1 | Take the crutches to Walter. He sits on a log by the fire in the Wretches' Corner: just inside the arrival gate, on the left. A crooked pole with pale rags stands over it. |
+| PairOfCrutches | note 1 | Walter has been taken up to the fort. Pascal still sits by the fire in the Wretches' Corner. |
 | TheSweepings | start | Gerrit gave me a sack of grain that Tellier wanted thrown away. It's for the men in the Wretches' Corner. |
-| TheSweepings | step 1 | Take the sack to Walter or Pascal, and they'll share it out. They sit on the logs by the fire in the Wretches' Corner: just inside the arrival gate, on the left. A crooked pole with pale rags stands over it. |
+| TheSweepings | step 1 | Take the sack to Walter, and he'll share it out. He sits on a log by the fire in the Wretches' Corner: just inside the arrival gate, on the left. A crooked pole with pale rags stands over it. |
+| TheSweepings | note 1 | Walter has been taken up to the fort. Pascal still sits by the fire in the Wretches' Corner. |
 | WhatHarlTook | step 1 | Get Walter's purse back from Zoller. From nine to midnight he fishes alone on the lake: out by the quarry gate, along the road, over the stream, then down beside the water. He has a small fire there. |
 | WhatHarlTook | step 2 | Give Walter his purse. He sits on a log by the fire in the Wretches' Corner: just inside the arrival gate, on the left. A crooked pole with pale rags stands over it. |
 | SnoringGuard | step 1 | Get the guard out of the bunkhouse, then tell Ansel. The bunkhouse is in the East Court: from the square, through the gap in the log wall, under the cartwheel. It's the first building on the right. The guard is there from nine in the evening until six. |
-| BetterWorkBetterFood | step 1 | Ask two people about the men who went up to the fort. Stefan works at the quarry by day, and stands at the fire in the Wretches' Corner from nine to eleven in the evening. Marten's shop is in the timber yard: through the inner gate, then right, by the wood gate. The doctor is in the sick house at the back of that yard, the one with a white cloth on the porch. |
+| BetterWorkBetterFood | step 1 | Ask two people about the men who went up to the fort. Stefan works at the quarry by day, and stands at the fire in the Wretches' Corner from nine to eleven in the evening. Marten's shop is in the timber yard: through the inner gate, then right, by the wood gate. He's there from six in the morning to seven in the evening, except at noon. The doctor is in the sick house at the back of that yard, the one with a white cloth on the porch. |
 | BetterWorkBetterFood | step 2 | Find the list of names. The Company keeps it in the staff house, in the garrison: down the fort road, through the gate under the bell tower. It's the house with the barred pay hatch. I can sneak in, or earn a place with the Company and walk in. |
 | BetterWorkBetterFood | step 3 | The list says the men are taken in under the keep. Look at the archway in the rock under the fort, across the road from the garrison. A guard stands there day and night. |
-| WardensErrand | step 1 | Hand each manager their notice in person. Krantz, at the quarry: through the inner gate, left, out by the quarry gate and up the road. Ulrich, at the wood camp: through the inner gate, right, out by the wood gate and west. Tellier, at the farm: down the fort road and through the fields gate. Esteban, at the hunting camp: out by the wilderness gate near the lake, over the bridge and north. |
+| WardensErrand | start | I've just arrived. I should report to Warden Brossard for work. By day he's on the square, by the inner gate. |
+| WardensErrand | step 1 | Once Brossard has given me the notices, hand each manager their notice in person. Krantz, at the quarry: through the inner gate, left, out by the quarry gate and up the road. Ulrich, at the wood camp: through the inner gate, right, out by the wood gate and west. Tellier, at the farm: down the fort road and through the fields gate. Esteban, at the hunting camp: out by the wilderness gate near the lake, over the bridge and north. |
 | WardensErrand | step 2 | Tell Brossard the notices are delivered. From six in the morning to nine at night he stands on the square, by the inner gate. |
 | CompanyAudience | start | Brossard offered me a place as a Company runner. If I take it, I can't work for any gang in this camp. The offer stands until he changes his mind. By day he's on the square, by the inner gate. |
 | ArenaEbb | start | I paid Florian ten to fight Nando in the pit. It's by the lake, at the east end of the camp, past Pitside. Fists only: no armor, no weapon. Between seven and eleven at night I talk to Nando in the ring and we fight. |
@@ -54,14 +57,14 @@ listed stay as they are.
 | CrewLedger | start | Rocco offered to write my name in his ledger, in ink. That means joining the gang, and Brossard would never take me into the Company. Rocco won't wait for my answer for ever. By day he's in the gang house on the lake shore, and from six in the evening he's at the gang's fire in Pitside. |
 | CompanyPaper | step 1 | Basile keeps the Company's blank paper in his desk in the tally room: up the long ramp beside the Washing Yard to the warehouse, then the small room on the right. He goes out to watch the barge at ten and at four, an hour each time, and at night he sleeps like a drunk. |
 | CompanyPaper | step 1 part 1 | I have the paper from Basile's desk: a handful of blank bills, the Company's mark at the top. Now to put them in Rocco's hands. By day he's in the gang house on the lake shore, and from six in the evening he's at the gang's fire in Pitside. |
-| ManagersBottle | start | Basile Perrin, the warehouse clerk, wants a beer from the canteen to steady his hands. Quietly. Aldo sells it. Basile's desk is in the tally room: up the long ramp beside the Washing Yard to the warehouse, then the small room on the right. |
+| ManagersBottle | start | Basile Perrin, the warehouse clerk, wants a beer from the canteen to steady his hands. Quietly. Aldo sells it. Basile's desk is in the tally room: up the long ramp beside the Washing Yard to the warehouse, then the small room on the right. He's there from six in the morning to nine at night, except for an hour at ten and at four. |
 | WarehouseCellar | step 1 | Talk to Basile Perrin about the missing goods. By day he's at his desk in the tally room: up the long ramp beside the Washing Yard to the warehouse, then the small room on the right. |
 | WarehouseCellar | step 2 | Look around the warehouse cellar. Its door is under the warehouse, on the river side. Basile lends the key to people he trusts. Without it, I'd have to pick the lock or find another key. |
 | SmugglersTunnel | step 1 | Find out how the gang gets its goods out of the camp. The Company's cargo leaves from the warehouse, so start with its cellar. The door is under the warehouse, on the river side. |
 | OneThatFloatedOff | step 1 | Swim out to Jordi's crate. From the end of the pier behind the warehouse, it's downstream, to the left, stuck on the rocks near the far bank. |
 | OneThatFloatedOff | step 2 | Bring the crate back to Jordi. By day he works along the river, between the warehouse and the fishery. From seven to ten in the evening he's at The Short Measure, the tavern on the fort road. |
 | OtherEndOfTheSaw | step 1 | Tell Sylvain when I'm ready to saw. He's in the timber yard: through the inner gate, then right, by the wood gate. He starts between seven in the morning and three. |
-| SealedPassage | step 1 | The crack is in the quarry's south wall, shut behind a Company door. I could pick its lock, or take the key from Krantz's hut, the shed standing alone on the quarry floor. Or I could brave the old goat track: it starts at a pile of stones in the forest, east of the quarry. |
+| SealedPassage | step 1 | The crack is in the quarry's south face, shut behind a Company door. I could pick its lock, or take the key from Krantz's hut, the shed standing alone on the quarry floor. Or I could brave the old goat track: it starts at a pile of stones in the forest, east of the quarry. |
 | TitheBarnShortfall | step 1 | Tellier wants me to ask Pim and Gerrit, who work next to the barn every day, and Vogel, the guard on the fields gate. The barn is the longest roof on the farm, past Tellier's house. By day Vogel stands just outside the gate. |
 | TitheBarnShortfall | step 2 | Aldo the cook hears what sells in the camp after dark. He might know where Tellier's grain goes. By day he stands outside the canteen, the slate roof beside the stage. |
 | StrangeNote | start | I took a note from a chest in the canteen store. Aldo wants to see whoever reads it. By day he stands outside the canteen, the slate roof beside the stage. |
@@ -81,7 +84,8 @@ Routes, hours and views were checked in StartingTown on 2026-12-27. The first pr
 - **Fishing spot:** it is on the far side of the stream, and Zoller's fire burns while he is there.
 - **The gang house and the gang's fire** are 40 m apart, so "two minutes away" is gone.
 - **The cellar's side room** is what the player has to find: the text gives only the cellar's door.
-- **Walter** can be gone (*Lighter Work*). Pascal then takes the grain at the same fire, so *The Sweepings* names both.
+- **Walter** can be gone (*Lighter Work*). Only then does Pascal take the grain or the crutches: the steps name Walter, and the note
+  that says he was taken sends the player to Pascal, with the place.
 
 ## Texts outside the quests
 

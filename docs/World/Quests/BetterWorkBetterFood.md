@@ -133,7 +133,7 @@ failedParts:
 ```
 steps:
   - title: "Ask around"
-    description: "Ask two people about the men who went up to the fort. Stefan works at the quarry by day, and stands at the fire in the Wretches' Corner from nine to eleven in the evening. Marten's shop is in the timber yard: through the inner gate, then right, by the wood gate. The doctor is in the sick house at the back of that yard, the one with a white cloth on the porch."
+    description: "Ask two people about the men who went up to the fort. Stefan works at the quarry by day, and stands at the fire in the Wretches' Corner from nine to eleven in the evening. Marten's shop is in the timber yard: through the inner gate, then right, by the wood gate. He's there from six in the morning to seven in the evening, except at noon. The doctor is in the sick house at the back of that yard, the one with a white cloth on the porch."
     parts:
       - fact:  CountFact_FortWitnesses_2
         entry: "Nobody has seen those men again. The Company keeps their names in the staff house, by the garrison."
