@@ -528,7 +528,7 @@ namespace Game.Animations
 
         /// <summary>
         /// Speed of the attack states (<c>AttackSpeed</c> float, the states' speed parameter; spec-arena-fights-2-fistfighting).
-        /// Player only, unarmed punches only; NPCs keep the default 1. Never <c>Animator.speed</c> (owned by <c>HitStopBody</c>).
+        /// Player: unarmed punches. NPCs: the wind-up of a combo finisher (EntityMeleeAttacker), else 1. Never <c>Animator.speed</c> (owned by <c>HitStopBody</c>).
         /// </summary>
         public void SetAttackSpeed(float value) => _animator?.SetFloat(AttackSpeedHash, value);
 

@@ -2847,10 +2847,8 @@ still owed:
 
 The *Combat readability* idea (`docs/IDEAS.md`, archived) was cut to the NPC swing whooshes; the rest waits here (user, 2026-12-19).
 
-- **Wind-up tell for heavy NPC blows** — a sound when an NPC starts a heavy blow, so the player hears it before it lands. NPCs
-  have no "heavy attack": candidates are the kick and the combo finisher (last hit of a multi-hit combo). A glint conflicts
-  with `ART_DIRECTION.md`; an effort grunt or a cloth / gear snap fits. Needs new clips (ask first: credits) and a hook at
-  the wind-up start (`BeginKick` / the finisher's attack-state enter), not at the hit window.
+- ~~**Wind-up tell for heavy NPC blows** — a sound when an NPC starts a heavy blow.~~ Done 2026-12-29 (`spec-npc-heavy-blow-tells`):
+  the finisher and the kick each have a sound, and a finisher winds up slower by tier.
 - **Hit flash on the victim** (~80 ms tint on the hit body) — risky with the restrained-effects art direction; blood puffs and
   sparks already mark hits (`spec-combat-hit-effects`). Revisit only if hits still read weak in play.
 - **Block sounds by surface** — already logged above (*Block sounds by blocking surface* / *Block sound by gear*): `Cue_Block`
@@ -3223,3 +3221,9 @@ Values fitted while the arms were held too close (2026-11-24 to 2026-12-29), lef
 - **Chopping and mining**: the hands moved 5-7 cm; the tools against the block and the rock were not checked.
 - **Thumbs**: 3-5 mm away from where the hand poses were tuned, other fingertips under 2 mm (the finger axes follow the arm's T-pose). Grips still close.
 - **Attack clearances** in `BAKE_RECIPES.md` (hand to blade, shield in the body during hits) were measured before the fix.
+
+## spec-npc-heavy-blow-tells (2026-12-29)
+
+- **Two-handed NPC combos can end without the finisher warning.** An armed NPC rolls up to 3 hits, but the two-handed set has 2 and its second clip has no
+  `ComboWindowOpen`: on a 3-hit roll, hit 2 ends the combo with no grunt and no slow wind-up. No NPC carries a two-handed weapon today. Fix, before one does: cap the
+  roll in `EntityBrain.ExecuteAttack` at the steps the wielded archetype has.

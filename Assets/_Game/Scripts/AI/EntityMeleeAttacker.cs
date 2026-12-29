@@ -82,6 +82,12 @@ namespace Game.AI
         /// </summary>
         public bool IsAttackCommitted { get; private set; }
 
+        /// <summary>
+        /// Speed of the attack clip right now (spec-npc-heavy-blow-tells): the style's <c>finisherWindUpSpeed</c> from the
+        /// finisher's state enter until its hit window opens, else 1. The forward step runs at the same speed.
+        /// </summary>
+        public float WindUpSpeed { get; private set; } = 1f;
+
         /// <summary>Who the current attack is aimed at (set by <see cref="BeginAttack(float, int, Transform)"/>); the
         /// forward step stops short of it. Null = no target distance check.</summary>
         public Transform AttackTarget { get; private set; }
@@ -230,6 +236,7 @@ namespace Game.AI
             IsAttacking = true;
             _isKick = false;
             IsAttackCommitted = false;
+            SetWindUpSpeed(1f);
             AttackTarget = target;
             _swingEventTime = Time.time;
             if (_attackStep != null) _attackStep.Stop(); // a step of the previous attack must not run into this one
@@ -286,6 +293,7 @@ namespace Game.AI
             IsAttacking = false;
             _isKick = false;
             IsAttackCommitted = false;
+            SetWindUpSpeed(1f);
             AttackTarget = null;
             _combo.Reset();
             if (_attackStep != null) _attackStep.Stop();
@@ -321,8 +329,9 @@ namespace Game.AI
 
         /// <summary>
         /// An attack animator state was entered (SMB_EntityAttackState): counts it, re-opens the wind-up steering and starts
-        /// the state's forward step (<paramref name="attackIndex"/> 1..3; 0 = no step), and plays the entity's attack sound: this is
-        /// the first frame of the wind-up. A stale enter (no attack) only counts.
+        /// the state's forward step (<paramref name="attackIndex"/> 1..3; 0 = no step). This is the first frame of the wind-up: the
+        /// entity's attack sound (monsters) and the warning of a heavy blow (humanoids) play here, and a finisher starts
+        /// winding up at its style's speed. A stale enter (no attack) only counts.
         /// </summary>
         public void NotifyAttackStateEntered(int attackIndex = 0)
         {
@@ -330,8 +339,32 @@ namespace Game.AI
             if (!IsAttacking) return;
             IsAttackCommitted = false;
             _swingEventTime = Time.time;
+            SetWindUpSpeed(!_isKick && _combo.IsFinisher ? FinisherWindUpSpeed() : 1f);
             if (_attackStep != null) _attackStep.Begin(attackIndex);
             PlayAttackCue();
+            PlayHeavyBlowTell();
+        }
+
+        private float FinisherWindUpSpeed()
+        {
+            CombatStyleSO style = _persistentID != null && _persistentID.Entity != null ? _persistentID.Entity.CombatStyle : null;
+            return style != null ? style.finisherWindUpSpeed : 1f;
+        }
+
+        private void SetWindUpSpeed(float speed)
+        {
+            if (Mathf.Approximately(WindUpSpeed, speed)) return;
+            // An animator without attack speed (monsters) plays at full speed: the step and this property stay at 1 with it.
+            WindUpSpeed = _animationDriver != null && _animationDriver.SetAttackSpeed(speed) ? speed : 1f;
+        }
+
+        // The warning of a heavy blow (humanoids: swing sounds on). The kick and the finisher sound different because the answer
+        // differs: a normal block stops the finisher, not the kick. Light hits stay silent until their whoosh.
+        private void PlayHeavyBlowTell()
+        {
+            if (!_swingSounds || _onSfxRequested == null || _combatAudio == null) return;
+            if (_isKick) _onSfxRequested.Play(_combatAudio.npcKickTell, transform.position, this);
+            else if (_combo.IsFinisher) _onSfxRequested.Play(_combatAudio.npcFinisherTell, transform.position, this);
         }
 
         // The audible half of the tell (Entity.AttackCue, monsters; empty = silent). Emitter = this: every biter is heard.
@@ -382,6 +415,7 @@ namespace Game.AI
         {
             if (IsAttackCommitted) return;
             IsAttackCommitted = true;
+            SetWindUpSpeed(1f); // the strike itself is as fast as ever
             if (_swingSounds && _onSfxRequested != null) _onSfxRequested.Play(SwingCue(), transform.position, this);
         }
 

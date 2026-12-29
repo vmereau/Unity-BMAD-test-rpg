@@ -58,7 +58,7 @@ retarget), the two-handed override maps it to `2hand blocking` too); the two-han
   clips and override keys* below.
 - **Parameters:** `VelocityX`, `VelocityZ`, `IsGrounded`, `IsRising`, `IsBlocking`, `IsDodging`,
   `IsDodgingBackwards`, `IsInCombat`, `Attack_1/2/3/4`, `AttackSpeed` (float, default 1: speed parameter of
-  `Attack_1..4_State` only, written by `PlayerCombat` for punches, `Scripts/Combat/PLAYER_COMBO.md` → Fistfighting), `Attack` (trigger — unused by humanoid code; only
+  `Attack_1..4_State` only, written by `PlayerCombat` for punches, `Scripts/Combat/PLAYER_COMBO.md` → Fistfighting, and by `EntityMeleeAttacker` for an NPC finisher's slow wind-up, `Scripts/AI/COMBAT.md` → Heavy-blow warnings), `Attack` (trigger — unused by humanoid code; only
   `MonsterAnimationBridge` sets an `Attack` trigger, on monster controllers), `GetHit`, `Death`, `IsSneaking`, `SneakToSprint`,
   `DrawWeapon`, `SheatheWeapon` (triggers), `WeaponSwitchSpeed` (float, default 1.5 — written from `CombatConfigSO`),
   `IsAiming` (bool), `BowFire` (trigger), `Stagger` / `KnockDown` (triggers), `StaggerIndex` (int 0/1), `IsSwimming` (bool),

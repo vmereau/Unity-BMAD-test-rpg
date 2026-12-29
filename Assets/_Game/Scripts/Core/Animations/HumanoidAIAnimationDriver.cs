@@ -193,6 +193,13 @@ namespace Game.Animations
             _bridge.PlayAttack(_bridge.AttackTriggerHash(step));
         }
 
+        public override bool SetAttackSpeed(float speed)
+        {
+            if (_bridge == null) return false;
+            _bridge.SetAttackSpeed(speed);
+            return true;
+        }
+
         // An Attack_1 set before the Base Layer took it (e.g. disengage during the
         // IsInCombat blend) would otherwise fire on the next combat entry as a damage-less punch.
         public override void CancelAttack()

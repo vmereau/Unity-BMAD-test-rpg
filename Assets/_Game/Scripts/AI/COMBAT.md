@@ -36,6 +36,12 @@
   is on (`NPC_base Variant`; off on monsters, which have no swing cue of their own): `SwingCue()` = kick → `unarmedSwing`,
   wielded weapon → its `archetype.swingSound`, fists → `unarmedSwing`. One per attack state, emitter = the attacker
   (`Scripts/Audio/CLAUDE.md`). `NpcSwingSoundTests`.
+- **Heavy-blow warnings (humanoids, spec-npc-heavy-blow-tells):** on the first frame of the wind-up (`NotifyAttackStateEntered`, `_swingSounds` on) the
+  **finisher** (`AttackComboPlan.IsFinisher`: last hit of a combo of 2+) plays `CombatAudioSO.npcFinisherTell` and the **kick** `npcKickTell`: two sounds because a
+  normal block stops the finisher, not the kick. Light and single hits stay silent until their whoosh. The finisher also winds up at
+  `CombatStyleSO.finisherWindUpSpeed` (Untrained 0.6, Trained 0.7, Expert 0.85; no style = 1): `WindUpSpeed` → driver `SetAttackSpeed` (false on monsters: stays 1) → the Animator's
+  `AttackSpeed`, back to 1 when the hit window opens (`CommitSwing`), and on `BeginAttack` / `EndAttack`. `EntityAttackStep` runs at the same speed, so the step
+  covers the same ground. The kick stays at x1 (0.80 s already). Never slow it with `Animator.speed`: `HitStopBody` owns that. `NpcHeavyBlowTellTests`.
 - **Attack sound (monsters, spec-monster-bite-tells):** `NotifyAttackStateEntered` plays the optional `Entity.AttackCue` during an attack: the
   first frame of the wind-up, not the hit window. Empty on humanoid NPCs. `MonsterBiteTests`.
 - **A hit during a monster's wind-up stops its attack:** `EntityHealth` calls `CancelWindUp()` with the hit reaction when the driver says

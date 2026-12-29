@@ -134,6 +134,12 @@ namespace Game.Animations
         /// <summary>Plays the kick (humanoids, <c>Kick_State</c>); other drivers have none. Clears pending attack triggers.</summary>
         public virtual void TriggerKick() { }
 
+        /// <summary>
+        /// Speed of the attack states (spec-npc-heavy-blow-tells: a finisher's slow wind-up); 1 = as authored. Not the kick, which
+        /// has no speed parameter. False = this animator has no attack speed (default: monsters), its clips play as authored.
+        /// </summary>
+        public virtual bool SetAttackSpeed(float speed) => false;
+
         /// <summary>Drops any queued attack/combo trigger so an ended attack can't replay later.</summary>
         public virtual void CancelAttack() { }
     }

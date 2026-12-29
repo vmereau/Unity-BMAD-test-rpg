@@ -40,6 +40,9 @@ namespace Game.AI
         [Range(0.1f, 1f)] public float attackApproachFraction = 0.8f;
         [Tooltip("Seconds a held attack token may go without a swing (target unreachable / kiting) before it is given back.")]
         [Min(0.5f)] public float attackCommitTimeout = 2.5f;
+        [Tooltip("Speed of the wind-up of a combo finisher (the last hit of two or more), until its hit window opens. Lower = " +
+                 "slower and easier to read; 1 = the player's own speed.")]
+        [Range(0.3f, 1f)] public float finisherWindUpSpeed = 1f;
 
         [Header("NavMesh")]
         [Tooltip("Search radius when snapping circle / back-off points onto the NavMesh (m).")]

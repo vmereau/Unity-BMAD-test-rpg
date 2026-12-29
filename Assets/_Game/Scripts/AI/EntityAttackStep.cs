@@ -79,8 +79,7 @@ namespace Game.AI
             }
 
             float from = _elapsed;
-            // Step time follows the swing: a hit-stop (Animator speed ≈ 0) pauses it instead of letting it run ahead.
-            _elapsed += Time.deltaTime * (_hitStop != null ? _hitStop.TimeFactor : 1f);
+            _elapsed += StepTime(Time.deltaTime);
             float metres = _step.DisplacementBetween(from, _elapsed);
             if (_elapsed >= _step.startTime + _step.duration) _active = false;
             if (metres <= 0f) return;
@@ -89,6 +88,13 @@ namespace Game.AI
             if (metres <= 0f) return;
             _agent.Move(transform.forward * metres);
         }
+
+        /// <summary>
+        /// Step time follows the swing: a hit-stop (Animator speed ≈ 0) pauses it instead of letting it run ahead, and a
+        /// finisher's slow wind-up slows it by the same factor.
+        /// </summary>
+        public float StepTime(float deltaTime) =>
+            deltaTime * _attacker.WindUpSpeed * (_hitStop != null ? _hitStop.TimeFactor : 1f);
 
         // Shortens the step so the two bodies (ground plane) stay _contactMargin apart.
         private float ClampToTarget(float metres)

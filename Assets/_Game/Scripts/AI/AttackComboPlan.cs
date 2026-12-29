@@ -14,6 +14,10 @@ namespace Game.AI
 
         public bool IsActive => TotalHits > 0;
 
+        /// <summary>The step being played is the last of a combo of two hits or more: the heavy blow that ends it. False for
+        /// a single hit.</summary>
+        public bool IsFinisher => TotalHits > 1 && CurrentStep == TotalHits;
+
         /// <summary>
         /// Longest combo a wielded weapon can play (spec-arena-fights-3-fighter-ai): weapon override controllers map
         /// <c>Attack_1..3</c> only, so the fourth step (the unarmed cross punch) is fists-only.

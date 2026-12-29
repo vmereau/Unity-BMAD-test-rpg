@@ -101,6 +101,11 @@ tone: dry, close, weighty, no music, no reverb tail unless stated.
 | `WolfAttack` | 1 s | large wolf attack, one vicious snapping bark-snarl as it lunges to bite, instant attack, very short, close mic, dry, no reverb, no music, no howl |
 | `RatAttack` | 1 s | giant rat attack, one sharp aggressive squeak as it leaps to bite, high pitched and raspy, instant attack, very short, close mic, dry, no reverb, no music |
 | `SpiderAttack` | 1 s | giant spider attack, one fast burst of hard chitin clicks ending in a sharp dry rasp as it strikes, instant attack, very short, close mic, dry, no reverb, no music |
+| `NpcFinisherTell` | 1 s | a man's single short forceful effort grunt as he swings a heavy blow, deep, from the chest, exertion, not pain, instant attack, very short, close mic, dry, no words, no reverb, no music, no impact |
+| `NpcKickTell` | 1 s | heavy leather boot sole grinding and scraping backwards across gritty dirt, one quick rough scrape lasting a third of a second, ending in a sharp flap of thick cloth, close mic, dry, foley, no footsteps, no voice, no reverb, no music (takes 4–6, in the cue). Takes 1–3 (boot scrape + cloth snap + breath) gave a 0.1 s tick, not a scrape: not in the cue |
+
+The NPC heavy-blow warnings (`humanoids/combat/`) came with 0.13–0.55 s of silence: their `_Trim` files start on the sound, last at most 0.6 s and are
+levelled by script (gain x0.7–8.3). **Don't run *Trim Clip Onsets* on them**: it would overwrite them with unlevelled ones.
 
 The three attacks (prompt influence 0.6) start with 0.2–0.45 s of silence despite the prompt: their `_Trim` files start on the sound (it is the
 tell, so no silence before it), last at most 0.8 s and are levelled like the warnings.

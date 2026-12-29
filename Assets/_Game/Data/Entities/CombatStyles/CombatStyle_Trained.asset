@@ -23,6 +23,7 @@ MonoBehaviour:
   aggression: 0.5
   attackApproachFraction: 0.8
   attackCommitTimeout: 2.5
+  finisherWindUpSpeed: 0.7
   navMeshSampleRadius: 1
   backOffSpeed: 1.8
   blockChance: 0.5

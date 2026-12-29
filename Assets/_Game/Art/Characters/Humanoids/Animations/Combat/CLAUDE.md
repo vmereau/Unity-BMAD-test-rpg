@@ -247,6 +247,10 @@ other way round a planted foot is pulled back, measured 7 cm).
 uppercut step) or `Unarmed` (hook step) — the NPC hitbox id. The player ignores it and reads the hand from
 `CombatConfigSO.unarmedAttacks` (`Scripts/Combat/PLAYER_COMBO.md`).
 
+**NPC finishers land later than the clip says** (spec-npc-heavy-blow-tells): the wind-up of a combo's last hit runs at the style's `finisherWindUpSpeed`, the
+player's never does. Start → hit in play: hook 0.47 → 0.78 s (Untrained), 0.67 (Trained), 0.56 (Expert); uppercut 0.40 → 0.57 (Trained), 0.47 (Expert); cross
+0.50 → 0.59 (Expert); sword finisher 0.52 → 0.75 (Trained); axe 0.57 / 0.60 → about 0.81 / 0.86 (Trained, computed). Moving `HitboxEnable` on one of these clips moves both.
+
 **Import settings of the previous Mixamo clips (`lead jab`, `Hook`, `Uppercut`; Loop Pose off):** root rotation baked, **Original** orientation; root Y baked, Original; root **XZ not
 baked**. The Mixamo boxing clips lunge up to 0.5 m and step back; with XZ unbaked and `applyRootMotion` off the Animator
 drops that travel, so the punch is truly in place and the scripted `AttackStep` is the only movement (the three `* step` clips are the opposite case: the player reads their travel, see above). Orientation based

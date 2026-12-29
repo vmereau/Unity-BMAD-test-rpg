@@ -23,6 +23,12 @@ namespace Game.Audio
         public SoundCueSO draw;
         public SoundCueSO sheathe;
 
+        [Header("NPC warnings")]
+        [Tooltip("First frame of an NPC combo finisher's wind-up: an effort grunt. The player can block it.")]
+        public SoundCueSO npcFinisherTell;
+        [Tooltip("First frame of an NPC kick: boot scrape and cloth snap. Unlike the grunt: a normal block does not stop a kick.")]
+        public SoundCueSO npcKickTell;
+
         [Header("Player")]
         public SoundCueSO playerHurt;
 

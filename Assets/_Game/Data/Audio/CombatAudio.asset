@@ -18,4 +18,6 @@ MonoBehaviour:
   perfectBlock: {fileID: 11400000, guid: ee910ba933360b243b94d724c4ba0c47, type: 2}
   draw: {fileID: 11400000, guid: 0d96d46195848594bb6ba98e83f0ec72, type: 2}
   sheathe: {fileID: 11400000, guid: 1fcc337fb86ce734db53c151c2abcc3e, type: 2}
+  npcFinisherTell: {fileID: 11400000, guid: c88bf839ad7ddb14f9b73a26d7647230, type: 2}
+  npcKickTell: {fileID: 11400000, guid: 61780a3e8094d2a4a89eacb88dba3071, type: 2}
   playerHurt: {fileID: 11400000, guid: 19ffebd3bc499d3459dde6470050e539, type: 2}
