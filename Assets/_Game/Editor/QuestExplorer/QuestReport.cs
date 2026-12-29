@@ -125,6 +125,7 @@ namespace Game.Editor.QuestExplorer
             foreach (var pocket in index.Pockets)
             {
                 string need = QuestValidator.PocketNeed(pocket, index);
+                string questUse = QuestValidator.PocketQuestUse(pocket, index);
                 var facts = index.GetLacksFacts(pocket.Npc, pocket.Item).ToList();
                 string fact = facts.Count > 0 ? $" → {string.Join(", ", facts.Select(f => $"`{f.name}`"))}" : "";
                 string notes = string.Join("; ", facts.SelectMany(f => index.GetReaders(f))
@@ -132,6 +133,7 @@ namespace Game.Editor.QuestExplorer
                     .Select(r => r.Label));
                 sb.AppendLine($"- {pocket.NpcLabel}: `{pocket.Item.name}`{fact} [{QuestReferenceIndex.SceneName(pocket.ScenePath)}]" +
                               (need != null ? $" — needed: {need}" : "") +
+                              (questUse != null ? $" — player can use it in a quest: {questUse}" : "") +
                               (notes.Length > 0 ? $" — note: {notes}" : ""));
             }
         }

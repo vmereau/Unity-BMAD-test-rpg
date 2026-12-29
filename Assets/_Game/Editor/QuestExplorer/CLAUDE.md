@@ -126,14 +126,15 @@ names `[OwnershipWhile]` / `[OwnershipUntil]`) go
   `IsReadByQuestProgress` (any other slot) vs `IsReadByQuestNote` tell them apart. Window: *Notes* list after Failed.
 - **V26** (Warning, spec-pickpocket-consequence-notes + -npc-lacks-item-fact): a `PickpocketPockets` entry whose item
   the NPC needs — the `KeyItem` of a `Lockable` on a door with a `DoorNavLink` (NPCs path through any door whose key
-  they carry, so this stands in for "a door on its routine"), or a `ChoiceOption.requiredItem` / `ContainerPutFact`
-  good whose fact a quest part (not a note) reads — with no quest note reading an `NpcLacksItemFact` for the same NPC
+  they carry, so this stands in for "a door on its routine") — with no quest note reading an `NpcLacksItemFact` for the same NPC
   (`PocketBinding.Npc`, the `PersistentID` entity) + item; a pocket with no `NPCEntity` is reported too. Each pocket is
   listed as `[Pickpocket]` setter of its matching `NpcLacksItemFact`s (`GetLacksFacts`). Inputs `IndexSources.Pockets`
   / `NpcDoorKeys` / `ItemPuts` come from **loaded scenes and prefabs only**. A prefab's component is skipped when a
   loaded scene instance of it exists, and reported once across a base prefab and its variants
   (`PocketBinding.SourceKey` = original prefab source). Notes are skipped by V12 / V21 / V22 (they gate nothing).
-  `QuestValidator.PocketNeed` gives the reason text.
+  `QuestValidator.PocketNeed` gives the reason text. An item the **player** hands over or stows for a quest part
+  (`ChoiceOption.requiredItem`, `ContainerPutFact` good) is not a need of the NPC and raises nothing: the audit only
+  lists it ("player can use it in a quest", `PocketQuestUse`).
 - **V27** (Warning): an `NpcLacksItemFact`, `ArenaRungReachedFact` or `BareHandedFact` (pull-only, no change event) in a start / step / completed / failed part
   (per quest), or read by a `FactRemovedObject` / `FactSeizure` / `FactStock` (audit, `ValidatePockets`; rewards can't key on it) — never fires. Allowed: notes, memory / choice
   conditions. **V19** also covers an `NpcLacksItemFact` with no NPC / no item and an `ArenaRungReachedFact` whose fight is not in its ladder.

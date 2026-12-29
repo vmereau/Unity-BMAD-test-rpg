@@ -214,8 +214,8 @@ namespace Game.Editor.QuestExplorer
         }
 
         /// <summary>
-        /// V26 over every pickpocket entry in the index (spec-pickpocket-npc-lacks-item-fact): an item the NPC needs — the
-        /// key to a door NPCs cross, or an item feeding a fact a quest part reads — must be read by a quest note through an
+        /// V26 over every pickpocket entry in the index (spec-pickpocket-npc-lacks-item-fact): an item the NPC needs (the
+        /// key to a door NPCs cross) must be read by a quest note through an
         /// <see cref="NpcLacksItemFact"/> for the same NPC + item, so losing it tells the player what it broke. Plus V27
         /// for event-driven scene readers (FactRemovedObject, FactSeizure, FactStock) of an <see cref="NpcLacksItemFact"/>. Warnings, in pocket order.
         /// </summary>
@@ -272,16 +272,21 @@ namespace Game.Editor.QuestExplorer
                         part.fact, loc);
         }
 
-        /// <summary>Why the NPC needs this pocketed item ("opens X", "feeds Y"), or null when it is an ordinary item.</summary>
+        /// <summary>Why the NPC needs this pocketed item ("opens X"), or null when losing it costs the NPC nothing.</summary>
         public static string PocketNeed(PocketBinding pocket, QuestReferenceIndex index)
         {
             if (pocket?.Item == null || index == null) return null;
-            var reasons = new List<string>();
             var doors = index.GetNpcDoorsOpenedBy(pocket.Item);
-            if (doors.Count > 0) reasons.Add($"opens {string.Join(", ", doors)}");
+            return doors.Count == 0 ? null : $"opens {string.Join(", ", doors)}";
+        }
+
+        /// <summary>Quest facts the player feeds by handing over or stowing this pocketed item, or null. Not a need of the
+        /// NPC (stealing it can only help the player), so V26 ignores it; the report lists it for the design review.</summary>
+        public static string PocketQuestUse(PocketBinding pocket, QuestReferenceIndex index)
+        {
+            if (pocket?.Item == null || index == null) return null;
             var feeds = index.GetQuestFeeds(pocket.Item);
-            if (feeds.Count > 0) reasons.Add($"feeds {string.Join(", ", feeds.Select(f => $"'{f.Fact.name}' ({f.Label})"))}");
-            return reasons.Count == 0 ? null : string.Join("; ", reasons);
+            return feeds.Count == 0 ? null : $"feeds {string.Join(", ", feeds.Select(f => $"'{f.Fact.name}' ({f.Label})"))}";
         }
 
         // V14, V15, V16, V17 — only memories involved in this quest, so they surface in its Issues list.

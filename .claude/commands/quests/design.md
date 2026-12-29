@@ -166,7 +166,7 @@ For every pocketable item that **opens a door NPCs cross** or **feeds a fact one
 
 > "<NPC> carries <item>, and a pickpocket can take it. What happens if the player steals it?
 >
-> 1. **Consequence note** (required, validator V26) — the line the quest log shows under *Notes* once it is stolen,
+> 1. **Consequence note** (required for a door key, validator V26; optional for an item only the player uses) — the line the quest log shows under *Notes* once it is stolen,
 >    in the player's voice, true for as long as the item is missing: e.g. "Ketch no longer has his tunnel key. He can't use the tunnel."
 > 2. **Quest branch** (optional) — should the quest also react: a step part, another completion, a failure, or an NPC
 >    line reading the same fact?"

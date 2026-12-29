@@ -969,7 +969,7 @@ namespace Tests.EditMode
         }
 
         [Test]
-        public void V26_ItemHandedOverForQuestPart_IsWarning()
+        public void V26_ItemPlayerHandsOverForQuestPart_IsQuiet()
         {
             var letter = Make<Game.Inventory.ItemSO>("Item_Letter");
             var turnIn = _quest.completedParts[0].fact as DialogueFact;
@@ -977,21 +977,25 @@ namespace Tests.EditMode
             var choice = Make<ChoiceDialogueNode>("Choice_Guard_Letter");
             choice.choices = new[] { new ChoiceOption { text = "Here's the letter", requiredItem = letter, dialogueFact = turnIn } };
             _sources.DialogueNodes = new DialogueNode[] { choice };
-            _sources.Pockets.Add(new PocketBinding { NpcLabel = "Courier", Item = letter, ScenePath = "Assets/Town.unity" });
-            var issue = Single(ValidatePockets(), "V26", IssueSeverity.Warning);
-            StringAssert.Contains("feeds 'DialogueFact_TurnIn'", issue.Message);
+            var pocket = new PocketBinding { NpcLabel = "Courier", Npc = _npc, Item = letter, ScenePath = "Assets/Town.unity" };
+            _sources.Pockets.Add(pocket);
+            Assert.IsEmpty(ValidatePockets());
+            var index = QuestReferenceIndex.Build(_sources);
+            Assert.IsNull(QuestValidator.PocketNeed(pocket, index));
+            StringAssert.Contains("feeds 'DialogueFact_TurnIn'", QuestValidator.PocketQuestUse(pocket, index));
         }
 
         [Test]
-        public void V26_ItemFeedingOnlyANote_IsQuiet()
+        public void PocketQuestUse_ItemFeedingOnlyANote_IsNull()
         {
             var letter = Make<Game.Inventory.ItemSO>("Item_Letter");
             var noteFact = Make<WorldFact>("WorldFact_LetterStowed").Init("LetterStowed");
             _sources.AllFacts = _sources.AllFacts.Concat(new Fact[] { noteFact }).ToArray();
             _quest.notes.Add(Part(noteFact));
             _sources.ItemPuts.Add(new ItemFactFeed { Item = letter, Fact = noteFact, Label = "Container put: Box" });
-            _sources.Pockets.Add(new PocketBinding { NpcLabel = "Courier", Item = letter, ScenePath = "Assets/Town.unity" });
-            Assert.IsEmpty(ValidatePockets());
+            var pocket = new PocketBinding { NpcLabel = "Courier", Item = letter, ScenePath = "Assets/Town.unity" };
+            _sources.Pockets.Add(pocket);
+            Assert.IsNull(QuestValidator.PocketQuestUse(pocket, QuestReferenceIndex.Build(_sources)));
         }
 
         [Test]

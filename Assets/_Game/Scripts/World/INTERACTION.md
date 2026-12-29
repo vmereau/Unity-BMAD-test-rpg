@@ -145,8 +145,8 @@ today (disabled Pickpocket); the HUD's execute row uses the same look (`Scripts/
   while the NPC isn't loaded). It finds the NPC through `PersistentID.TryGetActive` (enabled NPC instances by
   `NPCEntity`, registered in `OnEnable`). No toast: a quest note reading it shows in the log ("Ketch no longer has his
   tunnel key. He can't use the tunnel."). A stolen door key also re-gates the NPC's paths by itself (`NpcDoorUser` key
-  poll). Quest Explorer V26 flags an entry the NPC needs (key to a `DoorNavLink` door, or an item feeding a quest-part
-  fact) with no such note.
+  poll). Quest Explorer V26 flags an entry the NPC needs (key to a `DoorNavLink` door) with no such
+  note.
 - Tuning: `Data/Config/PickpocketConfig.asset` (`PickpocketConfigSO`).
 - **Content** (spec-pickpocket-teaching-and-marks): Aldo teaches both tiers (`Data/NPCs/Cook/CLAUDE.md` → Teaching).
   Heavy: Ketch's two gang keys, Emil's tunnel key copy (notes in SmugglersTunnel). Light: the five workers'
