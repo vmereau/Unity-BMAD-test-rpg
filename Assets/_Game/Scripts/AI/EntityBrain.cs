@@ -180,6 +180,10 @@ namespace Game.AI
         [Tooltip("Height above the root used when _speechAnchor is unassigned.")]
         [SerializeField] private float _speechAnchorFallbackHeight = 2.8f;
 
+        [Header("Warning")]
+        [Tooltip("Raised with Entity.WarningCue when a warning starts (OnSfxRequested). Empty = silent.")]
+        [SerializeField] private GameEventSO_SfxRequest _onSfxRequested;
+
         [Header("Theft")]
         [Tooltip("Listened to — every NPC that sees a theft chases the thief.")]
         [SerializeField] private GameEventSO_TheftCommitted _onTheftCommitted;
@@ -227,7 +231,7 @@ namespace Game.AI
         private int _currentWaypoint;
         private float _waitTimer;
         private float _attackCooldownTimer;
-        private float _warningTimer;
+        private float _warningElapsed;
 
         private float _searchTimer;
         private bool _searchArrived;
@@ -920,7 +924,7 @@ namespace Game.AI
         }
 
         // Decide how to react to first contact: watch (non-hostile witness), instant engage,
-        // cross-inner-ring engage, or warn.
+        // or warn - except up close, where an entity without a CloseWarningTime engages.
         private void RespondToDetectedTarget()
         {
             if (TryRespondAsMurderWitness()) return; // spec-murder-fight: engage / run at once, never a warning
@@ -929,8 +933,8 @@ namespace Game.AI
             TryHostileSightBark();
             if (_engageImmediately) { TransitionToEngaging(); return; }
             float dist = Vector3.Distance(transform.position, _currentTarget.Transform.position);
-            if (dist <= _persistentID.Entity.WarningRange) TransitionToEngaging();
-            else TransitionToWarning();
+            if (WarningRules.ShouldWarn(dist, _persistentID.Entity.WarningRange, _persistentID.Entity.CloseWarningTime)) TransitionToWarning();
+            else TransitionToEngaging();
         }
 
         // Partially aware: stand still and turn toward where the target was last seen. No combat state.
@@ -985,10 +989,11 @@ namespace Game.AI
             if (HasLostSightOfTarget()) { TransitionToSearching(); return; }
             float dist = Vector3.Distance(transform.position, _currentTarget.Transform.position);
             if (dist > _persistentID.Entity.DetectionRange) { CancelWarning(); return; }      // target escaped
-            if (dist <= _persistentID.Entity.WarningRange) { TransitionToEngaging(); return; } // crossed inner ring
             FaceTarget();
-            _warningTimer -= Time.deltaTime;
-            if (_warningTimer <= 0f) TransitionToEngaging();
+            _warningElapsed += Time.deltaTime;
+            if (WarningRules.ShouldAttack(dist, _persistentID.Entity.WarningRange, _warningElapsed,
+                    _persistentID.Entity.WarningEngageTime, _persistentID.Entity.CloseWarningTime))
+                TransitionToEngaging();
         }
 
         // Y-only rotation to face the target. Manual because the agent is stopped while warning,
@@ -3604,11 +3609,19 @@ namespace Game.AI
         {
             _state = EntityState.Warning;
             _agent.isStopped = true;
-            _warningTimer = _persistentID.Entity.WarningEngageTime;
+            _warningElapsed = 0f;
             _animationDriver?.SetWarning(true);
+            // No emitter: creatures of a group that warn together share the cue's cooldown, so it is heard once.
+            // Silent when HandleWarning is about to cancel: perception detects on flat distance, the warning is held on 3D
+            // distance, so a player well above or below is noticed again and again.
+            if (_onSfxRequested != null && IsWarningHeld())
+                _onSfxRequested.Play(_persistentID.Entity.WarningCue, transform.position);
             SetCombatState(true);
             GameLog.Info(TAG, $"{gameObject.name} detected target — warning");
         }
+
+        private bool IsWarningHeld() => HasValidTarget()
+            && Vector3.Distance(transform.position, _currentTarget.Transform.position) <= _persistentID.Entity.DetectionRange;
 
         private void CancelWarning()
         {

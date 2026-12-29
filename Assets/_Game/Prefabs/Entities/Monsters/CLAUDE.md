@@ -61,8 +61,7 @@ Hurtbox contract (trigger on Layer 7, no Rigidbody, explicit-mask sweep, size to
 
 ## Adding New Monster Types
 
-Design first: `/creatures:design` → a sheet in `docs/World/Creatures/` (rules: `bestiary-rules.md` there). The `Warning` state of
-`EntityBase.controller` uses the same clip as `Idle`: an override can't give a monster its own warning pose until that state has its own slot.
+Design first: `/creatures:design` → a sheet in `docs/World/Creatures/` (rules: `bestiary-rules.md` there).
 
 Checklist when creating a new monster prefab (as a variant of `Entity_base`):
 
@@ -75,6 +74,11 @@ Checklist when creating a new monster prefab (as a variant of `Entity_base`):
       the body, add `LivingBodyBlocker` (off at zero health), or the corpse is an unseen wall
 - [ ] Every rest slot (`Resting`, `GoToRest`, `GoBackUp`) mapped in its override to one of its own clips — the
       `EntityBase.controller` originals are the **wolf's** clips (`GiantViper` override is unused and unmapped)
+- [ ] Warning (spec-monster-visible-warning): the `Warning` slot (original `FantasyWolf@IdleAggressive`) mapped in its override to a pose used for
+      nothing else (no such clip: `bestiary-rules.md` R5, meanwhile its own idle), and `Entity._warningCue` set to a cue of its own. The brain plays it once
+      when the warning starts, with no emitter: creatures of one species warning within the cue's 0.4 s cooldown are heard once. Add it to `MonsterWarningTests`
+- [ ] Noticed in time: `_closeWarningTime` 1 (0 = attacks at once inside `WarningRange`) and `_awarenessFillTime` low enough (0.3 at `DetectionRange` 10). Check in
+      Play with a player **walking straight up**, not standing in the band: with 1 s of fill, a rat noticed at 1.5 m and never warned
 - [ ] Copied from another monster? Reset what was that one's: NavMesh area mask (the wolf may walk `Burrow`), loot, rest
 - [ ] Attack recipe below applied (attacker, receiver, `Hitbox_<id>`, clip events)
 - [ ] Hit effects (spec-combat-hit-effects): `EntityHealth._blood` overrides `Blood_Human` from `Entity_base` when the creature

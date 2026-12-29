@@ -3192,3 +3192,14 @@ Found by the review, older than the change unless marked *(new text)*. All are j
 - **Lighter Work step 2:** joining the Company is not enough to enter the ledger room: it is legal only during Brossard's book errand.
 - **Down at the Docks, Five a Boat:** no failed part for Basile's or Emil's death, so NEXT or the entry keeps pointing to a dead man.
 - **`WardensErrand.md`, `HiddenStash.md`** quote no journal texts, so `/quests:audit` cannot compare them.
+
+## Monster warning (2026-12-29, `spec-monster-visible-warning.md`)
+
+Found by the review, older than the change, visible now that the warning has a pose.
+
+- **Height difference:** `EntityPerception` detects on flat distance, `EntityBrain.HandleWarning` holds the warning on 3D distance. A player inside the
+  detection range on the flat but beyond it in 3D (wolf: 9.5 m away and 3.1 m higher) is noticed, dropped and noticed again every few seconds: the pose
+  twitches, and a resting wolf gets up each time. The sound is skipped in that case. Fix: flat distance in both checks (changes when a warning ends).
+- **Staggered while warning** (an arrow): the warning pose stays on during the stagger, because `HandleStanceBroken` never clears `IsWarning`.
+- **Warning to charge:** `Warning` leaves through `Idle` (0.25 s) then `Run`, while the body already moves. A direct transition would fix the slide.
+- **Group:** creatures that notice more than 0.4 s apart each make their sound, and the clips last 1.2-2.8 s. To judge in a playtest; the cue's cooldown is the setting.

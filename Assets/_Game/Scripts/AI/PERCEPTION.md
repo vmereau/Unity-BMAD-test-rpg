@@ -12,7 +12,7 @@
 - **Perception is optional:** null or inactive (`DetectionRange <= 0`, no config) → exactly the plain radius
   behaviour, no Suspicious / Searching. With it active, stealth targets (`FactionMember.StealthTarget != null`
   — the player) are skipped by the radius scan and acquired only through awareness; NPC-vs-NPC keeps the radius.
-- Idle/Patrol: full awareness → `RespondToDetectedTarget()` (Warning/Engaging rules unchanged); awareness ≥
+- Idle/Patrol: full awareness → `RespondToDetectedTarget()` (Warning / Engaging: `WarningRules`; inside `WarningRange` an entity attacks at once unless its `CloseWarningTime` > 0, monsters 1 s); awareness ≥
   `suspicionThreshold` → **Suspicious** (stopped, turns to `LastSeenPosition` once 30° off it, back to the same waypoint when
   awareness drains to 0). Alerted states tick perception with `engaged = true`: 360° tracking within
   `DisengageRange`, awareness held at 1.

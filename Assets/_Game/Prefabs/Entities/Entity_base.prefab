@@ -523,6 +523,7 @@ MonoBehaviour:
   _onSpeechRequested: {fileID: 11400000, guid: d16a48bd7565011468ae8bff9b8557b7, type: 2}
   _speechAnchor: {fileID: 1252270631210325721}
   _speechAnchorFallbackHeight: 2.8
+  _onSfxRequested: {fileID: 11400000, guid: b7b813ab25833634dba988ae2c4d8bb7, type: 2}
   _onTheftCommitted: {fileID: 11400000, guid: 1aee6a9c3167ca8489f9d05b1e0d66a4, type: 2}
   _onDialogueRequested: {fileID: 11400000, guid: dea29e34f28379e4f9b312d51a1ec9e6, type: 2}
   _onDialogueSignal: {fileID: 11400000, guid: fc6e04a585688194e9bfa886ca614015, type: 2}

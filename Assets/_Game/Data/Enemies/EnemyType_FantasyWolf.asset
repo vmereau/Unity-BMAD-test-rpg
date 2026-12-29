@@ -26,13 +26,15 @@ MonoBehaviour:
   _disengageRange: 15
   _warningRange: 5
   _warningEngageTime: 3
+  _closeWarningTime: 1
   _warningTurnSpeed: 540
+  _warningCue: {fileID: 11400000, guid: 8e4c7760867afb641962746ab9243aee, type: 2}
   _viewAngle: 110
   _eyeHeight: 0.8
   _proximityRadius: 2
   _walkHearingRadius: 4
   _runHearingRadius: 9
-  _awarenessFillTime: 1
+  _awarenessFillTime: 0.3
   _loseSightTime: 2
   _searchDuration: 6
   _engageStoppingDistance: 1.4

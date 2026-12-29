@@ -1,3 +1,4 @@
+using Game.AI;
 using NUnit.Framework;
 
 /// <summary>
@@ -22,20 +23,18 @@ public class EntityWarningStateTests
         return warningRange;
     }
 
-    // Mirrors EntityBrain.RespondToDetectedPlayer.
-    private Reaction RespondToDetectedPlayer(bool engageImmediately, float dist, float warningRange)
+    // Order of EntityBrain.RespondToDetectedTarget, with its real rule.
+    private Reaction RespondToDetectedPlayer(bool engageImmediately, float dist, float warningRange, float closeTime = 0f)
     {
         if (engageImmediately) return Reaction.Engage;
-        return dist <= warningRange ? Reaction.Engage : Reaction.Warn;
+        return WarningRules.ShouldWarn(dist, warningRange, closeTime) ? Reaction.Warn : Reaction.Engage;
     }
 
-    // Mirrors EntityBrain.HandleWarning per-frame decision (escape > inner-ring > timer > hold).
-    private WarnTick EvaluateWarning(float dist, float warningRange, float detectionRange, float timer)
+    // Order of EntityBrain.HandleWarning (escape > attack > hold), with its real rule. Warning time: 3 s.
+    private WarnTick EvaluateWarning(float dist, float warningRange, float detectionRange, float timer, float closeTime = 0f)
     {
         if (dist > detectionRange) return WarnTick.Cancel;  // player escaped
-        if (dist <= warningRange) return WarnTick.Engage;   // crossed inner ring
-        if (timer <= 0f) return WarnTick.Engage;            // timer elapsed
-        return WarnTick.Hold;
+        return WarningRules.ShouldAttack(dist, warningRange, 3f - timer, 3f, closeTime) ? WarnTick.Engage : WarnTick.Hold;
     }
 
     // --- OnValidate clamp (AC7) ---
@@ -95,6 +94,24 @@ public class EntityWarningStateTests
     [Test]
     public void Warning_InBandTimerRemaining_Holds()
         => Assert.That(EvaluateWarning(7f, 5f, 8f, 2f), Is.EqualTo(WarnTick.Hold));
+
+    // --- Close warning (CloseWarningTime 1 s) ---
+
+    [Test]
+    public void Respond_InsideWarningRange_WithCloseWarning_Warns()
+        => Assert.That(RespondToDetectedPlayer(false, 1.5f, 5f, 1f), Is.EqualTo(Reaction.Warn));
+
+    [Test]
+    public void Warning_UpClose_HoldsForTheCloseTime()
+        => Assert.That(EvaluateWarning(1.5f, 5f, 8f, 2.1f, 1f), Is.EqualTo(WarnTick.Hold));
+
+    [Test]
+    public void Warning_UpClose_EngagesAfterTheCloseTime()
+        => Assert.That(EvaluateWarning(1.5f, 5f, 8f, 2f, 1f), Is.EqualTo(WarnTick.Engage));
+
+    [Test]
+    public void Warning_SteppedBackOutsideTheRing_HoldsToTheFullTime()
+        => Assert.That(EvaluateWarning(6f, 5f, 8f, 1f, 1f), Is.EqualTo(WarnTick.Hold));
 
     [Test]
     public void Warning_EscapeTakesPriorityOverTimer()

@@ -1,4 +1,5 @@
-﻿using Game.Combat;
+﻿using Game.Audio;
+using Game.Combat;
 using Game.Core;
 using Game.Factions;
 using Game.Inventory;
@@ -41,8 +42,12 @@ namespace _Game.ScriptableObjects.Entities
         [SerializeField] private float _warningRange = 5f;
         [Tooltip("Seconds the player may linger in the warning band before the entity escalates to Engaging.")]
         [SerializeField] private float _warningEngageTime = 3f;
+        [Tooltip("Shortest warning, in seconds: noticed inside WarningRange, or crossing it during a warning, the player still gets this long before the attack. 0 = attacks at once there (humanoid NPCs).")]
+        [SerializeField, Min(0f)] private float _closeWarningTime = 0f;
         [Tooltip("Degrees/second the entity rotates to face the player while warning.")]
         [SerializeField] private float _warningTurnSpeed = 540f;
+        [Tooltip("Sound played once when the warning starts, used for nothing else (bestiary rule R5). Empty = silent (humanoid NPCs).")]
+        [SerializeField] private SoundCueSO _warningCue;
 
         [Header("Perception")]
         [Tooltip("Full width of the vision cone, in degrees (360 = sees all around).")]
@@ -130,7 +135,9 @@ namespace _Game.ScriptableObjects.Entities
         public float DisengageRange           => _disengageRange;
         public float WarningRange             => _warningRange;
         public float WarningEngageTime        => _warningEngageTime;
+        public float CloseWarningTime         => _closeWarningTime;
         public float WarningTurnSpeed         => _warningTurnSpeed;
+        public SoundCueSO WarningCue          => _warningCue;
         public float ViewAngle                => _viewAngle;
         public float EyeHeight                => _eyeHeight;
         public float ProximityRadius          => _proximityRadius;

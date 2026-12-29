@@ -22,17 +22,19 @@ MonoBehaviour:
     pierce: 5
   _baseHealth: 45
   _attackDamage: 15
-  _detectionRange: 9
+  _detectionRange: 10
   _disengageRange: 14
   _warningRange: 5
   _warningEngageTime: 3
+  _closeWarningTime: 1
   _warningTurnSpeed: 540
+  _warningCue: {fileID: 11400000, guid: 9793139ca1e5b4d45a5fa7dbddc75229, type: 2}
   _viewAngle: 110
   _eyeHeight: 0.4
   _proximityRadius: 2
   _walkHearingRadius: 4
   _runHearingRadius: 9
-  _awarenessFillTime: 1
+  _awarenessFillTime: 0.3
   _loseSightTime: 2
   _searchDuration: 6
   _engageStoppingDistance: 0.65
@@ -56,4 +58,5 @@ MonoBehaviour:
   _attackStanceDamage: 20
   _attackCanKnockDown: 0
   _animatorOverride: {fileID: 22100000, guid: 2cf8d3be8f56f324a8f6e4207b60bd35, type: 2}
+  _combatStyle: {fileID: 0}
   _idleWanderRadius: 5
