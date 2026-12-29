@@ -165,9 +165,10 @@ namespace Game.Editor.World
         /// <summary>
         /// The <c>pieces</c> list of a parts file written by a piece-built model script (the guard post's, the
         /// fishery's): every piece has a name of its own, a pose, its meshes and its lists of boxes, lights and goods. A piece
-        /// may have no mesh when it has goods: <see cref="BuildPiece"/> then makes an empty holder for them.
+        /// may have no mesh when it has goods: <see cref="BuildPiece"/> then makes an empty holder for them. <paramref name="rocksAlone"/>:
+        /// or when it has kit rocks, for a caller that builds them.
         /// </summary>
-        internal static bool TryReadPieces(JObject parts, out HashSet<string> seen, out string problem)
+        internal static bool TryReadPieces(JObject parts, out HashSet<string> seen, out string problem, bool rocksAlone = false)
         {
             if (!(parts["pieces"] is JArray pieces) || pieces.Count == 0)
             {
@@ -185,9 +186,9 @@ namespace Game.Editor.World
                     return false;
                 }
                 string name = (string)piece["name"];
-                if (meshes.Count == 0 && goods.Count == 0)   // a set table or a bed is a piece of goods alone
+                if (meshes.Count == 0 && goods.Count == 0 && !(rocksAlone && piece["rocks"] is JArray rocks && rocks.Count > 0))   // a set table or a bed is a piece of goods alone, a rock face of kit rocks
                 {
-                    problem = $"piece '{name}' has neither meshes nor goods";
+                    problem = $"piece '{name}' has neither meshes nor goods{(rocksAlone ? " nor rocks" : "")}";
                     return false;
                 }
                 if (!seen.Add(name))

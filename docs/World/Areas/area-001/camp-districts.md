@@ -56,6 +56,7 @@ These buildings are large and few, so each only needs **one trade sign** on its 
 | Garrison | South end of the fort road, under the bell tower | The bell tower is enough |
 | Staff house | Inside the garrison yard | The barred pay hatch, with a lamp |
 | Stoneworks | Left after the inner gate, by the quarry gate | The derrick is enough |
+| Tailor | Company yard, on the left past the quarry road | A pair of shears, part of the house: no name shown yet |
 
 ## Two helpers in the world
 

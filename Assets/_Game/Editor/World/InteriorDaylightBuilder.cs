@@ -247,6 +247,17 @@ namespace Game.Editor.World
             },
             new Place
             {
+                Name = "TailorHouse", Stands = "/Area1_Blockout/CompanyYard/Pieces/TailorHouse", Small = true,
+                Centre = new Vector3(0f, 2.45f, 0f), Size = new Vector3(6f, 4.9f, 5.2f), Yaw = 0f,
+                Openings = new[]
+                {
+                    ("Shop_Window", new Vector3(-2.85f, 1.6f, -0.85f), new Vector3(-0.8f, 0.4f, -0.8f), 4f, 4.5f),
+                    ("Front_Door", new Vector3(-2.85f, 1.9f, 1.55f), new Vector3(-0.8f, 0.3f, 1.1f), 3f, 4.5f),
+                    ("Back_Door", new Vector3(-1.55f, 1.9f, -2.45f), new Vector3(-1.2f, 0.3f, -0.6f), 3f, 4f),
+                },
+            },
+            new Place
+            {
                 Name = "ManagersHouse", Stands = "/Area1_Blockout/Farm/House/Pieces/ManagersHouse",
                 Centre = new Vector3(0f, 2.1f, 0f), Size = new Vector3(8.7f, 4.2f, 5.7f), Yaw = 0f,
                 Openings = new[]

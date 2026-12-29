@@ -1004,7 +1004,7 @@ namespace Game.Editor.World
         }
 
         /// <summary>One detail level of a pack plant as a plain mesh object: no LOD group, no collider, out of the bake.</summary>
-        private static Transform PlantCopy(GameObject prefab, int lod, string name, Transform parent)
+        internal static Transform PlantCopy(GameObject prefab, int lod, string name, Transform parent)
         {
             Renderer source = null;
             var group = prefab.GetComponentInChildren<LODGroup>();

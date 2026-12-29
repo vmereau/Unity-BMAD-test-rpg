@@ -197,9 +197,14 @@ namespace Game.Editor.World
             Name = FarmBuilder.PARENT, Seated = "/Area1_Blockout/Farm/House", Parts = FarmBuilder.HOUSE_PARTS,
         };
 
+        internal static readonly Site CompanyYard = new Site
+        {
+            Name = CompanyYardBuilder.ROOT, Seated = CompanyYardBuilder.SEATED, Parts = CompanyYardBuilder.PARTS,
+        };
+
         internal static readonly Site[] Sites =
         {
-            ShortMeasure, TimberYard, Garrison, ForgeStore, WorkerHuts, Warehouse, GangCorner, GangHouse, GuardPost, Keep, EastCourt, Warren, Stoneworks, WretchesShelves, Farm,
+            ShortMeasure, TimberYard, Garrison, ForgeStore, WorkerHuts, Warehouse, GangCorner, GangHouse, GuardPost, Keep, EastCourt, Warren, Stoneworks, WretchesShelves, Farm, CompanyYard,
         };
 
         /// <summary>A working chest of a parts file.</summary>
@@ -418,7 +423,7 @@ namespace Game.Editor.World
             JObject parts = AsPieces(GuardPostBuilder.ReadParts(site.Parts));
             string problem = "missing or not readable";
             List<Chest> chests = null;
-            if (parts == null || !GuardPostBuilder.TryReadPieces(parts, out _, out problem) || !TryReadChests(parts, out chests, out problem))
+            if (parts == null || !GuardPostBuilder.TryReadPieces(parts, out _, out problem, true) || !TryReadChests(parts, out chests, out problem))
             {
                 missing.Add($"{site.Parts}: {problem}");
                 return;

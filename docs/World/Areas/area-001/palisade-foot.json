@@ -101,7 +101,6 @@
     {"id": "Inner_Stub", "kit": "stub", "at": [-20.2, 10.0], "yaw": 30},
     {"id": "Company_Logs", "kit": "logs", "at": [-25.2, 7.75], "yaw": 0, "solid": true},
     {"id": "Company_Offcuts", "kit": "offcuts", "at": [-21.9, 7.8], "yaw": 35},
-    {"id": "Company_Stub", "kit": "stub", "at": [15.6, 8.15], "yaw": 0},
     {"id": "Compound_Barrow", "kit": "barrow", "at": [-39.6, 68.2], "yaw": 250, "solid": true},
     {"id": "Compound_Stub", "kit": "stub", "at": [-40.9, 71.6], "yaw": 10},
     {"id": "Compound_Offcuts", "kit": "offcuts", "at": [-40.7, 63.6], "yaw": 100},

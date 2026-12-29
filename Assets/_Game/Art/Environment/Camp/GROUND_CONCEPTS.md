@@ -103,6 +103,9 @@ stand exactly at the cap (300 of 300). See `SHORT_MEASURE_CONCEPTS.md` → *As b
 stony one, rock paint on the steep bank (captured hand edit). No puddle and no prints: the decals are at their cap. See
 `FORT_KEEP_CONCEPTS.md` → *As built*.
 
+**Company yard (2026-12-29):** three zones, nine worn or wet lines, eight spots, and the ruts and prints of four routes, no clutter; the decal cap rose from
+325 to 365 (349 used). See `COMPANY_YARD_CONCEPTS.md` → *As built*.
+
 ---
 
 ## The place

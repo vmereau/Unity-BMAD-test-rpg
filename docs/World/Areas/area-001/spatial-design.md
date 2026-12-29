@@ -242,7 +242,7 @@ Full list with coordinates in `spatial.json` (`sightlines`). Checked by `area_vi
 | S3b | Broken stretch (3, 50) → hunter's fire | clear | The fire through the gap |
 | S4 | Docks → hunter's fire | clear | Night freedom from the docks |
 | S5 | Arrival gate → fort tower | clear | The arrival reveal |
-| S6 | Camp square → fort tower | clear | The Company watches the square |
+| S6 | Camp square → fort tower | clear (over the Company yard, built 2026-12-29: nothing there passes y 5.7) | The Company watches the square |
 | S7 | Docks → east waterfall | clear | If L3 is built |
 | S8 | Hunting camp → NW watchtower | clear (lane in `wilds.json`, 22 m cleared at the camp) | The high loop's goal, between the trunks |
 | S9 | Player's hut → ruins | clear | The first vista is seen from home |
@@ -285,7 +285,8 @@ Rules for later passes:
 - **Water is the soft landing**: drops into the lake or the river are the fast ways down by the camp (gang balcony,
   ruins scarp towards the river).
 - **Roofs stay out of reach** where they would short-cut a wall (hut ridges under y 3.6, barracks props under 1.2 m:
-  `STARTING_TOWN.md`). A climbable route over a wall is designed, never accidental.
+  `STARTING_TOWN.md`). A climbable route over a wall is designed, never accidental. Known exception: between the Company yard and the side entrance,
+  rocks old and new and the bare slope beside them give jump routes up the fort's cliff to the foot path (`Prefabs/World/CompanyYard/CLAUDE.md`).
 
 ---
 
@@ -293,6 +294,8 @@ Rules for later passes:
 
 - **Camp loops (exist):** daily path (hut, canteen, latrine), morning commute (hut, square, inner gate), night path (pit,
   wilderness opening, bank, docks). Each skirts the square; keep it so.
+- **Company yard (built 2026-12-29):** the crossroads of the Company half, outside the inner gate: store, tavern lane, fort road, quarry road and the fort's foot
+  path meet on the muster ground. The well and the tailor's window are its two stops.
 - **Quarry road wilds loop (built 2026-12-09):** quarry road → ford → up the stream bed (no jump, no swim) → cave
   mouth → chamber; out by the ancient slot and the chimney ramp to the scarp top by the Tooth, back down the quarry road.
   The slot drops into the chamber one way (4 m), so the cave is also a fast way down from the Tooth.

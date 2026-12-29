@@ -45,6 +45,8 @@
 > `GATES_CONCEPTS.md`; their model and prefab pipeline: `Prefabs/World/CampGates/CLAUDE.md`.
 > The camp's square (stage, flags, inner gate, the log wall towards the East Court and the goods along it; captures, prompts, build brief, as
 > built): `SQUARE_CONCEPTS.md`; its model and prefab pipeline: `Prefabs/World/CampSquare/CLAUDE.md`.
+> The Company yard outside the inner gate (muster ground with a well, tailor's house, convoy shed, rocks; captures, prompts, build
+> brief, as built): `COMPANY_YARD_CONCEPTS.md`; its model and prefab pipeline: `Prefabs/World/CompanyYard/CLAUDE.md`.
 > Rainer's forge and the Company store round one court (workshop, store, two private rooms, loft over a cart passage;
 > captures, prompts, build brief, as built): `FORGE_STORE_CONCEPTS.md`; its model and prefab pipeline:
 > `Prefabs/World/ForgeStore/CLAUDE.md`.
@@ -108,6 +110,8 @@ sheaves and crops; its library is the garrison's; see `Prefabs/World/Farm/CLAUDE
 `groundworks` (linings, stairs, deck, planks and boardwalk of the ground shapes; see `Prefabs/World/Groundworks/CLAUDE.md`),
 `camp square` (stage, flags, inner gate, split-log wall and goods in one FBX with a parts file; its script loads the camp gates'; see
 `Prefabs/World/CampSquare/CLAUDE.md`),
+`company yard` (muster board, well, tailor's house, convoy shed with its wagon in one FBX with a parts file that also places kit rocks and
+ferns; its script loads `farm_lib.py`; see `Prefabs/World/CompanyYard/CLAUDE.md`),
 `district huts` (30 huts in 13 shapes, one FBX with a parts file; see `Prefabs/World/Huts/CLAUDE.md` → District huts),
 `wilderness gate` (the dock gate's gateway alone: its script loads the
 dock gate's and exports two of its parts).
@@ -168,6 +172,9 @@ Targets: `Art/Artworks/Starting area/Camp/H1 home yard day`, `H2 hut interior`, 
   polygons normals that point straight up, or each card lights on its own and fringes glow. Build a course's lip as a skin of its own,
   not by bending the top's edge down: shared vertices tilt the normals into pale stripes.
 - **A shingle slope has no underside** (the `slope` helper): an eave seen from below needs a batten under its lowest course.
+- **Moss on a roof** is ragged cut-out cards over plain shingles (`M_Camp_RoofMoss`, the tailor's), not green shingles. The cards' clear corners reach past
+  the roof: measure its edge on the shingles' submesh, not on the mesh's bounds.
+- **Undyed or coloured cloth** hung in the open: `M_Camp_WoolPale`, `M_Int_WoolRust`, `M_Int_WoolGrey`. The older camp cloths come out near black in Play.
 - **Kit roofs elsewhere.** Kit stones (`SM_RockStone_01a/b`) on a roof read as round boulders: weight a roof with
   lashed bark poles instead (`roof pole`), two per slope, parallel to the ridge.
 - **Weight.** A few kit props have no LOD and a film-size mesh: `SM_Jar_Var1_UV` and `SM_WoodWaterBucket_UV` are about

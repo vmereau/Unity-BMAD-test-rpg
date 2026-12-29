@@ -148,7 +148,7 @@ Relative `GameObject.Find("Parent/Child")` paths (e.g. `WorkSiteManagers/QuarryW
 | Zone | Where (x, z) | Notes |
 |------|--------------|-------|
 | `CompanyHouse` | Outcrop y≈10, (0..30, −33..−45) | Hall + flags; `House` (lockable, door faces the camp) is the Warden's office; ramp on the north side |
-| Company yard | South of the inner fence | Chests, Storekeeper's table; the store building and Rainer's forge are in the Timberworks |
+| Company yard | South of the inner fence | Chests, Storekeeper's table; the store building and Rainer's forge are in the Timberworks; muster ground, tailor's house, convoy shed: `STARTING_TOWN.md` → Company yard |
 | `Area1_Blockout/CampSquare` | Stage (−1.7, 24), inner gate (0, 9), wall towards the East Court x≈9 | Hand-owned instance of the generated `Prefabs/World/CampSquare/CampSquare.prefab` in movable pieces: stage, flags, inner gate with a guard's corner, log wall and goods (that folder's `CLAUDE.md`). The tall inner palisade is in `CampEdge`. The Warden stands just inside the gate by day, at (−3, 12) |
 | `Area1_Blockout/TentCamp/Canteen` | (−15.75, 20) | The cookhouse (kitchen + restricted store), cook porch with `CookingStation_Fireplace`, mess shelter and back alley: an instance of the generated `Prefabs/World/Cookhouse/Cookhouse.prefab` plus `Dressing`, placed by `Tools/World/Place Area 1 Canteen` (that folder's `CLAUDE.md`); see `STARTING_TOWN.md` → Canteen. `Camp/Canteen` is now empty |
 | `Area1_Blockout/TentCamp`, `CampCentre` | Worker half, (−25..40, 10..48) | Hand-owned timber housing; `CampCentre` holds only the warehouse's flag; see `STARTING_TOWN.md` → Worker settlement and Home yard |

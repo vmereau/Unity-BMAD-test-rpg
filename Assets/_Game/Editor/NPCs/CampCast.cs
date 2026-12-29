@@ -150,8 +150,8 @@ namespace Game.Editor.NPCs
             ["CompanyGuard_CompanyYard"] = new[]
             {
                 ("WP_0_StoreFront", new Vector3(-14f, 0.23f, -9f)), ("WP_1_ForgeCourt", new Vector3(-28f, 0.38f, 5f)),
-                ("WP_2_InnerFence", new Vector3(-6f, 0f, 4f)), ("WP_3_Stoneworks", new Vector3(15f, 0.45f, 5f)),
-                ("WP_4_YardEast", new Vector3(18f, 0.42f, -12f)), ("WP_5_TavernRoad", new Vector3(-10f, 0.14f, -29f)),
+                ("WP_2_InnerFence", new Vector3(-6f, 0f, 4f)), ("WP_3_Stoneworks", new Vector3(15f, 0.43f, -0.7f)),
+                ("WP_4_YardEast", new Vector3(10.2f, 0.33f, -12.4f)), ("WP_5_TavernRoad", new Vector3(-10f, 0.14f, -29f)),
             },
         };
 

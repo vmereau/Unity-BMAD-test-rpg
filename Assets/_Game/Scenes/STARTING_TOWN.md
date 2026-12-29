@@ -795,6 +795,20 @@ bays, `PlayersZone/worker-tarp-north (6)` and the graybox `Fire`. Contract: `Pre
 - Night: six fires (four stage baskets, the gate's west torch, the guard's basket).
 - Ground: zones `camp-square`, `inner-gate`, `inner-gate-guard`, everything `square-*` in `camp-ground.json`.
 
+### Company yard (`spec-area-1-company-yard`)
+
+`Area1_Blockout/CompanyYard` (hand-owned), outside the inner gate between the store, the Stoneworks and the fort: nothing stood there. Pieces, how to move
+them and limits: `Prefabs/World/CompanyYard/CLAUDE.md`; look: `Art/Environment/Camp/COMPANY_YARD_CONCEPTS.md`.
+
+- Muster ground x −4.5..11, z −20.5..1, empty in the middle so that a cart can turn; board on the store's north wall (−7.4, 1.8); well (7.2, −3.2).
+- Tailor's house (14.65, −7.75), doors west and south, a ladder to the loft; cloth frames behind it. Convoy shed (15.3, 6.3), back against the palisade.
+- Rocks against the keep's north wall and the cliff's foot, z −27..−20.5; the three healing plants beside them, x 8.9..11.2, z −17.6..−16.1, stay free to pick.
+- Kept clear: gate way x −2..2, quarry road z −2.7..1.3 (3.6 m wide at the well), 3 m south of the tailor, fort road 5 m, tavern lane and store front 3 m, sightline S6.
+- `CompanyGuard_CompanyYard` passes (15, −0.7) and (10.2, −12.4) at night. Nobody else has a spot there: no tailor, no carter.
+- Open: the rocks give a jump route onto the fort's cliff, to the side entrance's foot path.
+- Night: two lanterns, the tailor's and the shed's. Ground: zones `company-yard`, `yard-shed`, `yard-fort-foot` of `camp-ground.json`; its lines are listed in the
+  prefab's `CLAUDE.md` (some `yard-*` lines are the home yard's).
+
 ### East court (`spec-area-1-east-court-hut-family`)
 
 `PlayersZone/EastCourt` (x 7..25, z 9.5..30) replaced ten huts, `worker-tarp-south` and the graybox `Fire` with a

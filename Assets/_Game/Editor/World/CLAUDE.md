@@ -45,6 +45,7 @@
 | `Build Stoneworks Prefab` | `StoneworksBuilder` | `Prefabs/World/Stoneworks/Stoneworks.prefab` from the Stoneworks model and its parts file (pipeline: that folder's `CLAUDE.md`); Sites seats the prefab as the `WorkshopYard` root in movable pieces and keeps the graybox `Oxen` and `RubbleTip` under it; rebake afterwards, then paint, scatter and decals |
 | `Capture Camp Gates Ground`, `Build Camp Gate Prefabs` | `CampGatesBuilder` | The ground capture the six gates' model is fitted to, then `Prefabs/World/CampGates/<Gate>.prefab` from the model and its parts file (pipeline: that folder's `CLAUDE.md`); Camp Edge seats `ArrivalGate`, Sites seats `CompoundGate`, `RampGate` (+ `FieldsGate`), `QuarryGate`, `WoodGate`; rebake, then paint, scatter and decals |
 | `Capture Camp Square Ground`, `Build Camp Square Prefab`, `Place Area 1 Camp Square` | `CampSquareBuilder` | The ground capture the square's model is fitted to, then `Prefabs/World/CampSquare/CampSquare.prefab` from the model and its parts file, then the hand-owned `Area1_Blockout/CampSquare` in place of the graybox stage, flags and inner gate (Sites leaves them out) and the kit deck and log wall (pipeline: that folder's `CLAUDE.md`); `Place Area 1 Camp Marks`, rebake, then paint, scatter and decals |
+| `Capture Company Yard Ground`, `Build Company Yard Prefab`, `Place Company Yard` | `CompanyYardBuilder` | `Prefabs/World/CompanyYard/CompanyYard.prefab` (on `FarmBuilder`'s code; pipeline: that folder's `CLAUDE.md`), then the hand-owned `Area1_Blockout/CompanyYard` when missing; rebake, then paint, scatter and decals |
 | `Build Dock Gate Prefab` | `DockGateBuilder` | `Prefabs/World/DockGate/DockGate.prefab` from the dock gate model and its parts file (pipeline: that folder's `CLAUDE.md`); Sites places the prefab as the `DockGate` root |
 | `Capture Fishery Ground`, `Build Fishery Prefab`, `Place Area 1 Fishery`, `Reset Fishery Pier Restricted Area` | `FisheryBuilder` | `Prefabs/World/Fishery/Fishery.prefab` from the fishery model and its parts file (pipeline: that folder's `CLAUDE.md`); Sites seats the prefab as the `StagingYard` root in movable pieces; the place command removes the old kit deck, moves the Dock Guard's waypoints onto the pier and builds `RA_Docks/RA fishery pier` (hand-owned afterwards) |
 | `Build Gang House Prefab`, `Build Wilderness Gate Prefab`, `Place Area 1 Gang House` | `GangHouseBuilder`, `DockGateBuilder` | `Prefabs/World/GangHouse/GangHouse.prefab` and `Prefabs/World/DockGate/WildernessGate.prefab` from their models and parts files; then, in the scene, the lowered bank under the gang house's deck, the terrain hole over its basement, the old wilderness opening's barricades removed and `TollGates/TollGate_Wilderness` moved into the gateway (pipeline: `Prefabs/World/GangHouse/CLAUDE.md`); capture the sculpt, run Camp Edge and Sites, rebake afterwards |
@@ -68,7 +69,7 @@
 | `Build Area 1 Old Beeches` | `OldBeechBuilder` | `Wilds/Trees/Wood_OldBeech_A..C` and the finds (`Wood_FallenGiant`, `Wood_SplitBeech`, `Wood_Boulder_Mossy`, `Wood_Snare_*`) with their materials, from `Wilds/models/old beeches/`; then run Terrain and Sites |
 | `Build Interior Kit` | `InteriorKitBuilder` | `Art/Environment/Interior/Materials/M_Int_*`, `Prefabs/World/Interior/` (tables, small furniture, meal things), the kit's beds, cooking stations and chests (`Art/Environment/Interior/CLAUDE.md`); no scene change. Chests in a scene: `ContainerPlacer.Place` (`Prefabs/CLAUDE.md` → Containers) |
 | `Place Interior Daylight` | `InteriorDaylightBuilder` | `Environment/LookVolumes/CampInteriors`: the day light and look of every furnished building and hut, missing ones only (see **Interiors**) |
-| `Furnish Area 1 Interiors` | `SiteInteriors` | The missing goods and chests of all 14 furnished sites under `Camp/<Site>`, with their cloak tones and seat approaches (see **Interiors**) |
+| `Furnish Area 1 Interiors` | `SiteInteriors` | The missing goods and chests of all 16 furnished sites under `Camp/<Site>`, with their cloak tones and seat approaches (see **Interiors**) |
 | `Put Selected Interior Goods Back` | `SiteInteriors` | The selected goods, groups or chests under `Camp/<Site>/Interior` and `/Chests`, back where the parts file has them (see **Interiors**) |
 | `Build Seat And Tool Prefabs` | `SeatAndToolPrefabBuilder` | `Prefabs/World/Seats/` (bench, log, stool, the interior kit's bench, chair, stool, settle), `Prefabs/World/Tools/` (axe, pickaxe + `Art/Environment/Camp/models/tools/Pickaxe_Mesh.asset`), `Data/Events/OnSeatRequested`, `Data/Config/NpcActivityCatalog` (filled only while it has no work entry: hand edits survive); no scene change (`Prefabs/CLAUDE.md` → Seats and held tools) |
 | `Dress Area 1 Fires` | `FireEffectBuilder` | The shared `Prefabs/VFX/Fx_Fire` and `Fx_ChimneySmoke`, then flames and chimney smoke on every fire of its `Fires` table in the site prefabs, the home yard's fire and the outskirts camp's (see Fires and smoke) |
@@ -553,7 +554,7 @@ block of `camp-ground.json` (its `_about` explains each field). Pure rules in `C
   the half-width × tan(half the turn) (at most 0.5 m); V runs on from piece to piece. Squares (puddles, ash) get a
   seeded turn, size (±10%) and mirror. Ids: `ruts camp-cart-way 00`, `puddle 10.40_41.30`, `ash home-fire`. An anchor
   missing from the scene warns and is skipped; a decal wholly over a hole or off the terrain is skipped. At most
-  `MAX_DECALS` (325, raised for one site after another, last the timber yard) in all, **all 325 used**: the next site needs a higher cap (the user's word) or shorter routes.
+  `MAX_DECALS` (365, raised for one site after another, last the Company yard) in all, **349 used**: raising it again needs the user's word.
 - **Data only, no hand-edit capture.** Every run builds a new root, then destroys the old one: hand changes under it
   are lost. The meshes are stored in the scene (no asset): **save the scene after a run.** The root has a
   `NavMeshModifier` that ignores it from bakes, and the painter ignores it (`IgnoredRoots`), so decals never block
@@ -626,8 +627,8 @@ rooms): its shadows draw every building over it. Five of them cost the gang hous
 
 ### Interiors
 
-`SiteInteriors` furnishes 15 sites (tavern, timber yard, garrison, forge store, worker huts, warehouse, gang house, gang corner, guard post,
-keep, east court, Warren, Stoneworks, Wretches' Shelves, the farm's house) from the `goods` and `containers` of their parts files, in the first four's place
+`SiteInteriors` furnishes 16 sites (tavern, timber yard, garrison, forge store, worker huts, warehouse, gang house, gang corner, guard post,
+keep, east court, Warren, Stoneworks, Wretches' Shelves, the farm's house, the Company yard's tailor) from the `goods` and `containers` of their parts files, in the first four's place
 commands and in `Tools/World/Furnish Area 1 Interiors`. A new site is a new `Site` entry there, with its `Parts` path from a **`const`** of its builder:
 a static field would start the builder's class, whose `Slots` need `SiteInteriors`' own lists, still null (whichever class loads first decides). The huts' goods come from
 `Art/Environment/Camp/models/worker hut/Source~/dress_huts.py` → `WorkerHutInteriors.json`, no model of their own.
@@ -737,6 +738,9 @@ Each build tool replaces only the roots it owns; anything else in the scene is h
   origin. `GangCornerBuilder.BuildGoods` removes root-level `Goods`; check the root's children after a rebuild.
 - **Rebuilding a generated prefab can drop the scene's hand-moved poses:** `SaveAsPrefabAsset` renumbers objects that share a name
   (`Props`, `Colliders`). Compare the instance before and after a rebuild; `FightPitBuilder` restores them itself.
+- `Area1_Blockout/CompanyYard` is **hand-owned** (placed once by `Place Company Yard`). A `FarmBuilder` site's parts file can also place kit rocks and plants
+  (`rocks`, `plants` of a piece, named in the site's `Kit`): `Prefabs/World/CompanyYard/CLAUDE.md`. A piece of rocks alone passes `GuardPostBuilder.TryReadPieces`
+  only with `rocksAlone`: give it from a builder that builds them, or it saves an empty piece.
 - `Area1_Blockout/FightPit/Ring` is **hand-owned** too (placed by `Place Area 1 Fight Pit`, left as it stands by a rerun).
 - Hand-owned roots outside the builders (`WorkSiteManagers`, `SealedPassage`, `HiddenStashQuest`, `RestrictedAreas`,
   `NpcPatrolRoutes`, `NpcRoutineSpots`, `ArrivalSequence`, enemies) are never authored by running a builder.
@@ -1074,7 +1078,10 @@ Site facts for all of them: `Scenes/STARTING_TOWN.md` → Gang corner and the bo
   of the first call.
 - **Random pushes miss climb routes.** To prove no roof or prop gives a jump over a wall, search every standable surface
   (a grid of rays, then jumps of the player's reach, about 1.55 m up, between neighbours): it found chains of props and
-  roofs that held-jump pushes did not (garrison).
+  roofs that held-jump pushes did not (garrison). **Search the terrain's own places too, and more than the highest point of each collider**: a search over
+  highest points alone missed the way from the Company yard's rocks onto the fort's cliff, which lands on a slope.
+  **Search again with the new thing switched off, then with the old rocks off too:** a way that is still there is not the new thing's, and moving it closes nothing.
+- **Place the player about 3 s after Play starts:** the arrival's start overwrites an earlier placement.
 - Agents walk up a deck's unrailed end that the player can't climb (a 0.47 m porch): rail it, or close it in the bake.
 - Walk the player by `CharacterController.Move` along NavMesh corners, and start inside the opening, because camp props
   snag a simple walker.

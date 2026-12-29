@@ -3227,3 +3227,15 @@ Values fitted while the arms were held too close (2026-11-24 to 2026-12-29), lef
 - **Two-handed NPC combos can end without the finisher warning.** An armed NPC rolls up to 3 hits, but the two-handed set has 2 and its second clip has no
   `ComboWindowOpen`: on a 3-hit roll, hit 2 ends the combo with no grunt and no slow wind-up. No NPC carries a two-handed weapon today. Fix, before one does: cap the
   roll in `EntityBrain.ExecuteAttack` at the steps the wielded archetype has.
+
+## Company yard (2026-12-29, `spec-area-1-company-yard.md`)
+
+- **The tailor and the carter:** people, routines, dialogue, shop, beds in use, the tailor's hearth. The parts file already holds their anchors (bed, loom, counter
+  inside and outside, bunk, wagon, board, well).
+- **The board and the well** can't be used: no muster in the morning, no water to draw.
+- **The tailor's shears** show no building name: `SignNames` only knows the signs of `camp-marks.json`.
+- **Older ways up the fort's cliff**, there before the yard: the `Decor` rocks at x 11..15 (`SM_bigRockA_a1 (4)`, `SM_fenceA_a1`, `SM_bigRockB_a1 (5)`) and
+  `FortWestCliff/Rocks_North`, and the bare slope at x 12..14, z −25..−21, which goes up with every rock switched off. Closing the cliff means steepening that
+  slope and changing the older rocks along with the yard's `Rocks_CliffFoot`: one job of its own, to ask the user about. The route ends on a public path.
+- **`FightPitBuilder.HandEdits` finds a site's instance with `GameObject.Find`**: rebuilding a prefab while its root is switched off, or another scene is open, skips
+  the rescue of hand-moved poses without a word. Every site that uses it.

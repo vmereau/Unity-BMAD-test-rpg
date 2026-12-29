@@ -1,7 +1,7 @@
 {
   "version": 1,
   "_about": "Camp ground clutter (spec-area-1-camp-ground-clutter): last scatter and hand edits. Written by Tools/World/Scatter Area 1 Camp Clutter and Capture Area 1 Camp Clutter Hand Edits; don't edit by hand.",
-  "placedHash": 1320995910,
+  "placedHash": 4134796591,
   "moved": [],
   "removed": [
     "c578_538.rubble0",
@@ -18610,46 +18610,6 @@
         0.935293734,
         0.86316216,
         0.935293734
-      ]
-    },
-    {
-      "id": "gang-firewood.bark1",
-      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Bark_2.prefab",
-      "p": [
-        28.9423447,
-        0.507232666,
-        19.6541061
-      ],
-      "r": [
-        0.00193336944,
-        0.118443854,
-        0.00245708041,
-        0.992955863
-      ],
-      "s": [
-        0.218888253,
-        0.206269011,
-        0.218888253
-      ]
-    },
-    {
-      "id": "gang-firewood.chips0",
-      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Chips.prefab",
-      "p": [
-        28.9789486,
-        0.507232666,
-        18.8589764
-      ],
-      "r": [
-        0.000525002368,
-        0.4959205,
-        0.00192311127,
-        0.868365645
-      ],
-      "s": [
-        0.6408572,
-        0.6408572,
-        0.6408572
       ]
     },
     {

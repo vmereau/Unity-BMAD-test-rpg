@@ -42,7 +42,10 @@
     {"id": "farm-garden-way", "min": [-32.5, -75.6], "max": [-25.3, -72.8], "ground": "grass", "edge": 0.8, "clutter": false},
     {"id": "camp-square", "min": [-5, 9.5], "max": [8.5, 26.5], "ground": "packed", "edge": 1.5, "clutter": false, "keepCobble": true},
     {"id": "inner-gate", "min": [-9.5, 3.5], "max": [3.8, 9.5], "ground": "packed", "edge": 1.5, "clutter": false, "keepCobble": true},
-    {"id": "inner-gate-guard", "min": [3.8, 3.2], "max": [10.5, 9.5], "ground": "packed", "edge": 0.8, "clutter": false}
+    {"id": "inner-gate-guard", "min": [3.8, 3.2], "max": [10.5, 9.5], "ground": "packed", "edge": 0.8, "clutter": false},
+    {"id": "company-yard", "min": [-3, -18], "max": [21, 3.2], "ground": "packed", "edge": 2, "clutter": false, "keepCobble": true},
+    {"id": "yard-shed", "min": [10.5, 1.6], "max": [21, 8.7], "ground": "packed", "edge": 1, "clutter": false, "keepCobble": true},
+    {"id": "yard-fort-foot", "min": [-3, -27.2], "max": [11, -17.6], "ground": "grass", "edge": 2, "clutter": false, "keepCobble": true}
   ],
   "lines": [
     { "id": "yard-spine", "ground": "trodden", "width": 2.2, "points": [[-9.5, 25], [-4, 27.7], [1.5, 30.4], [5.5, 32.8], [6.8, 35.5], [7.2, 37.6]] },
@@ -158,7 +161,16 @@
     {"id": "square-guard", "ground": "trodden", "width": 2.4, "points": [[2.4, 4.8], [5.4, 5.6], [8.2, 6.0]]},
     {"id": "square-goods", "ground": "trodden", "width": 2.6, "points": [[5.2, 24.6], [5.9, 22.6], [7.6, 21.4], [7.2, 19.4], [6.6, 18.2]]},
     {"id": "square-stage-wet", "ground": "wet", "width": 0.8, "points": [[-5.4, 22.2], [-5.5, 23.6], [-5.3, 25.2]]},
-    {"id": "square-drop-bar-wet", "ground": "wet", "width": 0.8, "points": [[-8.6, 7.3], [-6.8, 7.1], [-5.2, 7.3]]}
+    {"id": "square-drop-bar-wet", "ground": "wet", "width": 0.8, "points": [[-8.6, 7.3], [-6.8, 7.1], [-5.2, 7.3]]},
+    {"id": "yard-quarry-road", "ground": "trodden", "width": 2.8, "points": [[1.5, 2.6], [4, 0.2], [7.5, -0.8], [12, -0.7], [17, -0.7], [21.5, 0.6]]},
+    {"id": "yard-tailor-walk", "ground": "trodden", "width": 2.6, "points": [[8.6, -1.2], [9.8, -3.6], [10.2, -6.4], [10.2, -9.6], [10.6, -12.4], [13, -15.8], [16.2, -19]]},
+    {"id": "yard-gate-fort", "ground": "trodden", "width": 3.8, "points": [[0.4, 3.4], [0.4, -2], [-0.6, -8], [-0.2, -13], [0.4, -18]]},
+    {"id": "yard-store-well", "ground": "trodden", "width": 1.6, "points": [[-4.6, -5.8], [0, -5], [5.6, -4]]},
+    {"id": "yard-frames-walk", "ground": "trodden", "width": 1.2, "points": [[13.1, -11.2], [14.2, -11], [15.2, -11.5], [15.25, -15.4], [14.6, -17.2]]},
+    {"id": "yard-tailor-drip", "ground": "wet", "width": 0.6, "points": [[13.9, -10.95], [17.8, -10.95]]},
+    {"id": "yard-shed-way", "ground": "trodden", "width": 2.4, "points": [[16, 5.1], [14.6, 2.4], [11.4, 0.2], [8, -0.7]]},
+    {"id": "yard-board", "ground": "trodden", "width": 1.8, "points": [[0.4, 3.4], [-3.2, 3.5], [-7.4, 2.9]]},
+    {"id": "yard-fort-lane", "ground": "trodden", "width": 2.6, "points": [[0.4, -18], [-1.2, -20.4], [-4, -22.2]]}
   ],
   "spots": [
     { "at": [5.55, 38.95], "radius": 2.2, "ground": "trodden" },
@@ -268,7 +280,15 @@
     {"at": [-1.7, 19.3], "radius": 1.8, "ground": "trodden"},
     {"at": [-3.4, 7.8], "radius": 1.7, "ground": "stony"},
     {"at": [3.5, 7.8], "radius": 1.7, "ground": "stony"},
-    {"at": [5.2, 6.0], "radius": 2.4, "ground": "trodden"}
+    {"at": [5.2, 6.0], "radius": 2.4, "ground": "trodden"},
+    {"at": [0.4, -9.4], "radius": 4.4, "ground": "trodden"},
+    {"at": [3, -15.4], "radius": 3.8, "ground": "trodden"},
+    {"at": [8.4, -4.9], "radius": 0.9, "ground": "wet"},
+    {"at": [1.6, -11.2], "radius": 1.3, "ground": "wet"},
+    {"at": [2.6, -20.6], "radius": 1.1, "ground": "wet"},
+    {"at": [0.1, -24.7], "radius": 1.5, "ground": "stony"},
+    {"at": [3.9, -22.9], "radius": 1.2, "ground": "stony"},
+    {"at": [8.4, -21.4], "radius": 1.5, "ground": "stony"}
   ],
   "_floors": "Floors seen from inside: no grass on them nor in the cells round them, from where it came up through the boards. 'object': start of the scene objects' names; 'half': half the inside, metres, in the object's own x and z. Hovel_4 is wider so that no tuft hides the mark on its wall.",
   "floors": [
@@ -453,7 +473,11 @@
       { "id": "timber-skid-ruts", "points": [[-53.4, 4.9], [-50.6, 5.0], [-46.8, 5.4]], "kind": "ruts", "width": 1.9, "tile": 4 },
       { "id": "timber-handcart", "points": [[-45.4, -9.8], [-47.2, -10.6], [-47.9, -12.6], [-47.8, -16.6]], "kind": "ruts", "width": 1.2, "tile": 4 },
       {"id": "farm-track-ruts", "points": [[-12, -78], [-10, -88]], "kind": "ruts", "width": 1.9, "tile": 4},
-      {"id": "farm-cart-ruts", "points": [[3, -94], [6, -97.4], [12, -99.4], [17.2, -99.9]], "kind": "ruts", "width": 1.9, "tile": 4}
+      {"id": "farm-cart-ruts", "points": [[3, -94], [6, -97.4], [12, -99.4], [17.2, -99.9]], "kind": "ruts", "width": 1.9, "tile": 4},
+      {"id": "yard-cart-ruts", "points": [[3.4, 0.6], [8, -0.8], [12.5, -0.7], [20.5, -0.5]], "kind": "ruts", "width": 1.9, "tile": 4},
+      {"line": "yard-shed-way", "kind": "ruts", "width": 1.9, "tile": 4},
+      {"line": "yard-tailor-walk", "kind": "prints", "width": 1.0, "tile": 2},
+      {"line": "yard-gate-fort", "kind": "prints", "width": 1.0, "tile": 2}
     ],
     "spots": { "ground": "wet", "kind": "puddle", "scale": 1.0 },
     "anchors": { "recipes": ["fire", "basket", "mark"], "kind": "ash", "scale": 1.0 }

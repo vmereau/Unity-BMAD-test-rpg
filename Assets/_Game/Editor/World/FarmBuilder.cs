@@ -64,6 +64,8 @@ namespace Game.Editor.World
             /// scene path its root hangs under, its build command, and the material slots only its model has.</summary>
             public string PrefabFolder = PREFAB_FOLDER, ModelFolder = MODEL_FOLDER, Under = SEATED, Command = "Tools/World/Build Farm Prefabs";
             public (string slot, string material)[] OwnSlots = System.Array.Empty<(string, string)>();
+            /// <summary>The kit prefabs its pieces' <c>rocks</c> (kit collider, Not Walkable) and <c>plants</c> (a mesh alone, out of the bake) name.</summary>
+            public (string kit, string path)[] Kit = System.Array.Empty<(string, string)>();
 
             public string Prefab => PrefabFolder + Name + ".prefab";
             public string Model => ModelFolder + Name + ".fbx";
@@ -179,7 +181,7 @@ namespace Game.Editor.World
                 else if (count == 6 && !GarrisonBuilder.IsBox(GarrisonBuilder.Numbers(anchors[name]))) problem = $"anchor '{name}' must run from low to high on each axis";
                 if (problem != null) return false;
             }
-            if (!GuardPostBuilder.TryReadPieces(parts, out HashSet<string> seen, out problem)) return false;
+            if (!GuardPostBuilder.TryReadPieces(parts, out HashSet<string> seen, out problem, true)) return false;
             foreach (string needed in site.Needed)
                 if (!seen.Contains(needed))
                 {
@@ -189,6 +191,12 @@ namespace Game.Editor.World
             var lights = new HashSet<string>();
             foreach (JToken piece in parts["pieces"])
             {
+                foreach (string list in KitLists)
+                    if (piece[list] != null && !IsKitList(site, piece[list]))
+                    {
+                        problem = $"piece '{piece["name"]}': every '{list}' entry needs a kit prefab the site knows, position [x, y, z], scale [x, y, z] above 0 and rotation [x, y, z, w] of length 1";
+                        return false;
+                    }
                 if (!(piece["ladders"] is JArray ladders) || !(piece["lamps"] is JArray lamps))
                 {
                     problem = $"piece '{piece["name"]}' needs the lists 'ladders' and 'lamps'";
@@ -321,7 +329,7 @@ namespace Game.Editor.World
                     if (isPrefab || site.Needed.Contains(stale)) return false;
                     continue;
                 }
-                if (isPrefab && !GarrisonBuilder.SamePiece(holder, WithoutLeaves(piece, parts))) return false;
+                if (isPrefab && (!GarrisonBuilder.SamePiece(holder, WithoutLeaves(piece, parts)) || !SameKit(holder, piece))) return false;
                 foreach (JToken walk in piece["walk"])
                 {
                     Transform floor = holder.Find((string)walk["name"]);
@@ -404,7 +412,8 @@ namespace Game.Editor.World
             var ladderConfig = AssetDatabase.LoadAssetAtPath<LadderConfigSO>(LADDER_CONFIG);
             var ladderEvent = AssetDatabase.LoadAssetAtPath<GameEventSO_LadderRequest>(LADDER_EVENT);
             var ladderSkin = AssetDatabase.LoadAssetAtPath<LadderSkinSO>(LadderVisualBuilder.HUT_SKIN);
-            var absent = new List<string>();   // a lost material is CheckModel's: it stops the sites that wear it, no other
+            var kit = site.Kit.ToDictionary(k => k.kit, k => AssetDatabase.LoadAssetAtPath<GameObject>(k.path));
+            var absent = site.Kit.Where(k => kit[k.kit] == null).Select(k => k.path).ToList();   // a lost material is CheckModel's: it stops the sites that wear it, no other
             if (model == null) absent.Add($"{site.Model} (run {site.Script})");
             foreach ((Object asset, string path) in new (Object, string)[] { (lantern, LANTERN_PATH), (dayNight, DAY_NIGHT), (glow, GLOW), (ladderConfig, LADDER_CONFIG), (ladderEvent, LADDER_EVENT), (ladderSkin, LadderVisualBuilder.HUT_SKIN) })
                 if (asset == null) absent.Add(path);
@@ -429,6 +438,8 @@ namespace Game.Editor.World
                     Transform holder = pieces.Find((string)piece["name"]);
                     foreach (JToken lamp in piece["lamps"]) GuardPostBuilder.BuildLamp(holder, (JObject)lamp, dayNight, glow);
                     foreach (JToken ladder in piece["ladders"]) CampGatesBuilder.BuildLadder(holder, (JObject)ladder, ladderConfig, ladderEvent, ladderSkin);
+                    if (piece["rocks"] is JArray rocks) FortSideEntranceBuilder.BuildRocks(holder, rocks, kit);
+                    if (piece["plants"] is JArray plants) BuildPlants(holder, plants, kit);
                 }
                 foreach (JToken door in parts["doors"]) BuildDoors(pieces.Find((string)door["piece"]), (JObject)door);
                 Object.DestroyImmediate(source);   // every mesh went to its piece
@@ -457,6 +468,52 @@ namespace Game.Editor.World
             finally
             {
                 Object.DestroyImmediate(root);
+            }
+        }
+
+        internal const string PLANTS = "Plants";
+        private static readonly string[] KitLists = { "rocks", "plants" };
+
+        private static bool IsKitList(Site site, JToken list) => list is JArray entries && entries.All(e => e is JObject entry
+            && entry["kit"]?.Type == JTokenType.String && site.Kit.Any(k => k.kit == (string)entry["kit"])
+            && GarrisonBuilder.IsNumbers(entry["position"], 3) && GarrisonBuilder.IsNumbers(entry["rotation"], 4) && GarrisonBuilder.IsNumbers(entry["scale"], 3)
+            && entry["scale"].All(s => (float)s > 0f) && Mathf.Abs(entry["rotation"].Sum(r => (float)r * (float)r) - 1f) < 0.01f);
+
+        /// <summary>Whether a piece holds the kit rocks and plants its entry lists, each where it says: a piece can be nothing else.</summary>
+        private static bool SameKit(Transform holder, JToken piece)
+        {
+            foreach ((string list, string under) in new[] { (KitLists[0], FortSideEntranceBuilder.ROCKS), (KitLists[1], PLANTS) })
+            {
+                var entries = piece[list] as JArray;
+                Transform built = holder.Find(under);
+                int count = entries == null ? 0 : entries.Count;
+                if ((built == null ? 0 : built.childCount) != count) return false;
+                for (int i = 0; i < count; i++)
+                {
+                    Transform one = built.GetChild(i);
+                    JToken turn = entries[i]["rotation"];
+                    if (one.name != $"{(string)entries[i]["kit"]}_{i:00}" || Vector3.Distance(one.localPosition, GuardPostBuilder.Vector(entries[i]["position"])) > 0.01f
+                        || Vector3.Distance(one.localScale, GuardPostBuilder.Vector(entries[i]["scale"])) > 0.01f
+                        || Quaternion.Angle(one.localRotation, new Quaternion((float)turn[0], (float)turn[1], (float)turn[2], (float)turn[3]).normalized) > 0.5f) return false;
+                }
+            }
+            return true;
+        }
+
+        /// <summary>A piece's low plants under <c>Plants</c>: one mesh each, no collider, out of the bake.</summary>
+        private static void BuildPlants(Transform piece, JArray plants, Dictionary<string, GameObject> kit)
+        {
+            if (plants.Count == 0) return;
+            var holder = new GameObject(PLANTS).transform;
+            holder.SetParent(piece, false);
+            for (int i = 0; i < plants.Count; i++)
+            {
+                JToken entry = plants[i], turn = entry["rotation"];
+                var name = (string)entry["kit"];
+                Transform plant = Area1Wilds.PlantCopy(kit[name], 0, $"{name}_{i:00}", holder);
+                plant.localPosition = GuardPostBuilder.Vector(entry["position"]);
+                plant.localRotation = new Quaternion((float)turn[0], (float)turn[1], (float)turn[2], (float)turn[3]);
+                plant.localScale = GuardPostBuilder.Vector(entry["scale"]);
             }
         }
 
@@ -570,7 +627,7 @@ namespace Game.Editor.World
                     }
                     foreach (Material material in renderer.sharedMaterials)
                     {
-                        if (material != null && SiteInteriors.IsCampOrKit(material.name)) continue;
+                        if (material != null && (SiteInteriors.IsCampOrKit(material.name) || site.OwnSlots.Any(o => Path.GetFileNameWithoutExtension(o.material) == material.name))) continue;
                         GameLog.Error(TAG, $"'{name}' uses '{(material == null ? "no material" : material.name)}': remap the model's materials to M_Camp_* or M_Int_* (model importer, Materials tab).");
                         complete = false;
                     }
