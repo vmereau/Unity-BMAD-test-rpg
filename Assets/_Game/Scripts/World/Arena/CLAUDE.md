@@ -33,10 +33,13 @@ fight / not-ready topics, a quest `Arena<Fighter>` and its XP reward). `ArenaLad
 - **One quest per fight** (`docs/World/Quests/Arena<Fighter>.md`): start = the paid choice's `DialogueFact_Silas_SignUp_<Fighter>_Paid`,
   completed = the won fact, failed = his or Florian's `KilledFact`; no steps; XP 50 / 100 / 150 / 250 via
   `PlayerReward_Arena<Fighter>_Completed`. A loss or forfeit leaves it open: signing up again pays the fee again.
+  The first sign-up closes on the Paid fact; every later one is `Mem_Silas_SignUpAgain_<Fighter>` (unlocks on it; same fee, signal and paid
+  reply), which says the last fee is gone. A new rung needs both; change a fee in both.
 - **Per-fight signed-up fact:** `ArenaMatch` sets the shared `WorldFact_Arena_SignedUp` (closes every sign-up topic) and the
   fight's own `signedUpFact` (opens only that man's fight topics), clears both on release.
 - **Any win:** `_anyWinFact` = `WorldFact_Arena_FirstWin`, set on every win (and once on the first frame after any load when an older save already holds a
-  won fact). Jean's Greeting / Respect / Train read it, so the trainer opens whoever the first win was against.
+  won fact). Jean's Greeting (closed) and Respect (opened) read it, whoever the first win was against. Train opens on `DialogueFact_Jean_Respect`,
+  set by Respect, by `Mem_Jean_Beaten` (he was beaten himself) or by `Mem_Jean_NoPit` (Florian dead with no win: he teaches anyway).
 - The Quest Explorer lists each fight's won / signed-up facts as set by `[Arena]` (`QuestIndexCollector.AddArenaFightSetters`).
 
 ---

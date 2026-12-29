@@ -46,6 +46,7 @@ the hungry men of the Wretches' Corner, or sells it to Aldo at the canteen.
 | `DialogueFact_Sweepings_Settled` | `DialogueFact` | Set with either of them (`extraFacts`) |
 | `ElapsedFact_Sweepings_Settled_12h` | `ElapsedFact` | Twelve hours after `DialogueFact_Sweepings_Settled`: Gerrit has had time to see Walter |
 | `DialogueFact_BarnWorker_SweepingsAfter_Heard` | `DialogueFact` | Either of Gerrit's closing lines played |
+| `DialogueFact_Jory_Sweepings_Given` | `DialogueFact` | Pascal got the grain, once Walter has been taken to the fort. Counts as a favour too |
 | `WorldFact_Hobb_SweepingsThanks_Played` | `WorldFact` | Hobb's line has played (talk opener) |
 | `QuestFact_TheSweepings_Started` / `_Completed` / `_Failed` | `QuestFact` | Computed |
 
@@ -54,6 +55,8 @@ the hungry men of the Wretches' Corner, or sells it to Aldo at the canteen.
 | Asset name | Type | Use |
 |---|---|---|
 | `KilledFact_Wat` | `KilledFact` | Walter dead (created by `PairOfCrutches` or `WhatHarlTook`, whichever is built first) |
+
+| `CountFact_WatGoneJoryDead_2` | `CountFact` | Walter taken to the fort and Pascal dead: nobody can share out the grain (shared with `PairOfCrutches`) |
 
 ### Already exists
 
@@ -77,12 +80,20 @@ completedParts:
     entry: "I gave the grain to Walter. Six men will eat tonight. Carefully, because of the stones."
   - fact:  DialogueFact_Cook_Sweepings_Sold
     entry: "I sold Gerrit's grain to Aldo for eight coins. The men in the Corner got nothing."
+  - fact:  DialogueFact_Jory_Sweepings_Given
+    entry: "Walter was gone, so I gave the grain to Pascal. The men in the Corner will eat tonight."
 
 failedParts:
   - fact:  KilledFact_Wat
     entry: "Walter is dead. There's nobody left to share out the grain."
   - fact:  KilledFact_BarnWorker_Gerrit
     entry: "Gerrit is dead. The grain was his idea."
+  - fact:  CountFact_WatGoneJoryDead_2
+    entry: "Now Pascal is dead. There's nobody left in the Corner to share out the grain."
+
+notes:
+  - fact:  ElapsedFact_MovingList_LeftWat_12h
+    entry: "Walter has been taken up to the fort. Pascal still sits by the fire in the Wretches' Corner."
 ```
 
 ---
@@ -92,7 +103,7 @@ failedParts:
 ```
 steps:
   - title: "Dirty grain"
-    description: "Take the sack to Walter, and he'll share it out. He sits on a log by the fire in the Wretches' Corner: just inside the arrival gate, on the left. A crooked pole with pale rags stands over it."
+    description: "Take the sack to Walter, and he'll share it out. From six in the morning to ten at night he sits on a log by the fire in the Wretches' Corner: just inside the arrival gate, on the left. A crooked pole with pale rags stands over it."
     parts:
       - fact:  DialogueFact_Sweepings_Settled
         entry: ""
@@ -125,7 +136,7 @@ npcs:
     memories:
       - asset: Mem_BarnWorker_Sweepings
         unlock:     []
-        invalidate: [DialogueFact_BarnWorker_Sweepings_Accepted, DialogueFact_FarmReeve_Shortfall_BlamedPim, KilledFact_Wat]
+        invalidate: [DialogueFact_BarnWorker_Sweepings_Accepted, DialogueFact_FarmReeve_Shortfall_BlamedPim, KilledFact_Wat, ElapsedFact_MovingList_LeftWat_12h]
         dialogue_topic: Sweepings
         dialogue:
           - Player: "What's in that sack?"
@@ -150,7 +161,7 @@ npcs:
         dialogue_topic: SweepingsAfter
         dialogue:
           - Player: "About that grain."
-          - NPC: "You sold it to Aldo. I went to see Walter, and he'd never heard of any grain. Six men went hungry so you could have eight coins. Next time I'll carry it myself and take my chances."   [sets: DialogueFact_BarnWorker_SweepingsAfter_Heard]
+          - NPC: "You sold it to Aldo. I went down to the Corner, and nobody there had heard of any grain. Six men went hungry so you could have eight coins. Next time I'll carry it myself and take my chances."   [sets: DialogueFact_BarnWorker_SweepingsAfter_Heard]
 
   - npc: Wat
     exists: false (new NPC, created by `PairOfCrutches` or `WhatHarlTook`, whichever is built first)
@@ -176,7 +187,7 @@ npcs:
     memories:
       - asset: Mem_Cook_Sweepings
         unlock:     [DialogueFact_Cook_Intro_Done, DialogueFact_BarnWorker_Sweepings_Accepted]
-        invalidate: [DialogueFact_Sweepings_Settled, KilledFact_Wat, KilledFact_BarnWorker_Gerrit]
+        invalidate: [DialogueFact_Sweepings_Settled, KilledFact_Wat, KilledFact_BarnWorker_Gerrit, CountFact_WatGoneJoryDead_2]
         dialogue_topic: Sweepings
         dialogue:
           - Player: "Would you buy a sack of grain?"
@@ -193,7 +204,7 @@ npcs:
       condition: DialogueFact_Wat_Sweepings_Given
       played:    WorldFact_Hobb_SweepingsThanks_Played
       topic:     Start_TentMate_SweepingsThanks
-        - NPC: "Gerrit told me you carried his grain to the Wretches' Corner. Walter and the others have a proper meal because of you. Thank you."
+        - NPC: "You carried Gerrit's grain to the Wretches' Corner. Walter and the others have a proper meal because of you. Thank you."
 ```
 
 ---
@@ -225,6 +236,7 @@ Checked for dead ends:
 - It's a quest item (`isQuestItem`): it can't be sold in a shop, dropped or put in a chest.
 - A player who hasn't met Aldo yet only sees the sale after his introduction.
 - Walter and Gerrit don't need to have been met before.
+- If Walter has been taken to the fort and Pascal is dead, the quest fails, and Aldo stops buying the sack.
 
 ## Prerequisites
 

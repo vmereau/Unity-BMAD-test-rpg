@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_StashOwner_Ledger
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: I'll ask you this once, newcomer. I keep a ledger. My own men are in it in ink. Everybody else is in chalk, so I can wipe them off. You carried my paper, my coin and my crates, and you stole nothing. I want to write your name in ink.
+  text: I keep a ledger, newcomer. My own men are in it in ink. Everybody else is in chalk, so I can wipe them off. You brought me Basile's paper, you gave Emil his full ten, and you carried my crate before the count. I want to write your name in ink.
   nextNode: {fileID: 11400000, guid: d6142985867f4399a19cfa5ee32f7662, type: 2}
   _voiced: 0
   _delivery: 0

@@ -14,7 +14,7 @@ namespace Tests.EditMode
     /// </summary>
     public class QuestDirectionsDataTests
     {
-        // Not "a fire": cooking works at any fire, so "cook them at a fire" sends the player nowhere.
+        // Not "a fire": it names no particular fire, so the place comes from another sentence.
         private static readonly Regex s_fire =
             new Regex(@"\b(by|at|near|beside|to|for|round|around) (the|his|her|their) ([\w']+ ){0,2}(camp)?fire\b", RegexOptions.IgnoreCase);
 

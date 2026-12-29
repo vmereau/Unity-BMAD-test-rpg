@@ -17,5 +17,6 @@ MonoBehaviour:
   invalidationConditions:
   - {fileID: 11400000, guid: c8c9ac901c412a54b961d69fc50dfbe6, type: 2}
   - {fileID: 11400000, guid: e4b30bd6eee0339409afaecd06ae723a, type: 2}
+  - {fileID: 11400000, guid: af152cb5a55a14e44bb6389758575f7c, type: 2}
   effects:
     startdialog: {fileID: 11400000, guid: 12837cb8296a5e6458ef929a9ba847cc, type: 2}

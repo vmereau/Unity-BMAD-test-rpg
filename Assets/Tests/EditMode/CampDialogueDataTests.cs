@@ -66,7 +66,9 @@ namespace Tests.EditMode
             var first = quest.steps[0].parts.Single().fact as CountFact;
             Assert.IsNotNull(first);
             Assert.AreEqual(1, first.Needed);
-            CollectionAssert.AreEquivalent(new Fact[] { key.dialogueFact, no.dialogueFact }, first.Facts);
+            // The third answer: the refusal he keeps for a player who lied about the crates.
+            var liar = Load<Fact>(DATA + "Facts/DialogueFact_WarehouseManager_Cellar_RefusedLiar.asset");
+            CollectionAssert.AreEquivalent(new[] { key.dialogueFact, no.dialogueFact, liar }, first.Facts);
         }
 
         [Test]

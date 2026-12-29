@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac92814fd7f780849a2ffc435cc5ae4b, type: 3}
+  m_Name: Start_StashOwner_EmilDead
+  m_EditorClassIdentifier: Game::Game.Dialogue.StartDialogueNode
+  text: Emil is dead.
+  nextNode: {fileID: 11400000, guid: fd13f78fc065c64468ca197e247b74cb, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
+  _id: fa4eef38017eb8d4bb60955cc0316af0
+  dialogueFact: {fileID: 11400000, guid: 87141d33b3ca3ff478557729fee68f8d, type: 2}
+  shunnedAccess: 2
+  shunnedQuest: {fileID: 11400000, guid: 0dfb4360219d5b74bbc770454b63140e, type: 2}

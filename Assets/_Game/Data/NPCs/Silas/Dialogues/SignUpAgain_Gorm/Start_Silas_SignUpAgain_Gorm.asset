@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac92814fd7f780849a2ffc435cc5ae4b, type: 3}
+  m_Name: Start_Silas_SignUpAgain_Gorm
+  m_EditorClassIdentifier: Game::Game.Dialogue.StartDialogueNode
+  text: I want to fight.
+  nextNode: {fileID: 11400000, guid: 33ca0e56efa4440488c320077ec632ee, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
+  _id: ec58adb76f538f14e831482542b84692
+  dialogueFact: {fileID: 0}
+  shunnedAccess: 0
+  shunnedQuest: {fileID: 0}

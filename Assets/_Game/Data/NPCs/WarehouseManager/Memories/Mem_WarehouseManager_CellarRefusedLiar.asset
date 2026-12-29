@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03ae694cfce352e4aac5bffa47c11818, type: 3}
+  m_Name: Mem_WarehouseManager_CellarRefusedLiar
+  m_EditorClassIdentifier: Game::Game.NPC.NPCMemoryEntrySO
+  unlockConditions:
+  - {fileID: 11400000, guid: ce4b4f6eda1dcc148b9fecd9d4a321b9, type: 2}
+  - {fileID: 11400000, guid: bca8212b0f283534cbf80388fb314c5d, type: 2}
+  invalidationConditions:
+  - {fileID: 11400000, guid: 63d266b356b130d41bbc32f28692ed18, type: 2}
+  - {fileID: 11400000, guid: 1c3622670e84aa941bf0868a1336054c, type: 2}
+  - {fileID: 11400000, guid: 38d633ea0d0479741b9f6d61bdf2e5f8, type: 2}
+  effects:
+    startdialog: {fileID: 11400000, guid: b52e7fffcfca51448a4edb9b467bb787, type: 2}

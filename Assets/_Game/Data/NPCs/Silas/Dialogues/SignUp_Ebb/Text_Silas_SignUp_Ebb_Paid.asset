@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Silas_SignUp_Ebb_Paid
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: He'll walk in. Strip to the waist, put your steel away, and tell him you're ready. Step out of the ring or draw a blade and the ten stays in my box.
+  text: He'll walk in. Strip to the waist, put your steel away, and tell him you're ready. Step out of the ring or draw a blade and the ten stays in my box. The same goes if eleven comes before you've fought him.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

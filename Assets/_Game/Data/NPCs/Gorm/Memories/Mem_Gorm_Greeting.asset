@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Mem_Gorm_Greeting
   m_EditorClassIdentifier: Game::Game.NPC.NPCMemoryEntrySO
   unlockConditions: []
-  invalidationConditions: []
+  invalidationConditions:
+  - {fileID: 11400000, guid: b53ff8bf759cc954daa83135a921dc61, type: 2}
   effects:
     startdialog: {fileID: 11400000, guid: b52dd17619bcaf34693d16ba8a2c690e, type: 2}

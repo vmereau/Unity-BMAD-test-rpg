@@ -45,6 +45,9 @@ short walk and a kind word, and it introduces Walter, who matters in `WhatHarlTo
 | `DialogueFact_Wat_Crutches_Charged` | `DialogueFact` | "That'll be five coins." picked |
 | `DialogueFact_Wat_Crutches_Delivered` | `DialogueFact` | Set by both of them (`extraFacts`) |
 | `DialogueFact_Carpenter_CrutchesAfter_Heard` | `DialogueFact` | Either of the carpenter's closing lines played |
+| `DialogueFact_Jory_Crutches_Given` | `DialogueFact` | "Take them, Pascal." picked, once Walter has been taken to the fort. Counts as a favour too |
+| `ElapsedFact_Wat_Crutches_Charged_12h` | `ElapsedFact` | Twelve hours after `DialogueFact_Wat_Crutches_Charged`: Walter has had time to tell Marten |
+| `CountFact_WatGoneJoryDead_2` | `CountFact` | Walter taken to the fort and Pascal dead: nobody can take the crutches (shared with `TheSweepings`) |
 | `WorldFact_Hobb_CrutchesThanks_Played` | `WorldFact` | Hobb's thanks has played (talk opener) |
 | `KilledFact_Wat` | `KilledFact` | Walter dies (shared with `WhatHarlTook`) |
 | `QuestFact_PairOfCrutches_Started` / `_Completed` / `_Failed` | `QuestFact` | Computed |
@@ -69,12 +72,20 @@ completedParts:
     entry: "I gave Walter his crutches. He'd been crawling to the water barrel."
   - fact:  DialogueFact_Wat_Crutches_Charged
     entry: "I gave Walter his crutches and took five coins for them. It was his bread money."
+  - fact:  DialogueFact_Jory_Crutches_Given
+    entry: "Walter was gone, so I gave the crutches to Pascal. He has a bad knee."
 
 failedParts:
   - fact:  KilledFact_Wat
     entry: "Walter is dead. He won't need the crutches."
   - fact:  KilledFact_CampWorker_Timber7
     entry: "Marten is dead. I never told him whether the crutches reached Walter."
+  - fact:  CountFact_WatGoneJoryDead_2
+    entry: "Now Pascal is dead. There's nobody left in the Corner to take the crutches."
+
+notes:
+  - fact:  ElapsedFact_MovingList_LeftWat_12h
+    entry: "Walter has been taken up to the fort. Pascal still sits by the fire in the Wretches' Corner."
 ```
 
 ---
@@ -84,7 +95,7 @@ failedParts:
 ```
 steps:
   - title: "Crutches for Walter"
-    description: "Take the crutches to Walter. He sits on a log by the fire in the Wretches' Corner: just inside the arrival gate, on the left. A crooked pole with pale rags stands over it."
+    description: "Take the crutches to Walter. From six in the morning to ten at night he sits on a log by the fire in the Wretches' Corner: just inside the arrival gate, on the left. A crooked pole with pale rags stands over it."
     parts:
       - fact:  DialogueFact_Wat_Crutches_Delivered
         entry: ""
@@ -113,8 +124,8 @@ npcs:
 
     memories:
       - asset: Mem_Carpenter_Crutches
-        unlock:     []
-        invalidate: [DialogueFact_Carpenter_Crutches_Accepted, KilledFact_Wat]
+        unlock:     [HourWindowFact_Day_06_19]        # his shop hours: the talk is about what is on his block
+        invalidate: [DialogueFact_Carpenter_Crutches_Accepted, KilledFact_Wat, DialogueFact_MovingList_LeftWat]
         dialogue_topic: Crutches
         dialogue:
           - Player: "What are you making?"
@@ -128,7 +139,7 @@ npcs:
 
       - asset: Mem_Carpenter_WhereIsWat
         unlock:     [DialogueFact_Carpenter_Crutches_Accepted]
-        invalidate: [DialogueFact_Wat_Crutches_Delivered, KilledFact_Wat]
+        invalidate: [DialogueFact_Wat_Crutches_Delivered, KilledFact_Wat, ElapsedFact_MovingList_LeftWat_12h]
         dialogue_topic: WhereIsWat
         dialogue:
           - Player: "Where do I find Walter?"
@@ -143,7 +154,7 @@ npcs:
           - NPC: "Thank you for taking them. I've made eleven coffins this season, and one pair of crutches. I liked making the crutches."   [sets: DialogueFact_Carpenter_CrutchesAfter_Heard]
 
       - asset: Mem_Carpenter_CrutchesCharged
-        unlock:     [DialogueFact_Wat_Crutches_Charged]
+        unlock:     [DialogueFact_Wat_Crutches_Charged, ElapsedFact_Wat_Crutches_Charged_12h]
         invalidate: [DialogueFact_Carpenter_CrutchesAfter_Heard]
         dialogue_topic: CrutchesAfter
         dialogue:
@@ -209,6 +220,7 @@ Checked for dead ends:
 - The crutches are a quest item (`isQuestItem`), so they can't be sold, dropped or put in a chest. The player always has them.
 - Every "Not today" and "I'll come back" leaves the topic open.
 - If Walter dies before the offer, the carpenter doesn't make it.
+- If Walter has been taken to the fort and Pascal is dead, the quest fails (`CountFact_WatGoneJoryDead_2`).
 
 ## Prerequisites
 

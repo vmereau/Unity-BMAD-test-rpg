@@ -65,6 +65,7 @@ every purse goes into the passage money for his younger brother. He fights the w
 | Scene | StartingTown `NPCs/Workers/Gorm`; Stand spots under `NpcRoutineSpots` (`Scripts/AI/NPC/CLAUDE.md` → routine cast) |
 | Training | `Dialogues/Training/`: his only answer while he spars (`ArenaSpar_Area1`, opened by `NPCPresence.BusyTopic`; no memory exposes it) |
 | Arena | Rung 2: `Data/Arena/ArenaFight_Gorm`, quest `ArenaGorm` (spec-arena-fights-6-full-ladder) |
+| After his loss | `Dialogues/Beaten/` ("How's the jaw?") replaces his greeting on `WorldFact_Arena_Won_Gorm` |
 | Champion | `Dialogues/Champion/` (`Mem_Gorm_Champion`): one-shot line about the new champion (grudging respect), unlocked by `Data/Arena/WorldFact_Arena_Won_Cassius`, gone once heard (`DialogueFact_Gorm_Champion`; spec-arena-fights-8-champion-lines, user 2026-12-19) |
 | Head | `HeadAppearance_GormTalking`, his own (long heavy jaw, cropped sandy hair, clipped sandy beard, light blue eyes; portraits in `Tools/Blender/configs/heads/refs/`); skin Weathered |
 | Voice | Pool voice `Voice_Male3_Philip`, temporary |

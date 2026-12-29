@@ -44,6 +44,7 @@ for it if it's lost, and he can't swim. The player swims out for it, then gives 
 | `DialogueFact_Colm_Crate_Returned` | `DialogueFact` | Jordi has his crate back. **The favour's credit** |
 | `DialogueFact_Colm_Crate_Kept` | `DialogueFact` | "It's gone. The river took it." picked: the player keeps the beer |
 | `DialogueFact_Colm_Crate_Settled` | `DialogueFact` | Set with either of them (`extraFacts`) |
+| `ElapsedFact_Colm_Crate_Settled_24h` | `ElapsedFact` | A day after `DialogueFact_Colm_Crate_Settled`: Jordi has had time to tie down more crates, or to start paying |
 | `HasItemFact_BeerCrate` | `HasItemFact` | The player carries the crate, or once `DialogueFact_Colm_Crate_Settled` is true |
 | `WorldFact_Hobb_CrateThanks_Played` | `WorldFact` | Hobb's line has played (talk opener) |
 | `QuestFact_OneThatFloatedOff_Started` / `_Completed` / `_Failed` | `QuestFact` | Computed |
@@ -123,7 +124,7 @@ npcs:
         dialogue_topic: Crate
         dialogue:
           - Player: "You look worried."
-          - NPC: "I dropped a crate off the quay. Six bottles of beer for the garrison. It floated off, and now it's stuck on the rocks by the far bank. I can see it from here, and I can't get to it."
+          - NPC: "I dropped a crate off the quay. Six bottles of beer for the garrison. It floated off, and now it's stuck on the rocks by the far bank. I can see it from the quay, and I can't get to it."
           - NPC (choice prompt): "If it's lost, I pay for it. That's sixty coins, and I'd be paying until spring. Would you swim out and get it for me?"
           - Player: "I'll swim out for it."          → A  [sets: DialogueFact_Colm_Crate_Accepted]
           - Player: "Why don't you go yourself?"     → B, then back to the choice
@@ -151,7 +152,7 @@ npcs:
         invalidate: []
 
       - asset: Mem_Colm_CrateAfter          # repeatable
-        unlock:     [DialogueFact_Colm_Crate_Returned]
+        unlock:     [DialogueFact_Colm_Crate_Returned, ElapsedFact_Colm_Crate_Settled_24h]
         invalidate: []
         dialogue_topic: CrateAfter
         dialogue:
@@ -159,7 +160,7 @@ npcs:
           - NPC: "Not one crate! I tie them all down twice now. If I ever fall in myself, I'll shout for you."
 
       - asset: Mem_Colm_CrateAfterKept      # repeatable
-        unlock:     [DialogueFact_Colm_Crate_Kept]
+        unlock:     [DialogueFact_Colm_Crate_Kept, ElapsedFact_Colm_Crate_Settled_24h]
         invalidate: []
         dialogue_topic: CrateAfter
         dialogue:

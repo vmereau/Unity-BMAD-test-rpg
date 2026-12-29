@@ -54,7 +54,7 @@ dodge rather than block: his hits break a guard.
 | Condition | Change |
 |-----------|--------|
 | Signed up to fight him (`WorldFact_Arena_SignedUp_Gorm`) | "Ready?" topic (bare-handed) or the not-ready line |
-| Beaten in the pit (`WorldFact_Arena_Won_Gorm`) | Florian pays the purse; no greeting change yet |
+| Beaten in the pit (`WorldFact_Arena_Won_Gorm`) | Florian pays the purse; his greeting gives way to "How's the jaw?" |
 
 ---
 
@@ -62,7 +62,8 @@ dodge rather than block: his hits break a guard.
 
 | Topic ID | Trigger | Summary |
 |----------|---------|---------|
-| Greeting | always | Short, proud |
+| Greeting | until he is beaten | Short, proud |
+| Beaten | after his loss | He was wrong about the player; no hard feelings |
 | Fight / NotReady | signed up for him | Challenge, or what to take off |
 
 ---

@@ -56,7 +56,9 @@ the ladder (story 6) and a later companion.
 
 | Condition | Change |
 |-----------|--------|
-| Player has won a fight (`WorldFact_Arena_Won_Ebb`) | Greeting turns respectful; teaching topic offered |
+| Player has won any fight (`WorldFact_Arena_FirstWin`) | Greeting turns respectful; teaching topic offered |
+| Jean beaten (`WorldFact_Arena_Won_Jean`) | "I beat you, Jean." (one-shot), which also opens his teaching |
+| Florian dead before any win | No more fights to win: he teaches anyway once asked |
 
 ---
 
@@ -65,8 +67,10 @@ the ladder (story 6) and a later companion.
 | Topic ID | Trigger | Summary |
 |----------|---------|---------|
 | Greeting | before the first win | Brush-off: win a fight first |
-| Respect | after the first win | Curt acknowledgement |
-| Train | after the first win | Kick, Fistfighting Beginner / Expert, +1 / +5 Strength |
+| Respect | after the first win, until he is beaten himself | Curt acknowledgement |
+| Beaten | he was beaten | No excuse; the offer to teach stands |
+| NoPit | Florian dead, no win | He'll teach anyway |
+| Train | after Respect, Beaten or NoPit | Kick, Fistfighting Beginner / Expert, +1 / +5 Strength |
 
 ---
 

@@ -100,7 +100,7 @@ completedParts:
 
 failedParts:
   - fact:  KilledFact_TentMate
-    entry: "Hobb is dead. Whatever he was planning in this camp, he can't lead it now."
+    entry: "Hobb is dead. Whatever he wanted from me, it died with him."
   # joining the Company does not fail it. The final choice in the fort will, once that quest exists
 ```
 
@@ -151,8 +151,8 @@ npcs:
           - Player: "You asked me to come."
           - NPC: "Come and sit a minute. Shut the door."
           - NPC: "I haven't told you everything about me. There are workers in this camp who want to take it from the Company, and I'm the one who keeps them together. I've been doing it for years."
-          - NPC: "Some of us got out. They live in the wild, in a place the Company hasn't found. We send them what we can, and they're getting ready. When we're strong enough, they'll come back here and we'll all fight."   [sets: DialogueFact_TentMate_Reveal_Heard]
-          → HUB
+          - NPC: "Some of us got out. They live in the wild, in a place the Company hasn't found. We send them what we can, and they're getting ready. When we're strong enough, they'll come back here and we'll all fight."
+          → HUB   [every answer of the hub sets DialogueFact_TentMate_Reveal_Heard, "I should go." included]
 
       - asset: Mem_TentMate_RevealAgain        # any later night, until the player agrees
         unlock:     [DialogueFact_TentMate_Reveal_Heard, HourWindowFact_Night_21_02]
@@ -246,7 +246,7 @@ Nothing closes on either side:
 
 Checked for dead ends:
 
-- **The player leaves in the middle:** `Reveal_Heard` is set on Hobb's third line. Before it, the whole topic plays again. After it, "About what you told me."
+- **The player leaves in the middle:** `Reveal_Heard` is set by the player's first answer to "Ask me what you want to know." Before it, the whole topic plays again. After it, "About what you told me."
 - **The player never comes:** Hobb stays up every night, and the quest waits.
 - **The player comes after two in the morning:** he's asleep, and the daytime line answers until nine. The step's text gives the hours.
 - **The player works for Brossard already:** Hobb invites him all the same, and "I work for Brossard." is offered with the answers.

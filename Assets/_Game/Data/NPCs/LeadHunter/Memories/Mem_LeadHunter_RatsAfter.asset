@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Mem_LeadHunter_RatsAfter
   m_EditorClassIdentifier: Game::Game.NPC.NPCMemoryEntrySO
   unlockConditions:
-  - {fileID: 11400000, guid: d2b0087c56e382e4eadcbbb2ca6ddba9, type: 2}
+  - {fileID: 11400000, guid: 4a7890e5781adb443b958a4530d1ebe5, type: 2}
   invalidationConditions: []
   effects:
     startdialog: {fileID: 11400000, guid: c8b6bc2af018c09458da317e8e56f4bc, type: 2}

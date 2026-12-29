@@ -49,6 +49,7 @@ namespace Game.Editor.World
         private const float TUNNEL_DOOR_OFF_FACE = 0.15f;
         private const string AREAS = "RestrictedAreas";
         internal const string CELLAR_AREA = "RA_WarehouseCellar";
+        private const string CELLAR_KEY_FACT = "Assets/_Game/Data/Facts/DialogueFact_WarehouseManager_Cellar_KeyGiven.asset";
         private const string HALL_AREA = "RA_Warehouse";
         private const string DOCKS_AREA = "RA_Docks";
         internal const string TALLY_BOX = "TallyRoom";   // child box of RA_Warehouse
@@ -526,6 +527,15 @@ namespace Game.Editor.World
             owners.arraySize = 1;
             owners.GetArrayElementAtIndex(0).objectReferenceValue = guard;
             so.FindProperty("_useHours").boolValue = false;
+            // Basile lent the player its key: going in is allowed (by night RA_Docks still covers the room).
+            var keyGiven = AssetDatabase.LoadAssetAtPath<Fact>(CELLAR_KEY_FACT);
+            if (keyGiven == null) GameLog.Warn(TAG, $"{CELLAR_KEY_FACT} not found: {CELLAR_AREA} stays forbidden to a player who was lent the key.");
+            else
+            {
+                SerializedProperty legal = so.FindProperty("_legalWhile");
+                legal.arraySize = 1;
+                legal.GetArrayElementAtIndex(0).objectReferenceValue = keyGiven;
+            }
             if (warnings >= 0) so.FindProperty("_warningsBeforeFight").intValue = warnings;
             so.ApplyModifiedPropertiesWithoutUndo();
             if (cellar.MoreAreas != null)

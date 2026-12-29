@@ -135,18 +135,23 @@ notes:              # optional discoveries: shown once the quest is started, no 
 ```
 steps:
   - title: "The wolves by the farm"
-    description: "Two wolves den above the meadow, east of the barley. The drag mark from the broken fence leads to them. Once they're dead, Tellier will want to hear it."
+    description: "Two wolves den above the meadow, east of the barley. The drag mark from the broken fence leads to them."
     progressLabel: "Wolves killed"
     parts:
       - fact:  KilledFact_Monster_FantasyWolf_Meadow_A
         entry: "The wolf that slept nearest the calf is dead."
       - fact:  KilledFact_Monster_FantasyWolf_Meadow_B
         entry: "The wolf that slept by the mouth of the den is dead."
+  - title: "Back to Tellier"
+    description: "Tell Tellier that the wolves are dead. He stands by the door of his house, just past the fields gate."
+    parts:
+      - fact:  DialogueFact_FarmReeve_Wolves_Reported   # also the completed part, so its entry stays empty
+        entry: ""
 ```
 
-**One step only.** The Journal's NEXT line shows the first step not completed (`JournalPageModel.NextLead`), so an optional
-"find the farmhand" step would tell the player to look for him after the wolves are dead. The body is a note instead. The
-report is the completion itself, as in the other quests.
+**No step for the farmhand.** The Journal's NEXT line shows the first open step after the last completed one
+(`JournalPageModel.NextLead`), so an optional "find the farmhand" step would tell the player to look for him after the wolves
+are dead. The body is a note instead. The report step was added 2026-12-29 (quest audit), so NEXT says where to report.
 
 ---
 

@@ -27,7 +27,7 @@ Company's join chain, so an exclusive rival join (the gang, story 8) closes it.
 
 | Part | Fact | Entry |
 |---|---|---|
-| Start | `DialogueFact_Warden_Audience_Heard` (both answers of `Choice_Warden_Audience`) | Brossard offered me a place as a Company runner. If I take it, I can't work for any gang in this camp. The offer stands until he changes his mind. By day he's on the square, by the inner gate. |
+| Start | `DialogueFact_Warden_Audience_Heard` (both answers of `Choice_Warden_Audience`) | Brossard offered me a place as a Company runner. If I take it, I can't work for any gang in this camp. The offer stands, unless I join one of the gangs first. By day he's on the square, by the inner gate. |
 | Completed | `DialogueFact_Warden_Audience_Joined` ("I'll serve.", `extraFacts`) | I took the Company's offer. I'm a runner now, and the armor that goes with it is mine. |
 | Failed | `KilledFact_Warden` | Brossard is dead. Nobody is left to take me into the Company. |
 | Failed | `QuestFact_ManagersBottle_Failed` / `_WarehouseInventory_Failed` / `_WarehouseCellar_Failed` / `_TitheBarnShortfall_Failed` (spec-faction-9) | One line per gate quest ("I can't finish Basile's errand any more, so he can't recommend me to Brossard.") |
@@ -45,9 +45,9 @@ report, the cellar by key or by lockpick, Vogel or Pim blamed): Quest Explorer r
 
 | NPC | Memory | Topic | Notes |
 |---|---|---|---|
-| Brossard | `Mem_Warden_Audience` (gate; invalidated by `_Joined`, `QuestFact_CompanyAudience_Failed`) | "I hear you asked after me." (repeatable) | Accept: `[Join Company]` (first rank, Runner). Not shown while the Company shuns the player |
+| Brossard | `Mem_Warden_Audience` (gate; invalidated by `_Joined`, `QuestFact_CompanyAudience_Failed`) | "I hear you asked after me." (repeatable; "Not yet." → "Your loss. The offer stands, but join one of the gangs and it is gone.") | Accept: `[Join Company]` (first rank, Runner). Not shown while the Company shuns the player |
 | Tellier | `Mem_FarmReeve_AudiencePointer` (gate; invalidated by its fact, `_Heard`, `QuestFact_CompanyAudience_Failed`) | "Anything else, Reeve?" (one-shot) | Points to Brossard |
-| Basile | `Mem_WarehouseManager_AudiencePointer` (same) | "How are the books, Basile?" (one-shot) | Points to Brossard. Brossard's, Basile's and Tellier's lines are all worded for both inventory endings |
+| Basile | `Mem_WarehouseManager_AudiencePointer` (same) | "How are the books, Basile?" (one-shot) | Points to Brossard. Brossard's, Basile's and Tellier's lines are all worded for both inventory endings, and the two pointers for any of the four quests being the last one finished |
 
 ## Known limits
 

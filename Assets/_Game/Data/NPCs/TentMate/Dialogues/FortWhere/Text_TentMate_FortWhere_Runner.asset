@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_TentMate_FortWhere_Runner
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Then they'll let you through the gate. I can't tell you where to look, but you can ask around in there, and I can't.
+  text: Then they'll let you through the gate. Ask Brossard for work in the staff house. If he sends you in himself, nobody will stop you.
   nextNode: {fileID: 0}
   _voiced: 1
   _delivery: 0

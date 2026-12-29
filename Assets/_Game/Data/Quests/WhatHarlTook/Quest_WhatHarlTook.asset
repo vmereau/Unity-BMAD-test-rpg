@@ -21,7 +21,7 @@ MonoBehaviour:
     entry: Zoller took Walter's purse and called it protection. Walter has a ruined back and can't do anything about it. Hobb thought I should know.
   completedParts:
   - fact: {fileID: 11400000, guid: 977b11b7113022d4bb1aba61f4727616, type: 2}
-    entry: I told Hobb that Walter has his purse back. He'd already heard it from Walter.
+    entry: I told Hobb that Walter has his purse back. He'd already heard him counting.
   failedParts:
   - fact: {fileID: 11400000, guid: df86a1f722ae4104f8ed33c61e1c647b, type: 2}
     entry: Hobb is dead. Nobody else in the camp would have told me about Walter.
@@ -37,15 +37,19 @@ MonoBehaviour:
     - fact: {fileID: 11400000, guid: 403431fd41929c64ea7fd5ad93d00563, type: 2}
       entry: I had the purse. It was light, with a W stitched on it in red thread.
   - title: Back to the Corner
-    description: 'Give Walter his purse. He sits on a log by the fire in the Wretches'' Corner: just inside the arrival gate, on the left. A crooked pole with pale rags stands over it.'
+    description: 'Give Walter his purse. From six in the morning to ten at night he sits on a log by the fire in the Wretches'' Corner: just inside the arrival gate, on the left. A crooked pole with pale rags stands over it.'
     progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: 881e41d69fdea104da8201b9517fbe06, type: 2}
       entry: I gave Walter his purse back.
   - title: Tell Hobb
-    description: Tell Hobb that Walter has his purse back.
+    description: Tell Hobb that Walter has his purse back. He's in the yard by our huts, in the Washing Yard, from six in the morning to nine at night.
     progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: 977b11b7113022d4bb1aba61f4727616, type: 2}
       entry: 
-  notes: []
+  notes:
+  - fact: {fileID: 11400000, guid: bd4aabca34ba44e4fa66002428b78d5c, type: 2}
+    entry: I told Walter some of his money was gone. I kept ten of his coins.
+  - fact: {fileID: 11400000, guid: 83efd0ab5f2fdb845a6a629065b157b6, type: 2}
+    entry: Walter has all twenty of his coins.

@@ -11,7 +11,9 @@ there. The crates stand empty until the quest starts; the goods land in them whe
 may open the crates and even take from them without an alarm, but every take is recorded. A player who took anything
 lies whatever he reports. Basile thanks him and says he'll count it himself later: the quest still completes, at
 half the XP (75 instead of 150), but only an honest report earns his trust, so a liar never gets the `WarehouseCellar`
-key from him (changed 2026-11-29, `spec-warehouse-inventory-lie-semi-success`; lies used to fail the quest).
+key from him (changed 2026-11-29, `spec-warehouse-inventory-lie-semi-success`; lies used to fail the quest). Two game
+hours after a lie he has counted the crates himself, and says so when the player asks about the cellar
+(`WarehouseCellar.md`, `Mem_WarehouseManager_CellarRefusedLiar`, 2026-12-29).
 
 ## Prerequisites (separate `gds-quick-dev` specs, before `/quests:implement`)
 
@@ -49,6 +51,7 @@ key from him (changed 2026-11-29, `spec-warehouse-inventory-lie-semi-success`; l
 | `DialogueFact_WarehouseManager_Inventory_Clean` | `DialogueFact` | "Everything on the list is there." (nothing taken) |
 | `DialogueFact_WarehouseManager_Inventory_LiedAll` | `DialogueFact` | "Everything on the list is there." (goods taken) |
 | `DialogueFact_WarehouseManager_Inventory_LiedMissing` | `DialogueFact` | "Some of it is missing." (goods taken, blamed on someone else) |
+| `CountFact_WarehouseInventory_Told_1` | `CountFact` | 1 of `_Inventory_Clean` / `_LiedAll` / `_LiedMissing` (last step) |
 | `QuestFact_WarehouseInventory_Started` / `_Completed` / `_Failed` | `QuestFact` | IsStarted / IsCompleted / IsFailed (P3 legal-while; the cellar key reads `_Inventory_Clean`, not `_Completed`) |
 
 ### Already exists (reference only)
@@ -64,7 +67,7 @@ key from him (changed 2026-11-29, `spec-warehouse-inventory-lie-semi-success`; l
 ```
 startPart:
   fact:  DialogueFact_WarehouseManager_Inventory_Accepted
-  entry: "A shipment just came in. Basile wants it checked against his list: salt pork, bread, onions and iron in four crates on the warehouse floor."
+  entry: "A shipment just came in. Basile wants it checked against his list: salt pork, bread, onions and iron in four crates on the warehouse floor. Then I tell him what I found, at his desk in the tally room."
 
 completedParts:
   - fact:  DialogueFact_WarehouseManager_Inventory_Clean
@@ -96,6 +99,11 @@ steps:
         entry: "Onions, six."
       - fact:  WorldFact_WarehouseInventory_Crate4Checked
         entry: "Iron, four ingots."
+  - title: "Tell Basile"
+    description: "Tell Basile what I found. By day he's at his desk in the tally room, the small room on the right in the warehouse. At ten and at four he's at the top of the river ramp instead, an hour each time."
+    parts:
+      - fact:  CountFact_WarehouseInventory_Told_1      # any of the three answers; hand-in step, no entry
+        entry: ""
 ```
 
 ---
@@ -106,7 +114,9 @@ steps:
 reads:
   - QuestFact_ManagersBottle_Completed: unlocks Basile's inventory topic
 read_by:
-  - WarehouseCellar: Basile's key topic needs DialogueFact_WarehouseManager_Inventory_Clean (the honest report, not just completion)
+  - WarehouseCellar: Basile's key topic needs DialogueFact_WarehouseManager_Inventory_Clean (the honest report, not just completion);
+    either lie, two game hours later (CountFact_WarehouseManager_LieFound_1), opens a refusal of its own instead of the usual one
+  - CompanyAudience: any of the three endings counts for the audience (V21, intended)
   - P3 crates: legal while QuestFact_WarehouseInventory_Started, until _Completed / _Failed
   - P4b shipment fill: FactSeizure on QuestFact_WarehouseInventory_Started
   - Gate memories: QuestFact_WarehouseInventory_Started in their unlock
@@ -130,7 +140,7 @@ npcs:
         # Start node sets DialogueFact_WarehouseManager_Inventory_Accepted.
         dialogue:
           - NPC: "Since you ask, yes. The barge just put four crates on this floor, and I have to sign for what's in them. I'd like somebody else to count them first. I don't always trust my own eyes."
-          - NPC: "Salt pork, six. Bread, eight. Onions, six. Iron, four ingots. Open them, count, tell me. Nobody will stop you, I've told the guard you're with me. And mind, I sign for every one of them."
+          - NPC: "Salt pork, six. Bread, eight. Onions, six. Iron, four ingots. Open them, count, tell me, and leave everything where it is. Nobody will stop you, I'll tell the guard you're with me. And mind, I sign for every one of them."
 
       - asset: Mem_WarehouseManager_InventoryReport
         unlock:     [DialogueFact_WarehouseManager_Inventory_Accepted]
@@ -162,6 +172,7 @@ not count as checked. Each crate's `ContainerOpenFact._requiredFact` = `QuestFac
 
 The two "Everything on the list is there." rows never show together (one gate needs the take fact, the other is closed
 by it). The player can't confess: a take means any report is a lie. Both lies complete the quest at 75 XP and close the trust path (no cellar key).
+Goods put back in a crate don't undo the take (`ContainerTakeFact` never resets), so Basile now warns the player to leave everything where it is.
 
 ---
 

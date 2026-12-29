@@ -29,13 +29,19 @@ MonoBehaviour:
   joinChainClosedEntry: 
   steps:
   - title: The wolves by the farm
-    description: Two wolves den above the meadow, east of the barley. The drag mark from the broken fence leads to them. Once they're dead, Tellier will want to hear it.
+    description: Two wolves den above the meadow, east of the barley. The drag mark from the broken fence leads to them.
     progressLabel: Wolves killed
     parts:
     - fact: {fileID: 11400000, guid: d70e1f5f39075594cbd521d8f23aa5b9, type: 2}
       entry: The wolf that slept nearest the calf is dead.
     - fact: {fileID: 11400000, guid: a070af97e72583143adefd028d4bbf2c, type: 2}
       entry: The wolf that slept by the mouth of the den is dead.
+  - title: Back to Tellier
+    description: Tell Tellier that the wolves are dead. He stands by the door of his house, just past the fields gate.
+    progressLabel: 
+    parts:
+    - fact: {fileID: 11400000, guid: c2e7be884dadc2a47b16767e2ca4369c, type: 2}
+      entry: 
   notes:
   - fact: {fileID: 11400000, guid: a8cde0dc03091fe499a12bb3e8512e4a, type: 2}
     entry: Inside the wolves' den I found a dead man in work clothes. They had dragged him in. Nobody at the farm had said a word about anyone missing.

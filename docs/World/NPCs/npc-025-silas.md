@@ -65,7 +65,9 @@ After a win he pays the purse (the fee back plus a bonus). While the gang shuns 
 |----------|---------|---------|
 | Greeting | always | Who he is and what the pit is; ends on the reply "Understood." (`DialogueFact_Silas_Introduced`) |
 | SignUp | 19–23, next fight open (last purse claimed), after the Greeting reply | Fee for the next man |
-| Purse_Ebb | won against Nando | Pays 25 |
+| SignUpAgain_<fighter> | the same, once the fee was paid before (loss, forfeit, or eleven came) | Says the last fee is gone, asks for a new one |
+| Purse_<fighter> | won against him | Pays 25 / 50 / 80 / 150, once |
+| Dead_<fighter> | he died before he was beaten | Strikes him from the book, once |
 
 ---
 

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Colm_Crate
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: I dropped a crate off the quay. Six bottles of beer for the garrison. It floated off, and now it's stuck on the rocks by the far bank. I can see it from here, and I can't get to it.
+  text: I dropped a crate off the quay. Six bottles of beer for the garrison. It floated off, and now it's stuck on the rocks by the far bank. I can see it from the quay, and I can't get to it.
   nextNode: {fileID: 11400000, guid: 4c49a43f16a551b498518ae73fc578d3, type: 2}
   _voiced: 0
   _delivery: 0

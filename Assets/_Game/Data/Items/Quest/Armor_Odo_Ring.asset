@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Inventory.ArmorSO
   itemId: f3fa45ab11864c0e9971d235f291553c
   itemName: Luc's Ring
-  description: A thin copper band, worn smooth and nearly through at the back. Someone has scratched ODO inside it. Worth next to nothing, so nobody ever bothered to take it off him.
+  description: A thin copper band, worn smooth and nearly through at the back. Someone has scratched LUC inside it. Worth next to nothing, so nobody ever bothered to take it off him.
   icon: {fileID: 21300000, guid: b44bebad704b80b46b585da489086893, type: 3}
   maxStacks: 1
   worldItemPrefab: {fileID: 7864695094672773416, guid: 50a47c2f153c2d14e989d328957bb568, type: 3}
@@ -23,6 +23,8 @@ MonoBehaviour:
   isIngredient: 0
   isCraftingMaterial: 0
   isQuestItem: 0
+  isTradeGood: 0
+  document: {fileID: 0}
   equipVisualPrefab: {fileID: 0}
   strengthBonus: 0
   dexterityBonus: 0
@@ -32,4 +34,5 @@ MonoBehaviour:
     slash: 1
     blunt: 1
     pierce: 1
+  offhandArmPose: 0
   slot: 3

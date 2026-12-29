@@ -59,7 +59,7 @@ which route the player took:
    confrontations are optional.
 5. **The side.**
    - **Company:** tell Brossard about the tunnel (both ends found), with or without the names. Nobody is removed
-     (they're kept for later quests). The guards get a slap on the wrist (a month's pay, the worst posts), and
+     (they're kept for later quests). The guards get a slap on the wrist (a month's pay), and
      Rocco's goods and money are seized.
    - **Gang:** tell Rocco "I've been through your tunnel" and pick "I'm with you". Rocco hands the player a cover
      story: he only took some field grain to feed his friends. The player tells Brossard that story. Brossard doesn't
@@ -148,9 +148,9 @@ completedParts:     # ANY true → completed
   - fact:  DialogueFact_Warden_Smuggling_ReportedAll
     entry: "I told Brossard about the tunnel and named the men who keep it. The two guards lose a month's pay, and Rocco loses his goods and his purse."
   - fact:  DialogueFact_Warden_Smuggling_Reported
-    entry: "I told Brossard about the tunnel between his cellar and the gang house. Rocco's goods are seized. I gave Brossard no names, so he's looking for the men who helped."
+    entry: "I told Brossard about the tunnel between his cellar and the gang house. Rocco's goods are seized. I gave Brossard no names, so he paid me half of what he would have."
   - fact:  DialogueFact_Warden_Smuggling_CoverStory
-    entry: "I told Brossard what Rocco wanted him told: a bit of field grain for friends, nothing more. Rocco paid a fine, stood a morning on the stage, and kept his tunnel."
+    entry: "I told Brossard what Rocco wanted him told: a bit of field grain for friends, nothing more. Rocco will pay a fine and stand a morning on the stage, and he keeps his tunnel."
 
 failedParts:        # only the giver's death (validator V24)
   - fact:  KilledFact_Warden
@@ -179,7 +179,7 @@ steps:
     # Either end first: the step shows as soon as one part is true.
 
   - title: "Who's in on it"
-    description: "Find out which men help Rocco with the tunnel, at both ends."
+    description: "Find out which men help Rocco with the tunnel, at both ends. I can also go to Brossard without their names: by day he's on the square, by the inner gate."
     parts:
       - fact:  DialogueFact_DockGuard_Smuggling_Named
         entry: "Dietmar Haas, the night dock guard, is paid to count twelve crates and write down ten."
@@ -189,27 +189,30 @@ steps:
         entry: "Ketch guards the gang's hidden door, the one behind the nets."
     # Optional: the route-only report doesn't need it.
 
-  - title: "Rocco's version"
-    description: "Rocco wants me to lie to the Warden for him."
+  - title: "Tell Brossard"
+    description: "Tell Brossard how the goods get out of the camp. By day he's on the square, by the inner gate."
     parts:
-      - fact:  DialogueFact_StashOwner_Smuggling_Joined
-        entry: "Rocco wants Brossard told that he only took some field grain to feed his friends. Nothing else."
-    # Hidden unless the player sides with Rocco.
+      - fact:  CountFact_SmugglersTunnel_Told_1      # any of the three endings; hand-in step, no entry
 
-  - title: "Down at the docks"
-    description: "Most of what leaves the camp goes by barge. Brossard told me to start at the docks."
-    parts:
-      - fact:  QuestFact_WarehouseCellar_Started
-        entry: "Brossard sent me to the docks, to talk to Basile Perrin at the warehouse."
-    # Added by /quests:implement WarehouseCellar (2026-11-29), appended so earlier step indices hold.
+notes:              # shown while the quest is started and the fact is true; never needed to finish
+  # NpcLacksItem notes on the accomplices' keys: see NPC Involvement.
+  - fact:  QuestFact_WarehouseCellar_Started
+    entry: "Brossard sent me to the docks, to talk to Basile Perrin at the warehouse."
+  - fact:  QuestFact_GangNightRun_Completed
+    entry: "Rocco trusts me with his keys and his tunnel."
+  - fact:  DialogueFact_StashOwner_Smuggling_Joined
+    entry: "Rocco wants Brossard told that he only took some field grain to feed his friends. Nothing else. By day Brossard is on the square, by the inner gate."
+  - fact:  FactionMemberFact_Gang
+    entry: "My name is in Rocco's ledger now, so I won't tell Brossard about the tunnel. Rocco knows what to tell him instead. By day he's in the gang house on the lake shore, and from six in the evening he's at the gang's fire in Pitside."
+  - fact:  KilledFact_DockGuard
+    entry: "Dietmar Haas, the night dock guard, is dead. If he knew anything about the night barges, he can't tell me now."
+  - fact:  KilledFact_GateGuard
+    entry: "Emil Maurer, the night guard of the wilderness gate, is dead. If he knew anything about the boats on the lake, he can't tell me now."
+  - fact:  KilledFact_GangDoorman
+    entry: "Ketch, the gang's doorman, is dead. If he knew what's behind the nets, he can't tell me now."
 
-  - title: "A friend in the gang"
-    description: "Rocco won't trust me with his tunnel until I've carried something through it for him."
-    parts:
-      - fact:  QuestFact_GangNightRun_Completed
-        entry: "Rocco trusts me with his keys and his tunnel."
-    # Added by /quests:implement GangNightRun (2026-11-30), appended (step index 5) so earlier step indices hold.
-
+# Until 2026-12-29 the first three notes were steps 3 to 5 ("Rocco's version", "Down at the docks", "A friend in the
+# gang"). They were optional, so they stood as open steps on the other paths.
 # Adding steps before the existing ones shifts QuestFact step indices: add them at the end, or edit through
 # Quest Explorer, which remaps them.
 ```
@@ -277,8 +280,8 @@ npcs:
           - Player: "There's a tunnel from your warehouse cellar to the gang house."  → Text_Warden_Report_Route  [sets: DialogueFact_Warden_Smuggling_Reported]  [requires: Mem_Warden_GateRoute]
           - Player: "It's Rocco. He takes field grain to feed his friends. That's all there is."  → Text_Warden_Report_Cover  [sets: DialogueFact_Warden_Smuggling_CoverStory]  [requires: Mem_Warden_GateJoined]
           - Player: "Not yet."  → END
-          - NPC (All): "A tunnel out of my own cellar, and two of my own men helping them. They lose a month's pay, and they get the worst posts I have. This evening I seize Rocco's goods, and his purse with them. Forty coin. For once, somebody earned it."
-          - NPC (Route): "A tunnel, and you can't tell me who runs it. I will seize Rocco's goods this evening, and find the men who helped him myself. Twenty coin."
+          - NPC (All): "A tunnel out of my own cellar, and two of my own men helping them. They lose a month's pay. My men go down now and seize Rocco's goods, and his purse with them. Forty coin. It does not clear your debt, but for once somebody earned it."
+          - NPC (Route): "A tunnel, and you can't tell me who runs it. My men go down now and seize Rocco's goods. The names would have doubled this. Twenty coin. You still owe your debt."
           - NPC (Cover): "Field grain, for his friends. I don't believe that is all of it, and he will know I don't. But it is enough to punish him for. Rocco pays for the grain and stands a morning on the stage. Now go."
 
       - asset: Mem_Warden_GateRoute          # gate memory, no start dialogue
@@ -300,7 +303,7 @@ npcs:
     memories:
       - asset: Mem_StashOwner_Tunnel
         unlock:     [QuestFact_SmugglersTunnel_Started, WorldFact_Smuggling_GangEndFound]
-        invalidate: [DialogueFact_StashOwner_Smuggling_Joined, DialogueFact_StashOwner_Smuggling_Refused, DialogueFact_Warden_Smuggling_Reported, DialogueFact_Warden_Smuggling_ReportedAll, QuestFact_GangNightRun_Started]
+        invalidate: [DialogueFact_StashOwner_Smuggling_Joined, DialogueFact_StashOwner_Smuggling_Refused, DialogueFact_Warden_Smuggling_Reported, DialogueFact_Warden_Smuggling_ReportedAll, QuestFact_GangNightRun_Started, KilledFact_Warden]
         # QuestFact_GangNightRun_Started added by GangNightRun: once Rocco sends the player through the tunnel himself,
         # the side question moves to his run report (Mem_StashOwner_RunReport_Voss) or RunSide topic.
         dialogue_topic: Tunnel   # "I've been through your tunnel."
@@ -318,7 +321,7 @@ npcs:
         # One-shot: the start node sets DialogueFact_StashOwner_SmugglingAfter_Paid, which carries Rocco's 40 gold
         # (decided 2026-11-28: Rocco pays, not Brossard). Later gang quests bring their own hook topic.
         dialogue:
-          - NPC: "A morning on the stage and a fine I'll have back in a week. Cheap. You kept your mouth shut and said the right thing, which is more than most. Here's your share. When you want proper work, you know where my door is."
+          - NPC: "A morning on the stage and a fine I'll have back in a week. Cheap. You kept your mouth shut and said the right thing, which is more than most. Here's your share."
 
       - asset: Mem_StashOwner_SmugglingAfter_Reported
         unlock:     [DialogueFact_Warden_Smuggling_Reported]   # also ReportedAll: needs a second memory (AND-only unlocks), same topic and dialogue
@@ -348,6 +351,13 @@ npcs:
           - Player: "I saw you in the gang's basement last night."  → Text_DockGuard_Smuggling_Named  [sets: DialogueFact_DockGuard_Smuggling_Named]  [requires: Mem_DockGuard_GateMeeting]
           - Player: "Nothing."  → END
           - NPC (Named): "All right. They pay me to count twelve crates and write down ten, and I don't ask what's in them. Tell Brossard, and I lose a month's pay. But if Rocco hears it was you, he'll have you thrown in the lake. The docks close at nine. Out."
+
+      - asset: Mem_DockGuard_SmugglingAfter
+        unlock:     [DialogueFact_Warden_Smuggling_ReportedAll]
+        invalidate: []
+        dialogue_topic: SmugglingAfter   # "About Brossard."
+        dialogue:
+          - NPC: "You told Brossard about my count. He's taken a month's pay off me. So now twelve crates go out and I write down twelve, same as the rule says. And the docks close at nine. Out."
 
       - asset: Mem_DockGuard_GateTally     # gate memories, no start dialogue
         unlock: [WorldFact_Smuggling_DockTallyTaken]
@@ -382,6 +392,13 @@ npcs:
           - Player: "There's a gang key in the chest by your bed."  → Text_GateGuard_Smuggling_Named  [sets: DialogueFact_GateGuard_Smuggling_Named]  [requires: Mem_GateGuard_GateKey]
           - Player: "Nothing."  → END
           - NPC (Named): "Five coins a boat. My daughter's ill at home, and the healer wants more than the Company pays me in a month. I don't carry anything, I don't touch anything. I look at the road when the boats go by. That's all. Please. That's all it is."
+
+      - asset: Mem_GateGuard_SmugglingAfter
+        unlock:     [DialogueFact_Warden_Smuggling_ReportedAll]
+        invalidate: []
+        dialogue_topic: SmugglingAfter   # "About Brossard."
+        dialogue:
+          - NPC: "You told Brossard about me and the boats. I've lost a month's pay for it. I'm sorry, I know I took Rocco's coin. But that money was for my daughter's healer. Please, just let me watch the road."
 
       - asset: Mem_GateGuard_GateTally
         unlock: [WorldFact_Smuggling_DockTallyTaken]
@@ -489,4 +506,4 @@ rewards:
   (100 XP), `_Completed` (150 XP), `_ReportedAll` (40 gold), `_Reported` (20 gold), `_BrannsShare` (40 gold, on `_Paid`)
 - [x] Registered — `QuestEventsManager` (synced) and `QuestLogUI._allQuests`
 - [x] `quest_report SmugglersTunnel` shows no Error / Warning (audit: 0 issues on this quest and on all 99 memories)
-- [x] Deferred trust steps added once the trust quests exist ("Down at the docks", step index 4; "A friend in the gang", step index 5)
+- [x] Deferred trust steps added once the trust quests exist ("Down at the docks", "A friend in the gang"); notes since 2026-12-29

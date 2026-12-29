@@ -75,4 +75,5 @@ bed and goes down to the gang's basement at two each night to settle the count w
 | KilledFact | `Assets/_Game/Data/Enemies/StartingTown/Generic/KilledFact_DockGuard.asset` |
 | Dialogues | `Dialogues/Smuggling/` ("About the night barges.", SmugglersTunnel: evidence choices set `DialogueFact_DockGuard_Smuggling_Named`) |
 | Memories | `Mem_DockGuard_Smuggling` (unlock `QuestFact_SmugglersTunnel_Started`); gate memories `_GateTally`, `_GateKey`, `_GateMeeting` |
+| After the report | `Dialogues/SmugglingAfter/` ("About Brossard.", repeatable): `Mem_DockGuard_SmugglingAfter`, unlocked by `DialogueFact_Warden_Smuggling_ReportedAll` (the player gave Brossard his name, he lost a month's pay) |
 | Scene instance | `StartingTown.unity` → `DockGuard` (`NPC_base Variant` + `NpcRoutine`) |

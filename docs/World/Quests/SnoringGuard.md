@@ -56,13 +56,14 @@ quest is light and funny, and shows how slack the guards are.
 | `DialogueFact_Ansel_Snoring_KilledHeard` | `DialogueFact` | Ansel's answer to the dead guard |
 | `WorldFact_Hobb_SnoringThanks_Played` | `WorldFact` | Hobb's line has played (talk opener) |
 | `KilledFact_Ansel` | `KilledFact` | Ansel dead |
+| `CountFact_SnoringGuard_Told_1` | `CountFact` | 1 of `_Snoring_Thanked` / `_PaidHeard` (last step) |
 | `QuestFact_SnoringGuard_Started` / `_Completed` / `_Failed` | `QuestFact` | Computed |
 
 ### Already exists
 
 | Asset name | Type | Use |
 |---|---|---|
-| `HourWindowFact_Night_21_06` | `HourWindowFact` | The guard only talks about the bed at night |
+| `HourWindowFact_Night_21_06` | `HourWindowFact` | The guard only talks about the bed at night, and Ansel's three answers are hidden until it ends |
 | `KilledFact_CompanyGuard_NightPatrol` | `KilledFact` | The guard dead |
 
 ---
@@ -94,10 +95,15 @@ failedParts:
 ```
 steps:
   - title: "A quiet night"
-    description: "Get the guard out of the bunkhouse, then tell Ansel. The bunkhouse is in the East Court: from the square, through the gap in the log wall, under the cartwheel. It's the first building on the right. The guard is there from nine in the evening until six."
+    description: "Get the guard out of the bunkhouse in the East Court: from the square, through the gap in the log wall, under the cartwheel. It's the first building on the right. The guard is there from nine in the evening until six."
     parts:
       - fact:  DialogueFact_NightGuard_Bunk_Dealt
         entry: "I talked to the guard. I should tell Ansel in the morning."
+  - title: "Tell Ansel"
+    description: "Tell Ansel about the guard. By day he splits firewood in the East Court, by the bunkhouse."
+    parts:
+      - fact:  CountFact_SnoringGuard_Told_1      # either answer; hand-in step, no entry
+        entry: ""
 ```
 
 ---
@@ -136,23 +142,23 @@ npcs:
           # A: NPC: "You'd do that? Thank you! I won't hold you to it, he's a guard after all. He's in there from nine until six. Just follow the noise."
           # B: NPC: "I did. He told me his guards don't sleep on duty, so I must have dreamt it. How? I can't sleep!"
 
-      # Ansel's answer. Player line in the first three: "I talked to the guard."
-      - asset: Mem_Ansel_Snoring_Thanks
+      # Ansel's answer. Player line in the first three: "I talked to the guard." They wait for the morning: he speaks of a night that is over.
+      - asset: Mem_Ansel_SnoringThanks
         unlock:     [DialogueFact_NightGuard_Bunk_Left]
-        invalidate: [DialogueFact_Ansel_Snoring_Thanked, DialogueFact_NightGuard_Bunk_Fought, KilledFact_CompanyGuard_NightPatrol]
+        invalidate: [DialogueFact_Ansel_Snoring_Thanked, DialogueFact_NightGuard_Bunk_Fought, KilledFact_CompanyGuard_NightPatrol, HourWindowFact_Night_21_06]
         dialogue:
           - NPC: "You got him out! Thank you. That's the first quiet we've had all month. Half the bunkhouse wants to shake your hand."   [sets: DialogueFact_Ansel_Snoring_Thanked]
-      - asset: Mem_Ansel_Snoring_ThanksFought
+      - asset: Mem_Ansel_SnoringThanksFought
         unlock:     [DialogueFact_NightGuard_Bunk_Fought]
-        invalidate: [DialogueFact_Ansel_Snoring_Thanked, KilledFact_CompanyGuard_NightPatrol]
+        invalidate: [DialogueFact_Ansel_Snoring_Thanked, KilledFact_CompanyGuard_NightPatrol, HourWindowFact_Night_21_06]
         dialogue:
           - NPC: "You fought a guard so we could sleep! Thank you. Are you hurt? It was louder than the snoring, but it was over a lot sooner."   [sets: DialogueFact_Ansel_Snoring_Thanked]
-      - asset: Mem_Ansel_Snoring_Paid
+      - asset: Mem_Ansel_SnoringPaid
         unlock:     [DialogueFact_NightGuard_Bunk_Paid]
-        invalidate: [DialogueFact_Ansel_Snoring_PaidHeard, KilledFact_CompanyGuard_NightPatrol]
+        invalidate: [DialogueFact_Ansel_Snoring_PaidHeard, KilledFact_CompanyGuard_NightPatrol, HourWindowFact_Night_21_06]
         dialogue:
           - NPC: "He told us. You took ten coins from him and left him in there. You offered to help, and you made money out of our sleep. Don't talk to me."   [sets: DialogueFact_Ansel_Snoring_PaidHeard]
-      - asset: Mem_Ansel_Snoring_Killed
+      - asset: Mem_Ansel_SnoringKilled
         unlock:     [DialogueFact_Ansel_Snoring_Accepted, KilledFact_CompanyGuard_NightPatrol]
         invalidate: [DialogueFact_Ansel_Snoring_Thanked, DialogueFact_Ansel_Snoring_PaidHeard, DialogueFact_Ansel_Snoring_KilledHeard]
         dialogue:

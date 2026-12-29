@@ -94,8 +94,8 @@ vague phrases (Valentin, 2026-12-24). First drafts:
 | Left in the meadow | "Pim told me you got his scythe back from the meadow. Tellier had no business talking him into going after wolves. Thank you for helping him." |
 | The one that floated off | "Jordi told me you swam across the river for his crate. He'd have been paying for it until spring. Thank you for doing that." |
 | The snoring guard | "Ansel told me you got that guard out of the bunkhouse. They hadn't slept properly in weeks. That was good of you." |
-| The other end of the saw | "You worked the big saw all afternoon so Remi could rest his hand. You kept him out of the Corner. Thank you for that." |
-| The sweepings | "Gerrit told me you carried his grain to the Wretches' Corner. Walter and the others have a proper meal because of you. Thank you." |
+| The other end of the saw | "You worked the big saw for four hours so Remi could rest his hand. You kept him out of the Corner. Thank you for that." |
+| The sweepings | "You carried Gerrit's grain to the Wretches' Corner. Walter and the others have a proper meal because of you. Thank you." |
 
 #### How the chain opens
 

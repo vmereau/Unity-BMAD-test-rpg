@@ -55,7 +55,7 @@ His death ends the chain; beating him ends it too.
 | Condition | Change |
 |-----------|--------|
 | Signed up to fight him (`WorldFact_Arena_SignedUp_Cassius`) | "Ready?" topic (bare-handed) or the not-ready line |
-| Beaten in the pit (`WorldFact_Arena_Won_Cassius`) | Florian pays the purse; no greeting change yet (story 8 adds the camp's lines) |
+| Beaten in the pit (`WorldFact_Arena_Won_Cassius`) | Florian pays the purse; the camp has its lines about the new champion; his greeting gives way to a sore brush-off |
 
 ---
 
@@ -63,7 +63,9 @@ His death ends the chain; beating him ends it too.
 
 | Topic ID | Trigger | Summary |
 |----------|---------|---------|
-| Greeting | always | Contempt |
+| Greeting | until he is beaten | Contempt |
+| Champion | after his loss, once | Sore, still mocking |
+| Beaten | after the Champion line | Sends the player away |
 | Fight / NotReady | signed up for him | Challenge, or mockery about the gear |
 
 ---

@@ -47,7 +47,7 @@
 
 ## Background
 
-Vogel has stood the fields gate for two seasons and holds the fort's second key to the tithe barn. He sells two or
+Vogel has stood the fields gate for two seasons and holds the fort's second key to the tithe barn. He sells
 three sacks a week to the gang's black market through Rocco, carefully enough that Tellier's count is only ever a little
 short. He thinks of it as a tax on a Company that taxes everyone.
 
@@ -65,7 +65,7 @@ The thief. Caught at the barn door 00–03 (`WorldFact_TitheBarn_ThiefCaught`), 
 is refused. Removed 12 h after Tellier hears his name (`ElapsedFact_FarmReeve_Shortfall_ReportedGuard_12h`, scene
 `FactRemovedObject` wrapper). His death fails the quest (`KilledFact_BarnGuard`).
 
-Topics: `NightPatrol` (00–03 via `HourWindowFact_Night_00_03`, until caught: "walking the fields for the fort, back to the camp"), `NightTalk` (by day, quest started + `WorldFact_TitheBarn_VennSeenAtNight`: shushes the player, meet me at the barn door after midnight; replaces `BarnTalk`), `Greeting` (by day, until caught), `BarnTalk` (quest started, until caught: blames the workers, brush-off), `Caught` (deal / refuse; refuse = calm threat, dialogue only), `AfterRefused`, `AfterDeal`, `AfterReported`.
+Topics: `NightPatrol` (00–03 via `HourWindowFact_Night_00_03`, until caught: "walking the fields for the fort, back to the camp"), `NightTalk` (by day, quest started + `WorldFact_TitheBarn_VennSeenAtNight`: shushes the player, meet me at the barn door after midnight; replaces `BarnTalk`), `Greeting` (by day, until caught), `BarnTalk` (quest started, until caught: blames the workers, brush-off), `Caught` (deal / refuse; refuse = calm threat, dialogue only; the deal names Pim, so "What's it worth to you?" needs `Mem_BarnGuard_GatePimAlive`), `AfterRefused`, `AfterDeal`, `AfterReported`.
 
 ---
 

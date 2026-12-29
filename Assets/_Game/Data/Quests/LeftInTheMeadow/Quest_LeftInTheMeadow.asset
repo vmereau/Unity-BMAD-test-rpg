@@ -21,7 +21,7 @@ MonoBehaviour:
     entry: Tellier talked Pim into going after the wolves. Pim ran and left his scythe up there. If Tellier finds out, it goes on Pim's debt, so I said I'd get it.
   completedParts:
   - fact: {fileID: 11400000, guid: 7d6606db78250f748b2a6ec3a81d7c0a, type: 2}
-    entry: Pim has his scythe back, and Tellier doesn't know it was ever gone.
+    entry: Pim has his scythe back, and Tellier never found out who lost it.
   - fact: {fileID: 11400000, guid: 5c119155c8278154682d48645997e23b, type: 2}
     entry: I gave the scythe to Tellier. He paid me five coins, put ten on Pim's debt, and said he'd never asked him to go.
   failedParts:
@@ -37,9 +37,9 @@ MonoBehaviour:
     progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: ab6646e8ca33f344488b60659899e4fe, type: 2}
-      entry: I found the scythe in the straw, a few steps from the wolves.
+      entry: I found the scythe on the drag mark just past the beech, a few steps from the wolves.
   - title: Back to the farm
-    description: Give the scythe back to Pim, at the edge of the wheat.
+    description: Give the scythe back to Pim. He's at the edge of the wheat from six in the morning to nine at night.
     progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: 277d660ff0f5cfd48a5b50057a3e5a87, type: 2}

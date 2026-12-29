@@ -135,11 +135,17 @@ npcs:
       - node: Choice_Cook_Note_Beers
         dialogue:
           - NPC: "And about the beers: if you took some, consider them a gift of goodwill."
-          - Player: "I did not take the beers."  → Text_Cook_Note_NoBeers  [sets: DialogueFact_Cook_Note_Mentioned, extraFacts: DialogueFact_Cook_ThiefSide_Revealed]
+          - Player: "I did not take the beers."  → Text_Cook_Note_NoBeers  [sets: DialogueFact_Cook_Note_Mentioned, extraFacts: DialogueFact_Cook_ThiefSide_Revealed]  [requires: Mem_Cook_BeersLeft]
           - Player: "I'll make good use of them."  → Text_Cook_Note_KeptBeers  [sets: DialogueFact_Cook_Note_Mentioned, extraFacts: DialogueFact_Cook_ThiefSide_Revealed]  [requires: Mem_Cook_BeersTaken]
-          - NPC (NoBeers): "That's the spirit! You took the note and left the rest. Can I count on you to be that honest with me next time?"
+          - Player: "I did not take the beers." (a lie)  → Text_Cook_Note_LiedBeers  [sets: the same two facts]  [requires: Mem_Cook_BeersTaken]
+          - NPC (NoBeers): "That's the spirit! You took the note and left my beer alone. Can I count on you to be that honest with me next time?"
           - NPC (KeptBeers): "Good. And if anyone asks where you got them, tell them the canteen has more. Why waste a chance to bring me custom?"
-          # Both texts end the chain (back to the topic list, where "What can you teach me?" now shows).
+          - NPC (LiedBeers): "Didn't you? I set three bottles beside that note, friend, and I count my beer. You took some, and you're welcome to them. But why tell me you didn't? Quick hands are no use to me if I can't believe a word you say, are they?"
+          # The three texts end the chain (back to the topic list, where "What can you teach me?" now shows).
+
+      - asset: Mem_Cook_BeersLeft    # gate memory, no start dialogue: the honest answer
+        unlock:     []
+        invalidate: [WorldFact_Cook_StoreBeerTaken]
 
       - asset: Mem_Cook_BeersTaken   # gate memory, no start dialogue
         unlock:     [WorldFact_Cook_StoreBeerTaken]

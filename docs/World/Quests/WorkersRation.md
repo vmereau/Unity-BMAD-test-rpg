@@ -88,7 +88,12 @@ steps:
     description: "Ask Tonio for my daily ration and eat a bowl of the Worker's Soup. He serves in the canteen, the slate roof beside the stage, from seven in the morning to nine at night."
     parts:
       - fact:  MealEatenFact_WorkersSoup
-        entry: "I ate my first bowl of the Worker's Soup."
+        entry: "I ate my first bowl of the Worker's Soup. I should tell Tonio."
+  - title: "Tell Tonio"
+    description: "Tell Tonio I ate the soup. He's at the canteen counter from seven in the morning to nine at night."
+    parts:
+      - fact:  DialogueFact_KitchenHand_Ration_Done      # the ending's own fact; hand-in step, no entry
+        entry: ""
 ```
 
 ---

@@ -97,6 +97,8 @@ Brossard runs Altenau Camp for the Company. He uses punishment as theater: every
   failed, or the chain closed), invalidated by its own `DialogueFact_Warden_AudienceClosed` and `DialogueFact_StashOwner_Ledger_Joined`
   (Brossard doesn't know of the ledger). The only word the player gets: `CompanyAudience` is never started, so not in the log.
 
+- WardensErrand (`docs/World/Quests/WardensErrand.md`): `Dialogues/Errand/`, assign and report topics. Both close on
+  `QuestFact_WardensErrand_Failed` (he or one of the four managers died before the report).
 - BetterWorkBetterFood (`docs/World/Quests/BetterWorkBetterFood.md`): `Dialogues/BookErrand/` sends a Company man to the ledger room
   (`DialogueFact_Warden_BookErrand_Given` makes the room legal), `BookErrandReport/` pays 10 gold. `FortQuestions/`: naming Hobb pays 30 gold
   and fails the quest.

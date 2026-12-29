@@ -14,7 +14,7 @@ Pim to go.
 ## Story beats
 
 1. **Pim** asks for help at the edge of the wheat. He went because of what Tellier said, and he's too scared to go back.
-2. **The meadow.** The scythe lies in the straw beside the big bare beech, close to the wolves. A careful player can take it
+2. **The meadow.** The scythe lies on the drag mark just past the big bare beech, close to the wolves. A careful player can take it
    and leave without a fight. The wolves can also be killed first, for Tellier's quest or not.
 3. **Who gets it:**
 
@@ -49,7 +49,7 @@ Pim to go.
 | `DialogueFact_FieldHand_ScytheAfter_Heard` | `DialogueFact` | Pim's line after Tellier got it has played |
 | `HasItemFact_PimsScythe` | `HasItemFact` | The player carries the scythe, or once `DialogueFact_Scythe_HandedOver` is true |
 | `WorldFact_Hobb_ScytheThanks_Played` | `WorldFact` | Hobb's line has played (talk opener) |
-| `QuestFact_LeftInTheMeadow_Started` / `_Completed` / `_Failed` | `QuestFact` | Computed |
+| `QuestFact_LeftInTheMeadow_Failed` | `QuestFact` | IsFailed: closes Tellier's `Scythe` topic, so a failed quest can't be completed. Created 2026-12-29 (quest audit); nothing needs `_Started` / `_Completed` |
 
 ### Already exists
 
@@ -71,7 +71,7 @@ startPart:
 
 completedParts:
   - fact:  DialogueFact_FieldHand_Scythe_Returned
-    entry: "Pim has his scythe back, and Tellier doesn't know it was ever gone."
+    entry: "Pim has his scythe back, and Tellier never found out who lost it."
   - fact:  DialogueFact_FarmReeve_Scythe_Given
     entry: "I gave the scythe to Tellier. He paid me five coins, put ten on Pim's debt, and said he'd never asked him to go."
 
@@ -92,9 +92,9 @@ steps:
     description: "Find the scythe by the big bare beech in the meadow, beside the farm. Two wolves lie close to it."
     parts:
       - fact:  HasItemFact_PimsScythe
-        entry: "I found the scythe in the straw, a few steps from the wolves."
+        entry: "I found the scythe on the drag mark just past the beech, a few steps from the wolves."
   - title: "Back to the farm"
-    description: "Give the scythe back to Pim, at the edge of the wheat."
+    description: "Give the scythe back to Pim. He's at the edge of the wheat from six in the morning to nine at night."
     parts:
       - fact:  DialogueFact_Scythe_HandedOver
         entry: ""
@@ -202,7 +202,7 @@ npcs:
     memories:
       - asset: Mem_FarmReeve_Scythe
         unlock:     [DialogueFact_FieldHand_Scythe_Accepted, HasItemFact_PimsScythe]
-        invalidate: [DialogueFact_Scythe_HandedOver]
+        invalidate: [DialogueFact_Scythe_HandedOver, QuestFact_LeftInTheMeadow_Failed]
         dialogue_topic: Scythe
         dialogue:
           - Player: "I found this scythe in the meadow."
@@ -249,7 +249,7 @@ Checked for dead ends:
 - It's a quest item (`isQuestItem`), so it can't be sold, dropped or put in a chest.
 - The wolves can be alive or dead at any point: Pim's words follow.
 - If Pim is blamed for the grain before the offer, he doesn't make it. If it happens later, the quest fails when he's taken away. Tellier can still
-  be given the scythe during those twelve hours.
+  be given the scythe during those twelve hours. Once the quest has failed (Pim taken away or dead), his topic is closed.
 - If Tellier is dead, only Pim's ending is left. Pim still says Tellier will put it on his debt: add a line without Tellier's name if it's
   worth recording.
 

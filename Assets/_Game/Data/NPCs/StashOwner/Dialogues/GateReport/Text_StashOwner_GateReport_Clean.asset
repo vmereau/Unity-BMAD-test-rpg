@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_StashOwner_GateReport_Clean
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Emil came by the fire. He got all ten, and he thanked me for it. Good. I can't say that of every man I've sent with my coin, newcomer.
+  text: One of my men watched you at the gate. You gave Emil all ten, so now I know you don't steal from me. Good. I can't say that of every man I've sent with my coin, newcomer.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

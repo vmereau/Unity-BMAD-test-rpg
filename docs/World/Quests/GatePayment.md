@@ -14,7 +14,7 @@ Second gang trust quest (chain: `CompanyPaper` → `GatePayment` → `GangNightR
 hands; this one tests their pockets. Rocco gives the newcomer ten coin to carry to Emil Maurer (`GateGuard`), the night
 guard of the wilderness gate, paid five a boat to watch the road while the gang's boats go by on the lake. The
 player can short Emil and keep five, like the lie in `WarehouseInventory`: the quest still completes, at half the
-XP, but Emil asks Rocco about the rest, and a skimmer never gets the night run (`GangNightRun` unlocks on the honest
+XP, but one of Rocco's men watches the handover, and a skimmer never gets the night run (`GangNightRun` unlocks on the honest
 ending only). The tunnel then stays reachable the other ways (lockpicks, looted or stolen keys).
 
 Paying Emil also shows the player one of the accomplices: his `SmugglersTunnel` confrontation gains a choice.
@@ -48,6 +48,9 @@ None. Gold-cost choices (`ChoiceOption.goldCost`) and hour-window memory conditi
 | `DialogueFact_StashOwner_Gate_Clean` | `DialogueFact` | Start node `Start_StashOwner_GateReport_Clean` (honest ending; unlocks `GangNightRun`) |
 | `DialogueFact_StashOwner_Gate_Short` | `DialogueFact` | Start node `Start_StashOwner_GateReport_Short` (skim ending) |
 | `HourWindowFact_Night_21_06` | `HourWindowFact` | 21 → 6 (Emil at the gate). Pull-only: memory conditions only, never a quest part |
+| `DialogueFact_StashOwner_Gate_EmilDead` | `DialogueFact` | Start node `Start_StashOwner_EmilDead` (Emil died before he was paid) |
+| `CountFact_GatePayment_Delivered_1` | `CountFact` | 1 of `_Gate_Paid` / `_Gate_Skimmed` |
+| `CountFact_GatePayment_Told_1` | `CountFact` | 1 of `_Gate_Clean` / `_Gate_Short` |
 | `QuestFact_GatePayment_Started` | `QuestFact` | IsStarted |
 | `QuestFact_GatePayment_Completed` | `QuestFact` | IsCompleted |
 
@@ -70,9 +73,9 @@ startPart:
 
 completedParts:
   - fact:  DialogueFact_StashOwner_Gate_Clean
-    entry: "Emil got all ten, and he told Rocco so. Now Rocco knows I don't steal from him."
+    entry: "Emil got all ten, and one of Rocco's men saw it. Now Rocco knows I don't steal from him."
   - fact:  DialogueFact_StashOwner_Gate_Short
-    entry: "Emil got five and went asking Rocco about the rest. Rocco let me keep it, and that's all I'll get from him."
+    entry: "Emil got five, and one of Rocco's men saw it. Rocco let me keep the rest, but I won't carry anything for him again."
 
 failedParts:        # completed wins once it is true
   - fact:  DialogueFact_Warden_Smuggling_Reported
@@ -83,9 +86,27 @@ failedParts:        # completed wins once it is true
     entry: "I told Rocco I'm with the Warden. The errand is off."
   - fact:  KilledFact_StashOwner
     entry: "Rocco is dead. Nobody will ask what became of his coin."
+  - fact:  DialogueFact_StashOwner_Gate_EmilDead      # told to Rocco, never KilledFact_GateGuard: Emil may die after he was paid
+    entry: "Emil Maurer is dead, so Rocco let me keep the ten coins. Without a man on that gate, he has no more work for me."
 ```
 
-No steps: the two endings carry the outcome (as `ManagersBottle`).
+## Steps
+
+```
+steps:
+  - title: "Emil's coin"
+    description: "Give Emil Maurer his ten coins at the wilderness gate, between nine in the evening and six. The gate is at the lake end of the camp, beside the gang house."
+    parts:
+      - fact:  CountFact_GatePayment_Delivered_1      # Gate_Paid or Gate_Skimmed
+        entry: "Emil Maurer has taken Rocco's coin at the gate."
+
+  - title: "Tell Rocco"
+    description: "Tell Rocco that Emil has his coin. By day he's in the gang house on the lake shore, and from six in the evening he's at the gang's fire in Pitside."
+    parts:
+      - fact:  CountFact_GatePayment_Told_1           # Gate_Clean or Gate_Short; hand-in step, no entry
+```
+
+No step reward: the two endings carry the pay.
 
 ---
 
@@ -115,7 +136,7 @@ npcs:
     memories:
       - asset: Mem_StashOwner_Gate
         unlock:     [QuestFact_CompanyPaper_Completed]
-        invalidate: [DialogueFact_StashOwner_Gate_Accepted, DialogueFact_Warden_Smuggling_Reported, DialogueFact_Warden_Smuggling_ReportedAll, DialogueFact_StashOwner_Smuggling_Refused]
+        invalidate: [DialogueFact_StashOwner_Gate_Accepted, DialogueFact_Warden_Smuggling_Reported, DialogueFact_Warden_Smuggling_ReportedAll, DialogueFact_StashOwner_Smuggling_Refused, KilledFact_GateGuard]
         dialogue_topic: Gate   # "Got more work?"
         dialogue:
           - NPC: "I might. You brought me the paper, but that doesn't mean I trust you with my coin. So let's find out."
@@ -130,7 +151,7 @@ npcs:
         dialogue_topic: GateReport   # "Emil has his coin."
         # Start node sets DialogueFact_StashOwner_Gate_Clean.
         dialogue:
-          - NPC: "Emil came by the fire. He got all ten, and he thanked me for it. Good. I can't say that of every man I've sent with my coin, newcomer."
+          - NPC: "One of my men watched you at the gate. You gave Emil all ten, so now I know you don't steal from me. Good. I can't say that of every man I've sent with my coin, newcomer."
 
       - asset: Mem_StashOwner_GateReport_Short
         unlock:     [DialogueFact_GateGuard_Gate_Skimmed]
@@ -138,7 +159,15 @@ npcs:
         dialogue_topic: GateReport   # "Emil has his coin."
         # Start node sets DialogueFact_StashOwner_Gate_Short.
         dialogue:
-          - NPC: "Emil came by the fire asking where the other five went. You took them, and we both know it. Keep the five, newcomer, but that's all you'll ever get from me."
+          - NPC: "One of my men watched you at the gate. You gave Emil five and kept the other five. Keep them, newcomer, but you've carried my coin for the last time."
+
+      - asset: Mem_StashOwner_EmilDead
+        unlock:     [DialogueFact_StashOwner_Gate_Accepted, KilledFact_GateGuard]
+        invalidate: [DialogueFact_GateGuard_Gate_Paid, DialogueFact_GateGuard_Gate_Skimmed, DialogueFact_StashOwner_Gate_EmilDead, DialogueFact_StashOwner_Gate_Clean, DialogueFact_StashOwner_Gate_Short, DialogueFact_Warden_Smuggling_Reported, DialogueFact_Warden_Smuggling_ReportedAll, DialogueFact_StashOwner_Smuggling_Refused]
+        dialogue_topic: EmilDead   # "Emil is dead."
+        # Start node sets DialogueFact_StashOwner_Gate_EmilDead (the quest fails). Kept while the gang shuns the player.
+        dialogue:
+          - NPC: "Dead. Then nobody on that gate looks the other way for my boats. Keep the ten, newcomer. Without Emil I've nothing more for you."
 
   - npc: GateGuard (Emil Maurer)
     exists: true
@@ -207,8 +236,8 @@ rewards:
 - [x] Fact assets created — `Data/Facts/`: `DialogueFact_StashOwner_Gate_Accepted` / `_Clean` / `_Short`,
   `DialogueFact_GateGuard_Gate_Paid` / `_Skimmed`, `HourWindowFact_Night_21_06` (21 → 6), `QuestFact_GatePayment_Started` /
   `_Completed`
-- [x] QuestSO created — `Assets/_Game/Data/Quests/GatePayment/Quest_GatePayment.asset` (no steps, 2 completed parts,
-  3 failed parts)
+- [x] QuestSO created — `Assets/_Game/Data/Quests/GatePayment/Quest_GatePayment.asset` (2 steps, 2 completed parts,
+  6 failed parts)
 - [x] Dialogue chains + memories created
   - `Data/NPCs/StashOwner/Dialogues/Gate/` (`Start_StashOwner_Gate`, `Text_StashOwner_Gate`, `Choice_StashOwner_Gate`,
     `Text_StashOwner_Gate_Yes`), `Dialogues/GateReport/` (`Start_` + `Text_StashOwner_GateReport_Clean` / `_Short`)
@@ -224,5 +253,4 @@ rewards:
   `_Clean` (100 XP), `_Short` (50 XP), all dialogue-fact rewards; synced to `Player.prefab`
 - [x] Registered — `QuestEventsManager` (synced) and `QuestLogUI._allQuests`
 - [x] Emil's and Rocco's `CLAUDE.md` Asset Reference updated; `SmugglersTunnel.md` records the evidence choice
-- [x] `quest_report GatePayment` shows no Error / Warning (Info V13: "ten" in the description read as a count, there
-  are no steps; Info V24: killing Rocco leaves it open). Audit: no new issue, all 119 memories clean
+- [x] `quest_report GatePayment` shows no Error / Warning (Info V13: "ten" in the description read as a count; Info V24: killing Rocco leaves it open). Audit: no new issue, all 119 memories clean

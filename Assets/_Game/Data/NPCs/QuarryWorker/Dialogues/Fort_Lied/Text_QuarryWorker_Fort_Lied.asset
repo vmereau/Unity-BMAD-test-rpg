@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_QuarryWorker_Fort_Lied
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: I took a load of stone up last week, and I asked for Luc and the other lads by name. The man on the gate said there are no cutters at the fort, and there never were.
+  text: I've taken a load of stone up there since you told me, and I asked for Luc and the other lads by name. The man on the gate said there are no cutters at the fort, and there never were.
   nextNode: {fileID: 11400000, guid: 9574cc91ef4d58b4a8ed37c3feca4d2c, type: 2}
   _voiced: 0
   _delivery: 0

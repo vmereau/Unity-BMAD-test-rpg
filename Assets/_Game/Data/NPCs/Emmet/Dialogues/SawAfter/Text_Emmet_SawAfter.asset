@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Emmet_SawAfter
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: It hurts less now that I can rest it. You took my place and you didn't ask for anything. I won't forget that.
+  text: It hurts less since I've been able to rest it. You took my place and you didn't ask for anything. Thank you.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

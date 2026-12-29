@@ -29,7 +29,7 @@ MonoBehaviour:
   joinChainClosedEntry: 
   steps:
   - title: Walk the snare line
-    description: The six snares stand along the path that leaves the hunting camp to the west. Look at every one and take what hangs in it, then bring it to Esteban.
+    description: The six snares stand along the path that leaves the hunting camp to the west. Look at every one and take what hangs in it.
     progressLabel: Snares checked
     parts:
     - fact: {fileID: 11400000, guid: 901173fcfeca17c4981f5f899c5349c5, type: 2}
@@ -44,4 +44,10 @@ MonoBehaviour:
       entry: The fifth snare was down and empty.
     - fact: {fileID: 11400000, guid: fad9ff36208add745afeda214756397b, type: 2}
       entry: The sixth snare was empty too, with its cord on the ground.
+  - title: Bring Esteban the hares
+    description: 'Bring Esteban the three hares. He''s by the fire in the hunting camp from seven in the morning until ten at night: out by the wilderness gate near the lake, over the bridge and north.'
+    progressLabel: 
+    parts:
+    - fact: {fileID: 11400000, guid: 13e8a63978f87e14b9a7444ad10751f2, type: 2}
+      entry: 
   notes: []

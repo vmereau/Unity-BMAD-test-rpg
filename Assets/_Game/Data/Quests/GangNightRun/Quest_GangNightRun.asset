@@ -21,7 +21,7 @@ MonoBehaviour:
     entry: 'Rocco has a run for the barge: from his basement, through the tunnel, into the Company''s cellar before the count.'
   completedParts:
   - fact: {fileID: 11400000, guid: ec160559f9757b944a194cbad1ec480a, type: 2}
-    entry: The run went out with the Company's cargo, and Rocco let me keep the keys. The gang's door is open to me now.
+    entry: The bundles go out on the Company's barge, and Rocco let me keep the keys. The gang's door is open to me now.
   failedParts:
   - fact: {fileID: 11400000, guid: 4837eb4f41b9f8c4698de1b4373d10fd, type: 2}
     entry: I showed Brossard the tunnel. Rocco won't be sending anything through it with me.
@@ -37,7 +37,7 @@ MonoBehaviour:
   joinChainClosedEntry: 
   steps:
   - title: Load up
-    description: The goods are in the crate by the basement stairs.
+    description: The goods are in the crate by the basement stairs, under the gang house. The way down is the hidden door behind the nets, on the gang house deck. Rocco gave me the key.
     progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: 197b082f8610cd04ca642788cf724174, type: 2}
@@ -49,9 +49,15 @@ MonoBehaviour:
     - fact: {fileID: 11400000, guid: c99ce264c292871469659176f84b6d4d, type: 2}
       entry: I went through the tunnel, under the gate.
   - title: Into the Company's cargo
-    description: Stow the bundles in the crate in the cellar's side room between nine and two.
+    description: Carry the bundles from the crate by the gang house's basement stairs to the crate in the side room of the Company's cellar, at the far end of the tunnel. Any night will do, between nine in the evening and two.
     progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: f736668349c568e49b69933e7f23502f, type: 2}
       entry: The bundles are in the side room's crate, ready for the barge.
+  - title: Tell Rocco
+    description: Tell Rocco the bundles are in the crate. By day he's in the gang house on the lake shore, and from six in the evening he's at the gang's fire in Pitside.
+    progressLabel: 
+    parts:
+    - fact: {fileID: 11400000, guid: ec160559f9757b944a194cbad1ec480a, type: 2}
+      entry: 
   notes: []

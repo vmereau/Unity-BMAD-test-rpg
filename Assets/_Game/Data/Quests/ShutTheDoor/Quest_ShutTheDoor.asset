@@ -24,7 +24,7 @@ MonoBehaviour:
     entry: I told Hobb I'd help the Free Workers. Nobody in the camp can know about it.
   failedParts:
   - fact: {fileID: 11400000, guid: df86a1f722ae4104f8ed33c61e1c647b, type: 2}
-    entry: Hobb is dead. Whatever he was planning in this camp, he can't lead it now.
+    entry: Hobb is dead. Whatever he wanted from me, it died with him.
   joinChainOf: {fileID: 0}
   joinChainClosedEntry: 
   steps:

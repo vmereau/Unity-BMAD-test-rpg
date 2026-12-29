@@ -106,7 +106,8 @@ x −1.2..4.9, z −1.9..7.0, floor at world y 0.1 (local −4.55), about 4.3 m 
   through the front wall on the dock. `CELLAR_INTENSITY` 6: at 2.4 the floor and the stores were black.
 - **Stores:** `CellarGoods` (Sites, the table in `Area1CampInterior`): kit casks, crates and sacks, placed in the
   root's frame. They keep the walk from the door round the pillars to the back clear.
-- **`RA_WarehouseCellar`** is the warehouse guard's at all hours. It lies inside `RA_Docks` (Company, 21–06) too.
+- **`RA_WarehouseCellar`** is the warehouse guard's at all hours, and legal for the player once Basile lent the key
+  (`_legalWhile` = `DialogueFact_WarehouseManager_Cellar_KeyGiven`). It lies inside `RA_Docks` (Company, 21–06) too.
 
 ## Quay (`spec-area-1-warehouse-quay`)
 

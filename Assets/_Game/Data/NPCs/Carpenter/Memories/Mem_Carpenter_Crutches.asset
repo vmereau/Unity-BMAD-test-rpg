@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03ae694cfce352e4aac5bffa47c11818, type: 3}
   m_Name: Mem_Carpenter_Crutches
   m_EditorClassIdentifier: Game::Game.NPC.NPCMemoryEntrySO
-  unlockConditions: []
+  unlockConditions:
+  - {fileID: 11400000, guid: 2e5a1fa3727e39844a5a1ddad901d795, type: 2}
   invalidationConditions:
   - {fileID: 11400000, guid: c0e51a4a9d0b1ec4d98d6a7810f153c0, type: 2}
   - {fileID: 11400000, guid: 8b22b579cf1c1e24eb17efa4d0a0b946, type: 2}

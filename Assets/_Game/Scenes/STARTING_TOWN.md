@@ -54,7 +54,7 @@ Hand-owned root outside the builders: Rocco, two routine spots, and `BrannsStash
 ### Restricted areas
 
 `RestrictedAreas` (scene root, hand-owned) holds `RestrictedArea` volumes: `RA_Warehouse` (warehouse interior, owners
-`NPC_WarehouseGuard` and `NPC_WarehouseManager` (Basile, who sleeps in its tally room), 21–06 only since spec-place-warehouse-manager: the warehouse is open by day), `RA_WarehouseCellar` (the cellar under it, owner `NPC_WarehouseGuard` only, always; rebuilt by
+`NPC_WarehouseGuard` and `NPC_WarehouseManager` (Basile, who sleeps in its tally room), 21–06 only since spec-place-warehouse-manager: the warehouse is open by day), `RA_WarehouseCellar` (the cellar under it, owner `NPC_WarehouseGuard` only, always, legal for the player once Basile lent its key; rebuilt by
 `Tools/World/Place Warehouse Cellar`) and `RA_Docks` (layout `docks` rect clipped north of the warehouse, owner
 `Faction_Company`, 21–06) and `RA_CookhouseStore` (the cookhouse's store room inside its boards, owners `NPC_Cook` and
 `NPC_KitchenHand`, always; rebuilt by `Tools/World/Place Area 1 Canteen`) and `RA_GangBasement` (hand-placed,

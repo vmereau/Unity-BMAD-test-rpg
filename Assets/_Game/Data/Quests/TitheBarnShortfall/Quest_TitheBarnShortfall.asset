@@ -47,7 +47,7 @@ MonoBehaviour:
     progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: a6f60fe3c7e29b24b86e9d053a369f8e, type: 2}
-      entry: Aldo says barn sacks turn up at the gang's tent after midnight. The man who brings them walks the fields road as if he were on duty.
+      entry: Aldo says barn sacks turn up at the gang house after midnight. The man who brings them walks the fields road as if he were on duty.
   - title: Watch the barn
     description: Whoever empties the barn does it at night. Wait by the tithe barn after midnight.
     progressLabel: 
@@ -55,15 +55,21 @@ MonoBehaviour:
     - fact: {fileID: 11400000, guid: 4d1bd5f652da10e449b0a1e4ebcaeb8a, type: 2}
       entry: I caught Otto Vogel, a garrison guard, carrying sacks out of the tithe barn with his own key.
   - title: Tellier wants proof
-    description: Tellier won't take a newcomer's word against a Company guard.
+    description: Tell Tellier that Vogel empties his barn. He stands by the door of his house, just past the fields gate.
     progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: 553a94b1dd55371429a3560d8470a992, type: 2}
       entry: Tellier won't believe me without proof. If Vogel takes the grain, someone buys it. I need something with his name on it.
   - title: Something with his name on it
-    description: Whoever takes Tellier's grain sells it, and whoever buys it may keep a record.
+    description: Find out who buys the grain, and bring back something with Vogel's name on it. Aldo, outside the canteen, hears what sells after dark.
     progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: 43340c48549c4d759b479c7d10d40b72, type: 2}
-      entry: 'I took Rocco''s grain tally from his stash. Every week the same line: O.V., three sacks, twelve coin.'
+      entry: 'I took Rocco''s grain tally from his stash. Every week the same line: O.V., three sacks, twelve coin. Tellier will want it.'
+  - title: Back to Tellier
+    description: Give Tellier the tally from Rocco's stash. He stands by the door of his house, just past the fields gate.
+    progressLabel: 
+    parts:
+    - fact: {fileID: 11400000, guid: e34feecf433065b47a62a6a85553813a, type: 2}
+      entry: 
   notes: []

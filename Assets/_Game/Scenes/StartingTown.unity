@@ -443390,7 +443390,8 @@ MonoBehaviour:
   _useHours: 0
   _startHour: 21
   _endHour: 6
-  _legalWhile: []
+  _legalWhile:
+  - {fileID: 11400000, guid: 1c3622670e84aa941bf0868a1336054c, type: 2}
   _legalUntil: []
   _warningsBeforeFight: 1
 --- !u!65 &1472613040

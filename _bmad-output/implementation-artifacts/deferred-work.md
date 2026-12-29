@@ -1530,8 +1530,8 @@ The Meshy three-hit sword combo was rejected on look and reverted; sword and axe
 - **HiddenStash base feed path has no unconditional seller**: Apple / Bread are only sold by Tob after `WorkersRation`;
   before that the player needs Brann's chest, Hobb's box or Tob's soup ration (`docs/World/Quests/HiddenStash.md` playtest
   line "give an apple (base)").
-- **Tob is the only food / recipe seller**: if he is killed, onion and salt pork can't be bought and `WorkersSandwich`
-  can't be finished (salt pork has no other source). Consider `CanBeExecuted` false or a second seller.
+- **Tob is the only food / recipe seller**: if he is killed, onion and salt pork can't be bought (since then both also
+  come from chests, crates and pockets, so `WorkersSandwich` can still be finished once the recipe is known). Consider `CanBeExecuted` false or a second seller.
 
 ## spec-area-1-canteen-cookhouse (2026-11-26)
 
@@ -3187,7 +3187,8 @@ Found by the review, older than the change unless marked *(new text)*. All are j
 - ~~**The Warden's Errand:** before the player has spoken to Brossard, NEXT already says to hand out the notices, and nothing says where he is.~~
   Reworded 2026-12-28.
 - **A Pair of Crutches:** once Walter is taken, NEXT still sends the player to him. The note above it now says where Pascal is, but not that he takes the crutches.
-- **Counted Twice, Lighter Work:** a later step done first leaves NEXT on step 1 (Pim and Vogel close their topic once the thief is caught), so the later leads never show.
+- ~~**Counted Twice, Lighter Work:** a later step done first leaves NEXT on step 1 (Pim and Vogel close their topic once the thief is caught), so the later leads never show.~~
+  Fixed 2026-12-29 (`JournalPageModel.NextLead` skips a step the player went past).
 - **Lighter Work step 2:** joining the Company is not enough to enter the ledger room: it is legal only during Brossard's book errand.
 - **Down at the Docks, Five a Boat:** no failed part for Basile's or Emil's death, so NEXT or the entry keeps pointing to a dead man.
 - **`WardensErrand.md`, `HiddenStash.md`** quote no journal texts, so `/quests:audit` cannot compare them.

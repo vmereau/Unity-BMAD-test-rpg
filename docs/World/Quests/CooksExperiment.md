@@ -41,6 +41,7 @@
 | `DialogueFact_KitchenHand_Experiment_Accepted` | `DialogueFact` | Choice "Give me a hint." |
 | `DialogueFact_KitchenHand_Experiment_AlreadyFound` | `DialogueFact` | Gated choice "I've already found a dish of my own." |
 | `DialogueFact_KitchenHand_Experiment_Done` | `DialogueFact` | Choice "I'll keep trying things." in `ExperimentReport` |
+| `CountFact_CooksExperiment_Told_1` | `CountFact` | 1 of `_Experiment_Done` / `_AlreadyFound` (last step) |
 | `QuestFact_CooksExperiment_Started` | `QuestFact` | IsStarted |
 | `QuestFact_CooksExperiment_Completed` | `QuestFact` | IsCompleted |
 
@@ -81,7 +82,12 @@ steps:
     description: "At a fire, put ingredients together in the Experiment tab until something new comes out. The cauldron under the canteen's porch will do. Tonio's hint: onion and pork, with something from the woods."
     parts:
       - fact:  WorldFact_Cooking_MealDiscovered
-        entry: "I discovered a new dish."
+        entry: "I discovered a new dish. I should tell Tonio."
+  - title: "Tell Tonio"
+    description: "Tell Tonio I found a new dish. He's at the canteen counter from seven in the morning to nine at night."
+    parts:
+      - fact:  CountFact_CooksExperiment_Told_1      # either ending; hand-in step, no entry
+        entry: ""
 ```
 
 ---
@@ -107,7 +113,7 @@ npcs:
     memories:
       - asset: Mem_KitchenHand_ExperimentOffer
         unlock:     [QuestFact_WorkersSandwich_Completed]
-        invalidate: [DialogueFact_KitchenHand_Experiment_Accepted, DialogueFact_KitchenHand_Experiment_AlreadyFound]
+        invalidate: [DialogueFact_KitchenHand_Experiment_Accepted, DialogueFact_KitchenHand_Experiment_AlreadyFound, QuestFact_CooksExperiment_Completed]
         dialogue_topic: MixingThings       # label "Mixing things"
         dialogue:
           - NPC: "Recipes are fine. But a good cook finds dishes by mixing things, not reading them."   [start node, sets: DialogueFact_KitchenHand_Experiment_Offered]
@@ -115,8 +121,8 @@ npcs:
           - Player: "Give me a hint."                      → Text_KitchenHand_ExperimentHint  [sets: DialogueFact_KitchenHand_Experiment_Accepted]
           - Player: "I've already found a dish of my own." → Text_KitchenHand_ExperimentKnown [sets: DialogueFact_KitchenHand_Experiment_AlreadyFound]  [requires: Mem_KitchenHand_Gate_MealDiscovered]
           - Player: "Later."                               → END
-          # Text_KitchenHand_ExperimentHint:  NPC: "Onion and pork aren't only good on bread. Try them with something from the woods."  → END
-          # Text_KitchenHand_ExperimentKnown: NPC: "Already? Then you don't need me. Keep mixing."  → END
+          # Text_KitchenHand_ExperimentHint:  NPC: "Onion and pork aren't only good on bread. Try them with something from the woods. I keep some on the counter."  → END
+          # Text_KitchenHand_ExperimentKnown: NPC: "Already? Then keep mixing. Onion and pork go well with something from the woods, if you haven't tried it."  → END
 
       - asset: Mem_KitchenHand_Gate_MealDiscovered    # gate memory, no start dialogue
         unlock:     [WorldFact_Cooking_MealDiscovered]
@@ -162,7 +168,9 @@ rewards:
 - **Dead end without Prerequisite 2:** a player who bought both recipe items from Tonio's shop (Apple Mushroom, Apple Trout)
   and got the Worker's Sandwich from Tonio would have no meal left to discover. The experiment-only Forager's Stew
   guarantees one.
-- "Later.": quest started, the topic stays until a choice is made. The step can still complete in the meantime;
+- Both endings pay the same 100 XP on purpose: "I've already found a dish of my own." needs a dish found by experimenting (validator V20, accepted).
+  One roasted rat or wolf meat counts as a dish, so his reply to that answer repeats the hint towards Forager's Stew.
+- "Later.": quest started, the topic stays until a choice is made or the quest is completed. The step can still complete in the meantime;
   the report topic then opens alongside it.
 
 ---

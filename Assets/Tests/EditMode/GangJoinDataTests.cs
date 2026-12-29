@@ -227,7 +227,7 @@ namespace Tests.EditMode
                 memories++;
                 Assert.That(memory.invalidationConditions, Has.Member(member), memory.name);
             }
-            Assert.AreEqual(12, memories, "the gang offers the SmugglersTunnel betrayal closes (+ WardenSide, story 9)");
+            Assert.AreEqual(15, memories, "the gang offers the SmugglersTunnel betrayal closes (+ WardenSide, story 9)");
 
             foreach (var id in s_gateQuests)
             {
@@ -252,7 +252,7 @@ namespace Tests.EditMode
                 memories++;
                 Assert.That(memory.invalidationConditions, Has.Member(joined), memory.name);
             }
-            Assert.AreEqual(17, memories, "Rocco's 12 + Ketch's pointer + WardenSide + Hobb's runner idea + Hobb's and Conti's weapon rule, nowhere else");
+            Assert.AreEqual(20, memories, "Rocco's 15 + Ketch's pointer + WardenSide + Hobb's runner idea + Hobb's and Conti's weapon rule, nowhere else");
 
             foreach (var id in s_gateQuests)
             {
@@ -311,6 +311,7 @@ namespace Tests.EditMode
         [TestCase("StashOwner/Dialogues/Paper/Start_StashOwner_Paper", "CompanyPaper")]
         [TestCase("StashOwner/Dialogues/GateReport/Start_StashOwner_GateReport_Clean", "GatePayment")]
         [TestCase("StashOwner/Dialogues/GateReport/Start_StashOwner_GateReport_Short", "GatePayment")]
+        [TestCase("StashOwner/Dialogues/EmilDead/Start_StashOwner_EmilDead", "GatePayment")]
         [TestCase("StashOwner/Dialogues/RunReport/Start_StashOwner_RunReport", "GangNightRun")]
         [TestCase("StashOwner/Dialogues/RunReport/Start_StashOwner_RunReport_Voss", "GangNightRun")]
         [TestCase("StashOwner/Dialogues/Tunnel/Start_StashOwner_Tunnel", "SmugglersTunnel")]

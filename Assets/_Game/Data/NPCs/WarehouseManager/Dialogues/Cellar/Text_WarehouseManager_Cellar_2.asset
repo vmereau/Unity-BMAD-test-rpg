@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_WarehouseManager_Cellar_2
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: You counted my crates straight, so here's the key. Bring it back when you're done.
+  text: You counted my crates straight, so here's the key. I'll write your name beside it.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

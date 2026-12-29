@@ -76,6 +76,4 @@ entirely out of his talk.
 
 ## Open Threads
 
-- Cooking quest chain designed (specs `ready`), not implemented: blocked on a code spec (meal-eaten / crafted
-  facts, meal-discovered fact, daily ration give) and new items (soup, onion, salt pork, sandwich, forager's stew)
-- Not placed in StartingTown; no `KilledFact`, head or skin tone yet
+- None. The cooking quest chain is in the game (specs `implemented`) and Tonio stands in StartingTown.

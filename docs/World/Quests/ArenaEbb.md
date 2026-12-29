@@ -8,7 +8,8 @@
 One fight of the arena ladder (spec-arena-fights-6-full-ladder; rules: `Assets/_Game/Scripts/World/Arena/CLAUDE.md`).
 Florian offers Nando only once his rung is reached (`ArenaRungReachedFact_Ebb`: the last fight won and its purse claimed), after the player has picked "Understood." at the end of his "Who are you?" (`DialogueFact_Silas_Introduced`), and only 19:00–23:00. The quest starts when the
 player pays the fee (10 g), completes on the knockout win (`WorldFact_Arena_Won_Ebb`, set by `ArenaMatch`), and pays
-50 XP once. A loss or a forfeit leaves it open: the player signs up again, paying again. A man dead before his fight is
+50 XP once. A loss or a forfeit leaves it open: the player signs up again, paying again
+(Florian's `SignUpAgain` topic, which says the last fee is gone). Eleven striking before the fight costs the fee too. A man dead before his fight is
 never offered (Florian's one-shot `Mem_Silas_Dead_Ebb` line stands in for it), so his quest never starts; if he dies after
 the fee was paid, the quest fails. The purse (25 g) is Florian's one-shot topic `Mem_Silas_Purse_Ebb`, not a quest reward.
 No steps: the start entry tells the player what to do, and a step on the won fact would toast twice with the completion.
@@ -48,15 +49,15 @@ None (created with the arena data of spec-arena-fights-6-full-ladder).
 ```
 startPart:
   fact:  DialogueFact_Silas_SignUp_Ebb_Paid
-  entry: "I paid Florian ten to fight Nando in the pit. It's by the lake, at the east end of the camp, past Pitside. Fists only: no armor, no weapon. Between seven and eleven at night I talk to Nando in the ring and we fight."
+  entry: "I paid Florian ten to fight Nando in the pit. It's by the lake, at the east end of the camp, past Pitside. Fists only: no armor, no weapon. Between seven and eleven at night I talk to Nando in the ring and we fight. If I lose, or if eleven comes before we fight, I have to pay Florian again."
 
 completedParts:
   - fact:  WorldFact_Arena_Won_Ebb
-    entry: "I knocked Nando out in the pit. Florian owes me twenty-five."
+    entry: "I knocked Nando out in the pit. Florian owes me twenty-five. He's at the pit's gate until eleven, and by the fire outside it in the daytime."
 
 failedParts:
   - fact:  KilledFact_Ebb
-    entry: "Nando is dead. The fight is off."
+    entry: "Nando is dead. The fight is off, and Florian keeps my ten."
   - fact:  KilledFact_Silas
     entry: "Florian is dead. No one is left to keep the book or pay the purse."
 ```
@@ -75,6 +76,7 @@ None.
 reads: []
 read_by:
   - Mem_Silas_Purse_Ebb: unlocks on WorldFact_Arena_Won_Ebb (the purse)
+  - Mem_Ebb_Greeting: closes on WorldFact_Arena_Won_Ebb; Mem_Ebb_GreetingFriend stands in once he has his ten back
 ```
 
 ---
@@ -89,8 +91,9 @@ npcs:
     memories:
       - asset: Mem_Silas_SignUp_Ebb
         unlock:     [HourWindowFact_Arena_19_23, ArenaRungReachedFact_Ebb, DialogueFact_Silas_Introduced]
-        invalidate: [WorldFact_Arena_SignedUp, WorldFact_Arena_Won_Ebb, KilledFact_Ebb]
+        invalidate: [WorldFact_Arena_SignedUp, WorldFact_Arena_Won_Ebb, KilledFact_Ebb, DialogueFact_Silas_SignUp_Ebb_Paid]
         dialogue_topic: SignUp_Ebb   # pay choice sets DialogueFact_Silas_SignUp_Ebb_Paid, goldCost 10
+      - asset: Mem_Silas_SignUpAgain_Ebb   # every sign-up after the first: same unlocks + the Paid fact, same fee and signal, says the last fee is gone
       - asset: Mem_Silas_Purse_Ebb
       - asset: Mem_Silas_Dead_Ebb
   - npc: Ebb

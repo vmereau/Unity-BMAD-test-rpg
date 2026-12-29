@@ -64,6 +64,6 @@ He works the big saw with Remi, who crushed his hand under a log. They owe the C
 |-------|------|
 | Entity | `NPC_CampWorker_Timber5.asset` |
 | Scene | StartingTown `NPCs/Workers/CampWorker_Timber5`; his `WorkShift` cuts the planks with the player |
-| Topics | `Saw` (offer), `SawReady` / `SawLater`, `SawThanks` / `SawPaid`; gate `Mem_Piers_GateNotAsked`; unvoiced |
+| Topics | `Saw` (offer, 06–19 only: it points at Remi on his log), `SawReady` / `SawLater`, `SawThanks` / `SawPaid`; gate `Mem_Piers_GateNotAsked`; unvoiced |
 | Head, voice | `BlacksmithTalking`, tone Olive; `Voice_Male3_Philip`, lent (`_voiceIsTemporary`) |
 | Glossary | `Data/Glossary/People/Glossary_Piers` |

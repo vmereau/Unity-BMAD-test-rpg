@@ -83,7 +83,7 @@ startPart:
 
 completedParts:
   - fact:  DialogueFact_StashOwner_Run_Done
-    entry: "The run went out with the Company's cargo, and Rocco let me keep the keys. The gang's door is open to me now."
+    entry: "The bundles go out on the Company's barge, and Rocco let me keep the keys. The gang's door is open to me now."
 
 failedParts:        # only before the report: completed wins once it is true
   - fact:  DialogueFact_Warden_Smuggling_Reported
@@ -103,7 +103,7 @@ failedParts:        # only before the report: completed wins once it is true
 ```
 steps:
   - title: "Load up"
-    description: "The goods are in the crate by the basement stairs."
+    description: "The goods are in the crate by the basement stairs, under the gang house. The way down is the hidden door behind the nets, on the gang house deck. Rocco gave me the key."
     parts:
       - fact:  WorldFact_GangRun_GoodsTaken
         entry: "I took the bundles from the crate by the basement stairs."
@@ -116,10 +116,15 @@ steps:
     # Already true for a player who walked the tunnel before (investigation, lockpicks): the step shows done.
 
   - title: "Into the Company's cargo"
-    description: "Stow the bundles in the crate in the cellar's side room between nine and two."
+    description: "Carry the bundles from the crate by the gang house's basement stairs to the crate in the side room of the Company's cellar, at the far end of the tunnel. Any night will do, between nine in the evening and two."
     parts:
       - fact:  WorldFact_GangRun_GoodsStowed
         entry: "The bundles are in the side room's crate, ready for the barge."
+
+  - title: "Tell Rocco"
+    description: "Tell Rocco the bundles are in the crate. By day he's in the gang house on the lake shore, and from six in the evening he's at the gang's fire in Pitside."
+    parts:
+      - fact:  DialogueFact_StashOwner_Run_Done      # hand-in step, no entry
 ```
 
 Stowing by day doesn't count: take the bundles out and put them back after 21:00 (the put fact is checked on each
@@ -135,8 +140,8 @@ reads:
   - WorldFact_Smuggling_TunnelWalked: step 1 (SmugglersTunnel route fact)
   - QuestFact_SmugglersTunnel_Started: picks the report variant that asks "with me or with the Warden?"
 read_by:
-  - SmugglersTunnel: append step "A friend in the gang" (part QuestFact_GangNightRun_Completed, entry "Rocco trusts
-    me with his keys and his tunnel.") at the END (step index 5) so earlier QuestFact step indices hold; walking the run
+  - SmugglersTunnel: note on QuestFact_GangNightRun_Completed ("Rocco trusts me with his keys and his tunnel.", a step
+    until 2026-12-29); walking the run
     also sets WorldFact_Smuggling_CellarEndFound / _TunnelWalked / _GangEndFound (steps 0–1, Brossard's GateRoute)
   - WarehouseCellar: completes on WorldFact_Smuggling_CellarEndFound, which the run sets
   - (none: RA_GangBasement and BasementCrate's legal windows read the run's dialogue facts, not the QuestFacts)
@@ -182,16 +187,23 @@ npcs:
 
       - asset: Mem_StashOwner_RunReport_Voss
         unlock:     [DialogueFact_StashOwner_Run_Accepted, WorldFact_GangRun_GoodsStowed, QuestFact_SmugglersTunnel_Started]
-        invalidate: [DialogueFact_StashOwner_Run_Done, DialogueFact_Warden_Smuggling_Reported, DialogueFact_Warden_Smuggling_ReportedAll, DialogueFact_StashOwner_Smuggling_Refused]
+        invalidate: [DialogueFact_StashOwner_Run_Done, DialogueFact_Warden_Smuggling_Reported, DialogueFact_Warden_Smuggling_ReportedAll, DialogueFact_StashOwner_Smuggling_Refused, DialogueFact_Warden_Smuggling_CoverStory, KilledFact_Warden]
         dialogue_topic: RunReport   # "The run's in the crate."
         # Start node sets DialogueFact_StashOwner_Run_Done, then continues into the shared Choice_StashOwner_RunSide.
         dialogue:
           - NPC: "In the crate before two, and nobody came running. Good. Keep the keys."
           - → Choice_StashOwner_RunSide
 
+      # The side question is settled once Brossard has heard the cover story or is dead: two more memories then open the
+      # plain report (Start_StashOwner_RunReport). Same invalidations as Mem_StashOwner_RunReport, without _Started.
+      - asset: Mem_StashOwner_RunReport_CoverTold
+        unlock:     [DialogueFact_StashOwner_Run_Accepted, WorldFact_GangRun_GoodsStowed, DialogueFact_Warden_Smuggling_CoverStory]
+      - asset: Mem_StashOwner_RunReport_WardenDead   # also closed by CoverStory, so the two never show together
+        unlock:     [DialogueFact_StashOwner_Run_Accepted, WorldFact_GangRun_GoodsStowed, QuestFact_SmugglersTunnel_Started, KilledFact_Warden]
+
       - asset: Mem_StashOwner_RunSide
         unlock:     [QuestFact_GangNightRun_Completed, QuestFact_SmugglersTunnel_Started]
-        invalidate: [DialogueFact_StashOwner_Smuggling_Joined, DialogueFact_StashOwner_Smuggling_Refused, DialogueFact_Warden_Smuggling_Reported, DialogueFact_Warden_Smuggling_ReportedAll]
+        invalidate: [DialogueFact_StashOwner_Smuggling_Joined, DialogueFact_StashOwner_Smuggling_Refused, DialogueFact_Warden_Smuggling_Reported, DialogueFact_Warden_Smuggling_ReportedAll, KilledFact_Warden]
         dialogue_topic: RunSide   # "Brossard has me asking about his cargo."
         # Catches a player who finished the run before Brossard assigned SmugglersTunnel, or left the report's choice.
         dialogue:
@@ -271,7 +283,7 @@ rewards:
     `_GateJoined`
   - `Data/NPCs/GangDoorman/Dialogues/Run/`, `Memories/Mem_GangDoorman_Run`
   - Edit: `Mem_StashOwner_Tunnel` invalidation += `QuestFact_GangNightRun_Started`
-- [x] SmugglersTunnel step "A friend in the gang" appended (index 5) through `QuestEditActions`
+- [x] SmugglersTunnel step "A friend in the gang" appended (index 5) through `QuestEditActions`; a note since 2026-12-29
 - [x] PlayerRewardSO assets created — `Data/Rewards/PlayerReward_GangNightRun_Keys` (2 keys, on `QuestFact_GangNightRun_Started`), `_Completed` (150 XP + 30 gold); no `_Done` reward (see Rewards)
 - [x] Registered — `QuestEventsManager` (synced) and `QuestLogUI._allQuests`
 - [x] Rocco's and Ketch's `CLAUDE.md` Asset Reference updated; `SmugglersTunnel.md` records the edits

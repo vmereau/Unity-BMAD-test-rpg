@@ -16,8 +16,9 @@ MonoBehaviour:
   _killedFact: {fileID: 0}
   _questFact: {fileID: 0}
   _dialogueFact: {fileID: 11400000, guid: e4b30bd6eee0339409afaecd06ae723a, type: 2}
-  _xpReward: 0
+  _xpReward: 150
   _lpReward: 0
   _goldReward: 25
   _statRewards: []
   _itemRewards: []
+  _factionActs: []

@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_KitchenHand_ExperimentHint
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Onion and pork aren't only good on bread. Try them with something from the woods.
+  text: Onion and pork aren't only good on bread. Try them with something from the woods. I keep some on the counter.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: 8069d5ea31c133442bd92a7c817a8b52

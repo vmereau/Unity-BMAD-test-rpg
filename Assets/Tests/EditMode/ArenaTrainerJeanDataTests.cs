@@ -32,11 +32,11 @@ namespace Tests.EditMode
             Load<TeachChoiceDialogueNode>(JEAN + "Teachings/Train/TeachChoice_Jean_Train.asset");
 
         [Test]
-        public void TrainTopic_OpensAfterTheFirstWin_AndHisRespect_AndLeadsToTheChoice()
+        public void TrainTopic_OpensOnHisRespect_AndLeadsToTheChoice()
         {
-            // Review fix: Train waits for the one-shot Respect topic, so Jean never offers to teach after he has taught.
+            // One fact, set by each way to earn it: Respect (any win), Beaten (he lost himself) or NoPit (Florian dead, no win).
             var memory = Load<NPCMemoryEntrySO>(JEAN + "Memories/Mem_Jean_Train.asset");
-            CollectionAssert.AreEquivalent(new[] { WON, "DialogueFact_Jean_Respect" }, Names(memory.unlockConditions));
+            CollectionAssert.AreEquivalent(new[] { "DialogueFact_Jean_Respect" }, Names(memory.unlockConditions));
             CollectionAssert.IsEmpty(Names(memory.invalidationConditions));
 
             var start = memory.effects.startdialog;
@@ -95,14 +95,23 @@ namespace Tests.EditMode
         {
             var greeting = Load<NPCMemoryEntrySO>(JEAN + "Memories/Mem_Jean_Greeting.asset");
             CollectionAssert.IsEmpty(Names(greeting.unlockConditions));
-            CollectionAssert.AreEquivalent(new[] { WON }, Names(greeting.invalidationConditions));
+            CollectionAssert.AreEquivalent(new[] { WON, "KilledFact_Silas" }, Names(greeting.invalidationConditions));
 
             var respect = Load<NPCMemoryEntrySO>(JEAN + "Memories/Mem_Jean_Respect.asset");
             CollectionAssert.AreEquivalent(new[] { WON }, Names(respect.unlockConditions));
             var fact = respect.effects.startdialog.dialogueFact;
             Assert.IsNotNull(fact, "one-shot");
             Assert.AreEqual("Dialogue.Played.Jean_Respect", fact.ToString(), "own save key");
-            CollectionAssert.AreEquivalent(new[] { fact.name }, Names(respect.invalidationConditions));
+            CollectionAssert.AreEquivalent(new[] { fact.name, "WorldFact_Arena_Won_Jean" }, Names(respect.invalidationConditions));
+        }
+
+        [Test]
+        public void NoPit_FlorianDeadWithoutAWin_OpensHisTeaching()
+        {
+            var memory = Load<NPCMemoryEntrySO>(JEAN + "Memories/Mem_Jean_NoPit.asset");
+            Assert.That(Names(memory.unlockConditions), Has.Member("KilledFact_Silas"));
+            Assert.That(Names(memory.invalidationConditions), Has.Member(WON), "a winner gets his Respect line instead");
+            Assert.AreEqual("DialogueFact_Jean_Respect", memory.effects.startdialog.dialogueFact?.name);
         }
 
         [Test]
@@ -110,7 +119,7 @@ namespace Tests.EditMode
         {
             var npc = Load<NPCEntity>(JEAN + "NPC_Jean.asset");
             CollectionAssert.AreEquivalent(new[] { "Mem_Jean_Greeting", "Mem_Jean_Respect", "Mem_Jean_Train", "Mem_Jean_Fight", "Mem_Jean_NotReady",
-                    "Mem_Jean_Champion" },
+                    "Mem_Jean_Champion", "Mem_Jean_Beaten", "Mem_Jean_NoPit" },
                 npc.memories.Select(m => m.name).ToArray());
             Assert.AreEqual("KilledFact_Jean", new SerializedObject(npc).FindProperty("_killedFact").objectReferenceValue?.name);
         }

@@ -75,7 +75,7 @@ What happens to the men inside stays unknown. That is for the undermining stage.
 | `DialogueFact_QuarryWorker_Fort_Heard` | `DialogueFact` | Stefan's part |
 | `DialogueFact_Carpenter_Fort_Heard` | `DialogueFact` | Marten's part |
 | `DialogueFact_Doctor_Fort_Heard` | `DialogueFact` | Lambert's part |
-| `CountFact_FortWitnesses_2` | count fact (new type, see Prerequisites) | Two of the three above are true |
+| `CountFact_FortWitnesses_1` / `_2` | count fact (new type, see Prerequisites) | One / two of five leads: the three above, `DialogueFact_MovingList_Read` and `DialogueFact_MovingList_Decided`. Reading the list and deciding is two leads, so it closes step 1 without a witness |
 | `DialogueFact_MovingList_Read` | `DialogueFact` | The list is read during the quest |
 | `DialogueFact_MovingList_Crossed` | `DialogueFact` | "Cross the last name out." |
 | `DialogueFact_MovingList_LeftWat` / `_LeftJory` | `DialogueFact` | "Leave it as it is.", for whichever man is on the list |
@@ -85,6 +85,7 @@ What happens to the men inside stays unknown. That is for the undermining stage.
 | `DialogueFact_UnderkeepDay_Heard` / `DialogueFact_UnderkeepNight_Heard` | `DialogueFact` | Each archway guard's answer |
 | `DialogueFact_Doctor_FortAfter_Heard` | `DialogueFact` | Lambert, told about the list |
 | `DialogueFact_Wat_FortAfter_Heard` | `DialogueFact` | Walter, once he wasn't called |
+| `DialogueFact_Jory_FortAfter_Heard` | `DialogueFact` | Pascal, once he wasn't called |
 | `DialogueFact_TentMate_FortReport_Heard` | `DialogueFact` | Hobb's invitation: completes the quest |
 | `DialogueFact_Warden_Hobb_Named` | `DialogueFact` | "Old Hobb." picked with Brossard |
 | `ElapsedFact_Warden_Hobb_Named_12h` | `ElapsedFact` | The guard has been to see Hobb |
@@ -134,11 +135,14 @@ failedParts:
 steps:
   - title: "Ask around"
     description: "Ask two people about the men who went up to the fort. Stefan works at the quarry by day, and stands at the fire in the Wretches' Corner from nine to eleven in the evening. Marten's shop is in the timber yard: through the inner gate, then right, by the wood gate. He's there from six in the morning to seven in the evening, except at noon. The doctor is in the sick house at the back of that yard, the one with a white cloth on the porch."
+    progressLabel: "Leads"
     parts:
+      - fact:  CountFact_FortWitnesses_1
+        entry: "I have a first lead on where those men went."
       - fact:  CountFact_FortWitnesses_2
         entry: "Nobody has seen those men again. The Company keeps their names in the staff house, by the garrison."
   - title: "The list"
-    description: "Find the list of names. The Company keeps it in the staff house, in the garrison: down the fort road, through the gate under the bell tower. It's the house with the barred pay hatch. I can sneak in, or earn a place with the Company and walk in."
+    description: "Find the list of names. The Company keeps it in the staff house, in the garrison: down the fort road, through the gate under the bell tower. It's the house with the barred pay hatch. I can sneak in, or earn a place with the Company and ask Brossard for work in there."
     parts:
       - fact:  DialogueFact_MovingList_Read
         entry: "Twenty-three men went up to the fort. The column for coming back was empty."
@@ -150,7 +154,7 @@ steps:
       - fact:  WorldFact_Archway_Seen
         entry: "Their bedding was piled on a handcart outside the archway. Nobody had taken it in for them."
   - title: "Tell Hobb"
-    description: "Tell Hobb what you found."
+    description: "Tell Hobb what I found. He's in the yard by our huts, in the Washing Yard, from six in the morning to nine at night."
     parts:
       - fact:  DialogueFact_TentMate_FortReport_Heard
         entry: ""
@@ -241,7 +245,7 @@ npcs:
           - Player: "I'm Brossard's runner now."       → X  [shown by gate memory Mem_TentMate_GateRunner: FactionMemberFact_Company, closed by KilledFact_Warden]
           - Player: "I'll find it."                → END
           # W: NPC: "Earn a place with them. Do Brossard a few favours, and get on with the Company's people, like Basile at the warehouse and Tellier at the farm. If they make you one of theirs, you can walk in and nobody will ask why."
-          # X: NPC: "Then they'll let you through the gate. I can't tell you where to look, but you can ask around in there, and I can't."
+          # X: NPC: "Then they'll let you through the gate. Ask Brossard for work in the staff house. If he sends you in himself, nobody will stop you."
 
       - asset: Mem_TentMate_FortReport
         unlock:     [DialogueFact_MovingList_Decided, WorldFact_Archway_Seen]
@@ -286,7 +290,7 @@ npcs:
         dialogue_topic: Fort_Lied
         dialogue:
           - Player: "What happened to the men who went up to the fort?"
-          - NPC: "I took a load of stone up last week, and I asked for Luc and the other lads by name. The man on the gate said there are no cutters at the fort, and there never were."
+          - NPC: "I've taken a load of stone up there since you told me, and I asked for Luc and the other lads by name. The man on the gate said there are no cutters at the fort, and there never were."
           - NPC: "You told me Luc was up there, friend. I think you were being kind to me. A guard read the others' names off a sheet, so if you want to know where they went, find out who wrote it."   [sets: DialogueFact_QuarryWorker_Fort_Heard]
 
   - npc: Carpenter (Marten)
@@ -333,7 +337,7 @@ npcs:
     memories:
       - asset: Mem_Wat_Fort                     # optional
         unlock:     [DialogueFact_TentMate_Fort_Accepted]
-        invalidate: [DialogueFact_MovingList_Decided, DialogueFact_TentMate_Fort_Jory]
+        invalidate: [ElapsedFact_MovingList_Crossed_12h, DialogueFact_TentMate_Fort_Jory]   # stays until the cart: a last talk is possible after the choice
         dialogue_topic: Fort
         dialogue:
           - Player: "I hear you're going up to the fort."
@@ -347,7 +351,7 @@ npcs:
         dialogue:
           - Player: "You're still here, Walter."
           - NPC (choice prompt): "The cart came, and they never called my name. The guard says I'm not on his list. I'd already said goodbye to everybody."
-          - Player: "I took you off it. Nobody comes back from there."   → NPC: "Nobody? Then I've been angry all morning about the best luck I ever had. Thank you. I mean that." END  [sets: DialogueFact_Wat_FortAfter_Heard]
+          - Player: "I took you off it. Nobody comes back from there."   → NPC: "Nobody? Then I've been angry all day about the best luck I ever had. Thank you. I mean that." END  [sets: DialogueFact_Wat_FortAfter_Heard]
           - Player: "You're better off here."                            → NPC: "In the Wretches' Corner? You're the first one to say so. Well, I'm here, so I hope you're right." END  [sets: DialogueFact_Wat_FortAfter_Heard]
 
   - npc: Jory
@@ -371,11 +375,20 @@ npcs:
           - NPC: "Gone up to the fort on the cart. He gave me his blanket, because he won't need it up there. I hope they pick me next."
       - asset: Mem_Jory_Fort                    # only when Pascal is the man on the list
         unlock:     [DialogueFact_TentMate_Fort_Jory]
-        invalidate: [DialogueFact_MovingList_Decided]
+        invalidate: [ElapsedFact_MovingList_Crossed_12h]
         dialogue_topic: Fort
         dialogue:
           - Player: "I hear you're going up to the fort."
           - NPC: "That's right! Work I can do sitting down, and meat twice a week. I told everybody it would come right in the end. I leave on the next cart."
+      - asset: Mem_Jory_FortCrossed             # optional, once the cart has gone without him
+        unlock:     [ElapsedFact_MovingList_Crossed_12h, DialogueFact_TentMate_Fort_Jory]
+        invalidate: [DialogueFact_Jory_FortAfter_Heard]
+        dialogue_topic: FortCrossed
+        dialogue:
+          - Player: "You're still here, Pascal."
+          - NPC (choice prompt): "The cart came and they didn't call me! I'd told everybody I was going. They'll take me next time, I'm sure of it."
+          - Player: "I crossed your name out. Nobody comes back from there."   → NPC: "Nobody? Then I'm staying by this fire. Thank you. I'll tell everybody it was you." END  [sets: DialogueFact_Jory_FortAfter_Heard]
+          - Player: "I'm glad you're still here."                              → END  [sets: DialogueFact_Jory_FortAfter_Heard]
 
   - npc: CompanyGuard_UnderkeepDay / CompanyGuard_UnderkeepNight (the two archway guards, no names)
     exists: true (data in Assets/_Game/Data/NPCs/CampGuard/)
@@ -434,7 +447,7 @@ npcs:
           - Player: "Nobody. I was curious myself."    → B
           - Player: "I didn't catch his name."         → B
           # A: NPC: "The old man by the newcomers' huts. I'll send a guard round to cure him of it. Here, thirty coins. Bring me more like that and I'll remember your face for the right reasons."
-          # B: NPC: "Then you're wasting my morning. There's always room on that cart for people with questions. Get back to work."
+          # B: NPC: "Then you're wasting my time. There's always room on that cart for people with questions. Get back to work."
 ```
 
 ---
@@ -475,12 +488,13 @@ Wretches' Corner. Pascal and the others have a proper meal because of you. Thank
 3. The garrison, at night by the alley gate, or in daylight as Brossard's runner once he has sent the player → the ledger room → the list → read, then decide.
 4. The archway → the handcart → step 3 done. The guards can be asked, by day and by night.
 5. Hobb → what the player did about the name → "Come to my hut tonight, after nine." → completed.
-6. Twelve hours after the choice, Walter is gone from the fire, or he tells how the cart left without him.
+6. Until then, Walter (or Pascal) can still be talked to about the fort. Twelve hours after the choice he is gone from the fire, or he tells how
+   the cart left without him.
 
 Checked for dead ends:
 
 - **Two of the three witnesses dead:** Hobb tells where the list is ("Would the Company write their names down?").
-  Step 1 stays open in the journal, but nothing waits for it.
+  Reading the list and deciding about the name are two leads, so step 1 closes with step 2.
 - **The player was rude to Stefan at first:** that closes his own quest, not this topic.
 - **The player goes straight to the ledger room:** the list can be read and decided at once.
 - **The player goes to the archway first:** it counts only after reading the list, which gives a reason to look.
@@ -526,7 +540,7 @@ Checked for dead ends:
 
 ## Implementation Checklist
 
-- [x] `Data/Quests/BetterWorkBetterFood/Quest_BetterWorkBetterFood` (four steps, three notes), facts in `Data/Facts/`, `CountFact_FortWitnesses_2`; rewards `PlayerReward_BetterWorkBetterFood_List / _Completed / _HobbNamed / _BookErrand`
+- [x] `Data/Quests/BetterWorkBetterFood/Quest_BetterWorkBetterFood` (four steps, three notes), facts in `Data/Facts/`, `CountFact_FortWitnesses_1` / `_2`; rewards `PlayerReward_BetterWorkBetterFood_List / _Completed / _HobbNamed / _BookErrand`
 - [x] The list is a book: `ReadableObject` on `Quests/BetterWorkBetterFood/MovingList`, pages in `Data/Readables/MovingList/Dialogues/` (Before, Walter, Pascal, Decided)
 - [x] `RestrictedAreas/RA_GarrisonLedgerRoom` is its own area, legal while `DialogueFact_Warden_BookErrand_Given`; the stores next to it stay forbidden
 - [x] `MovedMensCart` with the bedding and the `ArchwaySeen` trigger in front of the archway
@@ -534,4 +548,5 @@ Checked for dead ends:
 - [x] Walter, his crutches or Pascal leave the camp 12 h after their name was left on the list (`FactRemovedObject`)
 - [x] Pascal takes the crutches and the sweepings once Walter is gone: `PlayerReward_PairOfCrutches_GivenJory`, `PlayerReward_TheSweepings_GivenJory`
 - [x] Played: name left and name crossed out, Brossard's errand, Hobb named to Brossard, Pascal on the list, both guards' answers about each other. Not played: Stefan after a lie (`Fort_Lied`), Walter's "work for Brossard" answer
+- [x] Audit fixes of 2026-12-29: counted leads, hours in the steps, a last talk before the cart, Pascal's `FortCrossed`. Not played
 - [ ] Lines recorded

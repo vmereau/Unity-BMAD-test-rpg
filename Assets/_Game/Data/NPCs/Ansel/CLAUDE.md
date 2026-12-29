@@ -64,6 +64,6 @@ He splits the firewood for the yard fires, the kitchen and the guards' stoves. A
 |-------|------|
 | Entity | `NPC_Ansel.asset` |
 | Scene | StartingTown `NPCs/Workers/Ansel`, `Spot_Ansel_ChoppingBlock`, `Camp/EastCourt/Seats/Seat_Fire_Ansel`, bed `BunkhouseDoor` (`CampCast`) |
-| Topics | `Firewood` (always), `Snoring` (offer), `SnoringThanks` / `SnoringThanksFought` / `SnoringPaid` / `SnoringKilled`; unvoiced |
+| Topics | `Firewood` (always), `Snoring` (offer), `SnoringThanks` / `SnoringThanksFought` / `SnoringPaid` (these three hidden 21–06: he answers in the morning) / `SnoringKilled`; unvoiced |
 | Head, voice | `WorkerCTalking`, tone Olive; `Voice_Male3_Philip`, lent (`_voiceIsTemporary`) |
 | Glossary | `Data/Glossary/People/Glossary_Ansel` |

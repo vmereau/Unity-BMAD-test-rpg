@@ -18,13 +18,13 @@ MonoBehaviour:
   description: 'One name is left in Florian''s book: Cesare, the Kingpin''s champion. I paid fifty to fight him. Beat him and the pit has a new champion, and Florian pays a hundred and fifty.'
   startPart:
     fact: {fileID: 11400000, guid: 12883df721791a64f8516d98e1b6918e, type: 2}
-    entry: I paid Florian fifty to fight Cesare, the Kingpin's champion. He kicks, he drinks, and he comes at you the moment you step back. If I back off, I lose. We fight in the pit by the lake, past Pitside, between seven and eleven at night.
+    entry: I paid Florian fifty to fight Cesare, the Kingpin's champion. They say he kicks, he takes a potion when he's hurt, and he's on you the moment you step back. If I back off, I lose. We fight in the pit by the lake, past Pitside, between seven and eleven at night. If I lose, or if eleven comes before we fight, I have to pay Florian again.
   completedParts:
   - fact: {fileID: 11400000, guid: e0957dd275f01844fa1f43b5b8d80a8f, type: 2}
-    entry: Cesare is on his back in the dirt and the whole pit saw it. I'm the champion now. Florian owes me a hundred and fifty.
+    entry: Cesare is on his back in the dirt and the whole pit saw it. I'm the champion now. Florian owes me a hundred and fifty. He's at the pit's gate until eleven, and by the fire outside it in the daytime.
   failedParts:
   - fact: {fileID: 11400000, guid: 011ee20d8d1fa224b832c8ecf12f2177, type: 2}
-    entry: Cesare is dead. The pit has no champion left to beat.
+    entry: Cesare is dead. The pit has no champion left to beat, and Florian keeps my fifty.
   - fact: {fileID: 11400000, guid: 0e03aeef1df24ee4aba9ac0f49a59632, type: 2}
     entry: Florian is dead. No one is left to keep the book or pay the purse.
   joinChainOf: {fileID: 0}

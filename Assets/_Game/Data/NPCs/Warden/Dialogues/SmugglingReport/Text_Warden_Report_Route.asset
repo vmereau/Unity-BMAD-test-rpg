@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Warden_Report_Route
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: A tunnel, and you can't tell me who runs it. I will seize Rocco's goods this evening, and find the men who helped him myself. Twenty coin.
+  text: A tunnel, and you can't tell me who runs it. My men go down now and seize Rocco's goods. The names would have doubled this. Twenty coin. You still owe your debt.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

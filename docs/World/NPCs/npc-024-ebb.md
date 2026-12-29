@@ -34,9 +34,9 @@ he walks into the ring and is the player's first opponent: wild swings, rarely a
 
 **Tone:** terse, gets louder when cornered
 **Vocabulary:** plain working words
-**Quirks:** talks about coin in exact numbers; never says what he owes or to whom
+**Quirks:** talks about coin in exact numbers; never says how much he owes; only the man who beat him hears it is the gang's lender
 **Taboo topics:** his debt, home
-**Sample line:** "Ten coins at the gate, then we see who eats tomorrow."
+**Sample line:** "Pay Florian at the gate, then we see who eats tomorrow."
 
 ---
 
@@ -65,6 +65,9 @@ he walks into the ring and is the player's first opponent: wild swings, rarely a
 | Greeting | always | Short, tense: he needs the money |
 | Fight | signed up and bare-handed | Accepts the challenge |
 | NotReady | signed up, armor or weapon on | Tells the player to strip and put the steel away |
+| Coins | beaten, once he has asked | Asks for his ten back: paid = friend, told off = grudge |
+| GreetingFriend | paid back, in the evening | He won't fight the man who gave him his ten back |
+| Champion | Cesare beaten, plea answered | Proud of a friend, or bitter |
 
 ---
 

@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1247ecde0d9d4f43911dbf5d586dd50, type: 3}
-  m_Name: QuestFact_WardensErrand_Step0
+  m_Name: QuestFact_LeftInTheMeadow_Failed
   m_EditorClassIdentifier: Game::Game.Core.QuestFact
-  _quest: {fileID: 11400000, guid: 91f8069d228f06f4caa6cedbc6c1dcf5, type: 2}
-  _questState: 3
+  _quest: {fileID: 11400000, guid: 71c5611360514f44b876aaf0f367d18c, type: 2}
+  _questState: 2

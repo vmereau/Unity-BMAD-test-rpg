@@ -12,7 +12,7 @@ ruins, and eat what his snares there catch.
 
 1. **The offer.** "Anything else that needs doing?" Where they are, how many, and one piece of advice: don't let them get round you.
 2. **The shore.** Five rats between x 68 and 116, z about 84, among three chewed snares.
-3. **The report.** Only once all five are dead. Later he says how the shore's snares do.
+3. **The report.** Only once all five are dead. A day later (24 game hours) he can say how the shore's snares do.
 
 ## Decisions
 
@@ -28,7 +28,8 @@ ruins, and eat what his snares there catch.
 |---|---|
 | Title / giver | Rats on the Shore / Esteban Ibarra |
 | Start | `DialogueFact_LeadHunter_Rats_Accepted` |
-| Step 0 "The rats on the shore" | `KilledFact_Monster_GiantRat_Shore_A`–`E` ("Rats killed") |
+| Step 0 "The rats on the shore" | `KilledFact_Monster_GiantRat_Shore_A`–`E` ("Rats killed"); every entry reads "I killed one of the rats.", since they can die in any order |
+| Step 1 "Tell Esteban" | `DialogueFact_LeadHunter_Rats_Reported` (empty entry: the completion says it). "Tell Esteban the rats are dead. He's by the fire in the hunting camp from seven in the morning until ten at night: out by the wilderness gate near the lake, over the bridge and north." |
 | Completed | `DialogueFact_LeadHunter_Rats_Reported` |
 | Failed | `KilledFact_LeadHunter` |
 | Reward | `PlayerReward_ShoreRats_Completed`: 25 gold, 75 XP |
@@ -40,7 +41,7 @@ ruins, and eat what his snares there catch.
 |---|---|
 | `Rats` | The Snare Line completed, until accepted; answers gated by `GateRatsAlive` / `GateRatsDead` |
 | `RatsReport` | while the quest runs (also to a shunned player) |
-| `RatsAfter` | quest completed |
+| `RatsAfter` | 24 game hours after the report (`ElapsedFact_LeadHunter_Rats_Reported_24h`): "Two hares since then" needs a night |
 
 ## Scene
 

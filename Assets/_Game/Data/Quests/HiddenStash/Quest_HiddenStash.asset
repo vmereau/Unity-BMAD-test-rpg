@@ -18,7 +18,7 @@ MonoBehaviour:
   description: 'Fabien took a beating from the Warden and he''s hungry. He doesn''t care where the food comes from: bread or an apple would do, and something cooked would surprise him. Rocco''s chest in the gang house is there for the taking, if I''m willing to steal.'
   startPart:
     fact: {fileID: 11400000, guid: a0698f51b32c5f44fb6c0f3dd4a99c7e, type: 2}
-    entry: Fabien is hungry. Bread or an apple would do.
+    entry: Fabien is hungry. Bread or an apple would do. He sits by the fire in the Washing Yard, the one with the iron kettle, beside the warehouse ramp. He sleeps from ten at night until six.
   completedParts:
   - fact: {fileID: 11400000, guid: fd03526f28e9bdc42adce7684f3636ac, type: 2}
     entry: I gave Fabien something to eat.
@@ -31,11 +31,11 @@ MonoBehaviour:
   joinChainClosedEntry: 
   steps:
   - title: 'Optional: Rocco''s supplies'
-    description: 'Rocco keeps food in a chest in the gang house: the big lodge on the lake shore, next to the wilderness gate. From six in the evening until six in the morning he''s at the gang''s fire in Pitside.'
-    progressLabel: 
+    description: Find Fabien something to eat. Aldo sells bread at the canteen, the slate roof beside the stage.
+    progressLabel: Rocco's chest
     parts:
     - fact: {fileID: 11400000, guid: 5f34ce168f54de643ba99ea684ac6c2a, type: 2}
-      entry: Fabien told me about Rocco's chest.
+      entry: Fabien told me about Rocco's chest. It's in the gang house, the big lodge on the lake shore, next to the wilderness gate. From six in the evening until six in the morning Rocco is at the gang's fire in Pitside.
     - fact: {fileID: 11400000, guid: 82b9f9368a27e2e43ab2ed0359aa323e, type: 2}
       entry: I helped myself to Rocco's supplies.
   notes: []

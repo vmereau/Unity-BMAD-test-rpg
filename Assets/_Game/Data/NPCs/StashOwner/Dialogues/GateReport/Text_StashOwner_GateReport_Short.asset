@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_StashOwner_GateReport_Short
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Emil came by the fire asking where the other five went. You took them, and we both know it. Keep the five, newcomer, but that's all you'll ever get from me.
+  text: One of my men watched you at the gate. You gave Emil five and kept the other five. Keep them, newcomer, but you've carried my coin for the last time.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

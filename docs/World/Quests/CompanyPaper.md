@@ -31,7 +31,7 @@ Brossard's audience (`CompanyAudience`).
 
 | # | Need | Notes |
 |---|---|---|
-| P1 | **`Item_LadingSlips`** (new quest item) (done, `spec-company-paper-lading-slips-desk`; icon pending) | `ItemSO` in `Data/Items/Quest/`, "Blank Bills of Lading": "Blank bills of lading, the Company's mark at the head." Quest item (can't be sold, dropped or put in a container), no world prefab, as `Item_DockTally`. Icon through `items:icon-prompt` |
+| P1 | **`Item_LadingSlips`** (new quest item) (done, `spec-company-paper-lading-slips-desk`) | `ItemSO` in `Data/Items/Quest/`, "Blank Bills of Lading": "Blank bills of lading, the Company's mark at the head." Quest item (can't be sold, dropped or put in a container), no world prefab, as `Item_DockTally`. Icon through `items:icon-prompt` |
 | P2 | **Basile's desk container** (scene) (done, same spec) | `CompanyTrust/OsgarsDesk` at the tally desk (`Base_Container`, no chest model, sits on / in the desk of `TallyFurniture`), `PersistentID` + `SaveableObject`, `Ownership` owner `NPC_WarehouseManager` (Basile), unlocked. Holds `Item_LadingSlips` ×1. Taking it is ordinary theft (witnesses, stolen mark). Windows: Basile on the ramp 10–11 / 16–17, or asleep in the room 21–06 (`RA_Warehouse` restricted then). Keep clear of the strongbox and the bed (`Scenes/STARTING_TOWN.md` → Company trust) |
 
 ---
@@ -137,7 +137,7 @@ npcs:
     memories:
       - asset: Mem_StashOwner_Work
         unlock:     []
-        invalidate: [DialogueFact_StashOwner_Paper_Accepted, DialogueFact_Warden_Smuggling_Reported, DialogueFact_Warden_Smuggling_ReportedAll, DialogueFact_StashOwner_Smuggling_Refused, DialogueFact_StashOwner_Paper_Given]
+        invalidate: [DialogueFact_StashOwner_Paper_Accepted, DialogueFact_Warden_Smuggling_Reported, DialogueFact_Warden_Smuggling_ReportedAll, DialogueFact_StashOwner_Smuggling_Refused, FactionMemberFact_Company, DialogueFact_Warden_Audience_Joined, DialogueFact_StashOwner_Paper_Given]
         # Paper_Given closes it too, so both setters of the 15-gold fact sit in topics that fact closes
         dialogue_topic: Work   # "Got any work for me?"
         dialogue:
@@ -151,7 +151,7 @@ npcs:
 
       - asset: Mem_StashOwner_Paper
         unlock:     [DialogueFact_StashOwner_Paper_Accepted]
-        invalidate: [DialogueFact_StashOwner_Paper_Given, DialogueFact_Warden_Smuggling_Reported, DialogueFact_Warden_Smuggling_ReportedAll, DialogueFact_StashOwner_Smuggling_Refused]
+        invalidate: [DialogueFact_StashOwner_Paper_Given, DialogueFact_Warden_Smuggling_Reported, DialogueFact_Warden_Smuggling_ReportedAll, DialogueFact_StashOwner_Smuggling_Refused, FactionMemberFact_Company, DialogueFact_Warden_Audience_Joined]
         dialogue_topic: Paper   # "About the Company paper."
         dialogue:
           - NPC (choice prompt): "Well? Paper, or excuses?"
@@ -180,11 +180,11 @@ rewards:
 
 ## Implementation Checklist
 
-- [x] Prerequisites P1–P2 shipped (`spec-company-paper-lading-slips-desk`; the item's icon is still to make)
+- [x] Prerequisites P1–P2 shipped (`spec-company-paper-lading-slips-desk`)
 - [x] Fact assets created — `Data/Facts/`: `DialogueFact_StashOwner_Paper_Accepted` / `_Given`,
   `QuestFact_CompanyPaper_Started` / `_Completed`
 - [x] QuestSO created — `Assets/_Game/Data/Quests/CompanyPaper/Quest_CompanyPaper.asset` (1 step, 1 completed part,
-  3 failed parts)
+  5 failed parts)
 - [x] Dialogue chains + memories created
   - `Data/NPCs/StashOwner/Dialogues/Work/` (`Start_StashOwner_Work`, `Text_StashOwner_Work`, `Choice_StashOwner_Work`,
     `Text_StashOwner_Work_Yes`)

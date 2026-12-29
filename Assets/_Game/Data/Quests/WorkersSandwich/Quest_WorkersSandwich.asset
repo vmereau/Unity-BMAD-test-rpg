@@ -31,15 +31,21 @@ MonoBehaviour:
   joinChainClosedEntry: 
   steps:
   - title: Learn the recipe
-    description: Read the recipe Tonio gave me.
+    description: Ask Tonio for his sandwich recipe, then read it. He's at the canteen, the slate roof beside the stage, from seven in the morning to nine at night.
     progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: c0af80c286f13ea4abcc91393b7e6927, type: 2}
       entry: I know how to make the Worker's Sandwich.
   - title: Cook it
-    description: Get onion and salt pork (Tonio sells them), then cook them at a fire. The cauldron under the canteen's porch will do.
+    description: Get bread, onion and salt pork (Tonio sells all three), then cook them. The cauldron under the canteen's porch will do.
     progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: 6d3a01f257ac75547b6b7cb83fa5d315, type: 2}
-      entry: I cooked a Worker's Sandwich.
+      entry: I cooked a Worker's Sandwich. I should tell Tonio.
+  - title: Tell Tonio
+    description: Tell Tonio I cooked his sandwich. He's at the canteen counter from seven in the morning to nine at night.
+    progressLabel: 
+    parts:
+    - fact: {fileID: 11400000, guid: 01776d3383b41874699551b375f43763, type: 2}
+      entry: 
   notes: []

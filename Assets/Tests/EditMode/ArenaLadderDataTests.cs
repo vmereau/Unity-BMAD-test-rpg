@@ -88,8 +88,30 @@ namespace Tests.EditMode
                 CollectionAssert.AreEquivalent(
                     new[] { "HourWindowFact_Arena_19_23", "ArenaRungReachedFact_" + man, "DialogueFact_Silas_Introduced" },
                     Names(memory.unlockConditions), man);
+                CollectionAssert.AreEquivalent(
+                    new[] { "WorldFact_Arena_SignedUp", "WorldFact_Arena_Won_" + man, "KilledFact_" + man, $"DialogueFact_Silas_SignUp_{man}_Paid" },
+                    Names(memory.invalidationConditions), man);
+            }
+        }
+
+        [Test]
+        public void SignUpAgain_SameFeeSignalAndFact_OnlyAfterTheFirstPay()
+        {
+            foreach (var (man, fee, _, _) in Rungs)
+            {
+                var first = Load<ChoiceDialogueNode>(SILAS + $"Dialogues/SignUp_{man}/Choice_Silas_SignUp_{man}.asset").choices.Single(c => c.signal != null);
+                var again = Load<ChoiceDialogueNode>(SILAS + $"Dialogues/SignUpAgain_{man}/Choice_Silas_SignUpAgain_{man}.asset").choices.Single(c => c.signal != null);
+                Assert.AreEqual(fee, again.goldCost, man);
+                Assert.AreSame(first.signal, again.signal, man);
+                Assert.AreSame(first.dialogueFact, again.dialogueFact, man);
+
+                var firstMemory = Load<NPCMemoryEntrySO>(SILAS + $"Memories/Mem_Silas_SignUp_{man}.asset");
+                var memory = Load<NPCMemoryEntrySO>(SILAS + $"Memories/Mem_Silas_SignUpAgain_{man}.asset");
+                CollectionAssert.AreEquivalent(Names(firstMemory.unlockConditions).Append($"DialogueFact_Silas_SignUp_{man}_Paid").ToArray(),
+                    Names(memory.unlockConditions), man);
                 CollectionAssert.AreEquivalent(new[] { "WorldFact_Arena_SignedUp", "WorldFact_Arena_Won_" + man, "KilledFact_" + man },
                     Names(memory.invalidationConditions), man);
+                Assert.That(Load<NPCEntity>(SILAS + "NPC_Silas.asset").memories, Has.Member(memory), man);
             }
         }
 

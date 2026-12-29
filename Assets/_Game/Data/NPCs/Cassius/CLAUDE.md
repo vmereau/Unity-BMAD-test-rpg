@@ -63,6 +63,7 @@ other fighter is measured against, and he wants the whole camp to know it. He is
 |-------|------|
 | Scene | StartingTown `NPCs/Gang/Cassius`; Stand spots under `NpcRoutineSpots` (`Scripts/AI/NPC/CLAUDE.md` → routine cast) |
 | Arena | Last rung: `Data/Arena/ArenaFight_Cassius`, quest `ArenaCassius`; his death ends the chain (spec-arena-fights-6-full-ladder) |
+| After his loss | his greeting closes on `WorldFact_Arena_Won_Cassius`; `Dialogues/Beaten/` shows once his Champion line is heard |
 | Champion | `Dialogues/Champion/` (`Mem_Cassius_Champion`): one-shot line after his loss (sore, still mocking, never afraid), unlocked by `Data/Arena/WorldFact_Arena_Won_Cassius`, gone once heard (`DialogueFact_Cassius_Champion`; spec-arena-fights-8-champion-lines, user 2026-12-19) |
 | Head | `HeadAppearance_CassiusTalking`, his own (sharp cheekbones, black crop, thin jawline beard, amber eyes; portraits in `Tools/Blender/configs/heads/refs/`); skin Olive |
 | Voice | Pool voice `Voice_Male2_Sawyer`, temporary (Nando uses it too) |

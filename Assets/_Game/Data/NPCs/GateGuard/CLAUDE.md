@@ -71,6 +71,7 @@ home with the barges.
 |-------|------|
 | Equipment | `_startingEquipment`: `Armor_CompanyGrunt` + `Weapon_ShortIronSword` (stats copied from `NPC_DockGuard`) |
 | Quest role | SmugglersTunnel accomplice "the gate": memories `Mem_GateGuard_Greeting`, `_Smuggling`, `_GateTally`, `_GateKey`, `_GatePaid`, `_GateSkimmed`; fact `DialogueFact_GateGuard_Smuggling_Named` |
+| After the report | `Dialogues/SmugglingAfter/` ("About Brossard.", repeatable): `Mem_GateGuard_SmugglingAfter`, unlocked by `DialogueFact_Warden_Smuggling_ReportedAll` (the player gave Brossard his name, he lost a month's pay) |
 | GatePayment | `Dialogues/Gate/` ("Rocco sent me."): by day `Mem_GateGuard_Gate_Day` (waved off, hidden 21–06 by `HourWindowFact_Night_21_06`), at night `Mem_GateGuard_Gate` (pay 10 → `DialogueFact_GateGuard_Gate_Paid`, or 5 → `_Skimmed`; both `goldCost` rows). Either fact gates the evidence row "I handed you Rocco's coin myself." in his Smuggling topic |
 | Bed / chest | `SmugglersTunnel/GateGuardBed` (barracks `Bunk_1`) and `GateGuardChest` at its foot, both owned by him; the chest holds a `Key_GangTunnel` copy, `ContainerTakeFact` → `WorldFact_Smuggling_GateGuardKeyFound` |
 | Pocket | A second `Key_GangTunnel` in his inventory (`_startingItems`), a **Heavy** pocket item (spec-pickpocket-teaching-and-marks); the chest copy stays, so its evidence line still works. He can't reach either tunnel door (the cellar and hidden doors need other keys). SmugglersTunnel note reads `NpcLacksItemFact_GateGuard_Key_GangTunnel` |

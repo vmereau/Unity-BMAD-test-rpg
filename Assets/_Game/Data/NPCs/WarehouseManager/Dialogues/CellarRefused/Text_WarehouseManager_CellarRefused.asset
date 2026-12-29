@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_WarehouseManager_CellarRefused
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: My books are right. The barge goods wait in the cellar, it's locked, and I don't lend the key to a man I don't know.
+  text: My books are right. The barge goods wait in the cellar, it's locked, and I only lend the key to somebody who has counted crates for me, and counted them right.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

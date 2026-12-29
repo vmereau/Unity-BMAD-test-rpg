@@ -30,6 +30,7 @@ has walked the snare line since yesterday. The player walks it and brings back w
 | Title / giver | The Snare Line / Esteban Ibarra |
 | Start | `DialogueFact_LeadHunter_Snares_Accepted` |
 | Step 0 "Walk the snare line" | `WorldFact_SnareLine_Checked_0`–`5` ("Snares checked") |
+| Step 1 "Bring Esteban the hares" | `DialogueFact_LeadHunter_Snares_Reported` (empty entry: the completion says it). "Bring Esteban the three hares. He's by the fire in the hunting camp from seven in the morning until ten at night: out by the wilderness gate near the lake, over the bridge and north." |
 | Completed | `DialogueFact_LeadHunter_Snares_Reported` |
 | Failed | `KilledFact_LeadHunter` |
 | Reward | `PlayerReward_SnareLine_Completed`: 15 gold, 50 XP, 2 `Item_SaltPork` |

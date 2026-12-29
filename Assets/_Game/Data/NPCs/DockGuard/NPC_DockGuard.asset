@@ -27,6 +27,7 @@ MonoBehaviour:
   _warningRange: 5
   _warningEngageTime: 3
   _warningTurnSpeed: 540
+  _warningCue: {fileID: 0}
   _viewAngle: 110
   _eyeHeight: 1.6
   _proximityRadius: 2
@@ -65,6 +66,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: cf7a9092ef1fe6e419f8f717b3ee6834, type: 2}
   - {fileID: 11400000, guid: 7a60b9f4caee8ce42a480b9649d6f920, type: 2}
   - {fileID: 11400000, guid: 9d4ba350898a7bb4f9ff5a26968bb09a, type: 2}
+  - {fileID: 11400000, guid: 860699ca1248f6745ab2f28ce2786b7e, type: 2}
   _killedFact: {fileID: 11400000, guid: 739693e956e647a4ab8b5c88f4dbffaa, type: 2}
   _metFact: {fileID: 11400000, guid: 148d9a1f68a08e24ba22983606560abb, type: 2}
   _head: {fileID: 11400000, guid: f35d93240c48b25468ce323a77c4e591, type: 2}
@@ -75,6 +77,7 @@ MonoBehaviour:
   _witnessProfile: {fileID: 11400000, guid: 4de51699854ecc24baf1093dac0ba8cd, type: 2}
   _playerRelationship: 0
   _relationshipConditions: []
+  _recoveryConditions: []
   _serviceFaction: {fileID: 0}
   _brushOffBarks: {fileID: 0}
   _startingEquipment:

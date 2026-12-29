@@ -104,7 +104,7 @@ namespace Tests.EditMode
         private static int Parts(QuestSO quest)
         {
             SerializedProperty steps = new SerializedObject(quest).FindProperty("steps");
-            Assert.AreEqual(1, steps.arraySize);
+            Assert.AreEqual(2, steps.arraySize, "the work, then telling Esteban");
             return steps.GetArrayElementAtIndex(0).FindPropertyRelative("parts").arraySize;
         }
     }

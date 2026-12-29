@@ -18,7 +18,7 @@ MonoBehaviour:
   description: Warden Brossard asked Basile and Reeve Tellier about me, and now he wants me as a runner. If I join the Company, I can't work for Rocco or any other gang.
   startPart:
     fact: {fileID: 11400000, guid: b1f4dc43b7b75e34e97a761c26060408, type: 2}
-    entry: Brossard offered me a place as a Company runner. If I take it, I can't work for any gang in this camp. The offer stands until he changes his mind. By day he's on the square, by the inner gate.
+    entry: Brossard offered me a place as a Company runner. If I take it, I can't work for any gang in this camp. The offer stands, unless I join one of the gangs first. By day he's on the square, by the inner gate.
   completedParts:
   - fact: {fileID: 11400000, guid: 5c23be5347c89664391906146ba47162, type: 2}
     entry: I took the Company's offer. I'm a runner now, and the armor that goes with it is mine.

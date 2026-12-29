@@ -27,6 +27,7 @@ MonoBehaviour:
   _warningRange: 5
   _warningEngageTime: 3
   _warningTurnSpeed: 540
+  _warningCue: {fileID: 0}
   _viewAngle: 110
   _eyeHeight: 1.6
   _proximityRadius: 2
@@ -61,6 +62,7 @@ MonoBehaviour:
   nightState: 2
   prefab: {fileID: 7999054167717068420, guid: 6e36d857e371618449c425aa4f35c816, type: 3}
   memories:
+  - {fileID: 11400000, guid: 989f33a8b1b389b4ba7ca5cc80489ee5, type: 2}
   - {fileID: 11400000, guid: 23625eb141374988a25cd09f8e5bfe8c, type: 2}
   - {fileID: 11400000, guid: ca90a4e80ffc1e846bd38c7955c7ba30, type: 2}
   - {fileID: 11400000, guid: bf50bdeb807b64f43b9cd4707c3c71d6, type: 2}
@@ -72,7 +74,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 915470133c565174381de317640c4fd6, type: 2}
   - {fileID: 11400000, guid: dbb719b44bd114a4a99e984e6778aedc, type: 2}
   - {fileID: 11400000, guid: 1988bfb1af8d902459793e79681643b0, type: 2}
+  - {fileID: 11400000, guid: 35f13e84e878d1341bfa949a9eec239d, type: 2}
   - {fileID: 11400000, guid: 7f9f4e6512575684f8be180ec8cc6573, type: 2}
+  - {fileID: 11400000, guid: b067881c6468f3a4fabc49b7282d7ea1, type: 2}
   - {fileID: 11400000, guid: 94b0926deb7b77148a82c10ea783cc08, type: 2}
   - {fileID: 11400000, guid: de8e9f7b91fa0494aabc3b0639eaac23, type: 2}
   - {fileID: 11400000, guid: 88a1b3502f64aae47be301e71651390d, type: 2}
@@ -91,6 +95,7 @@ MonoBehaviour:
   _witnessProfile: {fileID: 11400000, guid: 4de51699854ecc24baf1093dac0ba8cd, type: 2}
   _playerRelationship: 0
   _relationshipConditions: []
+  _recoveryConditions: []
   _serviceFaction: {fileID: 11400000, guid: e5ce968aea9147b7bf756ff9028a9b47, type: 2}
   _brushOffBarks: {fileID: 11400000, guid: 8df2d3df9078dca45a12856a1b6679b4, type: 2}
   _startingEquipment: []

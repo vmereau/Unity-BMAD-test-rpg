@@ -67,8 +67,8 @@ The barn-theft quest `TitheBarnShortfall` (`Data/Quests/TitheBarnShortfall/`) st
   hands it in on the spot: `Accepted` + `ReportedGuard` (`extraFacts`) → `Text_FarmReeve_Shortfall_Tally` → the shared
   `ShortfallReport/Text_FarmReeve_Report_Guard_2` Warden hook.
 - `Dialogues/ShortfallReport/` — open from quest start; name Vogel by handing over `Item_BrannsTally`, the no-proof Vogel
-  line gated on `Mem_FarmReeve_GateCaught` sets `NeedProof`, Pim gated on `Mem_FarmReeve_GateDeal`.
-- `Dialogues/ShortfallAfter/` — one repeatable aftermath per ending.
+  line gated on `Mem_FarmReeve_GateCaught` sets `NeedProof`, Pim gated on `Mem_FarmReeve_GateDeal` (closed once Pim is dead).
+- `Dialogues/ShortfallAfter/` — one repeatable aftermath per ending, open 48 h after it.
 - `Dialogues/AudiencePointer/` — one-shot "Anything else, Reeve?" (`Mem_FarmReeve_AudiencePointer`): the Warden asked
   after the player. Same gate as Brossard's audience (`Data/NPCs/Warden/CLAUDE.md`), closed by its own fact, by
   `DialogueFact_Warden_Audience_Heard` or by `QuestFact_CompanyAudience_Failed` (Brossard dead, chain closed).

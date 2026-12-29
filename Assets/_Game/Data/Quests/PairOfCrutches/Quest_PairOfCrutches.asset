@@ -31,11 +31,13 @@ MonoBehaviour:
     entry: Walter is dead. He won't need the crutches.
   - fact: {fileID: 11400000, guid: bc1f1a8e58927754b95fc5c61b4091af, type: 2}
     entry: Marten is dead. I never told him whether the crutches reached Walter.
+  - fact: {fileID: 11400000, guid: e7e6b6df7311c3b40b1a2687ed872c79, type: 2}
+    entry: Now Pascal is dead. There's nobody left in the Corner to take the crutches.
   joinChainOf: {fileID: 0}
   joinChainClosedEntry: 
   steps:
   - title: Crutches for Walter
-    description: 'Take the crutches to Walter. He sits on a log by the fire in the Wretches'' Corner: just inside the arrival gate, on the left. A crooked pole with pale rags stands over it.'
+    description: 'Take the crutches to Walter. From six in the morning to ten at night he sits on a log by the fire in the Wretches'' Corner: just inside the arrival gate, on the left. A crooked pole with pale rags stands over it.'
     progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: d1b61a73ea458534191c2ee0edd11c04, type: 2}

@@ -29,17 +29,23 @@ MonoBehaviour:
   joinChainClosedEntry: 
   steps:
   - title: The rats on the shore
-    description: The rats live on the lake shore south of the hunting camp, below the ruins. Kill all five, then tell Esteban.
+    description: The rats live on the lake shore south of the hunting camp, below the ruins. Kill all five.
     progressLabel: Rats killed
     parts:
     - fact: {fileID: 11400000, guid: 68760bfff7734554cbef3e4dc42232ac, type: 2}
-      entry: One of the five rats is dead.
+      entry: I killed one of the rats.
     - fact: {fileID: 11400000, guid: 72b5334c34578fc4286e1a91a942be87, type: 2}
-      entry: Another of the rats is dead.
+      entry: I killed one of the rats.
     - fact: {fileID: 11400000, guid: 718ec3c3ed2dfc44890aec3698b10e10, type: 2}
-      entry: Another of the rats is dead.
+      entry: I killed one of the rats.
     - fact: {fileID: 11400000, guid: 30195954648d11a42a4f651874f5ffb6, type: 2}
-      entry: Another of the rats is dead.
+      entry: I killed one of the rats.
     - fact: {fileID: 11400000, guid: c995f4649f4787f46b0d01e239d89951, type: 2}
-      entry: Another of the rats is dead.
+      entry: I killed one of the rats.
+  - title: Tell Esteban
+    description: 'Tell Esteban the rats are dead. He''s by the fire in the hunting camp from seven in the morning until ten at night: out by the wilderness gate near the lake, over the bridge and north.'
+    progressLabel: 
+    parts:
+    - fact: {fileID: 11400000, guid: df11e23a3a0a1e648a03c824eb52bb5d, type: 2}
+      entry: 
   notes: []

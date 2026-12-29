@@ -66,7 +66,7 @@ Open while the quest runs and a wolf is alive.
 
 ## Quest Role — SnareLine, ShoreRats (`docs/World/Quests/`)
 
-He gives both: `Snares` / `SnaresReport` / `StakeHoles`, then `Rats` / `RatsReport` / `RatsAfter`. He pays the rats from his own money. About the holes past
+He gives both: `Snares` / `SnaresReport` / `StakeHoles`, then `Rats` / `RatsReport` / `RatsAfter` (24 game hours after the report). He pays the rats from his own money. About the holes past
 the sixth snare he says what he found and that he doesn't know who does it.
 
 ---

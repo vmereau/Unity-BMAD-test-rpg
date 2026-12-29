@@ -150,6 +150,31 @@ Inventory / Crafting · UI / UX · Audio / Art · Tech / Tools
   the lines of Brossard, Tellier and Basile that name the thief and the count as if both were done; how the player sees
   his progress; whether an offer already made can be withdrawn; the same rule for the gang?
 
+### Basile notices the missing blank bills
+- **Date:** 2026-12-29 · **Status:** brut
+- **Idea:** Basile counts everything, but he never notices that the blank bills of lading are gone from his desk after Company Paper.
+  He could bring it up a day later, politely, and trust the player less if they were seen there.
+- **To explore:** Does he suspect the player? Does it affect the cellar key or the Company audience?
+
+### Basile pays back what he owes
+- **Date:** 2026-12-29 · **Status:** brut
+- **Idea:** After the beer, Basile says "I owe you for this, and I write down what I owe", and nothing comes of it. Aldo's "Tell him we're
+  square now" can't be passed on either. Basile could repay the favour once.
+- **To explore:** What is it worth: a coin, a look at the books, a good word to Brossard?
+
+### Fabien remembers the cooked meal
+- **Date:** 2026-12-29 · **Status:** brut
+- **Idea:** Fabien says "I won't forget it, I promise you that" when the player brings him a cooked meal instead of bread or an apple
+  (`DialogueFact_HiddenStash_FedMeal`), but nothing later tells the two apart. Give the meal a later effect of its own.
+- **To explore:** a line, a favour or a warning from Fabien? In which quest or place?
+
+### One of Esteban's stakes, found somewhere
+- **Date:** 2026-12-29 · **Status:** brut
+- **Idea:** Esteban lost four snares, stakes and all, and says "If you ever find one of my stakes lying about, tell me where." There is
+  no stake to find. Put one where the thing that takes them lives, and let the player tell Esteban.
+- **To explore:** who or what takes the snares (`docs/World/Quests/SnareLine.md` leaves it open, as a hook for the valley's elite); what
+  Esteban does once he knows.
+
 ## Player / Progression
 
 ### Light spell

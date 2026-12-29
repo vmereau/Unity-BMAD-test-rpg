@@ -21,19 +21,31 @@ MonoBehaviour:
     entry: I've just arrived. I should report to Warden Brossard for work. By day he's on the square, by the inner gate.
   completedParts:
   - fact: {fileID: 11400000, guid: ccfe2aaf815f44c1841db166dc8c1d05, type: 2}
-    entry: The managers know me now. Every work site is open to me.
+    entry: The managers know me now. Every work site is open to me. Tellier's barn comes up short and something takes Esteban's snares. Either of them might have work.
   failedParts:
   - fact: {fileID: 11400000, guid: afb2003e2ace22947848dd666dca4eac, type: 2}
     entry: Brossard is dead. There's no one to report to.
+  - fact: {fileID: 11400000, guid: d0037d673719f334ea6e0d807776b8f8, type: 2}
+    entry: Krantz is dead. Brossard won't care about his notices now.
+  - fact: {fileID: 11400000, guid: 2d1b37b2efc7ad741880b1fcd642c670, type: 2}
+    entry: Ulrich is dead. Brossard won't care about his notices now.
+  - fact: {fileID: 11400000, guid: daba37445b817c7449d2407e46016489, type: 2}
+    entry: Esteban is dead. Brossard won't care about his notices now.
+  - fact: {fileID: 11400000, guid: a0908207631af5f4eb40ac9ab4b0aa3e, type: 2}
+    entry: Tellier is dead. Brossard won't care about his notices now.
   joinChainOf: {fileID: 0}
   joinChainClosedEntry: 
   steps:
-  - title: Deliver the Warden's notices
-    description: 'Once Brossard has given me the notices, hand each manager their notice in person. Krantz, at the quarry: through the inner gate, left, out by the quarry gate and up the road. Ulrich, at the wood camp: through the inner gate, right, out by the wood gate and west. Tellier, at the farm: down the fort road and through the fields gate. Esteban, at the hunting camp: out by the wilderness gate near the lake, over the bridge and north.'
-    progressLabel: Errand progress
+  - title: Report to Brossard
+    description: Ask Brossard for work. From six in the morning to nine at night he stands on the square, by the inner gate.
+    progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: 05a797baa5a499740bf21cc8e22f0eab, type: 2}
       entry: Brossard gave me notices for Overseer Krantz at the quarry, Ulrich Holtz at the wood camp, Esteban Ibarra at the hunting camp and Reeve Tellier at the farm.
+  - title: Deliver the Warden's notices
+    description: 'Hand each manager their notice in person. Krantz, at the quarry: through the inner gate, left, out by the quarry gate and up the road. Ulrich, at the wood camp: through the inner gate, right, out by the wood gate and west. Tellier, at the farm: down the fort road and through the fields gate. Esteban, at the hunting camp: out by the wilderness gate near the lake, over the bridge and north.'
+    progressLabel: Notices delivered
+    parts:
     - fact: {fileID: 11400000, guid: 9876db198013f9442862ac3b73c131f8, type: 2}
       entry: Delivered the notice to Overseer Krantz at the quarry.
     - fact: {fileID: 11400000, guid: 272aff8aa35c10344aee41ad8d9f6313, type: 2}
@@ -48,6 +60,6 @@ MonoBehaviour:
     parts:
     - fact: {fileID: 11400000, guid: 25c62c6b97cbaf0469d825fb8fad0fa2, type: 2}
       entry: All four notices are delivered. I should report back to Brossard.
-    - fact: {fileID: 11400000, guid: 544887acd4574594fa336a0184c07167, type: 2}
+    - fact: {fileID: 11400000, guid: ccfe2aaf815f44c1841db166dc8c1d05, type: 2}
       entry: Reported back to Brossard.
   notes: []

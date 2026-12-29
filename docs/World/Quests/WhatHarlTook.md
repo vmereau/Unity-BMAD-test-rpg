@@ -95,7 +95,7 @@ startPart:
 
 completedParts:
   - fact:  DialogueFact_TentMate_WatReport_Heard
-    entry: "I told Hobb that Walter has his purse back. He'd already heard it from Walter."
+    entry: "I told Hobb that Walter has his purse back. He'd already heard him counting."
 
 failedParts:
   - fact:  KilledFact_TentMate
@@ -116,15 +116,21 @@ steps:
       - fact:  HasItemFact_WatsPurse
         entry: "I had the purse. It was light, with a W stitched on it in red thread."
   - title: "Back to the Corner"
-    description: "Give Walter his purse. He sits on a log by the fire in the Wretches' Corner: just inside the arrival gate, on the left. A crooked pole with pale rags stands over it."
+    description: "Give Walter his purse. From six in the morning to ten at night he sits on a log by the fire in the Wretches' Corner: just inside the arrival gate, on the left. A crooked pole with pale rags stands over it."
     parts:
       - fact:  DialogueFact_Wat_Returned
         entry: "I gave Walter his purse back."
   - title: "Tell Hobb"
-    description: "Tell Hobb that Walter has his purse back."
+    description: "Tell Hobb that Walter has his purse back. He's in the yard by our huts, in the Washing Yard, from six in the morning to nine at night."
     parts:
       - fact:  DialogueFact_TentMate_WatReport_Heard
         entry: ""
+
+notes:
+  - fact: DialogueFact_Wat_ReturnedShort
+    entry: "I told Walter some of his money was gone. I kept ten of his coins."
+  - fact: DialogueFact_Wat_ReturnedFull
+    entry: "Walter has all twenty of his coins."
 ```
 
 Hearing Walter's side is optional, so it is no step.
@@ -150,7 +156,9 @@ npcs:
           - NPC: "I can't ask you to go up against a guard. I'm telling you because you've helped people here, and because I know where he goes when he's alone."
           - NPC: "All day he's at a gate, with people around him. But he loves fishing. At nine he walks out past the quarry gate to the old fishing spot on the lake, and he's alone there until midnight. Then he goes to stand outside the tavern."   [sets: DialogueFact_TentMate_Wat_Told]
 
-      # Hobb's answer. Player line in every version: "Walter has his purse back."
+      # Hobb's answer. Player line: "Walter has his purse back.", and what the player did when it was seen:
+      # Faced "I made Zoller give it up.", Paid "I paid Zoller for it.", Killed "Zoller is dead." (Quiet and Short add nothing.)
+      # Hobb knows the count because he heard Walter counting his coins aloud from his yard; the rest he hears from the player.
       # Every version sets DialogueFact_TentMate_WatReport_Heard and closes on it.
       - asset: Mem_TentMate_WatReport_Faced
         unlock:     [DialogueFact_Wat_ReturnedFull, WorldFact_Toll_HarlBeaten]
@@ -161,7 +169,7 @@ npcs:
         unlock:     [DialogueFact_Wat_ReturnedFull]
         invalidate: [DialogueFact_TentMate_WatReport_Heard, DialogueFact_RacketGuard_WatPurse_Paid, WorldFact_Toll_HarlBeaten, KilledFact_RacketGuard]
         dialogue:
-          - NPC: "Walter told me you brought back all twenty coins. You could have kept them, and nobody would have known. Thank you for doing that for him."
+          - NPC: "I heard him counting from here, all the way to twenty. You could have kept them, and nobody would have known. Thank you for doing that for him."
       - asset: Mem_TentMate_WatReport_Paid
         unlock:     [DialogueFact_Wat_ReturnedFull, DialogueFact_RacketGuard_WatPurse_Paid]
         invalidate: [DialogueFact_TentMate_WatReport_Heard, KilledFact_RacketGuard]
@@ -176,13 +184,13 @@ npcs:
         unlock:     [DialogueFact_Wat_ReturnedShort]
         invalidate: [DialogueFact_TentMate_WatReport_Heard, DialogueFact_Wat_ReturnedFull]
         dialogue:
-          - NPC: "Walter says you brought him ten. There were twenty in that purse, and I don't believe Zoller spent the rest. If you have it, give it back to him. He needs it more than you do."
+          - NPC: "I heard him count, and he stopped at ten. There were twenty in that purse, and I don't believe Zoller spent the rest. If you have it, give it back to him. He needs it more than you do."
       - asset: Mem_TentMate_WatRepaid        # only for a player who heard the line above, then repaid Walter
         unlock:     [DialogueFact_TentMate_WatReport_Heard, DialogueFact_Wat_ReturnedShort, DialogueFact_Wat_ReturnedFull]
         invalidate: [DialogueFact_TentMate_WatRepaid_Heard]
         dialogue:
           - Player: "I gave Walter the rest."
-          - NPC: "He told me. All twenty, he counted them twice. It isn't easy to go back and put a thing right, and you did. Thank you."   [sets: DialogueFact_TentMate_WatRepaid_Heard]
+          - NPC: "I heard him. All twenty, he counted them twice. It isn't easy to go back and put a thing right, and you did. Thank you."   [sets: DialogueFact_TentMate_WatRepaid_Heard]
 
   - npc: Wat
     exists: false (also needed by `PairOfCrutches` and `TheSweepings`: whichever is built first creates him)

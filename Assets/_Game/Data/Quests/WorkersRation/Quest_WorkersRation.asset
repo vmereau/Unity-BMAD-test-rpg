@@ -33,5 +33,11 @@ MonoBehaviour:
     progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: 88e642d4cfbdb124abcb84a6937c362a, type: 2}
-      entry: I ate my first bowl of the Worker's Soup.
+      entry: I ate my first bowl of the Worker's Soup. I should tell Tonio.
+  - title: Tell Tonio
+    description: Tell Tonio I ate the soup. He's at the canteen counter from seven in the morning to nine at night.
+    progressLabel: 
+    parts:
+    - fact: {fileID: 11400000, guid: fe5f69a0f6fdad44686b5781e241c870, type: 2}
+      entry: 
   notes: []

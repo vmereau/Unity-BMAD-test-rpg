@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Mem_Cassius_Greeting
   m_EditorClassIdentifier: Game::Game.NPC.NPCMemoryEntrySO
   unlockConditions: []
-  invalidationConditions: []
+  invalidationConditions:
+  - {fileID: 11400000, guid: e0957dd275f01844fa1f43b5b8d80a8f, type: 2}
   effects:
     startdialog: {fileID: 11400000, guid: 2e1ccb6991ca56949bf6b9c942279447, type: 2}

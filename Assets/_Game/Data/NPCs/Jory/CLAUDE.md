@@ -64,6 +64,6 @@ He is the second name on the fort's list. If Walter is dead when Hobb asks about
 |-------|------|
 | Entity | `NPC_Jory.asset` |
 | Scene | StartingTown `NPCs/Workers/Jory`, `Camp/WretchesShelves/Seats/Seat_Fire_Jory`, bed `ShelvesAlcove2` (`CampCast`); removed by `Quests/BetterWorkBetterFood/JoryTaken` |
-| Topics | `Corner`, `WatGone`, `Crutches`, `Sweepings`, `Fort`; unvoiced |
+| Topics | `Corner`, `WatGone`, `Crutches`, `Sweepings`, `Fort`, `FortCrossed` (his name crossed out, once the cart has gone); unvoiced |
 | Head, voice | `WorkerFTalking`, tone Fair; `Voice_Male2_Sawyer`, lent (`_voiceIsTemporary`) |
 | Glossary | `Data/Glossary/People/Glossary_Jory` |

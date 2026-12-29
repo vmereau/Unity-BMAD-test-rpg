@@ -39,9 +39,15 @@ MonoBehaviour:
     - fact: {fileID: 11400000, guid: a92f0664bf4836e4ab22ed0a20df8e45, type: 2}
       entry: I made it past the sealed crack.
   - title: Find Luc
-    description: Search the new cut and the old stones beyond it.
+    description: Search the new cut and the old stones beyond it for Luc. If he left anything behind, bring it back to Stefan.
     progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: 3c06312fefa99b34f8a00ce94795b7a6, type: 2}
-      entry: I found Luc, and took the ring from his hand.
+      entry: I found Luc, and took the ring from his hand. Now I have to tell Stefan.
+  - title: Tell Stefan
+    description: Tell Stefan what became of Luc. He works at the quarry from six in the morning to nine at night, then stands at the fire in the Wretches' Corner until eleven.
+    progressLabel: 
+    parts:
+    - fact: {fileID: 11400000, guid: cfc5f10936b624a41a3acc530bff5fee, type: 2}
+      entry: 
   notes: []

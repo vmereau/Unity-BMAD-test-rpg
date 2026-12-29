@@ -64,6 +64,6 @@ He dropped a crate of six beers for the garrison off the quay, and it stuck on t
 |-------|------|
 | Entity | `NPC_CampWorker_Dock1.asset` |
 | Scene | StartingTown `NPCs/Workers/CampWorker_Dock1` (`CampCast`) |
-| Topics | `Crate` (offer), `CrateReturn`, `CrateAfter` / `CrateAfterKept`; gate `Mem_Colm_GateHasCrate`; unvoiced |
+| Topics | `Crate` (offer), `CrateReturn`, `CrateAfter` / `CrateAfterKept` (a day later); gate `Mem_Colm_GateHasCrate`; unvoiced |
 | Head, voice | `WorkerETalking`, tone Deep; `Voice_Male2_Sawyer`, lent (`_voiceIsTemporary`) |
 | Glossary | `Data/Glossary/People/Glossary_Colm` |

@@ -27,6 +27,7 @@ MonoBehaviour:
   _warningRange: 5
   _warningEngageTime: 3
   _warningTurnSpeed: 540
+  _warningCue: {fileID: 0}
   _viewAngle: 110
   _eyeHeight: 1.6
   _proximityRadius: 2
@@ -65,6 +66,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: cd148137fca4d60479137bb27bd080a0, type: 2}
   - {fileID: 11400000, guid: 905517e5068cd674599041871da55fcf, type: 2}
   - {fileID: 11400000, guid: 64b69e3dde0b46e4681a45f355ce9ad6, type: 2}
+  - {fileID: 11400000, guid: 688fefced3397ce498fef25afc69dcc1, type: 2}
   - {fileID: 11400000, guid: 9cc650ad76906b94b8bb4bb6b1f1165e, type: 2}
   - {fileID: 11400000, guid: 988aa65aeb9c49b46b9352c8efbffdd0, type: 2}
   - {fileID: 11400000, guid: aa77eddb41dd66c46ba06cc4c6419993, type: 2}

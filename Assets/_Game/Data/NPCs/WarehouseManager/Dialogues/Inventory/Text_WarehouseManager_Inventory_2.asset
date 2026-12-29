@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_WarehouseManager_Inventory_2
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Salt pork, six. Bread, eight. Onions, six. Iron, four ingots. Open them, count, tell me. Nobody will stop you, I've told the guard you're with me. And mind, I sign for every one of them.
+  text: Salt pork, six. Bread, eight. Onions, six. Iron, four ingots. Open them, count, tell me, and leave everything where it is. Nobody will stop you, I'll tell the guard you're with me. And mind, I sign for every one of them.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: 469b85d484d57bd4d9f2f40bbbc39d8b

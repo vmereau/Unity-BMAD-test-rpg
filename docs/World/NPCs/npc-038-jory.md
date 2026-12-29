@@ -58,11 +58,12 @@ Walter's neighbour at the fire. He keeps the favours for Walter possible once Wa
 | Corner | from the start | How he came here |
 | WatGone | 12 h after Walter was left on the list | He has Walter's blanket, and hopes to be next |
 | Crutches, Sweepings | the favour accepted, Walter gone to the fort | Give them to him |
-| Fort | he is on the list | He is happy to be leaving |
+| Fort | he is on the list, until the cart (12 h after his name was crossed out) | He is happy to be leaving |
+| FortCrossed | 12 h after his name was crossed out, once | They didn't call him. Told why, he thanks the player |
 
 ---
 
 ## Open Threads
 
 - A face and a voice of his own
-- With Walter dead he has only `Fort`, while he is on the list and nothing is decided: before and after that he has no topic
+- With Walter dead he has only `Fort`, then `FortCrossed` once: before and after that he has no topic

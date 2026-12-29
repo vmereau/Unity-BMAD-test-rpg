@@ -32,12 +32,14 @@ MonoBehaviour:
   steps:
   - title: Ask around
     description: 'Ask two people about the men who went up to the fort. Stefan works at the quarry by day, and stands at the fire in the Wretches'' Corner from nine to eleven in the evening. Marten''s shop is in the timber yard: through the inner gate, then right, by the wood gate. He''s there from six in the morning to seven in the evening, except at noon. The doctor is in the sick house at the back of that yard, the one with a white cloth on the porch.'
-    progressLabel: 
+    progressLabel: Leads
     parts:
+    - fact: {fileID: 11400000, guid: f82fc966065291f43bf17101011967bd, type: 2}
+      entry: I have a first lead on where those men went.
     - fact: {fileID: 11400000, guid: 6632f232ffbaed845970cd3f6a8ca49c, type: 2}
       entry: Nobody has seen those men again. The Company keeps their names in the staff house, by the garrison.
   - title: The list
-    description: 'Find the list of names. The Company keeps it in the staff house, in the garrison: down the fort road, through the gate under the bell tower. It''s the house with the barred pay hatch. I can sneak in, or earn a place with the Company and walk in.'
+    description: 'Find the list of names. The Company keeps it in the staff house, in the garrison: down the fort road, through the gate under the bell tower. It''s the house with the barred pay hatch. I can sneak in, or earn a place with the Company and ask Brossard for work in there.'
     progressLabel: The fort's list
     parts:
     - fact: {fileID: 11400000, guid: cf50be0ea9b92164fb847410428ab4fe, type: 2}
@@ -51,7 +53,7 @@ MonoBehaviour:
     - fact: {fileID: 11400000, guid: 804cb62203f0bf445a604f129e15ecfa, type: 2}
       entry: Their bedding was piled on a handcart outside the archway. Nobody had taken it in for them.
   - title: Tell Hobb
-    description: Tell Hobb what I found.
+    description: Tell Hobb what I found. He's in the yard by our huts, in the Washing Yard, from six in the morning to nine at night.
     progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: 1d5f0db25bc420e4da3fb3219eee087a, type: 2}

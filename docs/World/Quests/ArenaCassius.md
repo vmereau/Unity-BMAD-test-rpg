@@ -8,7 +8,8 @@
 One fight of the arena ladder (spec-arena-fights-6-full-ladder; rules: `Assets/_Game/Scripts/World/Arena/CLAUDE.md`).
 Florian offers Cesare only once his rung is reached (`ArenaRungReachedFact_Cassius`: the last fight won and its purse claimed), after the player has picked "Understood." at the end of his "Who are you?" (`DialogueFact_Silas_Introduced`), and only 19:00–23:00. The quest starts when the
 player pays the fee (50 g), completes on the knockout win (`WorldFact_Arena_Won_Cassius`, set by `ArenaMatch`), and pays
-250 XP once. A loss or a forfeit leaves it open: the player signs up again, paying again. A man dead before his fight is
+250 XP once. A loss or a forfeit leaves it open: the player signs up again, paying again
+(Florian's `SignUpAgain` topic, which says the last fee is gone). Eleven striking before the fight costs the fee too. A man dead before his fight is
 never offered (Florian's one-shot `Mem_Silas_Dead_Cassius` line stands in for it), so his quest never starts; if he dies after
 the fee was paid, the quest fails. The purse (150 g) is Florian's one-shot topic `Mem_Silas_Purse_Cassius`, not a quest reward.
 No steps: the start entry tells the player what to do, and a step on the won fact would toast twice with the completion.
@@ -48,15 +49,15 @@ None (created with the arena data of spec-arena-fights-6-full-ladder).
 ```
 startPart:
   fact:  DialogueFact_Silas_SignUp_Cassius_Paid
-  entry: "I paid Florian fifty to fight Cesare, the Kingpin's champion. He kicks, he drinks, and he comes at you the moment you step back. If I back off, I lose. We fight in the pit by the lake, past Pitside, between seven and eleven at night."
+  entry: "I paid Florian fifty to fight Cesare, the Kingpin's champion. They say he kicks, he takes a potion when he's hurt, and he's on you the moment you step back. If I back off, I lose. We fight in the pit by the lake, past Pitside, between seven and eleven at night. If I lose, or if eleven comes before we fight, I have to pay Florian again."
 
 completedParts:
   - fact:  WorldFact_Arena_Won_Cassius
-    entry: "Cesare is on his back in the dirt and the whole pit saw it. I'm the champion now. Florian owes me a hundred and fifty."
+    entry: "Cesare is on his back in the dirt and the whole pit saw it. I'm the champion now. Florian owes me a hundred and fifty. He's at the pit's gate until eleven, and by the fire outside it in the daytime."
 
 failedParts:
   - fact:  KilledFact_Cassius
-    entry: "Cesare is dead. The pit has no champion left to beat."
+    entry: "Cesare is dead. The pit has no champion left to beat, and Florian keeps my fifty."
   - fact:  KilledFact_Silas
     entry: "Florian is dead. No one is left to keep the book or pay the purse."
 ```
@@ -75,6 +76,8 @@ None.
 reads: []
 read_by:
   - Mem_Silas_Purse_Cassius: unlocks on WorldFact_Arena_Won_Cassius (the purse)
+  - Mem_Cassius_Greeting: closes on WorldFact_Arena_Won_Cassius; Mem_Cassius_Beaten unlocks on it, after his Champion line
+  - Mem_Cassius_Champion, Mem_Cook_Champion, Mem_Ebb_Champion_Repaid, Mem_Ebb_Champion_ToldOff, Mem_Gorm_Champion, Mem_Jean_Champion, Mem_TentMate_Champion: one-shot lines about the new champion
 ```
 
 ---
@@ -89,8 +92,9 @@ npcs:
     memories:
       - asset: Mem_Silas_SignUp_Cassius
         unlock:     [HourWindowFact_Arena_19_23, ArenaRungReachedFact_Cassius, DialogueFact_Silas_Introduced]
-        invalidate: [WorldFact_Arena_SignedUp, WorldFact_Arena_Won_Cassius, KilledFact_Cassius]
+        invalidate: [WorldFact_Arena_SignedUp, WorldFact_Arena_Won_Cassius, KilledFact_Cassius, DialogueFact_Silas_SignUp_Cassius_Paid]
         dialogue_topic: SignUp_Cassius   # pay choice sets DialogueFact_Silas_SignUp_Cassius_Paid, goldCost 50
+      - asset: Mem_Silas_SignUpAgain_Cassius   # every sign-up after the first: same unlocks + the Paid fact, same fee and signal, says the last fee is gone
       - asset: Mem_Silas_Purse_Cassius
       - asset: Mem_Silas_Dead_Cassius
   - npc: Cassius

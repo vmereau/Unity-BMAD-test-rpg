@@ -14,29 +14,56 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
   text: 'And about the beers: if you took some, consider them a gift of goodwill.'
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: b744864dbd8711748a542cae731b990e
   choices:
   - text: I did not take the beers.
-    requiredMemory: {fileID: 0}
+    requiredMemory: {fileID: 11400000, guid: 258e100275487c343b1fad343c93f475, type: 2}
     nextNode: {fileID: 11400000, guid: 01bdad42b6facc84f9fd7285fa4d19a0, type: 2}
+    closesDialogue: 0
     dialogueFact: {fileID: 11400000, guid: 63c1bc775abefe84fbe88655ee78e0ef, type: 2}
     extraFacts:
     - {fileID: 11400000, guid: a6de423205e4bec47a2eabd8f35ef81c, type: 2}
     goldCost: 0
     requiredItem: {fileID: 0}
+    requiredCount: 0
     giveToNpc: 0
     requiredCategory: 0
     hideWhenMissing: 0
+    hideGoodsLabel: 0
     signal: {fileID: 0}
+    factionActs: []
   - text: I'll make good use of them.
     requiredMemory: {fileID: 11400000, guid: 9d973eb132781c14f843a45dc0067532, type: 2}
     nextNode: {fileID: 11400000, guid: a9fd0f43b2a38274dbdac8f8c3e1d1b7, type: 2}
+    closesDialogue: 0
     dialogueFact: {fileID: 11400000, guid: 63c1bc775abefe84fbe88655ee78e0ef, type: 2}
     extraFacts:
     - {fileID: 11400000, guid: a6de423205e4bec47a2eabd8f35ef81c, type: 2}
     goldCost: 0
     requiredItem: {fileID: 0}
+    requiredCount: 0
     giveToNpc: 0
     requiredCategory: 0
     hideWhenMissing: 0
+    hideGoodsLabel: 0
     signal: {fileID: 0}
+    factionActs: []
+  - text: I did not take the beers.
+    requiredMemory: {fileID: 11400000, guid: 9d973eb132781c14f843a45dc0067532, type: 2}
+    nextNode: {fileID: 11400000, guid: 2eb98d74eb32e1e4294cd74fe072b182, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 11400000, guid: 63c1bc775abefe84fbe88655ee78e0ef, type: 2}
+    extraFacts:
+    - {fileID: 11400000, guid: a6de423205e4bec47a2eabd8f35ef81c, type: 2}
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    requiredCount: 0
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    hideGoodsLabel: 0
+    signal: {fileID: 0}
+    factionActs: []

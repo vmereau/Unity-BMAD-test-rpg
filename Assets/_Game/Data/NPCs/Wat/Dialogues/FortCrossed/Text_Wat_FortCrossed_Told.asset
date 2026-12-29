@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Wat_FortCrossed_Told
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Nobody? Then I've been angry all morning about the best luck I ever had. Thank you. I mean that.
+  text: Nobody? Then I've been angry all day about the best luck I ever had. Thank you. I mean that.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

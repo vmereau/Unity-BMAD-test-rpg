@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Silas_SignUp_Jean_Paid
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: He'll walk in when he's done sitting. Don't expect him to hurry, friend, and don't expect him to go easy on you.
+  text: He'll come in his own time. Don't expect him to hurry, friend, and don't expect him to go easy on you.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

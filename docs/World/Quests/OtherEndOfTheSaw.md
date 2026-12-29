@@ -59,6 +59,7 @@ the favour where the player simply works for someone else, and it gives the firs
 
 | Asset name | Type | Use |
 |---|---|---|
+| `HourWindowFact_Day_06_19` | `HourWindowFact` | Sylvain's offer and Remi's hand: only while they are in the yard |
 | `KilledFact_CampWorker_Timber5` | `KilledFact` | Sylvain dead |
 | `KilledFact_CampWorker_Timber4` | `KilledFact` | Remi dead |
 
@@ -121,7 +122,7 @@ npcs:
 
     memories:
       - asset: Mem_Piers_Saw
-        unlock:     []
+        unlock:     [HourWindowFact_Day_06_19]        # while both men are in the yard
         invalidate: [DialogueFact_Piers_Saw_Accepted, KilledFact_CampWorker_Timber4]
         dialogue_topic: Saw
         dialogue:
@@ -179,7 +180,7 @@ npcs:
 
     memories:
       - asset: Mem_Emmet_Hand
-        unlock:     [DialogueFact_Piers_Saw_Accepted]
+        unlock:     [DialogueFact_Piers_Saw_Accepted, HourWindowFact_Day_06_19]        # the doctor's house is "right there" only from the yard
         invalidate: [DialogueFact_Emmet_Hand_Heard, WorldFact_Saw_PlanksCut]
         dialogue_topic: Hand
         dialogue:
@@ -196,7 +197,7 @@ npcs:
         dialogue_topic: SawAfter
         dialogue:
           - Player: "How's the hand?"
-          - NPC: "It hurts less now that I can rest it. You took my place and you didn't ask for anything. I won't forget that."   [sets: DialogueFact_Emmet_SawAfter_Heard]
+          - NPC: "It hurts less since I've been able to rest it. You took my place and you didn't ask for anything. Thank you."   [sets: DialogueFact_Emmet_SawAfter_Heard]
       - asset: Mem_Emmet_SawAfterPaid
         unlock:     [DialogueFact_Piers_Saw_PaidHeard]
         invalidate: [DialogueFact_Emmet_SawAfter_Heard]
@@ -212,7 +213,7 @@ npcs:
       condition: DialogueFact_Piers_Saw_Thanked
       played:    WorldFact_Hobb_SawThanks_Played
       topic:     Start_TentMate_SawThanks
-        - NPC: "You worked the big saw all afternoon so Remi could rest his hand. You kept him out of the Corner. Thank you for that."
+        - NPC: "You worked the big saw for four hours so Remi could rest his hand. You kept him out of the Corner. Thank you for that."
 ```
 
 ---

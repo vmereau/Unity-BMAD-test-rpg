@@ -35,5 +35,11 @@ MonoBehaviour:
     progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: dcb38c584b172b447a5caadd6945765c, type: 2}
-      entry: I discovered a new dish.
+      entry: I discovered a new dish. I should tell Tonio.
+  - title: Tell Tonio
+    description: Tell Tonio I found a new dish. He's at the canteen counter from seven in the morning to nine at night.
+    progressLabel: 
+    parts:
+    - fact: {fileID: 11400000, guid: 18070e381cc618040bfadd14a782a974, type: 2}
+      entry: 
   notes: []

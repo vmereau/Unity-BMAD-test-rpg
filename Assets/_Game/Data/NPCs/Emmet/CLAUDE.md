@@ -64,6 +64,6 @@ Two of his fingers are broken. He hides it. He knew two men who were moved to th
 |-------|------|
 | Entity | `NPC_CampWorker_Timber4.asset` |
 | Scene | StartingTown `NPCs/Workers/CampWorker_Timber4`, `Camp/TimberYard/Seat_Shelter_Log` (`CampCast`) |
-| Topics | `Hand`, `SawAfter` / `SawAfterPaid`; unvoiced |
+| Topics | `Hand` (06–19 only: the doctor's house is "right there"), `SawAfter` / `SawAfterPaid`; unvoiced |
 | Head, voice | `WorkerATalking`, tone Fair; `Voice_Male2_Sawyer`, lent (`_voiceIsTemporary`) |
 | Glossary | `Data/Glossary/People/Glossary_Emmet` |

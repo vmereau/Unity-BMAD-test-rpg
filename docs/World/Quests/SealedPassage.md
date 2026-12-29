@@ -57,6 +57,7 @@ Who sets each type: `Assets/_Game/Data/Facts/CLAUDE.md`.
 | `WorldFact_SealedPassage_RingEntered` | `WorldFact` | **New setter:** a reach trigger inside the sealed area, past both the door and the goat track's descent |
 | `WorldFact_SealedPassage_TokenTaken` | `WorldFact` | `ContainerTakeFact` on Luc's remains (existing setter, HiddenStash pattern); the name predates the ring |
 | `KilledFact_QuarryWorker` | `KilledFact` | Stefan's scene `PersistentID` (`Game/World/Generate Missing KilledFacts`); same asset on `NPC_QuarryWorker._killedFact` |
+| `CountFact_SealedPassage_Told_1` | `CountFact` | 1 of `_ReportToken` / `_ReportTold` / `_ReportLied` (last step) |
 | `QuestFact_SealedPassage_Started` | `QuestFact` | computed — IsStarted |
 | `QuestFact_SealedPassage_Completed` | `QuestFact` | computed — IsCompleted |
 | `QuestFact_SealedPassage_Step0` | `QuestFact` | computed — step 0 completed (read by `PlayerReward_SealedPassage_Step0`) |
@@ -103,13 +104,19 @@ steps:
         entry: "I made it past the sealed crack."
 
   - title: "Find Luc"
-    description: "Search the new cut and the old stones beyond it."
+    description: "Search the new cut and the old stones beyond it for Luc. If he left anything behind, bring it back to Stefan."
     parts:
       - fact:  WorldFact_SealedPassage_TokenTaken
-        entry: "I found Luc, and took the ring from his hand."
+        entry: "I found Luc, and took the ring from his hand. Now I have to tell Stefan."
+
+  - title: "Tell Stefan"
+    description: "Tell Stefan what became of Luc. He works at the quarry from six in the morning to nine at night, then stands at the fire in the Wretches' Corner until eleven."
+    parts:
+      - fact:  CountFact_SealedPassage_Told_1      # any of the three reports; hand-in step, no entry
+        entry: ""
 ```
 
-The report is the completion itself (two alternative facts), so it is not a step: a step needs all its parts true.
+The report is the completion itself. The last step reads a `CountFact` (1 of the three reports), so NEXT still says where to go once Luc is found.
 
 ---
 
@@ -130,7 +137,8 @@ reads:
   - WorldFact_Arrival_Done: Stefan only talks after the arrival (event-001)
 read_by:
   - Mem_QuarryWorker_Waiting: unlocks on QuestFact_SealedPassage_Started
-  - Mem_QuarryWorker_After_{Token,Told,Lied}: each unlocks on its report fact (QuestFact_SealedPassage_Completed has no reader now)
+  - Mem_QuarryWorker_After_{Token,Told,Lied}: each unlocks on its report fact
+  - Hobb's thanks (his talk opener) and CountFact_Favours_2 / _4: read QuestFact_SealedPassage_Completed, any ending (quest_report doesn't list these readers)
 ```
 
 ---
@@ -225,6 +233,7 @@ npcs:
           - NPC: "Cutting my tally, same as always. Some nights I still hear it through the rock, that slow breathing, and I lie there and tell myself it's the wind. I'm getting better at believing it." END
       - asset: Mem_QuarryWorker_After_Lied
         unlock: [DialogueFact_QuarryWorker_ReportLied]
+        invalidate: [DialogueFact_TentMate_Fort_Accepted]   # from BetterWorkBetterFood on, Fort_Lied takes over: he has been to the fort
         dialogue:
           - NPC: "I keep thinking of him up at the fort, eating better than the rest of us. Thank you for that, friend. I've not had a load to carry up since you told me, but next time I do, I'll ask around for him." END
 
@@ -262,7 +271,7 @@ Note: a rude answer in the opener closes Stefan's south-face topic for good, so 
 - **Luc's remains** — a container at the foot of the ancient stone, seated and facing it, with `ContainerTakeFact` →
   `WorldFact_SealedPassage_TokenTaken`, `SaveableObject`. Contents: `Armor_Odo_Ring` and a few worthless belongings.
 - **Luc's ring** — `Data/Items/Quest/Armor_Odo_Ring.asset` (`ArmorSO`, Ring1, +1 defense, buy 6 / sell 2, not a quest
-  item; the old token asset converted in place, same GUID and `itemId`): a thin worn copper heirloom with ODO scratched
+  item; the old token asset converted in place, same GUID and `itemId`): a thin worn copper heirloom with LUC scratched
   inside, worth too little to rob. Model `Art/Items/OdoRing/` (Blender), icon `Art/UI/Items/Item_OdoRing_Icon.png`
   (Blender render), world prefab `Prefabs/Items/Armor_Odo_Ring.prefab`.
 

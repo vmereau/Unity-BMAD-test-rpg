@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03ae694cfce352e4aac5bffa47c11818, type: 3}
   m_Name: Mem_Piers_Saw
   m_EditorClassIdentifier: Game::Game.NPC.NPCMemoryEntrySO
-  unlockConditions: []
+  unlockConditions:
+  - {fileID: 11400000, guid: 2e5a1fa3727e39844a5a1ddad901d795, type: 2}
   invalidationConditions:
   - {fileID: 11400000, guid: 2286b3fd815a54449b6503332aa4a795, type: 2}
   - {fileID: 11400000, guid: be769e4e68452374685069ae00d31e96, type: 2}

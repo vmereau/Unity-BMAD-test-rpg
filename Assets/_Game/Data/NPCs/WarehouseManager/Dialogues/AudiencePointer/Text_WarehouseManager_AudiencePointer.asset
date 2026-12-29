@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_WarehouseManager_AudiencePointer
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: 'Square, for once. Forty-one sacks in, forty-one in the book. The Warden was in the tally room this morning asking how you counted. I told him what''s in my book, no more and no less. Quietly, mind: when he asks about someone, it''s because he has a use for them. Go and see him.'
+  text: 'Square, for once. Forty-one sacks in, forty-one in the book. The Warden was in the tally room this morning, asking what I make of you. I told him what''s in my book, no more and no less. Quietly, mind: when he asks about someone, it''s because he has a use for them. Go and see him.'
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: efccade0a8aa30b49b34abd55a6303cd

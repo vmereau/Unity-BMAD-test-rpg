@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_LeadHunter_SnaresReport_Hares
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Three out of six is a good morning. The kitchen gets two of them and the third stays with us, and the Warden's list will say two. Here's your fifteen gold, and the pork. Thank you, you saved me a long walk.
+  text: Three out of six is a good catch. The kitchen gets two of them and the third stays with us, and the Warden's list will say two. Here's your fifteen gold, and the pork. Thank you, you saved me a long walk.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

@@ -54,7 +54,8 @@ namespace Tests.EditMode
             var memory = Load<NPCMemoryEntrySO>(SILAS + "Memories/Mem_Silas_SignUp_Ebb.asset");
             CollectionAssert.AreEquivalent(new[] { "HourWindowFact_Arena_19_23", "ArenaRungReachedFact_Ebb", "DialogueFact_Silas_Introduced" },
                 Names(memory.unlockConditions));
-            CollectionAssert.AreEquivalent(new[] { "WorldFact_Arena_SignedUp", "WorldFact_Arena_Won_Ebb", "KilledFact_Ebb" },
+            CollectionAssert.AreEquivalent(
+                new[] { "WorldFact_Arena_SignedUp", "WorldFact_Arena_Won_Ebb", "KilledFact_Ebb", "DialogueFact_Silas_SignUp_Ebb_Paid" },
                 Names(memory.invalidationConditions));
         }
 

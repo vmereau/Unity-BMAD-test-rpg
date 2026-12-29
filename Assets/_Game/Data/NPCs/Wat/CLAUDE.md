@@ -68,4 +68,4 @@ He cut stone at the quarry until a block came off the sledge while he was holdin
 | Topics | `Dialogues/Welcome` (one-shot, `DialogueFact_Wat_Welcomed`), `Back` (after it), `Crutches` (the quest); unvoiced |
 | Head, voice | `WorkerDTalking`, tone Weathered, borrowed from the workers; `Voice_Male3_Philip`, lent (`_voiceIsTemporary`) |
 | Glossary | `Data/Glossary/People/Glossary_Wat` |
-| Free worker path | His purse (`WhatHarlTook`), then `Fort` and `FortAfter` (`BetterWorkBetterFood`). Left on the list, he and his crutches leave the camp 12 h later (`Quests/BetterWorkBetterFood/WatTaken`, `WatsCrutchesGone`) |
+| Free worker path | His purse (`WhatHarlTook`), then `Fort` and `FortCrossed` (`BetterWorkBetterFood`). Left on the list, he and his crutches leave the camp 12 h later (`Quests/BetterWorkBetterFood/WatTaken`, `WatsCrutchesGone`) |

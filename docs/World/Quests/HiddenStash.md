@@ -16,9 +16,13 @@ The quest ends by handing Fabien food through his "I brought you something to ea
 
 The given item moves into Fabien's inventory. "Not yet." leaves the topic open, and "I don't have any money for food." replays the chest hint from that topic too.
 
-**Optional theft path:** Rocco stands inside the gang house from 06:00 to 18:00 and goes to the gang fire from 18:00 to 06:00. The unlocked owned chest contains five bread, two apples and 25 gold coins, with no restock. Taking food or a coin sets `World.HiddenStash.Taken` (journal only); merely opening the chest does not. Collected coins immediately increase the player's gold balance. After the hint, telling Fabien "You were right about Rocco's chest. I took some of his food." gives 25 XP and does **not** complete the quest.
+**Optional theft path:** Rocco stands inside the gang house from 06:00 to 18:00 and goes to the gang fire from 18:00 to 06:00. The unlocked owned chest contains five bread, two apples and 25 gold coins, with no restock. It also holds things of other quests and loot (Rocco's tally slips, the tunnel and basement keys, a silver plate): taking only those does not count here. Taking food or a coin sets `World.HiddenStash.Taken` (journal only); merely opening the chest does not. Collected coins immediately increase the player's gold balance. After the hint, telling Fabien "You were right about Rocco's chest. I helped myself." (true for food or gold) gives 25 XP and does **not** complete the quest.
 
 Mocking Fabien closes every quest topic for good. Being seen stealing uses the normal theft pursuit/scold and does not fail the quest. Killing Rocco frees his property using the normal ownership rule. Facts and remaining contents survive save/load.
+
+## Journal
+
+The journal shows NEXT as soon as the quest starts, before Fabien has said anything about Rocco. So the optional step's description only says to find food (Aldo sells bread), and where the chest is comes with the entry of its first part (`DialogueFact_HiddenStash_Hint`). The start entry says where Fabien sits and when he sleeps. Progress label: "Rocco's chest".
 
 ## Authored data
 
@@ -40,4 +44,4 @@ Rewards: `Data/Rewards/PlayerReward_HiddenStash_FedFood` / `_FedMeal` / `_Report
 
 ## Verification route
 
-New game → talk to Fabien, offer help → stash topic, either answer → Feed topic with no food (food row red, meal row hidden), Cancel the Give window once, then give an apple (base) or a cooked meal (better) on another save. Separately: "no money" → take from Rocco's chest after dusk → "You were right about Rocco's supplies" (+25 XP, quest still open). Save/load after each phase and confirm no restock, duplicate loot, or duplicate rewards.
+New game → talk to Fabien, offer help → stash topic, either answer → Feed topic with no food (food row red, meal row hidden), Cancel the Give window once, then give an apple (base) or a cooked meal (better) on another save. Separately: "no money" → take from Rocco's chest after dusk → "You were right about Rocco's chest. I helped myself." (+25 XP, quest still open). Save/load after each phase and confirm no restock, duplicate loot, or duplicate rewards.

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_TentMate_WatReport_Short
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Walter says you brought him ten. There were twenty in that purse, and I don't believe Zoller spent the rest. If you have it, give it back to him. He needs it more than you do.
+  text: I heard him count, and he stopped at ten. There were twenty in that purse, and I don't believe Zoller spent the rest. If you have it, give it back to him. He needs it more than you do.
   nextNode: {fileID: 0}
   _voiced: 1
   _delivery: 0
