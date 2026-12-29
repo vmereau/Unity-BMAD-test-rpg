@@ -69,7 +69,7 @@
 Camp/
 ├── Concepts/                — image-to-3D input sheets rendered from the Blender models
 ├── Generated/               — tarp and rope meshes written by `Editor/World/CampClothMesh` (rebuilt by the dresser)
-├── Source~/                 — `make_wood_textures.py`: the bark wood (and the retired district woods)
+├── Source~/                 — `make_wood_textures.py`: the bark wood
 ├── Textures/                — the woods and the moss it writes; only the bark ones are in use
 ├── Materials/               — `M_Camp_*`: URP Lit materials on kit textures, for custom camp pieces and the hut shell
 └── models/<piece name>/     — FBX + model prefab; `Source~/` holds the .blend (Unity ignores `~` folders)
@@ -147,8 +147,7 @@ Targets: `Art/Artworks/Starting area/Camp/H1 home yard day`, `H2 hut interior`, 
   the `.mat` file.
 - **One wood for the whole camp** (`spec-camp-districts-lore-looks`), but the East Court's and the log huts' (`M_Camp_Bark{Board,Frame}`, `M_Camp_BarkSlab`). A district is told
   by its builders and its state of repair, never by a tint: the user found a green and a black quarter unrealistic. Mismatched boards come from the shell's own
-  wood, darker (`HutShellDark`) or paler (`M_Camp_HutShellPale`). `M_Camp_{Dry,Bleached,Damp,Tar}{Board,Frame}`, `M_Camp_Moss` and `Marks/M_Tally_Stroke_Soot` are left
-  over and used by nothing (`DistrictWoods.For` maps the woods back to the common one).
+  wood, darker (`HutShellDark`) or paler (`M_Camp_HutShellPale`).
 - **Timbers wider than a plank.** The warehouse's posts and beams (0.26 m) use the same texture: `build_warehouse.py`
   squeezes the mapping across the grain so the piece stays inside one plank (no seam; the grain reads a little
   finer across). Its other materials are also kit textures in own URP Lit materials: `M_Camp_Shingle` and

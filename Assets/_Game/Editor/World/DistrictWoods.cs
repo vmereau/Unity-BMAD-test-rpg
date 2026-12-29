@@ -30,13 +30,6 @@ namespace Game.Editor.World
             [PITSIDE] = (BOARD, FRAME),
         };
 
-        /// <summary>The woods four districts wore before, to the common wood of the same use: a prefab still on one is put right by <see cref="Dress"/>.</summary>
-        private static readonly IReadOnlyDictionary<string, string> Retired = new Dictionary<string, string>
-        {
-            ["M_Camp_DryBoard"] = BOARD, ["M_Camp_BleachedBoard"] = BOARD, ["M_Camp_DampBoard"] = BOARD, ["M_Camp_TarBoard"] = BOARD,
-            ["M_Camp_DryFrame"] = FRAME, ["M_Camp_BleachedFrame"] = FRAME, ["M_Camp_DampFrame"] = FRAME, ["M_Camp_TarFrame"] = FRAME,
-        };
-
         /// <summary>The districts' own sites. The huts and the groundworks take their wood when they are built.</summary>
         private static readonly (string district, string prefab)[] Sites =
         {
@@ -62,7 +55,6 @@ namespace Game.Editor.World
         /// <summary>The name of the material a district uses where <paramref name="common"/> stands; the same name when it has no own.</summary>
         public static string For(string district, string common)
         {
-            if (common != null && Retired.TryGetValue(common, out string now)) common = now;
             if (district == null || !Woods.TryGetValue(district, out (string board, string frame) own) || own.board == BOARD) return common;
             if (common == LOG) return BARK;
             return common == BOARD ? own.board : common == FRAME || common == POLE ? own.frame : common;
@@ -80,8 +72,7 @@ namespace Game.Editor.World
                 for (int i = 0; i < materials.Length; i++)
                 {
                     if (materials[i] == null) continue;
-                    string old = materials[i].name;
-                    string name = For(district, renderer.name == "Bark" && Retired.ContainsKey(old) ? LOG : old);   // bark slabs wore the retired frame wood too
+                    string name = For(district, materials[i].name);
                     if (name == materials[i].name) continue;
                     Material own = Load(name);
                     if (own == null) continue;

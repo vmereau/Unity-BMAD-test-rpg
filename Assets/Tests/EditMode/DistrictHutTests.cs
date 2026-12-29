@@ -56,15 +56,8 @@ public class DistrictHutTests
     public void OneWoodForTheCamp_ButTheEastCourts()
     {
         foreach (string district in DistrictWoods.Woods.Keys.Append(DistrictWoods.COMPANY).Where(d => d != DistrictWoods.EAST_COURT))
-        {
             foreach (string wood in new[] { DistrictWoods.BOARD, DistrictWoods.FRAME, DistrictWoods.POLE, DistrictWoods.LOG })
                 Assert.AreEqual(wood, DistrictWoods.For(district, wood), district);
-            foreach (string old in new[] { "Dry", "Bleached", "Damp", "Tar" })   // a prefab left on a retired wood
-            {
-                Assert.AreEqual(DistrictWoods.BOARD, DistrictWoods.For(district, $"M_Camp_{old}Board"), district);
-                Assert.AreEqual(DistrictWoods.FRAME, DistrictWoods.For(district, $"M_Camp_{old}Frame"), district);
-            }
-        }
         Assert.AreEqual("M_Camp_BarkBoard", DistrictWoods.For(DistrictWoods.EAST_COURT, DistrictWoods.BOARD));
         Assert.AreEqual(DistrictWoods.BARK, DistrictWoods.For(DistrictWoods.EAST_COURT, DistrictWoods.LOG));
         Assert.AreEqual("M_Camp_Rope", DistrictWoods.For(DistrictWoods.EAST_COURT, "M_Camp_Rope"), "what is not wood stays");
