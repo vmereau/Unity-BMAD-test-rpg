@@ -346,7 +346,7 @@ namespace Game.Editor.World
         /// The harvest basket's pose on the hips bone, fitted on "work harvest pick ground": it stands on the raised left thigh,
         /// inside the left hand, where the right hand lets the crop go.
         /// </summary>
-        public static readonly Vector3 BasketOnHips = new Vector3(-0.237f, 0.193f, 0.3f);
+        public static readonly Vector3 BasketOnHips = new Vector3(-0.288f, 0.227f, 0.361f);
         public static readonly Vector3 BasketOnHipsEuler = new Vector3(13.9f, 284.9f, 20.2f);
 
         // The kit's oval basket (long axis X, origin 0.055 m under its rim) with cut wheat in it.

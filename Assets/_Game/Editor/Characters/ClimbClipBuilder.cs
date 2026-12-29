@@ -58,20 +58,7 @@ namespace Game.Editor.Characters
             var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(HandPoseBuilder.CONTROLLER_PATH)
                              ?? throw new InvalidOperationException($"nothing at {HandPoseBuilder.CONTROLLER_PATH}");
             float scale = HumanScale();
-            AnimationClip loop, top;
-            using (var baker = new ClimbContactBaker(BODY_DISTANCE))
-            {
-                Dictionary<string, float[]> cycle = ReadLoop(scale), step = ReadStep(scale);
-
-                // Three loops, of which the middle one is kept: its limbs come from holds and go to holds.
-                Dictionary<string, float[]> loops = Repeat(cycle, 3);
-                baker.Bake(loops, f => LoopTravel(f), LoopHolds(3, float.MaxValue));
-                loop = Save(LOOP_CLIP, Slice(loops, LOOP_FRAMES, LOOP_FRAMES + 1), true);
-
-                Dictionary<string, float[]> last = Join(Repeat(cycle, LEAD_LOOPS + APPROACH_LOOPS), step, STEP_BLEND);
-                baker.Bake(last, f => TopTravel(f), TopHolds());
-                top = Save(TOP_CLIP, Slice(last, LEAD_LOOPS * LOOP_FRAMES, APPROACH_FRAMES + STEP_FRAMES + 1), false);
-            }
+            (AnimationClip loop, AnimationClip top) = BakeClips(scale);
             BuildStates(controller, loop, top);
 
             var config = AssetDatabase.LoadAssetAtPath<LadderConfigSO>(CONFIG_PATH);
@@ -89,6 +76,36 @@ namespace Game.Editor.Characters
             EditorUtility.SetDirty(config);
             AssetDatabase.SaveAssets();
             return $"built {LOOP_CLIP} ({loop.length:F2} s) and {TOP_CLIP} ({top.length:F2} s), human scale {scale:F3}";
+        }
+
+        /// <summary>Solves the two clips again on the current avatar and writes them only: states and config are not touched.</summary>
+        public static string WriteClips()
+        {
+            (AnimationClip loop, AnimationClip top) = BakeClips(HumanScale());
+            AssetDatabase.SaveAssetIfDirty(loop);
+            AssetDatabase.SaveAssetIfDirty(top);
+            return $"wrote {loop.name}, {top.name}";
+        }
+
+        private static (AnimationClip loop, AnimationClip top) BakeClips(float scale)
+        {
+            AnimationClip loop, top;
+            using (var baker = new ClimbContactBaker(BODY_DISTANCE))
+            {
+                Dictionary<string, float[]> cycle = ReadLoop(scale), step = ReadStep(scale);
+
+                // Three loops, of which the middle one is kept: its limbs come from holds and go to holds.
+                Dictionary<string, float[]> loops = Repeat(cycle, 3);
+                baker.Bake(loops, f => LoopTravel(f), LoopHolds(3, float.MaxValue));
+
+                Dictionary<string, float[]> last = Join(Repeat(cycle, LEAD_LOOPS + APPROACH_LOOPS), step, STEP_BLEND);
+                baker.Bake(last, f => TopTravel(f), TopHolds());
+
+                // Both solved before either is written: they have to come from the same avatar.
+                loop = Save(LOOP_CLIP, Slice(loops, LOOP_FRAMES, LOOP_FRAMES + 1), true);
+                top = Save(TOP_CLIP, Slice(last, LEAD_LOOPS * LOOP_FRAMES, APPROACH_FRAMES + STEP_FRAMES + 1), false);
+            }
+            return (loop, top);
         }
 
         internal static AnimationClip LoadClip(string path) =>

@@ -239,7 +239,12 @@ forearm 45° up, fist knuckles near vertical; the shoulder muscles keep the idle
 −1). Pose a temp clip through a `PlayableGraph` (`AnimationClipPlayable`) in a preview scene — `HumanPoseHandler.SetHumanPose`
 on an Animator instance in edit mode moved no bone. A first fit (hand at waist-front) and this one both met the sword
 during attacks (6 cm / 1.7 cm), so attacks release the layer and play the clip's arm (hand ≥ 0.16 m from the blade).
-Re-fit if the body or the idle changes.
+Re-fit if the body, its avatar's T-pose or the idle changes. **Refitted 2026-12-29** for the avatar's arm T-pose
+(spec-hero-avatar-arm-t-pose), torch and shield low ready: reading the pose back through the new avatar (`GetHumanPose`) left
+4–5° of twist, so the elbow, wrist, forearm and hand were fitted from there: elbow and wrist within 1.5 cm of the old
+pose, forearm 2–2.6°, hand 0.5–1.1°, upper arm 4.5–5° (mostly its twist). Longer searches found nothing closer: the elbow bends
+in a slightly different plane. The shield's forearm twist is past −1 on purpose:
+clips are not clamped, and stopping at −1 put the elbow 3 cm off. `WriteClips()` writes the two clips without rebuilding the controller layer.
 
 ---
 
@@ -267,8 +272,8 @@ The `LeftArm` layer's second clip (`OffhandArmLayerBuilder.ShieldLowReady`), fit
 **`Editor/Characters/OffhandArmPoseFit`** (`Fit` / `Check` / `Capture`, called from `execute_code`; base hero in a preview
 scene, the same two-layer mix as the Animator) over `sword shield idle calm` frame 0, for a shield on the forearm.
 - The shield follows the forearm only, so facing forward means the forearm level across the front. Wrist kept straight
-  (`Target.WristLimit` 0.001). Forearm twist ends at −0.99, its limit. One pose serves both shields.
-- Result in the idle: face 0–1° off front, 3° from upright, arm 1.17 m up. Changing a category's `heldPose` means fitting again.
+  (`Target.WristLimit` 0.001). Forearm twist ends at −1.06, past its nominal limit. One pose serves both shields.
+- Result in the idle: face 0–1° off front, 4° from upright, arm 1.17 m up. Changing a category's `heldPose` means fitting again.
 - A constant arm pose turns with the chest: walk −44…−35°, run −82…−32° (idle stands side-on, walk and run square up).
   Fitting the idle 12° to the right gains as much in the walk and loses it in the strafes. A second pose is the real fix.
 - `Check` also gives the deepest shield vertex inside the naked body (left arm and shoulder left out), on the shield's real mount.

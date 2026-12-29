@@ -49,6 +49,16 @@ place: they keep the old FBX instance (sockets, ragdoll, components); only the f
 - **Avatar gotcha:** Blender writes a skinned mesh beside its armature node, so the FBX keeps an extra `Armature.001` above
   Hips and its own avatar does not bind to the prefabs (`GetBoneTransform` → null). The applier builds the avatar from a
   flattened copy (Hips under the root) with the FBX's human mapping.
+- **Avatar T-pose** (spec-hero-avatar-arm-t-pose): the avatar's skeleton **is** the T-pose every humanoid clip is applied
+  from, and the v2 bind pose is not one (upper arms 13° down). Recorded as it was, it held the arms of every clip 6°
+  closer to the body: hands inside the thighs at rest, bow aim off its calibrated line. The four arm bones take the FBX
+  avatar's T-pose (`BaseHeroV2Applier.ArmBones`); the finger bones keep the bind pose the hand poses are tuned on, but **the same
+  finger muscles still land a few degrees elsewhere**, because Unity derives their axes from the arm's T-pose. Rebuild
+  with **`Tools/Characters/Rebuild Base Hero V2 Avatar`** (avatar only; *Apply Base Hero V2 Body* rewrites mesh and prefabs).
+  **A changed T-pose moves the arms in every clip**: afterwards refit the `LeftArm` tables (`OffhandArmLayerBuilder`, then
+  `WriteClips()`), run `ClimbClipBuilder.WriteClips()` and *Bake Reaping Clip*, re-run `Tools/Blender/seated_eating_clips.py` (it reads the
+  avatar file; keep the `.meta`s), then check with `HandPoseCapture` what is placed against a hand: the harvest basket
+  (`NpcActivityCatalog` `wornPosition` + `BasketOnHips`), the bow's `sheathedPose`, `WalkUpConfig.doorHandSide`, `warm thankful`.
 - **Outfits:** an outfit's own bare hands are replaced by the v2 hands (`OutfitHandGraft`, run inside
   `SkinnedNeckBaker.BakeLeather` and `CompanyGruntArmorBuilder.Build`): hand skin (Hand + finger weight ≥ 0.45 past
   |x| 0.70) is dropped, the body hand is appended as submesh 1 (`M_BaseHeroV2Body`) 8 mm inside the cuff, and the

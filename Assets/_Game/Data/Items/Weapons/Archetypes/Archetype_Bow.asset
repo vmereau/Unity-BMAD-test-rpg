@@ -17,8 +17,8 @@ MonoBehaviour:
     localPosition: {x: 0.0228, y: -0.0276, z: -0.0626}
     localEulerAngles: {x: 347.22, y: 337.61, z: 300.23}
   sheathedPose:
-    localPosition: {x: -0.038, y: -0.138, z: -0.083}
-    localEulerAngles: {x: 359.8, y: 0.1, z: 167.4}
+    localPosition: {x: -0.1147, y: -0.1949, z: -0.091}
+    localEulerAngles: {x: 356.7, y: 354, z: 152.1}
   hasCarryPose: 1
   carryPose:
     localPosition: {x: 0.0217, y: -0.0788, z: 0.0526}

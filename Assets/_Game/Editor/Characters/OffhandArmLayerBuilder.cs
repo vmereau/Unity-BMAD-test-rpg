@@ -33,18 +33,19 @@ namespace Game.Editor.Characters
         private const float POSE_TRANSITION_SECONDS = 0.12f; // as the hand layers
         private const float CLIP_LENGTH = 1f;
 
-        /// <summary>Torch hold: left-arm muscles (humanoid units), constant over the clip.</summary>
+        /// <summary>Torch hold: left-arm muscles (humanoid units), constant over the clip. Refitted close to the same pose after the
+        /// avatar's arm T-pose fix (spec-hero-avatar-arm-t-pose); an avatar change means fitting both tables again.</summary>
         public static readonly (string muscle, float value)[] TorchHold =
         {
             ("Left Shoulder Down-Up", -0.105f),
             ("Left Shoulder Front-Back", 0.001f),
-            ("Left Arm Down-Up", 0.062f),
-            ("Left Arm Front-Back", 0.281f),
-            ("Left Arm Twist In-Out", 0.821f),
-            ("Left Forearm Stretch", -0.563f),
-            ("Left Forearm Twist In-Out", 0.714f),
-            ("Left Hand Down-Up", -0.069f),
-            ("Left Hand In-Out", 0.706f),
+            ("Left Arm Down-Up", -0.011f),
+            ("Left Arm Front-Back", 0.317f),
+            ("Left Arm Twist In-Out", 0.674f),
+            ("Left Forearm Stretch", -0.547f),
+            ("Left Forearm Twist In-Out", 0.644f),
+            ("Left Hand Down-Up", -0.074f),
+            ("Left Hand In-Out", 0.705f),
         };
 
         /// <summary>
@@ -57,11 +58,11 @@ namespace Game.Editor.Characters
         {
             ("Left Shoulder Down-Up", 0.000f),
             ("Left Shoulder Front-Back", 0.000f),
-            ("Left Arm Down-Up", 0.056f),
-            ("Left Arm Front-Back", 0.219f),
-            ("Left Arm Twist In-Out", 0.056f),
-            ("Left Forearm Stretch", -0.350f),
-            ("Left Forearm Twist In-Out", -0.994f),
+            ("Left Arm Down-Up", 0.002f),
+            ("Left Arm Front-Back", 0.226f),
+            ("Left Arm Twist In-Out", -0.072f),
+            ("Left Forearm Stretch", -0.340f),
+            ("Left Forearm Twist In-Out", -1.063f),
             ("Left Hand Down-Up", 0.000f),
             ("Left Hand In-Out", 0.000f),
         };
@@ -78,10 +79,7 @@ namespace Game.Editor.Characters
         {
             var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(HandPoseBuilder.CONTROLLER_PATH);
             if (controller == null) throw new InvalidOperationException($"OffhandArmLayerBuilder: no controller at {HandPoseBuilder.CONTROLLER_PATH}");
-            foreach (var pose in new[] { TorchHold, ShieldLowReady })
-                foreach (var (muscle, _) in pose)
-                    if (Array.IndexOf(HumanTrait.MuscleName, muscle) < 0)
-                        throw new InvalidOperationException($"OffhandArmLayerBuilder: unknown muscle '{muscle}'");
+            CheckMuscles();
 
             EnsureFolder(FOLDER);
             var mask = WriteMask();
@@ -114,6 +112,25 @@ namespace Game.Editor.Characters
             mask.transformCount = 0;
             EditorUtility.SetDirty(mask);
             return mask;
+        }
+
+        private static void CheckMuscles()
+        {
+            foreach (var pose in new[] { TorchHold, ShieldLowReady })
+                foreach (var (muscle, _) in pose)
+                    if (Array.IndexOf(HumanTrait.MuscleName, muscle) < 0)
+                        throw new InvalidOperationException($"OffhandArmLayerBuilder: unknown muscle '{muscle}'");
+        }
+
+        /// <summary>Writes the two pose clips from the tables, for a change of values only: the controller is not touched.</summary>
+        public static string WriteClips()
+        {
+            CheckMuscles();
+            var torch = WriteClip(TORCH_CLIP_PATH, TorchHold);
+            var shield = WriteClip(SHIELD_CLIP_PATH, ShieldLowReady);
+            AssetDatabase.SaveAssetIfDirty(torch);
+            AssetDatabase.SaveAssetIfDirty(shield);
+            return $"wrote {torch.name}, {shield.name}";
         }
 
         private static AnimationClip WriteClip(string path, (string muscle, float value)[] muscles)

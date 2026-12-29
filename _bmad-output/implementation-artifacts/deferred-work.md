@@ -3211,3 +3211,15 @@ Found by the review by reading, older than the change, not seen in Play.
 - **Bites from off-screen creatures:** the monsters' Animator culling mode is *Cull Update Transforms*. When no camera sees the creature (behind the player), its bones may
   stop moving while its attack events still run, so `Hitbox_Bite` would test from its last visible pose: a wrong hit or a miss. First check: a creature biting from behind.
   Fix: *Always Animate* on the three variants.
+
+## Hero avatar arm T-pose (2026-12-29, `spec-hero-avatar-arm-t-pose.md`)
+
+Values fitted while the arms were held too close (2026-11-24 to 2026-12-29), left as they are:
+
+- **Bow sheathe**: the draw is settled (new `sheathedPose`, 5 cm jump), but the bow jumps 9.7 cm when put away (4.9 before the fix). Releasing it later (0.42
+  instead of 0.325 of `Standing Disarm Bow`) brings it to 7 cm; `HumanoidTemplateControllerTests` pins the time.
+- **Door push** (`WalkUpConfig.doorHandSide` 0.22): the hand now lands 7 cm further toward the leaf's free edge. About 0.29 puts it back; `DoorSwingTests` has its own copy.
+- **`warm thankful`**: the hand on the heart stops 4.5 cm from the bare chest (it was 0.7). Its `Fixes` share (0.8) can go up, then *Build Dialogue Gestures*.
+- **Chopping and mining**: the hands moved 5-7 cm; the tools against the block and the rock were not checked.
+- **Thumbs**: 3-5 mm away from where the hand poses were tuned, other fingertips under 2 mm (the finger axes follow the arm's T-pose). Grips still close.
+- **Attack clearances** in `BAKE_RECIPES.md` (hand to blade, shield in the body during hits) were measured before the fix.

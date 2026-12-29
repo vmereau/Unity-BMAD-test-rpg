@@ -116,9 +116,10 @@ the `drawnPose` (in that hand socket's space) / `sheathedPose`, the `sheathSocke
   left palm at 30° toward the fingers, its string-side face on the palm (handle centre 4.6 cm out along the palm normal), and
   `BowGrip` fingers close over it. The bow's aim orientation comes from the wrist offsets in the baked bow clips
   (`BowClipWristBaker`), so **changing `drawnPose` means re-fitting those offsets**. **Sheathed pose = the in-hand pose at
-  the Draw Bow `WeaponSwap` frame** (0.30), expressed in `BackWeaponSocket` space: the grab is seamless and the bow hangs
-  along the spine. Changing `drawnPose` or the draw clip means re-deriving it (`inverse(Back) × LeftWeaponSocket ×
-  drawnPose` at that frame). Sheathe Bow releases at 0.325, where the palm is closest (2 cm; the bow turns ~49° there).
+  the Draw Bow `WeaponSwap` frame** (0.30), expressed in `BackWeaponSocket` space, **then 5 cm out of the back** (`z` −0.091
+  instead of −0.041, where the riser sinks into the body): the bow hangs slanted and jumps 5 cm, unturned, at the grab. Changing
+  `drawnPose`, the draw clip or the avatar's T-pose means re-deriving it (`inverse(Back) × LeftWeaponSocket × drawnPose` at
+  that frame). Sheathe Bow releases at 0.325 (9.7 cm from the seat; the bow turns ~51° there).
   Both poses were derived on `Humanoid_BaseHero` (v2 body, same sockets as the Player): a body with other proportions
   gets a near-seamless grab, not an exact one. **Carry pose (`hasCarryPose` + `carryPose`) = the idle seat:** while the
   combat idle plays (`Bow Idle.anim`), the Drawn child sits at `carryPose` = **`drawnPose` rolled −95° about the handle

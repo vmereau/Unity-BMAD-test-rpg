@@ -46,6 +46,17 @@ namespace Game.Editor.Characters
             catch (Exception exception) { GameLog.Error(TAG, exception.Message); }
         }
 
+        [MenuItem("Tools/Characters/Rebuild Base Hero V2 Avatar")]
+        private static void RebuildAvatarMenu()
+        {
+            try { GameLog.Info(TAG, RebuildAvatar()); }
+            catch (Exception exception) { GameLog.Error(TAG, exception.Message); }
+        }
+
+        /// <summary>The bones whose T-pose comes from the FBX's own avatar; all others keep the bind pose.</summary>
+        public static readonly string[] ArmBones =
+            { "mixamorig:LeftArm", "mixamorig:LeftForeArm", "mixamorig:RightArm", "mixamorig:RightForeArm" };
+
         public static bool IsFingerBone(string name) =>
             name.Contains("HandThumb") || name.Contains("HandIndex") || name.Contains("HandMiddle")
             || name.Contains("HandRing") || name.Contains("HandPinky");
@@ -62,7 +73,7 @@ namespace Game.Editor.Characters
             // Check every prefab before writing anything: the body asset is shared, so a prefab that fails after it
             // was overwritten would be left bound to a mesh with another bone order.
             foreach (var path in PREFABS) ApplyPrefab(path, v2Body, null, null, null, commit: false);
-            var avatar = BuildAvatar(v2);
+            var avatar = BuildAvatar(v2, fbxAvatar);
             report.AppendLine($"avatar {avatar.name}");
             var material = BuildMaterial();
             report.AppendLine($"material {material.name}");
@@ -75,12 +86,38 @@ namespace Game.Editor.Characters
         }
 
         /// <summary>
+        /// Writes the avatar asset only (no mesh, material or prefab). Every humanoid clip then moves the arms by the change:
+        /// what was fitted on the hero has to be checked again (PIPELINE.md, Avatar T-pose).
+        /// </summary>
+        public static string RebuildAvatar()
+        {
+            var v2 = AssetDatabase.LoadAssetAtPath<GameObject>(V2_FBX);
+            var fbxAvatar = AssetDatabase.LoadAssetAtPath<Avatar>(V2_FBX);
+            if (v2 == null || fbxAvatar == null || !fbxAvatar.isValid || !fbxAvatar.isHuman)
+                throw new InvalidOperationException($"{V2_FBX}: expected a model with a valid humanoid avatar.");
+            if (v2.GetComponentInChildren<SkinnedMeshRenderer>() == null || AssetDatabase.LoadAssetAtPath<Avatar>(AVATAR) == null)
+                throw new InvalidOperationException($"expected a skinned mesh in {V2_FBX} and the avatar the prefabs use at {AVATAR}.");
+            var avatar = BuildAvatar(v2, fbxAvatar);
+            AssetDatabase.SaveAssetIfDirty(avatar);
+            return $"avatar {avatar.name} rebuilt: refit and re-bake what was fitted on it (PIPELINE.md, Avatar T-pose)";
+        }
+
+        /// <summary>
         /// Blender writes the skinned mesh beside the armature node, so the FBX keeps an extra <c>Armature.001</c> above
         /// Hips and its own avatar doesn't bind to the prefabs (Hips sits directly under the root there). Rebuild the
         /// avatar from a flattened copy of the v2 hierarchy with the FBX's human mapping, and save it as an asset.
+        /// The skeleton is the avatar's T-pose. The bind pose is not one: its upper arms droop 13°, which held every
+        /// clip's arms against the body. The arms take the FBX avatar's T-pose instead; the fingers keep the bind pose,
+        /// which the hand poses and grips are tuned on (the FBX T-pose turns the finger roots 14-32°).
         /// </summary>
-        private static Avatar BuildAvatar(GameObject v2)
+        private static Avatar BuildAvatar(GameObject v2, Avatar fbxAvatar)
         {
+            var armPose = new Dictionary<string, Quaternion>();
+            foreach (var bone in fbxAvatar.humanDescription.skeleton)
+                if (Array.IndexOf(ArmBones, bone.name) >= 0) armPose[bone.name] = bone.rotation;
+            foreach (string bone in ArmBones)
+                if (!armPose.ContainsKey(bone)) throw new InvalidOperationException($"{V2_FBX}: its avatar has no {bone}.");
+
             var importer = (ModelImporter)AssetImporter.GetAtPath(V2_FBX);
             var description = importer.humanDescription;
             var instance = UnityEngine.Object.Instantiate(v2);
@@ -95,11 +132,13 @@ namespace Game.Editor.Characters
                 foreach (var t in instance.GetComponentsInChildren<Transform>(true))
                 {
                     if (t != instance.transform && !t.IsChildOf(hips)) continue;
+                    if (armPose.Remove(t.name, out Quaternion rotation)) t.localRotation = rotation;
                     skeleton.Add(new SkeletonBone
                     {
                         name = t.name, position = t.localPosition, rotation = t.localRotation, scale = t.localScale
                     });
                 }
+                if (armPose.Count > 0) throw new InvalidOperationException($"{V2_FBX}: no {string.Join(", ", armPose.Keys)} under its hips.");
                 description.skeleton = skeleton.ToArray();
                 var avatar = AvatarBuilder.BuildHumanAvatar(instance, description);
                 if (!avatar.isValid || !avatar.isHuman)

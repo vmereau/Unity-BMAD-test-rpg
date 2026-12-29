@@ -1,5 +1,6 @@
 using Game.AI;
 using Game.Combat;
+using Game.Editor.Characters;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
@@ -77,6 +78,42 @@ public class NpcModelPrefabTests
             foreach (string finger in Fingers)
                 foreach (string phalanx in Phalanges)
                     Assert.IsTrue(mapped.Contains($"{side} {finger} {phalanx}"), $"{side} {finger} {phalanx} not mapped");
+    }
+
+    // spec-hero-avatar-arm-t-pose: with the drooped bind pose as T-pose, every clip held the arms against the body.
+    [Test]
+    public void Avatar_ArmsAreInTheFbxTPose_FingersInTheBindPose()
+    {
+        const string FBX = "Assets/_Game/Art/Characters/Humanoids/models/base hero v2/base hero v2.fbx";
+        var tPose = Rotations(AssetDatabase.LoadAssetAtPath<Avatar>(FBX));
+        var bind = new System.Collections.Generic.Dictionary<string, Quaternion>();
+        foreach (Transform t in AssetDatabase.LoadAssetAtPath<GameObject>(FBX).GetComponentsInChildren<Transform>(true))
+            bind[t.name] = t.localRotation;
+
+        int arms = 0, fingers = 0;
+        foreach (var bone in Rotations(AssetDatabase.LoadAssetAtPath<Avatar>(HERO_AVATAR)))
+        {
+            if (System.Array.IndexOf(BaseHeroV2Applier.ArmBones, bone.Key) >= 0)
+            {
+                arms++;
+                Assert.Greater(Quaternion.Angle(tPose[bone.Key], bind[bone.Key]), 1f, $"the FBX avatar holds {bone.Key} in the bind pose: its T-pose was lost on import");
+                Assert.Less(Quaternion.Angle(bone.Value, tPose[bone.Key]), 0.1f, $"{bone.Key} is not in the FBX avatar's T-pose");
+            }
+            else if (BaseHeroV2Applier.IsFingerBone(bone.Key))
+            {
+                fingers++;
+                Assert.Less(Quaternion.Angle(bone.Value, bind[bone.Key]), 0.1f, $"{bone.Key} left the bind pose the grips are tuned on");
+            }
+        }
+        Assert.AreEqual(4, arms);
+        Assert.AreEqual(40, fingers);
+    }
+
+    private static System.Collections.Generic.Dictionary<string, Quaternion> Rotations(Avatar avatar)
+    {
+        var rotations = new System.Collections.Generic.Dictionary<string, Quaternion>();
+        foreach (SkeletonBone bone in avatar.humanDescription.skeleton) rotations[bone.name] = bone.rotation;
+        return rotations;
     }
 
     [Test]
