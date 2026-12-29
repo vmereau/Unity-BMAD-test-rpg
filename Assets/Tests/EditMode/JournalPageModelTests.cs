@@ -186,6 +186,70 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void NextLead_StepSkippedByALaterOne_ShowsTheStepAfterIt()
+        {
+            var quest = CountedTwice();
+            Set(_start); Set(_b1);
+            Assert.AreEqual("Wait by the tithe barn after midnight.", JournalPageModel.NextLead(quest));
+        }
+
+        [Test]
+        public void NextLead_LastStepDoneFirst_ShowsTheClosestOpenStepBefore()
+        {
+            var quest = CountedTwice();
+            Set(_start); Set(_c1);
+            Assert.AreEqual("Ask the cook.", JournalPageModel.NextLead(quest));
+        }
+
+        [Test]
+        public void NextLead_EveryStepDone_IsNull()
+        {
+            var quest = CountedTwice();
+            Set(_start); Set(_a1); Set(_a2); Set(_b1); Set(_c1);
+            Assert.IsNull(JournalPageModel.NextLead(quest));
+        }
+
+        /// <summary>The real quests whose last thing to do is to tell somebody: NEXT names that step, and every ending closes it.</summary>
+        [TestCase("WarehouseInventory", "Tell Basile")]
+        [TestCase("SealedPassage", "Tell Stefan")]
+        [TestCase("SnoringGuard", "Tell Ansel")]
+        [TestCase("WorkersRation", "Tell Tonio")]
+        [TestCase("WorkersSandwich", "Tell Tonio")]
+        [TestCase("CooksExperiment", "Tell Tonio")]
+        public void NextLead_WorkDone_SaysWhoToTell_UntilAnyEnding(string questId, string title)
+        {
+            var quest = UnityEditor.AssetDatabase.LoadAssetAtPath<QuestSO>($"Assets/_Game/Data/Quests/{questId}/Quest_{questId}.asset");
+            Assert.IsNotNull(quest, questId);
+            MakeTrue(quest.startPart.fact);
+            for (int i = 0; i < quest.steps.Count - 1; i++)
+                foreach (QuestPart part in quest.steps[i].parts) MakeTrue(part.fact);
+
+            QuestStep last = quest.steps[quest.steps.Count - 1];
+            Assert.AreEqual(title, last.title);
+            Assert.AreEqual(last.description, JournalPageModel.NextLead(quest));
+
+            foreach (QuestPart ending in quest.completedParts)
+            {
+                _wsm.SetFact(ending.fact, true);
+                Assert.IsTrue(_wsm.GetFact(last.parts[0].fact), ending.fact.name);
+                _wsm.SetFact(ending.fact, false);
+                Assert.IsFalse(_wsm.GetFact(last.parts[0].fact), ending.fact.name);
+            }
+        }
+
+        private void MakeTrue(Fact fact)
+        {
+            switch (fact)
+            {
+                case MealEatenFact meal: _wsm.ClaimMealBonus(meal.Meal); break;
+                case CraftedFact crafted: _wsm.AddRecipeCraft(crafted.Recipe); break;
+                case RecipeFact recipe: _wsm.SetRecipeKnown(recipe); break;
+                default: _wsm.SetFact(fact, true); break;
+            }
+            Assert.IsTrue(_wsm.GetFact(fact), fact.name);
+        }
+
+        [Test]
         public void StateLine_GiverOrStateAlone()
         {
             Assert.AreEqual("Reeve Tellier · in progress", JournalPageModel.StateLine("Reeve Tellier", JournalPageModel.InProgressWord));

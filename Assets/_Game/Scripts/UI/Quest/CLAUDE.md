@@ -25,8 +25,10 @@
   started) → outcome (active completed parts; or active failed parts + `joinChainClosedEntry` when the chain closed).
   Empty entries are skipped. A quest completed without its start fact (the Done word lists it) shows its step and
   outcome entries; one neither started nor completed shows nothing. `QuestSO.description` is **not** shown (authoring summary only); no step titles, no ticks.
-- NEXT = `description` of the first step not completed, only while in progress; steps without parts are skipped (they
-  never complete); no open step / blank → no NEXT block.
+- NEXT = `description` of the first open step **after the last completed one**, only while in progress: a step the player
+  went past never holds the line. None after it → the closest open step before. Steps without parts are skipped (they
+  never complete); no open step / blank → no NEXT block. So a quest needs a last "tell X" step, or NEXT goes empty
+  before the hand-in, and an optional step must not sit between two required ones.
 - State line: `QuestSO.giver` + " · " + in progress / done / failed (giver empty → the word alone).
 
 ## NEW ENTRY

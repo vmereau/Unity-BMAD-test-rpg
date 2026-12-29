@@ -57,21 +57,26 @@ namespace Game.UI
         }
 
         /// <summary>
-        /// The lead shown under NEXT: the description of the first step not completed, while the quest is in progress.
-        /// Steps without parts are skipped (they can never complete). Null when the quest is not started, done or failed,
-        /// has no open step, or that step has no description.
+        /// The lead shown under NEXT while the quest is in progress: the description of the first open step after the last
+        /// completed one, so a step the player went past (its topics may have closed) never holds the line. With no open
+        /// step after it, the closest open one before. Steps without parts are skipped (they can never complete). Null
+        /// when the quest is not started, done or failed, has no open step, or that step has no description.
         /// </summary>
         public static string NextLead(QuestSO quest)
         {
             if (quest == null || !quest.IsStarted || quest.IsCompleted || quest.IsFailed || quest.steps == null) return null;
-            for (int i = 0; i < quest.steps.Count; i++)
+            int open = -1;
+            bool pastLastDone = false; // walking back: true once a completed step was met
+            for (int i = quest.steps.Count - 1; i >= 0 && !(pastLastDone && open >= 0); i--)
             {
                 var parts = quest.steps[i].parts;
-                if (parts == null || parts.Count == 0 || quest.IsStepCompleted(i)) continue;
-                string lead = quest.steps[i].description;
-                return string.IsNullOrWhiteSpace(lead) ? null : lead.Trim();
+                if (parts == null || parts.Count == 0) continue;
+                if (quest.IsStepCompleted(i)) pastLastDone = true;
+                else open = i;
             }
-            return null;
+            if (open < 0) return null;
+            string lead = quest.steps[open].description;
+            return string.IsNullOrWhiteSpace(lead) ? null : lead.Trim();
         }
 
         /// <summary>State word of a quest: done, failed or in progress.</summary>
