@@ -48,10 +48,21 @@ A creature that notices the player from a distance stops, faces them, and **show
 in its idle pose does not count. The player who walks away is left alone.
 
 - **Time to leave** (*ours*): `(DetectionRange − WarningRange) ÷ 3 m/s + 1 s ≤ WarningEngageTime`. 3 m/s is the player's walk, 1 s is to react.
-- **First met closer than `WarningRange`** (a corner, a cave, a sneaking player): the creature attacks at once, with no warning. A place where
-  that is likely needs a trace before it: bones, webs, a burrow, a sound.
+- **Noticing takes time.** `Time to leave` counts from the moment it has noticed, not from `DetectionRange`: awareness fills over `AwarenessFillTime`, five times
+  slower at the edge of the range. Check in Play that a player walking straight up at 3 m/s is warned before `WarningRange`.
+- **First met closer than `WarningRange`** (a corner, a cave, a player running up): it still warns for `CloseWarningTime` (1 s), then attacks. Left at 0, it
+  attacks at once. One second is short: a place where this is likely still needs a trace before it: bones, webs, a burrow, a sound.
 - **An ambusher** may skip the warning. It leaves the same kind of trace.
 - An elite with no signpost in the world still warns by itself.
+
+**When the model has no warning clip**, in this order:
+
+1. **Look before choosing the model.** Between two models that fit the job, a clip that can serve as a warning counts.
+2. **Make one from another of its clips:** a project copy, slowed or held on one pose (a raised head at the start of an attack). It must look like
+   neither its idle nor its real attack.
+3. **Get a new clip:** animated in Blender, or generated. Generating may cost credits: ask the user first.
+4. **Until then:** its own idle and a warning sound. R5 stays a gap in the sheet. Never leave its warning slot empty: it would play the wolf's
+   snarl, made for another skeleton (`MonsterWarningTests` fails on it).
 
 ## R6. Tell
 
@@ -59,6 +70,8 @@ in its idle pose does not count. The player who walks away is left alone.
   for T0 (*ours*): a hit nobody can read is accepted only from something weak.
 - Two attacks of one creature start with different silhouettes. Charges and leaps count as attacks.
 - The clip is a project copy, so it can be retimed: hold or slow the first frames, then move the hitbox events.
+- `EntityBase.controller` **blends into every attack over 0.25 s**, so the first 0.25 s of the clip is only partly seen. The tell pose must still be
+  held after the blend.
 
 ## R9. Home
 
@@ -80,15 +93,15 @@ in its idle pose does not count. The player who walks away is left alone.
 
 ## Tried on three creatures
 
-Read from the assets and docs, not played (2026-12-28). Details in each sheet.
+Read from the assets and docs, not played (2026-12-28); R5 updated when the warning was built (`spec-monster-visible-warning`). Details in each sheet.
 
 | Rule | [Wolf](Wolf.md) | [Giant rat](GiantRat.md) | [Darkness spider](DarknessSpider.md) |
 |---|---|---|---|
 | R1 | Met | Met | Met |
 | R2 | Weak: close to the rat, apart from the knockdown | Met, by number | **Gap:** one plain bite, nothing of its own |
 | R4 | No variant | No variant | No variant yet; the brood mother will need one |
-| R5 | **Gap:** time is fine, no pose or sound (getting up helps the first time) | **Gap:** time is fine, no pose or sound | **Gap:** same, and it is met in a cave |
-| R6 | **Gap:** 0.2 s | Met: 0.27 s, T0 | **Gap:** 0.23 s |
+| R5 | Met since 2026-12-29: snarl and growl | Met since 2026-12-29: open jaws and screech | Met since 2026-12-29: raised front legs and hiss |
+| R6 | **Gap:** 0.2 s, inside the 0.25 s blend | Met: 0.27 s, T0, but barely past the blend | **Gap:** 0.23 s, inside the blend |
 | R9 | Met | Met | Met |
 | R14 | Met | Met | Met |
 | R17 | Met | Met | Met |
@@ -104,8 +117,6 @@ Each needs its own spec (`gds-quick-dev`). A sheet may ask for one of them, but 
 
 | Need | Today | For |
 |---|---|---|
-| **A visible warning** | The `Warning` state of `EntityBase.controller` plays the **same clip as Idle**, so an override controller can't give it another one. It needs its own clip slot, mapped in every override | R5 |
-| **A warning sound** | Monsters have no sound cue for it | R5 |
 | **Attacks in turn** | `EntityCombatTactics` and its attack tokens are on humanoid NPCs only: every monster in reach bites | Advice R12 |
 | **Creatures that fight each other** | All share `Faction_Monsters`, whose members defend each other. When another creature makes the kill, the player gets the XP only if they had hurt it (`KillCredit`): keep or change | Advice R11 |
 

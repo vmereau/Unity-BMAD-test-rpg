@@ -26,15 +26,15 @@
 | Field | Value |
 |---|---|
 | Model and rig | HEROIC FANTASY pack, `SK_FantasyWolf`; nobody else uses it |
-| Clips | have: idle, walk, run, hit, death, bite, lie down, rest, get up / missing: a warning |
+| Clips | have: idle, walk, run, hit, death, bite, lie down, rest, get up, warning (`FantasyWolf@IdleAggressive`, 2 s). Unused: `Howl`, `JumpBite`, `RunBite` |
 
 ## Warning (R5)
 
 | Field | Value |
 |---|---|
-| Pose | **none**: it turns to the player in its idle pose. A resting wolf gets up first (1.2 s), which does show |
-| Sound | **none** |
-| Distances and time | 10 m / 5 m / 3 s; 2.7 s needed to leave: fits |
+| Pose | crouched, teeth bared: a snarl. A resting wolf gets up first (1.2 s) |
+| Sound | a low growl (`Cue_WolfWarning`), at once, even while it gets up. Two wolves that notice within 0.4 s of each other growl once |
+| Distances and time | 10 m / 5 m / 3 s, and at least 1 s when noticed closer (`CloseWarningTime`); awareness fills in 0.3 s; 2.7 s needed to leave: fits. Lying down, it stands up first (1.2 s), then warns |
 | Met at close range? | on its shelf, coming over the hill. Trace: drag marks, the pack, the calf, bones |
 
 ## Attacks (R6)
@@ -42,6 +42,8 @@
 | Attack | Tell | Tell → hit | Player's answer | Opening after it |
 |---|---|---|---|---|
 | Bite (pierce, knocks down) | the head snaps forward | **0.2 s** | block early, or stay out of reach | 2 s between bites |
+
+The controller blends into the attack over 0.25 s, so the bite can hit before its pose is fully showing: the tell is weaker than 0.2 s (read, not watched).
 
 ## Life
 
@@ -63,7 +65,7 @@ Seen from the meadow's edge, under the bare beech. Way round: over the hill, fro
 
 ## World
 
-- **Who speaks of it:** Tellier, Esteban, Pim, Vogel, Gerrit. **What it gives:** a pelt (its text says that traders pay well for one) and raw meat to roast.
+- **Who speaks of it:** Tellier, Esteban, Pim, Vogel, Gerrit, Old Hobb, and the hunter who mends arrows. **What it gives:** a pelt (its text says that traders pay well for one) and raw meat to roast.
   **A true fact about fighting it:** come over the hill, not across the straw. **Quest:** *One Calf Short*.
 
 ## Check
@@ -73,11 +75,11 @@ Seen from the meadow's edge, under the bare beech. Way round: over the hill, fro
 | R1 Job | met |
 | R2 One question | weak: close to the rat, apart from the knockdown |
 | R4 Variant | does not apply |
-| R5 Warning | **gap:** no pose, no sound |
+| R5 Warning | met: a player walking straight up sees it stand up at 8.5 m and is warned at 4.6 m (it was lying down); running up, at 1.5 m. It warns for 1 s even up close (played by script 2026-12-29) |
 | R6 Tell | **gap:** 0.2 s, the shortest of the three and on the strongest; 0.4 s wanted |
 | R9 Home | met |
 | R14 Fixed strength | met |
 | R17 Placed and counted | met |
 
-**Needs:** a visible warning and its sound; the bite retimed. To set it further apart from the rat: attacks in turn, one in front while the other goes round.
-**Playtest:** not played for this sheet.
+**Needs:** the bite retimed. To set it further apart from the rat: attacks in turn, one in front while the other goes round.
+**Playtest:** warning checked in Play by script (2026-12-29): pose, sound, standing down. The rest was not played for this sheet. The two growled 0.9 s apart, so their growls overlap.

@@ -25,15 +25,15 @@
 | Field | Value |
 |---|---|
 | Model and rig | HEROIC FANTASY pack, giant rat; nobody else uses it |
-| Clips | have: idle, walk, run, hit, death, bite / missing: a warning; rest slots point at idle |
+| Clips | have: idle, walk, run, hit, death, bite, warning (`GiantRat@Taunt`, 2 s) / missing: rest slots point at idle |
 
 ## Warning (R5)
 
 | Field | Value |
 |---|---|
-| Pose | **none**: it turns to the player in its idle pose |
-| Sound | **none** |
-| Distances and time | 7 m / 5 m / 3 s; 1.7 s needed to leave: fits. The band is only 2 m deep, so a running player crosses it before seeing anything |
+| Pose | head up, jaws open |
+| Sound | a raspy screech (`Cue_RatWarning`), once for rats that notice within 0.4 s of each other |
+| Distances and time | 10 m / 5 m / 3 s, and at least 1 s when noticed closer (`CloseWarningTime`); awareness fills in 0.3 s; 2.7 s needed to leave: fits |
 | Met at close range? | not likely: an open shore. Trace: three chewed snares |
 
 ## Attacks (R6)
@@ -41,6 +41,8 @@
 | Attack | Tell | Tell → hit | Player's answer | Opening after it |
 |---|---|---|---|---|
 | Bite (pierce) | a short lunge | 0.27 s | block, or kill it first: about 3 HP a bite | 1.5 s between bites |
+
+The controller blends into the attack over 0.25 s, so the bite hits just after its pose is fully showing: the tell is weaker than 0.27 s (read, not watched).
 
 ## Life
 
@@ -72,11 +74,11 @@ Seen from the bank above. Nothing forces the player down there.
 | R1 Job | met |
 | R2 One question | met, by number |
 | R4 Variant | does not apply |
-| R5 Warning | **gap:** no pose, no sound |
+| R5 Warning | met: a player walking straight up is warned at 5.1 to 5.5 m, running up at 2.8 m. It warns for 1 s even up close (played by script 2026-12-29) |
 | R6 Tell | met: 0.27 s for T0 |
 | R9 Home | met |
 | R14 Fixed strength | met |
 | R17 Placed and counted | met |
 
-**Needs:** a visible warning and its sound.
-**Playtest:** not played for this sheet. To watch: how many of the five really bite at the same time.
+**Needs:** nothing required; the bite's tell is barely past the blend, to watch in a playtest.
+**Playtest:** warning checked in Play by script (2026-12-29): pose, sound, standing down. The rest was not played for this sheet. To watch: how many of the five really bite at the same time.

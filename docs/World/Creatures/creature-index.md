@@ -15,7 +15,9 @@ No two rows may give the same answer.
 *Best tools* and *What doesn't work* are read from the data and from Esteban's advice, not played.
 
 Data without a creature: `EnemyType_GiantViper` (T1, level 4) has stats and an old override controller, but no prefab and no place in the game. The
-brood mother is a marker in the spider cave. Each needs a sheet before it is built.
+brood mother is a marker in the spider cave (`Enemies/WildsMarkers`). Each needs a sheet before it is built.
+
+Planned group, not placed: three `Marker_Rats` in `Enemies/WildsMarkers` stand for giant rats near the hollow. They are not in the XP below.
 
 ## Creatures and XP per area (R17)
 
@@ -28,7 +30,7 @@ Kill XP = level × 10. Update this when a group is added, moved or removed.
 | `Enemies/ShoreRats` | Giant rat | 5 | eat what Esteban's snares catch (*Rats on the Shore*) | 50 |
 | `Enemies/MeadowWolves` | Wolf | 2 | guard the den and the farmhand's body (*One Calf Short*) | 100 |
 | `Enemies/CaveSpiders` | Darkness spider | 3 | guard the cave, the way to its ancient side | 90 |
-| `SealedPassage/GoatTrack` | Darkness spider | 3 | guard the other way into the ring | 90 |
+| `Quests/SealedPassage/GoatTrack` | Darkness spider | 3 | guard the other way into the ring | 90 |
 | **Total** | | **13** | | **330** |
 
 Without quests, that is two level-ups (100, then 300 XP in total).

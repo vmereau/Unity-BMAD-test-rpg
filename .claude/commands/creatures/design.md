@@ -68,7 +68,8 @@ End with: the file, the gaps left, the *Needs*, and the next step: `gds-quick-de
 
 1. `Assets/_Game/Data/Enemies/EnemyType_*.asset`: tier, level, detection and warning values, attack, cooldown.
 2. The attack clip under `Art/Characters/Monsters/`: the time of `HitboxEnable`.
-3. The override controller and `EntityBase.controller`: is the `Warning` state's clip different from the `Idle` one?
+3. The override controller: is the clip it maps to the `Warning` slot (original `FantasyWolf@IdleAggressive`) different from the one it maps to `Idle`? Is
+   `_warningCue` set on the `EnemyType` asset?
 4. The prefab variant (loot, components), the scene (how many, where), and the dialogue lines that speak of it.
 5. Compare with its sheet, or write one from the template (`Status: implemented`), and with `creature-index.md`.
 

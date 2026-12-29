@@ -25,15 +25,15 @@
 | Field | Value |
 |---|---|
 | Model and rig | HEROIC FANTASY pack; the brood mother can reuse the rig |
-| Clips | have: idle, walk, run, death, bite / missing: a warning; a hit reaction (its slot plays idle). The pack has at least one threat clip, `DarknessSpider@CrawlThreat` |
+| Clips | have: idle, walk, run, death, bite, warning (`DarknessSpider@IdleThreat`, 2 s) / missing: a hit reaction (its slot plays idle). Unused, for a question of its own: a web throw (`ThrowSpiderWebThreat`, 0.5 s) and a jumping bite (`JumpBiteThreat`, 0.9 s) |
 
 ## Warning (R5)
 
 | Field | Value |
 |---|---|
-| Pose | **none**: it turns to the player in its idle pose |
-| Sound | **none** |
-| Distances and time | 9 m / 5 m / 3 s; 2.3 s needed to leave: fits |
+| Pose | front legs raised |
+| Sound | a dry hiss with clicks (`Cue_SpiderWarning`), once for spiders that notice within 0.4 s of each other |
+| Distances and time | 10 m / 5 m / 3 s, and at least 1 s when noticed closer (`CloseWarningTime`); awareness fills in 0.3 s; 2.7 s needed to leave: fits |
 | Met at close range? | yes, in the cave. The spider outside the mouth announces the others; webs and egg sacs are in the alcove only |
 
 ## Attacks (R6)
@@ -41,6 +41,9 @@
 | Attack | Tell | Tell → hit | Player's answer | Opening after it |
 |---|---|---|---|---|
 | Bite (pierce) | a lunge: the fangs come forward | **0.23 s** | block early, or stay out of its short reach | 2 s between bites |
+
+The controller blends into the attack over 0.25 s, so the bite can hit before its pose is fully showing: the tell is weaker than 0.23 s (read, not watched).
+The bite clip loops, unlike the other two creatures' clips: its hitbox can open again for about 0.02 s as the attack ends. To turn off with the retiming.
 
 ## Life
 
@@ -73,11 +76,11 @@ The one at the mouth is seen first. The cave and the track are both optional.
 | R1 Job | met |
 | R2 One question | **gap** |
 | R4 Variant | does not apply yet |
-| R5 Warning | **gap:** no pose, no sound |
+| R5 Warning | met: a player walking straight up is warned at 7.1 m, running up at 5.1 m. It warns for 1 s even up close (played by script 2026-12-29) |
 | R6 Tell | **gap:** 0.23 s; 0.4 s wanted |
 | R9 Home | met |
 | R14 Fixed strength | met |
 | R17 Placed and counted | met |
 
-**Needs:** a question of its own (to choose with the user), a visible warning and its sound, the bite retimed.
-**Playtest:** not played for this sheet.
+**Needs:** a question of its own (to choose with the user), the bite retimed.
+**Playtest:** warning checked in Play by script (2026-12-29): pose, sound, standing down. The rest was not played for this sheet.

@@ -1,6 +1,6 @@
 # Creature sheet: {Name}
 
-> Template version: 1.0
+> Template version: 1.1
 > Status: `draft` | `ready` (agreed, not built) | `implemented`
 > Rules: [bestiary-rules.md](bestiary-rules.md). Design and check with `/creatures:design {Name}`, build with `gds-quick-dev`.
 
@@ -25,6 +25,7 @@
 |---|---|
 | Model and rig | source; which other creature uses or could use this rig |
 | Clips | have: … / missing: … |
+| Warning clip (R5) | the clip that can serve; if none: made from which clip, a new one (cost), or idle and a sound for now (R5 stays a gap) |
 
 ## Warning (R5)
 
@@ -32,7 +33,7 @@
 |---|---|
 | Pose | the clip, used for nothing else |
 | Sound | |
-| Distances and time | `DetectionRange` / `WarningRange` / `WarningEngageTime`; time needed to leave |
+| Distances and time | `DetectionRange` / `WarningRange` / `WarningEngageTime`; `CloseWarningTime` (1 s) and `AwarenessFillTime`; time needed to leave |
 | Met at close range? | where, and which trace comes before |
 
 ## Attacks (R6)
