@@ -32,6 +32,7 @@
 | Player hurt | `PlayerHealth.TakeDamage` while still alive after the hit (no grunt on the killing blow; 2D cue) |
 | NPC hurt | `EntityHealth.TakeDamage` on a hit that leaves it alive and conscious (also while staggered; none on the killing / knockout blow or on an unconscious body) — its optional `_hurtCue`, set to `Cue_NpcHurt` on `NPC_base Variant` only (monsters silent). The NPC is the emitter, so the 0.1 s cooldown is its own: two NPCs hurt by one sweep both grunt |
 | Monster warning | `EntityBrain.TransitionToWarning` — the optional `Entity._warningCue` (wolf, rat, spider; empty on humanoid NPCs = silent). No emitter on purpose: a group shares the cue's 0.4 s cooldown and is heard once |
+| Monster attack | `EntityMeleeAttacker.NotifyAttackStateEntered`, on the first frame of the wind-up — the optional `Entity._attackCue` (wolf, rat, spider; empty on humanoid NPCs = silent). The creature is the emitter: several biters are each heard |
 | Footsteps | `FootstepEmitter` (muted while swimming) |
 | Quest started / completed / failed | `QuestBannerUI` when the banner appears (2D cues, `Scripts/UI/HUD/CLAUDE.md` → Quest banner) |
 | Pickpocket twitch / take / caught | `PlayerPickpocket` (2D cues): the twitch tell, a successful take, a catch (`Scripts/World/INTERACTION.md` → Pickpocketing) |

@@ -41,9 +41,9 @@
 
 | Attack | Tell | Tell → hit | Player's answer | Opening after it |
 |---|---|---|---|---|
-| Bite (pierce, knocks down) | the head snaps forward | **0.2 s** | block early, or stay out of reach | 2 s between bites |
+| Bite (pierce, knocks down) | the head thrown back, jaws wide open, with a snapping bark (`Cue_WolfAttack`) | 0.53 s | block or dodge on the bark, or stay out of reach | 2 s between bites |
 
-The controller blends into the attack over 0.25 s, so the bite can hit before its pose is fully showing: the tell is weaker than 0.2 s (read, not watched).
+Built from the pack's bite with the pose held (`MonsterBiteBuilder`, `spec-monster-bite-tells`): the pose is reached at 0.2 s and still held after the 0.25 s blend into the attack.
 
 ## Life
 
@@ -76,10 +76,10 @@ Seen from the meadow's edge, under the bare beech. Way round: over the hill, fro
 | R2 One question | weak: close to the rat, apart from the knockdown |
 | R4 Variant | does not apply |
 | R5 Warning | met: a player walking straight up sees it stand up at 8.5 m and is warned at 4.6 m (it was lying down); running up, at 1.5 m. It warns for 1 s even up close (played by script 2026-12-29) |
-| R6 Tell | **gap:** 0.2 s, the shortest of the three and on the strongest; 0.4 s wanted |
+| R6 Tell | met: 0.53 s, the longest of the three, with its own sound (2026-12-29) |
 | R9 Home | met |
 | R14 Fixed strength | met |
 | R17 Placed and counted | met |
 
-**Needs:** the bite retimed. To set it further apart from the rat: attacks in turn, one in front while the other goes round.
-**Playtest:** warning checked in Play by script (2026-12-29): pose, sound, standing down. The rest was not played for this sheet. The two growled 0.9 s apart, so their growls overlap.
+**Needs:** nothing required. To set it further apart from the rat: attacks in turn, one in front while the other goes round.
+**Playtest:** warning checked in Play by script (2026-12-29): pose, sound, standing down. Bite too: sound on its first frame, hit at 0.54 s; a block or a roll begun 0.45 s in works. How it reads and sounds to a player: not judged yet. The rest was not played for this sheet. The two growled 0.9 s apart, so their growls overlap.

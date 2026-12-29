@@ -29,9 +29,9 @@ Built as a copy of the spider variant (still an `Entity_base` variant), spider m
   the death clip at its last frame (`DeadTime` motion time), so the body lies down even if it died culled out of view.
 - `HitBox` (hurtbox) center `(0.02, 0.72, 0.02)`, size `(0.89, 1.20, 2.43)` in `CreatureVisual` space. NavMeshAgent r 0.45, h 1.2.
 - `Hitbox_Bite` under `FantasyWolf_ Head` (no jaw bone) at the snout, `SphereCollider` r 0.24 (local, ≈ 0.18 m world),
-  Pierce. Clip `Art/Characters/Monsters/FantasyWolf/Animations/fantasyWolf_bite.anim` (copy of `FantasyWolf@Bite`, loop
-  off), `HitboxEnable("Bite")` f6 (0.2 s), `HitboxDisable("Bite")` f11 (0.367 s): the head snaps forward f6–f9 (snout
-  1.14 m from the root at f7–f8), then dips low. `EnemyType_FantasyWolf`: `AttackRange` 1.6, `EngageStoppingDistance` 1.4
+  Pierce. Clip `Art/Characters/Monsters/FantasyWolf/Animations/fantasyWolf_bite.anim` (**Bite wind-ups** below, from
+  `FantasyWolf@Bite`): head back, jaws open f6–f14, hitbox f16 (0.53 s) to f21 (0.7 s): the head snaps forward f16–f19 (snout
+  1.14 m from the root at f17–f18), then dips low. `EnemyType_FantasyWolf`: `AttackRange` 1.6, `EngageStoppingDistance` 1.4
   (reach 1.14 + 0.24 + 0.1 + 0.3 = 1.78), `EyeHeight` 0.8.
 - `MonsterRest` on the root: lies at its scene spot while Idle (`Scripts/AI/CLAUDE.md` → Monster rest).
 - Loot (spec-wolf-loot): `InventorySystem._startingItems` = `Item_WolfPelt` ×1 + `Item_RawWolfMeat` ×2 (fixed, no skinning
@@ -42,7 +42,7 @@ Built as a copy of the spider variant (still an `Entity_base` variant), spider m
 
 Copy of the wolf variant with the pack's giant rat, `CreatureVisual` scale **0.9** (dog-sized, back at a man's knee: `spec-giant-rat-size`), agent r 0.42, h 0.9.
 - `BodyBlocker` = `BoxCollider` (0.5, 0.95, 1.5) + `LivingBodyBlocker`: see the checklist below.
-- Clip `Art/Characters/Monsters/GiantRat/Animations/giantRat_bite.anim` (0.83 s), hitbox on 0.27–0.47 s, Pierce; the snout reaches 0.82 m, so `AttackRange` 1.32, `EngageStoppingDistance` 1.15, `EyeHeight` 0.52. Change the scale: change these too.
+- Clip `Art/Characters/Monsters/GiantRat/Animations/giantRat_bite.anim` (**Bite wind-ups** below, 0.93 s), reared up f5–f8, hitbox on f11–f17 (0.37–0.57 s), Pierce; the snout reaches 0.82 m, so `AttackRange` 1.32, `EngageStoppingDistance` 1.15, `EyeHeight` 0.52. Change the scale: change these too.
 - `EnemyType_GiantRat`: level 1, 20 HP, 6 damage (`_bmad-output/balance.md`): about 3 HP a bite on a new player.
 - Loot: `Item_RawRatMeat` ×1 (`Data/Items/monsters/giant_rat/`), roasted with `Recipe_RoastedRatMeat`.
 - Placed: `/Enemies/ShoreRats` (five), each with its own `KilledFact`.
@@ -77,6 +77,8 @@ Checklist when creating a new monster prefab (as a variant of `Entity_base`):
 - [ ] Warning (spec-monster-visible-warning): the `Warning` slot (original `FantasyWolf@IdleAggressive`) mapped in its override to a pose used for
       nothing else (no such clip: `bestiary-rules.md` R5, meanwhile its own idle), and `Entity._warningCue` set to a cue of its own. The brain plays it once
       when the warning starts, with no emitter: creatures of one species warning within the cue's 0.4 s cooldown are heard once. Add it to `MonsterWarningTests`
+- [ ] Attack tell (`bestiary-rules.md` R6): a row in `MonsterBiteBuilder.Bites` (**Bite wind-ups** below), and `Entity._attackCue` set to a cue of its own,
+      never the warning's. Add it to `MonsterBiteTests`
 - [ ] Noticed in time: `_closeWarningTime` 1 (0 = attacks at once inside `WarningRange`) and `_awarenessFillTime` low enough (0.3 at `DetectionRange` 10). Check in
       Play with a player **walking straight up**, not standing in the band: with 1 s of fill, a rat noticed at 1.5 m and never warned
 - [ ] Copied from another monster? Reset what was that one's: NavMesh area mask (the wolf may walk `Burrow`), loot, rest
@@ -109,6 +111,18 @@ written there are unversioned and fragile. Instead **copy the attack clip into t
 `AnimatorOverrideController` slot at it, and author events on the copy (the tuner writes `.anim` events in
 seconds). The vendor pack stays untouched.
 
+### Bite wind-ups (spec-monster-bite-tells, bestiary rule R6)
+
+- `Editor/Characters/MonsterBiteBuilder` (`Tools/Combat/Rebuild Monster Bites`) writes the three `<monster>_bite.anim` from the pack clips:
+  rise to the tell pose by ~0.2 s, hold it past the controller's 0.25 s blend, then the strike at the pack's speed with its hit window.
+  **Retune a bite in its `Bites` table and rebuild**: a rebuild overwrites hand edits and the `Bite` window of these clips (any other event stays at
+  its old time). It needs the pack and writes nothing without it. The expected frames are also in `MonsterBiteTests`.
+- Loop stays off: a looping bite opens its window again while it blends out.
+- The attack sound is `Entity._attackCue`, played by `EntityMeleeAttacker` on the first frame (`Scripts/Audio/CLAUDE.md`).
+- The cooldown runs from the start of the attack, so a longer wind-up does not change the bite rate; it gives more time to interrupt the bite
+  or to step out of reach (monsters have no forward step).
+- A hit taken before the window opens stops the bite (`EntityMeleeAttacker.CancelWindUp`); once it is open, the bite goes on under the hit reaction.
+
 ### DarknessSpider Bite
 
 - **Fangs are the chelicerae** (`cephalothorax/Dummy025/chelicere_[LR]_[ab]`), front = +Z.
@@ -116,10 +130,9 @@ seconds). The vendor pack stays untouched.
 - `Hitbox_Bite` under `cephalothorax`, local position `(-0.27, 0, 0.01)` (chelicere_b midpoint at the
   lunge; drifts ≤ 0.04 in cephalothorax space over the clip), `SphereCollider` r 0.15,
   `_reachPadding` 0.1, `_verticalReach` 0.3.
-- Attack clip = `Art/Characters/Monsters/DarknessSpider/Animations/darknessSpider_bite.anim` — a project
-  copy of the pack's `DarknessSpider@CrawlBiteThreat` (frames 0–20, 30 fps), assigned to the `Bite` slot of
-  `DarknessSpider.overrideController`. `HitboxEnable("Bite")` frame 7 (0.233 s), `HitboxDisable("Bite")`
-  frame 13 (0.433 s). Lunge starts f6–8, fangs fully forward f10–12 (z ≈ 0.37 m from root), recoil from
-  f14. Picked from sampled bone positions — refine visually with the tuner.
+- Attack clip = `Art/Characters/Monsters/DarknessSpider/Animations/darknessSpider_bite.anim` — built from
+  the pack's `DarknessSpider@CrawlBiteThreat` (**Bite wind-ups** above), assigned to the `Bite` slot of
+  `DarknessSpider.overrideController`. Body lifted f5–f10 (a pose of `DarknessSpider@JumpBiteThreat`: the bite itself starts in
+  the chase pose), hitbox f14 (0.47 s) to f20 (0.67 s), fangs fully forward f17–19 (z ≈ 0.37 m from root), then the recoil.
 - `EnemyType_DarknessSpider`: `AttackRange` **0.8**, `EngageStoppingDistance` **0.65**
   (reach ≈ 0.37 + 0.15 + 0.1 + 0.3 = 0.92).

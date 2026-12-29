@@ -69,7 +69,8 @@ in its idle pose does not count. The player who walks away is left alone.
 - **Time from tell to hit** = from the first frame of the attack clip to its `HitboxEnable` event. At least **0.4 s** from T1 up, **0.25 s**
   for T0 (*ours*): a hit nobody can read is accepted only from something weak.
 - Two attacks of one creature start with different silhouettes. Charges and leaps count as attacks.
-- The clip is a project copy, so it can be retimed: hold or slow the first frames, then move the hitbox events.
+- The clip is a project copy, so it can be retimed: hold or slow the first frames, then move the hitbox events (`Tools/Combat/Rebuild Monster Bites`).
+- **A sound of its own on the first frame** (`Entity._attackCue`), never the warning's: a creature behind the player can be answered too.
 - `EntityBase.controller` **blends into every attack over 0.25 s**, so the first 0.25 s of the clip is only partly seen. The tell pose must still be
   held after the blend.
 
@@ -93,7 +94,7 @@ in its idle pose does not count. The player who walks away is left alone.
 
 ## Tried on three creatures
 
-Read from the assets and docs, not played (2026-12-28); R5 updated when the warning was built (`spec-monster-visible-warning`). Details in each sheet.
+Read from the assets and docs, not played (2026-12-28); R5 updated when the warning was built (`spec-monster-visible-warning`), R6 when the bites were retimed (`spec-monster-bite-tells`). Details in each sheet.
 
 | Rule | [Wolf](Wolf.md) | [Giant rat](GiantRat.md) | [Darkness spider](DarknessSpider.md) |
 |---|---|---|---|
@@ -101,13 +102,13 @@ Read from the assets and docs, not played (2026-12-28); R5 updated when the warn
 | R2 | Weak: close to the rat, apart from the knockdown | Met, by number | **Gap:** one plain bite, nothing of its own |
 | R4 | No variant | No variant | No variant yet; the brood mother will need one |
 | R5 | Met since 2026-12-29: snarl and growl | Met since 2026-12-29: open jaws and screech | Met since 2026-12-29: raised front legs and hiss |
-| R6 | **Gap:** 0.2 s, inside the 0.25 s blend | Met: 0.27 s, T0, but barely past the blend | **Gap:** 0.23 s, inside the blend |
+| R6 | Met since 2026-12-29: 0.53 s, head thrown back | Met: 0.37 s since 2026-12-29, reared up | Met since 2026-12-29: 0.47 s, body lifted |
 | R9 | Met | Met | Met |
 | R14 | Met | Met | Met |
 | R17 | Met | Met | Met |
 
 What changed after the test: R2 accepts a question asked by the group or the place; R5 says that the idle pose does not count, and covers creatures
-first met at close range; R6 got a number per tier, because the strongest of the three turned out to have the shortest tell.
+first met at close range; R6 got a number per tier, because the strongest of the three turned out to have the shortest tell (0.2 s, before its retiming).
 
 ---
 

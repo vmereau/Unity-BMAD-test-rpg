@@ -47,6 +47,7 @@ MonoBehaviour:
   _attackCooldown: 1.5
   _comboHitsMin: 1
   _comboHitsMax: 1
+  _attackCue: {fileID: 11400000, guid: 6701657cf80efb54d943505dc56c4ea1, type: 2}
   _maxStance: 100
   _staggerThreshold: 0.5
   _stanceRegenDelay: 2

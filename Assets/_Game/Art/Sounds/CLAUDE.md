@@ -17,7 +17,7 @@
   clip counts. Generated: edit the voice asset (`Data/Audio/Voices/`), not the file.
 - `SFX/Cue_<Name>.asset` — one `SoundCueSO` per sound; drag the clips into its `clips` array.
 - Clips: `<category>/SFX_<Name>_<N>.<ext>` — lowercase category folders: `humanoids/` (footsteps, hurt voice),
-  `humanoids/combat/` (swings, hits, blocks, draw / sheathe), `ui/quest/` (quest banner stings), `monsters/` (creature warnings), e.g. `humanoids/combat/SFX_HitFlesh_1.mp3`, no spaces.
+  `humanoids/combat/` (swings, hits, blocks, draw / sheathe), `ui/quest/` (quest banner stings), `monsters/` (creature warnings and attacks), e.g. `humanoids/combat/SFX_HitFlesh_1.mp3`, no spaces.
   The file name doesn't have to match the cue (`SFX_Male_hurt_N` → `Cue_PlayerHurt`). Aim for 3–4 takes per cue (some have fewer, e.g. Draw 1, Sheathe 2) — the cue picks one at random, never the same twice
   in a row. Commit each clip with its `.meta` (let Unity import before committing).
 
@@ -98,6 +98,12 @@ tone: dry, close, weighty, no music, no reverb tail unless stated.
 | `WolfWarning` | auto | large wolf threat growl, low rumbling snarl through bared teeth, rising then held, close mic, dry, no reverb, no music, no bark, no howl |
 | `RatWarning` | auto | giant rat threat screech, harsh raspy squeal with a wet hiss, short, close mic, dry, no reverb, no music |
 | `SpiderWarning` | auto | giant spider threat hiss, dry breathy rasp with fast chitin clicking, short, close mic, dry, no reverb, no music |
+| `WolfAttack` | 1 s | large wolf attack, one vicious snapping bark-snarl as it lunges to bite, instant attack, very short, close mic, dry, no reverb, no music, no howl |
+| `RatAttack` | 1 s | giant rat attack, one sharp aggressive squeak as it leaps to bite, high pitched and raspy, instant attack, very short, close mic, dry, no reverb, no music |
+| `SpiderAttack` | 1 s | giant spider attack, one fast burst of hard chitin clicks ending in a sharp dry rasp as it strikes, instant attack, very short, close mic, dry, no reverb, no music |
+
+The three attacks (prompt influence 0.6) start with 0.2–0.45 s of silence despite the prompt: their `_Trim` files start on the sound (it is the
+tell, so no silence before it), last at most 0.8 s and are levelled like the warnings.
 
 The three warnings (`monsters/`) came quiet (peak 0.05–0.43) and up to 6 s long: their `_Trim` files were also cropped to 1.2–2.8 s, faded out and levelled
 to the combat sounds (gain ×1.5–12.7). **Don't run *Trim Clip Onsets* on that folder**: it would overwrite them with unlevelled ones.

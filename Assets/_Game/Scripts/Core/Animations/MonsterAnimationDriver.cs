@@ -55,6 +55,13 @@ namespace Game.Animations
 
         public override void TriggerAttack() => _bridge?.TriggerAttack();
         public override void TriggerGetHit() => _bridge?.TriggerGetHit();
+        public override bool HitCutsWindUp => true;
+
+        public override void CancelAttack()
+        {
+            if (_bridge != null) _bridge.ResetAttack();
+        }
+
         public override void TriggerDeath()  => _bridge?.TriggerDeath();
         public override void SetWarning(bool active) => _bridge?.SetWarning(active);
 

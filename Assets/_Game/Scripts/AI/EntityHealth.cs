@@ -103,6 +103,7 @@ namespace Game.AI
 
         private EntityStance _stance;
         private EntityGuard _guard;
+        private EntityMeleeAttacker _attacker;
         private NpcArmament _armament;
         private FactionMember _factionMember;
         private Animator _bodyAnimator;
@@ -119,6 +120,7 @@ namespace Game.AI
         {
             _stance = GetComponent<EntityStance>(); // optional
             _guard = GetComponent<EntityGuard>(); // optional — none = never blocks
+            _attacker = GetComponent<EntityMeleeAttacker>(); // optional — none = no wind-up to cut
             _armament = GetComponent<NpcArmament>(); // optional — none = no shield armor
             _factionMember = GetComponent<FactionMember>(); // optional — none = never knocked out
             _bodyAnimator = GetComponentInChildren<Animator>(); // optional — execute point falls back to the root
@@ -227,7 +229,12 @@ namespace Game.AI
             // Emitter = this: two NPCs hurt at once both grunt (the cue's cooldown is per NPC).
             if (_hurtCue != null && _onSfxRequested != null) _onSfxRequested.Play(_hurtCue, transform.position, this);
             // Hit reaction only if still alive, and not while staggered / knocked down (GetHit would cut the clip).
-            if (_stance == null || !_stance.IsIncapacitated) _animationDriver?.TriggerGetHit();
+            if (_stance == null || !_stance.IsIncapacitated)
+            {
+                _animationDriver?.TriggerGetHit();
+                // The attack clip plays on under the blend into the hit reaction, and would still open its hit window.
+                if (_animationDriver != null && _animationDriver.HitCutsWindUp && _attacker != null) _attacker.CancelWindUp();
+            }
         }
 
         /// <summary>

@@ -89,6 +89,8 @@ namespace _Game.ScriptableObjects.Entities
         [SerializeField, Min(1)] private int _comboHitsMin = 1;
         [Tooltip("Maximum hits per attack combo; clamped by the animation driver's MaxComboSteps.")]
         [SerializeField, Min(1)] private int _comboHitsMax = 1;
+        [Tooltip("Sound played on the first frame of each attack's wind-up, so the player can answer it (bestiary rule R6). Never the warning sound. Empty = silent (humanoid NPCs).")]
+        [SerializeField] private SoundCueSO _attackCue;
 
         [Header("Stance")]
         [Tooltip("Hidden stance meter. Player hits drain it; it regenerates after a delay without stance damage.")]
@@ -153,6 +155,7 @@ namespace _Game.ScriptableObjects.Entities
         public float AttackCooldown           => _attackCooldown;
         public int ComboHitsMin               => _comboHitsMin;
         public int ComboHitsMax               => _comboHitsMax;
+        public SoundCueSO AttackCue           => _attackCue;
         public float MaxStance                => _maxStance;
         public float StaggerThreshold         => _staggerThreshold;
         public float StanceRegenDelay         => _stanceRegenDelay;

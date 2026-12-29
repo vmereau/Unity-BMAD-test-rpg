@@ -3203,3 +3203,11 @@ Found by the review, older than the change, visible now that the warning has a p
 - **Staggered while warning** (an arrow): the warning pose stays on during the stagger, because `HandleStanceBroken` never clears `IsWarning`.
 - **Warning to charge:** `Warning` leaves through `Idle` (0.25 s) then `Run`, while the body already moves. A direct transition would fix the slide.
 - **Group:** creatures that notice more than 0.4 s apart each make their sound, and the clips last 1.2-2.8 s. To judge in a playtest; the cue's cooldown is the setting.
+
+## Monster bites (2026-12-29, `spec-monster-bite-tells.md`)
+
+Found by the review by reading, older than the change, not seen in Play.
+
+- **Bites from off-screen creatures:** the monsters' Animator culling mode is *Cull Update Transforms*. When no camera sees the creature (behind the player), its bones may
+  stop moving while its attack events still run, so `Hitbox_Bite` would test from its last visible pose: a wrong hit or a miss. First check: a creature biting from behind.
+  Fix: *Always Animate* on the three variants.

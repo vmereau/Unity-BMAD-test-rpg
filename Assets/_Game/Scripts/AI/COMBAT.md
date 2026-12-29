@@ -36,6 +36,10 @@
   is on (`NPC_base Variant`; off on monsters, which have no swing cue of their own): `SwingCue()` = kick → `unarmedSwing`,
   wielded weapon → its `archetype.swingSound`, fists → `unarmedSwing`. One per attack state, emitter = the attacker
   (`Scripts/Audio/CLAUDE.md`). `NpcSwingSoundTests`.
+- **Attack sound (monsters, spec-monster-bite-tells):** `NotifyAttackStateEntered` plays the optional `Entity.AttackCue` during an attack: the
+  first frame of the wind-up, not the hit window. Empty on humanoid NPCs. `MonsterBiteTests`.
+- **A hit during a monster's wind-up stops its attack:** `EntityHealth` calls `CancelWindUp()` with the hit reaction when the driver says
+  `HitCutsWindUp` (monsters only). No effect once the hit window has opened.
 - **Forward step:** `EntityAttackStep` (optional, on `NPC_base Variant`; monsters have none) — `Begin(index)` from the
   state enter resolves `CombatConfigSO.ResolveAttackStep(WieldedWeapon, index)` (same rule as `PlayerCombat`) and moves
   through `NavMeshAgent.Move` (works while stopped, velocity stays 0; skips avoidance). `Stop()` on `BeginAttack` /

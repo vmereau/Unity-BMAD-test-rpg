@@ -15,6 +15,9 @@ namespace Game.Animations
         public virtual void TriggerAttack() { }
         public virtual void TriggerGetHit() { }
 
+        /// <summary>A hit that plays the hit reaction also stops an attack still in its wind-up. Humanoids swing through it.</summary>
+        public virtual bool HitCutsWindUp => false;
+
         /// <summary>Stance stagger; <paramref name="variant"/> picks the clip (humanoid: 0/1). Default: GetHit.</summary>
         public virtual void TriggerStagger(int variant) => TriggerGetHit();
 

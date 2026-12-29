@@ -63,7 +63,9 @@ Symmetric on both sides: bridge + driver.
   otherwise auto-chain the next attack); `TriggerComboStep(2..4)` sets `Attack_2..Attack_4`.
   `CancelAttack()` (called by `EntityMeleeAttacker.EndAttack`) resets the attack triggers — an
   `Attack_1` set before the Base Layer took it (disengage during the `IsInCombat`
-  blend) would otherwise fire as a damage-less punch on the next combat entry. Monster: no-op.
+  blend) would otherwise fire as a damage-less punch on the next combat entry. Monster: resets `Attack`.
+- **`HitCutsWindUp`** (monsters true, humanoids false; spec-monster-bite-tells): `EntityHealth` calls `EntityMeleeAttacker.CancelWindUp()` with the
+  hit reaction. Needed because the attack clip plays on under the 0.25 s blend into `GetHit` and would still open its hit window.
 - **`SetWarning(bool)` is a held bool, not a trigger** (the telegraph holds for the warning timer):
   `MonsterAnimationDriver.SetWarning` → `MonsterAnimationBridge` `IsWarning` bool; `HumanoidAIAnimationDriver.SetWarning`
   is an empty no-op — the humanoid warning pose comes from `SetInCombat(true)`.

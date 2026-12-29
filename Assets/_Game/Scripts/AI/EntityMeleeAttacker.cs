@@ -292,6 +292,15 @@ namespace Game.AI
             if (_animationDriver != null) _animationDriver.CancelAttack();
         }
 
+        /// <summary>
+        /// Drops an attack whose hit window has not opened yet: a monster hit during its wind-up does not bite
+        /// (spec-monster-bite-tells). Too late once the strike is committed.
+        /// </summary>
+        public void CancelWindUp()
+        {
+            if (IsAttacking && !IsAttackCommitted) EndAttack();
+        }
+
         /// <summary>ComboWindowOpen clip event — requests the next combo step while hits remain.</summary>
         public void OnComboWindowOpen()
         {
@@ -312,7 +321,8 @@ namespace Game.AI
 
         /// <summary>
         /// An attack animator state was entered (SMB_EntityAttackState): counts it, re-opens the wind-up steering and starts
-        /// the state's forward step (<paramref name="attackIndex"/> 1..3; 0 = no step). A stale enter (no attack) only counts.
+        /// the state's forward step (<paramref name="attackIndex"/> 1..3; 0 = no step), and plays the entity's attack sound: this is
+        /// the first frame of the wind-up. A stale enter (no attack) only counts.
         /// </summary>
         public void NotifyAttackStateEntered(int attackIndex = 0)
         {
@@ -321,6 +331,14 @@ namespace Game.AI
             IsAttackCommitted = false;
             _swingEventTime = Time.time;
             if (_attackStep != null) _attackStep.Begin(attackIndex);
+            PlayAttackCue();
+        }
+
+        // The audible half of the tell (Entity.AttackCue, monsters; empty = silent). Emitter = this: every biter is heard.
+        private void PlayAttackCue()
+        {
+            if (_onSfxRequested == null || _persistentID == null || _persistentID.Entity == null) return;
+            _onSfxRequested.Play(_persistentID.Entity.AttackCue, transform.position, this);
         }
 
         /// <summary>An attack animator state was exited — ends the attack when none remain active.</summary>

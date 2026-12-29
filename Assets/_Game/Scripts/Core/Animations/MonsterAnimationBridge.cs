@@ -39,6 +39,12 @@ namespace Game.Animations
         public void TriggerGetHit() => _animator?.SetTrigger(GetHitHash);
         public void TriggerDeath()  => _animator?.SetTrigger(DeathHash);
 
+        /// <summary>Drops an attack trigger not consumed yet, so an ended attack can't replay later as a harmless bite.</summary>
+        public void ResetAttack()
+        {
+            if (_animator != null) _animator.ResetTrigger(AttackHash);
+        }
+
         public void SetWarning(bool active)
         {
             if (_animator == null) return;
