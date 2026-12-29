@@ -36,9 +36,9 @@ ranges — with the only safe passage in or out owned by the Company itself.
 The territory holds ore, timber, and stone — but its true value is magical
 resources and artifacts left by a vanished civilization that once mastered
 forces no one today fully understands. The Company harvests these for the
-Kingdom's war machine, while quietly running something darker: experimental
-weapons testing on its own workforce — sometimes for poor performance,
-sometimes at random.
+Kingdom's war machine, while quietly running something darker: experiments on
+the weak, the hurt and the sick of its own workforce, to make them useful
+again. *(Changed 2026-12-29, `docs/World/Story/story-spine.md`.)*
 
 The protagonist is not alone. The land is fractured between the Company's iron
 grip, a Kingdom presence that nominally oversees the Company but looks the
@@ -283,8 +283,8 @@ single arc is presented as correct.
 
 ### Early Antagonists
 
-*(Top-level antagonists — head of the Company, the King, rebel leadership — are
-TBD and will be designed in a later pass. The following are the low-level
+*(The valley's main antagonist, the Director, is in `docs/World/Story/story-spine.md` (2026-12-29). Other top-level
+antagonists — head of the Company, the King — are TBD and will be designed in a later pass. The following are the low-level
 antagonists the protagonist encounters first.)*
 
 #### The Camp Manager
@@ -545,6 +545,11 @@ mountain range has contained it — the mechanism is TBD — but the Company's o
 passage has created a path for that power to bleed into the rest of the world.
 No one in power knows this, or if they do, they don't care.
 
+How it happened *(decided 2026-12-29)*: they made themselves stronger, stopped
+sleeping, and forgot who they were. They lost control of the power and destroyed
+themselves along with it. The last survivors built warnings, which the player can
+decipher little by little.
+
 **The Kingdom:**
 A vast, multi-region monarchy now in late decline. The king is old and weak.
 Succession is contested. Regional governors eye instability as opportunity.
@@ -572,9 +577,10 @@ In this region the Company wants two things: a foothold, and the valuable natura
 resources it can collect. The Kingdom is the main buyer, to fuel its war back home.
 *(Decided 2026-12-23.)*
 
-The passage is open, and it is a business: the Company sells it to anyone who can pay
-(travellers, explorers, merchants). Those who can't pay can sign a work contract
-instead. The Company then arranges their transport and promises a new life in the new
+The passage was a business until the war closed it, just after the protagonist's batch
+came in *(decided 2026-12-29)*: only approved traffic gets through now, such as the resource
+convoys. Before, the Company sold it to anyone who could pay (travellers, explorers, merchants). Those who couldn't pay could sign a work contract
+instead. The Company then arranged their transport and promised a new life in the new
 lands. That is how the protagonist and many of the workers came. *(Decided 2026-12-23.)*
 
 Magic remains the deeper prize. A corps of explorers studies the ruins and artifacts
@@ -657,11 +663,14 @@ They suspect that there is a ring in the starting camp, but not who is in it.
 *(Direction set 2026-12-23, to be designed.)*
 
 **Purpose:** Study the land, the remnants of the ancient civilization and its artifacts.
-**Leadership:** TBD. A special corps of the Company or of the Kingdom (open), or a kind
-of explorers' guild.
-**Presence:** A group of them lives in the starting camp's fort.
-**Relationships:** The Company's mage in the fort is not one of them. The mage is a
-high-ranking Company member who watches over the camp and the Company's interests.
+**Leadership:** Mostly independent, with its own aim: to understand the ancients and why they
+died out. *(Decided 2026-12-29.)*
+**Presence:** A group of four or five has its base in the starting camp's fort. The player may be
+able to join it.
+**Relationships:** The Director and the mage tolerate them, because they need their knowledge
+and buy their artifacts. They sell to pay for their work, and what they sell is used on the
+sick. The Company's mage in the fort is not one of them: he works for the Director, who
+commands the valley (`docs/World/Story/story-spine.md`).
 
 #### The Magic Scholars / Exiles
 
@@ -996,13 +1005,14 @@ Documents are integrated into the world — found on bodies, in ruins, handed ov
 
 **Quantity:** Few — reserved for high-impact story moments
 **Average Length:** Short
-**Style:** Pre-rendered for the opening and ending sequences; real-time rendered for all other cutscenes
+**Style:** Pre-rendered for the opening and ending sequences (the valley's endings excepted, see below); real-time rendered for all other cutscenes
 **Skippable:** Yes — all cutscenes can be skipped
 **Interactive Elements:** None — all cutscenes are fully passive
 
 **Major Cutscene Candidates:**
 - Opening: Protagonist's arrival in the territory (pre-rendered)
-- Ending sequences: One per major ending path (pre-rendered)
+- Ending sequences: One per major ending path (pre-rendered). Not for the valley's endings: a scene in the game, then
+  texts on pictures *(decided 2026-12-29)*
 - Key story beats: The Dark Secret reveal, The Reckoning (real-time)
 
 ---
@@ -1050,7 +1060,7 @@ Hidden conclusions accessible through specific conditions — notably "The Escap
 - **Company Asset** — Rose through the Company; became what exploited him
 - **The Ghost** — Left, let things be, survived on his own terms
 - **Doombringer** — Unlocked ancient power that spiraled beyond control
-- **The Escapee** — Found the secret mountain path and left before the ending arrived (secret / early exit)
+- **The Escapee** — Found the secret mountain path and left before the ending arrived (secret / early exit). It is also how a loner leaves the valley: nothing resolves the plot, and a text epilogue says so *(2026-12-29)*
 
 **Ending Variety:** Drastically different outcomes — divergent in world-state, relationships, and tone.
 
@@ -1247,7 +1257,8 @@ High. Five ending paths, faction-driven quest branches, and NPC-scale consequenc
 ### Timeline Notes
 
 - The Hidden Exit is a secret branch that can be triggered before Act 3 resolves, bypassing the main ending structure.
-- The Dark Secret reveal is the emotional turning point of Act 2b — it reframes the entire Company relationship retroactively.
+- The Dark Secret reveal is the emotional turning point of Act 2b — it reframes the entire Company relationship retroactively. Since
+  2026-12-29 the player finds it in the valley, under the keep, and the valley may become the whole game (`docs/World/Story/story-spine.md`).
 - No single timeline is "correct" — player path determines which beats are reached and in what order.
 
 ---

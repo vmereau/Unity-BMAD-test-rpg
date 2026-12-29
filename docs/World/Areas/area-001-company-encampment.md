@@ -113,7 +113,8 @@ The five districts, with the Warren and East Court, their marks and what tells t
 ### Exits
 | Exit | Direction | Status | Notes |
 |------|-----------|--------|-------|
-| Civilization Road | Back toward towns / Company camps | Gated | Guarded post at the new north-west gate. The gate stands open, and so does the pass at the valley's west end: the Company sells the passage to anyone who can pay (decided 2026-12-23, it was blocked before). A guarded Company / Kingdom outpost holds it, and that is what stops the player from leaving that way. |
+| Civilization Road | Back toward towns / Company camps | Gated | Guarded post at the new north-west gate. The gate stands open, but the war has closed the pass at the valley's west end, just after the player's batch came in (decided 2026-12-29; before, the Company sold the passage to anyone who could pay). Only what is approved gets through, such as the resource convoys. A guarded Company / Kingdom outpost holds it. |
+| Mountain paths | Over the mountains | To design | No roads: a way that is hard to find, dangerous creatures and foes, jumps. Only for a man on foot, with no cargo, cart or beast (2026-12-29). |
 | Wilderness Path | Into the unknown | Open | Curves behind a hill, disappears from sight. Reads as danger, then as freedom. |
 
 ---
@@ -140,8 +141,8 @@ looks stronger than it is.
 - **Guards are understaffed.** There are not enough of them for everything that happens in the camp.
 - **There is a lot of slack in the ranks.** Drink, stupidity and corruption are common among the guards and the other
   Company men above the workers. Skilled Company staff is scarce.
-- **Workers are plenty and disposable.** New faces come every week, until the succession war back home stops the
-  arrivals. The guards and the Company stay greedy and keep their old habits even then. One man who disappears is not really investigated,
+- **Workers are plenty and disposable.** New faces came every week, until the succession war closed the pass, just after the player's
+  batch (2026-12-29). The guards and the Company stay greedy and keep their old habits even then. One man who disappears is not really investigated,
   he is replaced (`docs/World/Quests/WolvesAtTheFarm.md`: Klaas).
 - **The gang gets some leeway**, the fight pit for example, as long as it does not interfere with Company business. The
   smuggling through the dock warehouse does (`docs/World/Quests/SmugglersTunnel.md`), so there the Company acts.
@@ -153,18 +154,20 @@ looks stronger than it is.
   in the camp, but not that Old Hobb leads it.
 
 **Why workers stay:** they fear the wild, they have no weapons, and they need the shelter and the food. Not everyone
-can survive out there, and most of them need the money. Getting out is not the hard part: a worker could slip away, but
+can survive out there, and most of them need the money. The debt can be paid off: some workers have done it, live in the camp as free people and
+are paid for their work (2026-12-29, nobody like that is in the game yet). Getting out is not the hard part: a worker could slip away, but
 most are afraid and never try *(2026-12-24)*.
 
 **Where the Company is strong:** the few guards are well equipped, and the fort holds people the workers can't deal
-with: elite guards, and mages. One mage is a high-ranking Company member who watches over the camp and the Company's
-interests. A group of explorers who study the ancient remnants lives there too (*The Expeditional Corps* in the
-narrative doc). Secret experiments on workers take place under the fort; the quarry's best cutters, "moved up to the fort"
-and never seen again (`docs/World/Quests/SealedPassage.md`), ended there. *(None of them is designed or in the game yet.)*
+with: elite guards, a mage, and **the Director**, the high Company executive who commands the whole valley and the area's main antagonist. The mage works
+for him, with a few masked guards as a close escort. A small, mostly independent group of explorers who study the ancient remnants has its base there too (*The
+Expeditional Corps* in the narrative doc). Under the keep, the mage experiments on the weak, the hurt and the sick; the quarry's six best cutters, "moved up
+to the fort" and never seen again (`docs/World/Quests/SealedPassage.md`), had fallen ill behind the south face, and ended there. All of it is in
+`docs/World/Story/story-spine.md` (2026-12-29). *(None of them is designed or in the game yet.)*
 
 **The elite guards** do not care about the camp's day-to-day life. They care about the fort's security and its objectives,
-and step in only in extreme cases. They answer to the mage (and to the camp's leader, if that is someone else), not to
-Brossard. That is why Brossard has "no men to spare".
+and step in only in extreme cases. They answer to the Director and the mage, not to
+Brossard. They are ordinary men, tougher and higher in the Company; the masked guards are apart. That is why Brossard has "no men to spare".
 
 ### Weapons
 
@@ -205,7 +208,7 @@ The fights are not illegal. The Company frowns on them and tolerates them: the p
 | npc-003 | Stash Owner | Worker with leverage. Intimidation or snitch connections. | Gang house / Pitside |
 | npc-004 | Independent Hunter | Free operator. Camp is across the river. | Wilderness / river crossing |
 | npc-005 | Worker Leader | Hidden leader of the rebel cell in the camp. He is Old Hobb, the tent mate (npc-001), decided 2026-12-23. | Washing Yard |
-| npc-006 | The Warden | Camp authority. Main antagonist. Issues tasks, enforces order. | Company house / camp center |
+| npc-006 | The Warden | Camp authority, below the Director. The face of the first hours. Issues tasks, enforces order. | Company house / camp center |
 | npc-007 | Racket Guard | Extorts newcomers at exits. | Camp exits |
 | npc-008 | The False Friend | Befriends player, leads them to robbery. | Neutral zone / camp |
 | npc-029 | Gaspard Bonnet | Innkeeper, generic for now. Knows what everybody knows. | The Short Measure |
@@ -219,7 +222,7 @@ The fights are not illegal. The Company frowns on them and tolerates them: the p
 |----|------|---------|-------------|
 | event-001 | Arrival Beating | Scripted on player arrival | Player escorted by guards, forced to watch warden beat a worker (npc-002) in the camp center for underperformance. Worker left unconscious. No one helps. Player escorted to tent. The origin belongings never arrive; asking about them gets denials (`docs/World/player-origins.md`). |
 | event-002 | Workers' Revolt | Player-triggered — worker path completion | Workers rise after preparation quests complete. Player fights alongside them. What becomes of the camp can depend on the player's actions (2026-12-23); a free workers camp is one outcome. |
-| event-003 | Company Crackdown | Player-triggered — company path completion | Player reports the rebel network to the warden. Guards move on leaders. Camp locked down tighter. |
+| event-003 | Company Crackdown | Player-triggered — company path completion | The player commits to the Company in the fort, by a definitive act (to design, `docs/World/Story/story-spine.md`). Guards move on the rebels' leaders, and maybe on the Halt. Camp locked down tighter. |
 
 ---
 
@@ -245,7 +248,7 @@ The fights are not illegal. The Company frowns on them and tolerates them: the p
 ### Company Path
 **Seeds:** Reporting rule-breakers, informing on the quarry passage, complying with warden tasks.
 **Pivot moment:** Warden offers the player an insider role — spy on the suspected rebel ring using newcomer status as cover.
-**Ending trigger:** Player accepts and reports the rebel network → event-003.
+**Ending trigger:** the commit step in the fort: the player takes part in what is done under the keep, or kills for it (2026-12-29, to design) → event-003.
 **No lock at Brossard's audience (2026-12-24):** becoming a runner doesn't close Hobb's path, so the player can spy for either side.
 **Point of no return (2026-12-24, to design):** a later choice in the fort. It closes the free workers and the spy road for good. The free
 workers have their own, at their camp in the wild (`area-001/free-worker-path.md` → *Two points of no return*).
@@ -262,7 +265,8 @@ strengths (sneaking in, assassination, poison, other means, to be designed), unt
 
 ### Independent Path
 **Seeds:** Finding npc-004 (independent hunter), avoiding defining quests of either faction, exploring the wilderness.
-**Ending:** Player builds enough wilderness foothold to leave. Camp fate unchanged. No ending event triggered.
+**Ending:** an early ending (*The Escapee*, 2026-12-29). The player leaves by a mountain path and nothing resolves the plot. Camp fate unchanged, no ending event
+triggered; a text epilogue says that he knows nothing of the valley's events, and that they go on without him.
 
 ---
 
@@ -298,7 +302,7 @@ strengths (sneaking in, assassination, poison, other means, to be designed), unt
 No hard resource gate. Endings become available when player's actions and completed quests push a path far enough:
 - **Company ending** → insider offer accepted and acted on
 - **Worker ending** → preparation quests complete, player triggers revolt
-- **Independent ending** → hunter questline far enough, player exits through wilderness
+- **Independent ending** → hunter questline far enough, player leaves by a mountain path (early ending)
 
 ---
 

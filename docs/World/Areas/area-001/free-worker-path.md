@@ -18,7 +18,7 @@
   means), until a full attack.
 - The guards are few but equipped. The fort holds elite guards and mages the workers can't deal with. The elite guards
   mind only the fort, step in only in extreme cases, and answer to the mage.
-- New arrivals stop because of the war, but the Company and its guards keep their greedy habits.
+- New arrivals stop because of the war (it closed the pass just after the player's batch, 2026-12-29), but the Company and its guards keep their greedy habits.
 - What becomes of the camp can depend on the player's actions.
 - **The leader of the cell is Old Hobb** (npc-001 is npc-005). (2026-12-23)
 - **Before the reveal, an acceptance chain like the Company's with Brossard:** eight favours, of which four are needed, plus
@@ -273,5 +273,9 @@ So stages 1 and 2 can be built first and played on their own.
 - **What the Company's suspicion changes in play:** who among the Company men mentions the ring, what makes Brossard take it seriously, and what he then does. It leads
   to the spy's role.
 - **What the spy does.** What Brossard and Hobb each ask of him, what he can tell or hide, and what happens if one side finds out.
-- **The final choice in the fort:** who asks for it and what the player has to do. Giving up Hobb and his people is the natural price (event-003).
-- What the player finds under the keep, and how the chain goes on from there: `docs/IDEAS.md` → *Under the keep*.
+- **The final choice in the fort:** a definitive act, taking part in what is done under the keep or killing for it (2026-12-29, to design). Hobb's name can't be the price: it
+  can already be sold to Brossard for thirty coins, and Hobb may be dead.
+- What the player finds under the keep is settled (2026-12-29, `docs/World/Story/story-spine.md`): sick men made strong again who forget who they are, Fabien among them.
+  How the chain goes on from there: `docs/IDEAS.md` → *Under the keep*.
+- **The unmasking** (2026-12-29, to design with stage 4): the Free Workers abduct one of the mage's masked guards, and find a fellow worker under the mask.
+- **How the Company learns** that the player gave his word at the Halt: `ThreeNotches` only says that it knows half a day later.

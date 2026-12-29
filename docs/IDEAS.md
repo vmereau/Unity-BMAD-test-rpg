@@ -80,15 +80,17 @@ Inventory / Crafting · UI / UX · Audio / Art · Tech / Tools
   (`docs/World/Areas/area-001/free-worker-path.md` → *Two points of no return*).
 - **Settled (2026-12-24):** Brossard and the Company know that the Free Workers exist and suspect a ring in the camp. They don't know where their camp is, don't
   think they are a threat, and don't talk about it openly.
-- **To explore:** how that suspicion shows in the game; what Brossard asks of the spy and what the player can hide; who in the fort asks for the final choice, and its price; how it leads to
-  the crackdown (event-003); how a runner learns what happens under the keep.
+- **To explore:** how that suspicion shows in the game; what Brossard asks of the spy and what the player can hide; who in the fort asks for the final choice; how it leads to
+  the crackdown (event-003), and maybe to an attack on the Halt; how a runner learns what happens under the keep.
+- **Settled (2026-12-29):** the choice is a definitive act: taking part in what is done under the keep, or killing for it (`docs/World/Story/story-spine.md`).
 
 ### Under the keep: an early way into the investigation
 - **Date:** 2026-12-24 · **Status:** à designer
 - **Idea:** a player who slips past the guard at the archway finds a sign that the missing workers were taken further in. It starts the fort
   investigation (`docs/World/Quests/BetterWorkBetterFood.md`) sooner, without waiting for the favours or for Hobb. Not on the Company path,
   which may lead there in its own way later.
-- **To explore:** what the player finds (today the dungeon is empty, with a barred opening that leads nowhere); who they tell, and what Hobb
+- **Settled (2026-12-29):** what is under the keep (`docs/World/Story/story-spine.md`): first the willing men, then the cells of those who said no.
+- **To explore:** the rooms behind the barred opening (today the dungeon is empty, and the opening leads nowhere); who they tell, and what Hobb
   says to someone who already knows; whether the favours and What Zoller Took are still needed before the reveal; how the Company path gets there.
 
 ### The fort's people: elite guards, the Company's mage, the Expeditional Corps
@@ -97,13 +99,14 @@ Inventory / Crafting · UI / UX · Audio / Art · Tech / Tools
   and a group from a corps of explorers who study the land, the ancient remnants and the artifacts. Secret experiments on
   "disposable" workers go on under the keep; the quarry's cutters "moved up to the fort" (`SealedPassage`) ended there.
   The elite guards mind only the fort and its objectives, step in only in extreme cases, and answer to the mage.
-- **To explore:** is the corps the Company's or the Kingdom's, and its name; where the mage stands against Brossard; who runs the
-  experiments; whether the camp's leader is the mage or someone else.
+- **Settled (2026-12-29, `docs/World/Story/story-spine.md`):** the Director commands the valley, above the mage and Brossard; the mage runs the experiments, with a few masked
+  guards as his escort; the explorers are mostly independent, have their base in the fort, and sell the artifacts to pay for their work. The player may join them.
+- **To explore:** the explorers' name, their four or five members, how the player meets them and joins them; the names and sheets of the Director and the mage.
 
 ### A camp that looks crowded and badly guarded
 - **Date:** 2026-12-23 · **Status:** à designer
-- **Idea:** more workers and lazy guards, since the scene has 18 guards for about 30 workers. Show new faces arriving, and maybe
-  have the succession war stop the arrivals.
+- **Idea:** more workers and lazy guards, since the scene has 18 guards for about 30 workers. No new faces arrive: the war has closed
+  the pass (2026-12-29).
 - **To explore:** cost of more NPCs; which guards sleep, drink or leave their post; what changes in the camp when no
   replacements come.
 
@@ -124,8 +127,8 @@ Inventory / Crafting · UI / UX · Audio / Art · Tech / Tools
 - **Date:** 2026-12-23 · **Status:** à designer
 - **Idea:** rework Hobb's introduction and early topics, and some of Brossard's lines, for the settled lore: a crowded, chaotic camp,
   too few guards, and the weapon rule.
-- **Also:** Gaspard's line "With the pass closed there aren't many of those" (`Text_Innkeeper_House_Upstairs`) is wrong now: the
-  pass is open to anyone who pays.
+- **Also:** Gaspard's line "With the pass closed there aren't many of those" (`Text_Innkeeper_House_Upstairs`) is right again: the
+  war has closed the pass (2026-12-29). Somebody should say why, and since when.
 - **To explore:** Hobb's lines are recorded, so changed ones need recording again (credits, ask first).
 
 ### Note de journal à la mort d'un NPC de quête (remplace ses autres notes)

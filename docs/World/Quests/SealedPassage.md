@@ -31,7 +31,8 @@ with an iron lock closed the crack, put up overnight, and Luc's bedroll was cold
 Beyond the door: the abandoned new cut (Company layer per `Assets/_Game/Art/Environment/ANCIENT_CIVILIZATION.md`:
 timber scaffolding, a few left tools, painted survey numbers on the ancient stone; the ancient stone itself is never
 cut), then the Ruins 2 ring. Luc sits against the ancient stone, facing it, with no mark on him. He never tried the
-door. Nothing answers what happened (canon: the ruins never explain themselves).
+door. Nothing answers what happened here (canon: the ruins never explain themselves; the survivors' warnings elsewhere are the exception, and the
+cutters fell ill in there: `docs/World/Story/story-spine.md`, 2026-12-29).
 
 The cleft stays sealed for the world: `WorldFact_QuarryPassageOpened` is no longer part of this quest and is kept
 for a later Company event (e.g. the Company reopening the cut).

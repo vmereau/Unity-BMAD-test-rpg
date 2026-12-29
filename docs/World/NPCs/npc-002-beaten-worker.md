@@ -102,4 +102,5 @@ He is **not a quest giver** — he points toward quests (the stash) and toward a
 
 - Opener, camp-people, stash-hint, feed and stash follow-up exist; rebel mention not written yet
 - The meal ending (`DialogueFact_HiddenStash_FedMeal`) is meant to open something later: a favour, a tip, a contact
-- Potential: does he have a personal quest of his own, or is he purely a support NPC?
+- **Settled (2026-12-29, `docs/World/Story/story-spine.md` → *Fabien*):** he becomes the player's friend through several quests and talks, speaks of a robbery in the fort,
+  goes, and doesn't come back. The player finds him in a cell under the keep. To design with `/quests:design`; he is no longer only a support NPC.

@@ -23,7 +23,7 @@
 | npc-003 | Rocco (Stash Owner) | area-001 gang house | Worker with leverage | company-adjacent | implemented |
 | npc-004 | Independent Hunter | wilderness / area-001 edge | Independent path contact | faction-003 | stub |
 | npc-005 | Worker Leader = Old Hobb (npc-001) | area-001 | Hidden leader of the rebel cell | faction-002 | implemented up to the reveal (`Areas/area-001/free-worker-path.md`) |
-| npc-006 | The Warden (Brossard) | area-001 | Main antagonist / camp authority | faction-001 | graybox |
+| npc-006 | The Warden (Brossard) | area-001 | Camp authority, below the Director (the main antagonist, no id yet: `Story/story-spine.md`) | faction-001 | graybox |
 | npc-007 | Racket Guard (Zoller) | area-001 exits (quarry gate 06–14, wilderness gate 14–21) | Antagonist / extortionist — one-time exit toll per gate | faction-001 | implemented |
 | npc-008 | The False Friend | area-001 | Antagonist / betrayer | none | stub |
 | npc-009 | Quarry Worker (Stefan) | area-002 (quarry) | Quest giver — sealed passage | none | placed (StartingTown quarry floor) |
@@ -100,6 +100,7 @@
 | faction-001 | The Company | Antagonist | stub |
 | faction-002 | The Free Workers (rebels; in the camp, the workers' ring) | Allied / player-joinable | in game: `Faction_Rebels`, shown at the reveal; nobody can join yet |
 | faction-003 | Independents | Neutral / player-joinable | stub |
+| no id yet | The explorers of the fort (*Expeditional Corps*) | Neutral / may be player-joinable | to design (`Story/story-spine.md`) |
 
 ---
 

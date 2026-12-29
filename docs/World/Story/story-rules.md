@@ -82,7 +82,8 @@ Four lines per faction, each with the scene or line where the player hears it:
 
 ## Tried on the valley's three paths
 
-Read from the docs and assets, not played (2026-12-28).
+Read from the docs and assets, not played (2026-12-28, before the decisions of 2026-12-29: the spine now answers several of these gaps on paper, none is
+in the game yet).
 
 | Rule | Free Workers | Company | Independent |
 |---|---|---|---|

@@ -12,7 +12,8 @@
 
 Fixed by `narrative-design.md`, whatever the look becomes:
 
-- They mastered magic and were destroyed by magic itself; no one living understands why they vanished.
+- They mastered magic and were destroyed by magic itself; no one living understands why they vanished. The answer, and the warnings
+  their last survivors built for the player to decipher: `docs/World/Story/story-spine.md` (D5, 2026-12-29).
 - Their ruins are the only real source of magical knowledge (the inscriptions scholars copy).
 - Ruins are "ancient, silent, and wrong in ways that are hard to name".
 - Factions build on top of the ruins (temporal layering): later human and natural additions read as later.
