@@ -55,7 +55,7 @@ MonoBehaviour:
     - fact: {fileID: 11400000, guid: f736668349c568e49b69933e7f23502f, type: 2}
       entry: The bundles are in the side room's crate, ready for the barge.
   - title: Tell Rocco
-    description: Tell Rocco the bundles are in the crate. By day he's in the gang house on the lake shore, and from six in the evening he's at the gang's fire in Pitside.
+    description: Tell Rocco the bundles are in the crate. By day he stands in front of the gang house on the lake shore, and from six in the evening he's at the gang's fire in Pitside.
     progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: ec160559f9757b944a194cbad1ec480a, type: 2}

@@ -27,7 +27,7 @@ entry armor. The quest is tagged as the gang's join chain, so joining the Compan
 
 | Part | Fact | Entry |
 |---|---|---|
-| Start | `DialogueFact_StashOwner_Ledger_Heard` (both answers of `Choice_StashOwner_Ledger`) | Rocco offered to write my name in his ledger, in ink. That means joining the gang, and Brossard would never take me into the Company. By day Rocco is in the gang house on the lake shore, and from six in the evening he's at the gang's fire in Pitside. |
+| Start | `DialogueFact_StashOwner_Ledger_Heard` (both answers of `Choice_StashOwner_Ledger`) | Rocco offered to write my name in his ledger, in ink. That means joining the gang, and Brossard would never take me into the Company. By day Rocco stands in front of the gang house on the lake shore, and from six in the evening he's at the gang's fire in Pitside. |
 | Completed | `DialogueFact_StashOwner_Ledger_Joined` ("Write it.", `extraFacts`) | My name is in Rocco's ledger now. I'm a carrier for his crew, and the clothes that go with it are mine. |
 | Failed | `KilledFact_StashOwner` | Rocco is dead. Nobody is left to write my name in ink. |
 | Failed | `DialogueFact_Warden_Smuggling_Reported` / `_ReportedAll` | I showed Brossard the tunnel. Rocco won't have my name in his book now. |

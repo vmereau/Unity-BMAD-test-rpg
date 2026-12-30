@@ -45,7 +45,7 @@ midnight, alone. The catch itself (`BarnDoorTrigger`) needs the quest started.
 6. **Tellier wants proof.** "I caught him at the barn door" isn't enough: Tellier won't write down a Company
    guard's name on a newcomer's word. If Vogel takes it, he sells it, so find the buyer and bring something
    with his name on it (`NeedProof`). Aldo (5 gold) and Fabien (free) both point at Rocco, who chalks every
-   purchase on slips kept in his stash chest at the gang house.
+   purchase on slips kept in his goods chest (`BrannsStash`) at the gang house.
 7. **The tally.** The player takes Rocco's Grain Tally ("O.V., 3 sacks, Company stitch, 12 coin", weekly)
    from `BrannsStash`. It's a theft from Rocco, with the usual witness / scold / return flow.
 8. **The report to Tellier.** The player hands over the tally to name Vogel (works with or without the

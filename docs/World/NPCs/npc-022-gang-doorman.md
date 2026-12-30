@@ -38,7 +38,7 @@ Sleeps in `worker-hut-28` in Pitside. Carries `Key_GangTunnel` and `Key_GangBase
 **Vocabulary:** Few, plain words; short sentences and fragments
 **Quirks:** States the obvious as if it ends the matter; passes decisions up to Rocco; speaks of himself through the door
 **Taboo topics:** What's behind the nets, the basement, the tunnel, the money
-**Sample line:** "Nets. Drying. Nothing to see. Rocco's inside if you want him. If he wants you, he'll call."
+**Sample line:** "Nets. Drying. Nothing to see. Rocco's out front if you want him. If he wants you, he'll call."
 
 ---
 
@@ -66,7 +66,7 @@ Sleeps in `worker-hut-28` in Pitside. Carries `Key_GangTunnel` and `Key_GangBase
 
 | Topic ID | Trigger | Summary |
 |----------|---------|---------|
-| Greeting | Always | Nets drying, nothing to see, Rocco's inside |
+| Greeting | Always | Nets drying, nothing to see, Rocco's out front |
 | Smuggling | `QuestFact_SmugglersTunnel_Started` | "Behind the nets there's a wall"; admits with the tally or the meeting as evidence |
 
 ---

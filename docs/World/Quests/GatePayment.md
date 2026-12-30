@@ -101,7 +101,7 @@ steps:
         entry: "Emil Maurer has taken Rocco's coin at the gate."
 
   - title: "Tell Rocco"
-    description: "Tell Rocco that Emil has his coin. By day he's in the gang house on the lake shore, and from six in the evening he's at the gang's fire in Pitside."
+    description: "Tell Rocco that Emil has his coin. By day he stands in front of the gang house on the lake shore, and from six in the evening he's at the gang's fire in Pitside."
     parts:
       - fact:  CountFact_GatePayment_Told_1           # Gate_Clean or Gate_Short; hand-in step, no entry
 ```

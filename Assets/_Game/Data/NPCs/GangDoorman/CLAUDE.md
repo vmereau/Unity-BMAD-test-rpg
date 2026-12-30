@@ -44,7 +44,7 @@
 | **Taboo Topics** | What's behind the nets, the basement, the tunnel, the money |
 
 **Sample line:**
-> "Nets. Drying. Nothing to see. Rocco's inside if you want him. If he wants you, he'll call."
+> "Nets. Drying. Nothing to see. Rocco's out front if you want him. If he wants you, he'll call."
 
 ---
 

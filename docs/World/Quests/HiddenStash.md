@@ -16,9 +16,9 @@ The quest ends by handing Fabien food through his "I brought you something to ea
 
 The given item moves into Fabien's inventory. "Not yet." leaves the topic open, and "I don't have any money for food." replays the chest hint from that topic too.
 
-**Optional theft path:** Rocco stands inside the gang house from 06:00 to 18:00 and goes to the gang fire from 18:00 to 06:00. The unlocked owned chest contains five bread, two apples and 25 gold coins, with no restock. It also holds things of other quests and loot (Rocco's tally slips, the tunnel and basement keys, a silver plate): taking only those does not count here. Taking food or a coin sets `World.HiddenStash.Taken` (journal only); merely opening the chest does not. Collected coins immediately increase the player's gold balance. After the hint, telling Fabien "You were right about Rocco's chest. I helped myself." (true for food or gold) gives 25 XP and does **not** complete the quest.
+**Optional theft path:** Rocco stands on the ramp, before the gang house door, from 06:00 to 18:00 and goes to the gang fire from 18:00 to 06:00. The room and the balcony are a restricted area at any hour (his and Ketch's). Ketch is on the deck below from 06:00 to 21:00 and in the basement from 02:00 to 03:00: he hears a player who walks by the food chest, not one who sneaks. He has two unlocked chests against the lake wall, behind him and with no restock: the food chest holds five bread and two apples, the goods chest 25 gold coins and things of other quests and loot (Rocco's tally slips, the tunnel and basement keys, a silver plate): taking only those does not count here. Taking food or a coin sets `World.HiddenStash.Taken` (journal only); merely opening a chest does not. Collected coins immediately increase the player's gold balance. After the hint, telling Fabien "You were right about Rocco's chest. I helped myself." (true for food or gold) gives 25 XP and does **not** complete the quest.
 
-Mocking Fabien closes every quest topic for good. Being seen stealing uses the normal theft pursuit/scold and does not fail the quest. Killing Rocco frees his property using the normal ownership rule. Facts and remaining contents survive save/load.
+Mocking Fabien closes every quest topic for good. Being seen stealing uses the normal theft pursuit/scold and does not fail the quest; being caught in the room or on the balcony, even with empty hands, is one warning, then a fight within a day. Killing Rocco frees his property using the normal ownership rule. Facts and remaining contents survive save/load.
 
 ## Journal
 
@@ -32,7 +32,7 @@ The journal shows NEXT as soon as the quest starts, before Fabien has said anyth
 |---|---|---|
 | `Dialogue.Played.HiddenStash.Asked` | Fabien's StashHint start node (topic end) | Start |
 | `Dialogue.Played.HiddenStash.Hint` | Fabien's "no money" choices (StashHint, Feed) | Optional step, part 1 |
-| `World.HiddenStash.Taken` | `ContainerTakeFact` on `HiddenStashQuest/BrannsStash` | Optional step, part 2 |
+| `World.HiddenStash.Taken` | `ContainerTakeFact` on `HiddenStashQuest/BrannsFoodChest` (food) and `BrannsStash` (gold) | Optional step, part 2 |
 | `Dialogue.Played.HiddenStash.FedFood` | Fabien's Feed choice (ReadyFood) | Completion (base) |
 | `Dialogue.Played.HiddenStash.FedMeal` | Fabien's Feed choice (Meal) | Completion (better) |
 | `Dialogue.Played.HiddenStash.Reported` | Fabien's StashReported start node | Side reward only (not read by the quest) |
@@ -40,7 +40,7 @@ The journal shows NEXT as soon as the quest starts, before Fabien has said anyth
 
 Rewards: `Data/Rewards/PlayerReward_HiddenStash_FedFood` / `_FedMeal` / `_Reported` (Dialogue fact type, on `Player.prefab` `PlayerRewards`).
 
-`HiddenStashQuest` is a hand-owned root outside `Area1_Blockout`. Its chest and Rocco have distinct PersistentID facts. The chest's killed identity is also its save key; its explicit save ID is unique. Builders never own the encounter. A layout change to the gang house requires checking these hand-owned placements.
+`HiddenStashQuest` is a hand-owned root outside `Area1_Blockout`. Its two chests and Rocco have distinct PersistentID facts; a chest's killed identity is also its save key. Builders never own the encounter. A layout change to the gang house requires checking these hand-owned placements.
 
 ## Verification route
 
@@ -158,7 +158,7 @@ The other entries stay.
 - **"I don't have any money for food.":** two gated rows per choice node, on `KilledFact_StashOwner` true or not.
 - **No beating behind him any more:** his wounds and his recovery wait for the arrival's rework (session *Rework the introduction as an interactive tutorial*), and so does
   `_availableAfter` = `WorldFact_Arrival_Done`.
-- **Rocco's chest** is being split in two, food on one side, documents and goods on the other (2026-12-30). Check every "chest" above, and "He keeps those slips
+- **Rocco's chest** is split in two since 2026-12-30, food on one side, documents and goods on the other (`spec-rocco-two-chests-gang-house`). Check every "chest" above, and "He keeps those slips
   in the chest in the gang house, with his bread" (`BarnTally`).
 - **His voice** was cast soft and calm: listen to it on a funny line before recording the rest.
 - `docs/World/Areas/area-001/quest-directions.md` repeats the journal entries: update it with the assets.

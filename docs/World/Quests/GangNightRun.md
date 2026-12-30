@@ -122,7 +122,7 @@ steps:
         entry: "The bundles are in the side room's crate, ready for the barge."
 
   - title: "Tell Rocco"
-    description: "Tell Rocco the bundles are in the crate. By day he's in the gang house on the lake shore, and from six in the evening he's at the gang's fire in Pitside."
+    description: "Tell Rocco the bundles are in the crate. By day he stands in front of the gang house on the lake shore, and from six in the evening he's at the gang's fire in Pitside."
     parts:
       - fact:  DialogueFact_StashOwner_Run_Done      # hand-in step, no entry
 ```
@@ -183,7 +183,7 @@ npcs:
         dialogue_topic: RunReport   # "The run's in the crate."
         # Start node sets DialogueFact_StashOwner_Run_Done.
         dialogue:
-          - NPC: "In the crate before two, and nobody came running. Good. The barge takes it at dawn, signed for by the Company. Keep the keys. My door's open to you, newcomer, and the tunnel with it. Don't make me regret it."
+          - NPC: "In the crate before two, and nobody came running. Good. The barge takes it at dawn, signed for by the Company. Keep the keys. The tunnel's open to you, newcomer. Don't make me regret it."
 
       - asset: Mem_StashOwner_RunReport_Voss
         unlock:     [DialogueFact_StashOwner_Run_Accepted, WorldFact_GangRun_GoodsStowed, QuestFact_SmugglersTunnel_Started]

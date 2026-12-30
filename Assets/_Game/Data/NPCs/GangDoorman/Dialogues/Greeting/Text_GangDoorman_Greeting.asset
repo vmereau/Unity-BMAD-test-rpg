@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_GangDoorman_Greeting
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Nets. Drying. Nothing to see. Rocco's inside if you want him. If he wants you, he'll call.
+  text: Nets. Drying. Nothing to see. Rocco's out front if you want him. If he wants you, he'll call.
   nextNode: {fileID: 0}
   _id: 2a4a034baa71c3941aee793e4b4077ae
