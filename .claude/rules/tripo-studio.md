@@ -13,11 +13,14 @@ Page: <https://studio.tripo3d.ai/fr/workspace/generate-image>, in the user's own
 where they are signed in. The Tripo **MCP** is for 3D models: it has no prompt + image repaint, and Studio images are not
 visible to it (`tripo_list_image_assets` stays empty). Never use the Unity MCP `generate_image` (OpenRouter).
 
+Tripo MCP and four-legged models: its rig can name the tail as a leg (the ox), and it has one quadruped clip, a walk (10 credits). Export the rig
+and look at its bones before paying for the clip, or rig in Blender (`Tools/Blender/make_ox.py`).
+
 ## Before generating
 
 - List the images to make and the cost, and wait for the user's yes. Agree a cap on retries.
 - **Read the cost on the generate button each time.** Nano Banana Pro has been free up to a monthly count shown on the
-  page (100 in December 2026), but two origin paintings cost 20 credits each.
+  page (100 in December 2026), but two origin paintings and the ox concept cost 20 credits each.
 - Not signed in, or Chrome not connected: ask the user, don't switch to another tool.
 
 ## Steps

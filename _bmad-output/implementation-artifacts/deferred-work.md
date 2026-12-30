@@ -493,7 +493,7 @@ Each ships as its own quick-dev spec, on top of the camp layout and cast:
 - **Farm manager NPC and the field gang.** The reeve, the gang roster, the morning count at the tally post and the walk out through the fields gate need NPCs and routines.
 - [Done 2026-11-08, spec-area-1-grain-fields] **Fields gate is hand-added.** Now `fields-gate` in the layout, built by Sites under `RampGate/FieldsGate`; `ramp-rail` is back to full length, and the terrain run painted the new `path-farm`.
 - **Barn theft.** The tithe barn is closed with no door to open; the worker path's "secure food reserves" quest opens it.
-- **Oxen routines.** The farm and Stoneworks oxen are boxes. The mill ox walking its ring, oxen hauling to the quarry and wood camp, and breeding are later work.
+- **Oxen routines.** The Stoneworks oxen are boxes; the farm's are real but only stand, eat and stroll (spec-ox-livestock). The mill ox walking its ring, oxen hauling to the quarry and wood camp, and breeding are later work.
 - **Harvest and crops.** Crops are static rows: no growth, harvest, seasons or pickable produce. Tall wheat could later give stealth cover.
 - **Camp hand paint isn't in the source terrain.** Every terrain run repaints the camp ground from `StartingTownTerrain_Source.asset`; this spec restored 5763 hand-painted samples afterwards. Copy the live camp paint into the source asset, or have the tool keep the live alphamap inside the camp.
 - **Wattle fences in the bake.** The 0.12 m wattle pieces may be too thin for a bake, so agents could path through them; the gaps are the intended way in.
@@ -2871,7 +2871,7 @@ The *Combat readability* idea (`docs/IDEAS.md`, archived) was cut to the NPC swi
 
 ## spec-area-1-stoneworks-yard (2026-12-20)
 
-- **The ox pen and the animals are still graybox** (`WorkshopYard/Oxen`, `RubbleTip`): the user designs the animals later.
+- **The ox pen and the animals are still graybox** (`WorkshopYard/Oxen`, `RubbleTip`). The ox exists now (`Monster_Ox Variant`, spec-ox-livestock): the two boxes can take it.
 - **The pen's pose is written twice**: `PEN` / `OXEN` in `build_stoneworks.py` and the layout's `ox-pen` (`Area1Stoneworks.BuildOxen`).
   Moving `ox-pen` in `layout.json` leaves the rails where the script put them and moves the ox boxes. Place the boxes from the
   parts file's `ox0` / `ox1` anchors (read, never used) or compare the `pen` anchor with the layout in `CanSeat`. A hand-moved
@@ -3112,7 +3112,8 @@ The *Combat readability* idea (`docs/IDEAS.md`, archived) was cut to the NPC swi
 
 ## The farm (spec-area-1-tithe-barn, spec-area-1-farm-yard-house-fields, 2026-12-25)
 
-- **The animals are still boxes** (four oxen, the mill's ox, two cows, two calves: `Farm/Herd`), like the Stoneworks' oxen: they need a design.
+- [Done 2026-12-30, spec-ox-livestock] **The animals are real.** Left: nobody reacts when one is hit (`spec-livestock-crime.md`, draft), no recipe uses raw beef,
+  and the meat and hide reuse the wolf's models in other colours.
 - **The barn's roof can be reached** by a running jump from the lip of the fort's ramp, over its rail. A dead end; closing it needs a barrier
   along some 15 m of the ramp.
 - **Nothing to steal yet:** the barn's bins, the tally table and the manager's house have no container. The house is unrestricted until then.

@@ -19,6 +19,8 @@ namespace Game.Animations
 
         [SerializeField] private PersistentID _persistentID;
         [SerializeField] private MonsterAnimationBridge _bridge;
+        [Tooltip("Optional: this prefab's own clips, instead of its Entity's (an ox in a stall eats from a manger, not from the grass).")]
+        [SerializeField] private AnimatorOverrideController _animatorOverride;
         [SerializeField] private MonoBehaviour[] _componentsToDisableOnDeath;
 
         private Rigidbody[] _ragdollBodies;
@@ -34,8 +36,9 @@ namespace Game.Animations
                 return;
             }
 
-            if (_persistentID != null && _persistentID.Entity != null && _persistentID.Entity.AnimatorOverride != null && _bridge.Animator != null)
-                _bridge.Animator.runtimeAnimatorController = _persistentID.Entity.AnimatorOverride;
+            AnimatorOverrideController clips = _animatorOverride;
+            if (clips == null && _persistentID != null && _persistentID.Entity != null) clips = _persistentID.Entity.AnimatorOverride;
+            if (clips != null && _bridge.Animator != null) _bridge.Animator.runtimeAnimatorController = clips;
 
             if (_bridge.Animator != null)
             {
@@ -47,9 +50,13 @@ namespace Game.Animations
 
         public override void DriveLocomotion(NavMeshAgent agent)
         {
-            if (_bridge == null || agent == null) return;
-            float target = agent.velocity.magnitude;
-            _smoothedAnimSpeed = Mathf.Lerp(_smoothedAnimSpeed, target, Time.deltaTime * SPEED_SMOOTHING_RATE);
+            if (agent != null) DriveSpeed(agent.velocity.magnitude);
+        }
+
+        public override void DriveSpeed(float speed)
+        {
+            if (_bridge == null) return;
+            _smoothedAnimSpeed = Mathf.Lerp(_smoothedAnimSpeed, speed, Time.deltaTime * SPEED_SMOOTHING_RATE);
             _bridge.SetMoveSpeed(_smoothedAnimSpeed);
         }
 

@@ -715,7 +715,7 @@ namespace Game.Editor.World
                 Area1Farm.BuildDungHeap(Area1BlockoutBuilder.Position(features["dung-heap"]), terrain, timber, farm);
                 Area1Farm.BuildWell(farmWell, terrain, timber, stone, farm);
             }
-            else Area1Farm.BuildHerd(Area1BlockoutBuilder.Position(features["ox-byre"]), Area1BlockoutBuilder.Position(features["ox-paddock"]), terrain, timber, farm);
+            else Area1Farm.BuildHerd(Area1BlockoutBuilder.Position(features["ox-byre"]), Area1BlockoutBuilder.Position(features["ox-paddock"]), terrain, farm);
             Vector2? broken = wilds?.TheWood?.Trail?[0];   // where the wolves' drag trail crosses a fence
             int trampled = 0;
             foreach (string id in FarmFields)

@@ -69,6 +69,9 @@ Symmetric on both sides: bridge + driver.
 - **`SetWarning(bool)` is a held bool, not a trigger** (the telegraph holds for the warning timer):
   `MonsterAnimationDriver.SetWarning` → `MonsterAnimationBridge` `IsWarning` bool; `HumanoidAIAnimationDriver.SetWarning`
   is an empty no-op — the humanoid warning pose comes from `SetInCombat(true)`.
+- **`DriveSpeed(float metresPerSecond)`** (spec-ox-livestock): walk speed for an entity without a NavMeshAgent. Base no-op; the monster driver's
+  `DriveLocomotion` goes through it.
+- **`MonsterAnimationDriver._animatorOverride`** (optional): the prefab's own clips, used instead of the `Entity`'s.
 - **Monster rest (spec-wolf-pair-meadow):** `SetResting(bool resting, bool instant)` → `MonsterAnimationBridge` `IsResting`
   bool; `EntityBase.controller` Idle → `LieDown` (`GoToRest`) → `Resting` (loop) → `GetUp` (`GoBackUp`, on `IsResting`
   false, from `LieDown` too) → Idle. `instant` `Play`s `Resting` at a random time. Returns false when the controller has

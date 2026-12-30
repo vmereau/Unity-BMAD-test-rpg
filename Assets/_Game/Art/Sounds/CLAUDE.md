@@ -101,6 +101,11 @@ tone: dry, close, weighty, no music, no reverb tail unless stated.
 | `WolfAttack` | 1 s | large wolf attack, one vicious snapping bark-snarl as it lunges to bite, instant attack, very short, close mic, dry, no reverb, no music, no howl |
 | `RatAttack` | 1 s | giant rat attack, one sharp aggressive squeak as it leaps to bite, high pitched and raspy, instant attack, very short, close mic, dry, no reverb, no music |
 | `SpiderAttack` | 1 s | giant spider attack, one fast burst of hard chitin clicks ending in a sharp dry rasp as it strikes, instant attack, very short, close mic, dry, no reverb, no music |
+| `OxHurt` | 1 s | a single ox hurt by a blow, one short loud pained bellow, deep and hoarse, instant attack, about one second, close mic, dry, no reverb, no music, no impact sound, no other animals — takes too weak: the clips are cut from the first second of the `OxDeath` takes, pitched ×1.12 |
+| `OxMoo` | 2 s | a single calm ox giving one low quiet moo, deep chest, unhurried, about two seconds, dry, no reverb, no music, no birds, no other animals |
+| `OxSnort` | 1 s | a single ox blowing air through its wide wet nostrils, one soft breathy snort, short, close mic, dry, no moo, no reverb, no music |
+| `OxEat` | 3 s | an ox eating dry hay, a tuft pulled loose then three or four slow heavy grinding chews, about three seconds, close mic, dry, quiet, no moo, no reverb, no music |
+| `OxDeath` | 3 s | a dying ox, one long low groaning bellow that weakens into a last breath, then the dull heavy thud of a big animal falling on straw, about three seconds, close mic, dry, no reverb, no music, no other animals |
 | `NpcFinisherTell` | 1 s | a man's single short forceful effort grunt as he swings a heavy blow, deep, from the chest, exertion, not pain, instant attack, very short, close mic, dry, no words, no reverb, no music, no impact |
 | `NpcKickTell` | 1 s | heavy leather boot sole grinding and scraping backwards across gritty dirt, one quick rough scrape lasting a third of a second, ending in a sharp flap of thick cloth, close mic, dry, foley, no footsteps, no voice, no reverb, no music (takes 4–6, in the cue). Takes 1–3 (boot scrape + cloth snap + breath) gave a 0.1 s tick, not a scrape: not in the cue |
 

@@ -238,6 +238,6 @@ Captures: `Artworks/Starting area/Camp/Farm/built/`, taken in Play at 11:00 and 
 - **House:** open to anyone, nothing to steal, no chest: loot comes with a later spec. Two rooms, 40 furnishings.
 - **Fields:** barley and oats are partly cut too, so that each has stooks. The standing crop, stubble and garden beds can be
   walked through; stooks and haycocks are solid.
-- **Animals** are still boxes, in a group of their own (`Farm/Herd`).
+- **Animals** are in a group of their own (`Farm/Herd`): real ones since spec-ox-livestock.
 - **Ground:** zones `farm-yard`, `farm-paddock`, `farm-house` and `farm-garden-way`, eleven worn lines, four spots, two rut routes. No scattered
   stones; straw and chaff are modelled in the pieces.

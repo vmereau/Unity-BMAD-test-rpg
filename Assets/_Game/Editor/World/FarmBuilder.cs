@@ -749,7 +749,6 @@ namespace Game.Editor.World
             var company = Load<ScriptableObject>(COMPANY, missing);
             var door = Load<GameObject>(DOOR_PATH, missing);
             var latch = Load<Material>(MATERIALS + "M_Camp_HutShellDark.mat", missing);
-            var hide = Load<Material>("Assets/_Game/Art/Materials/Blockout_Timber.mat", missing);
             SiteInteriors.Check(SiteInteriors.Farm, missing);
             if (!Area1BlockoutBuilder.TryReadLayout(out Dictionary<string, JObject> features, out string problem)) missing.Add(problem);
             var toSeat = new List<Site>();
@@ -786,7 +785,7 @@ namespace Game.Editor.World
             if (facts.ContainsKey(Yard) && farm.transform.Find(HERD) == null)
             {
                 Vector2 At(string piece) => new Vector2(Pieces(farm.transform, Yard).Find(piece).position.x, Pieces(farm.transform, Yard).Find(piece).position.z);
-                Area1Farm.BuildHerd(At("OxByre"), At("OxPaddock"), Terrain.activeTerrain, hide, farm.transform);
+                Area1Farm.BuildHerd(At("OxByre"), At("OxPaddock"), Terrain.activeTerrain, farm.transform);
             }
             if (facts.ContainsKey(Barn)) HangHatch(camp.transform, Pieces(farm.transform, Barn).Find(BARN_PIECE), facts[Barn], door, latch);
             int built = 0, kept = 0;

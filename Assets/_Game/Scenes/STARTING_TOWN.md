@@ -389,7 +389,7 @@ the generated tavern prefab (21 movable pieces, `Prefabs/World/ShortMeasure/CLAU
 ## Farm
 
 The Company farm on the plain behind the fort hill. Sites seats four generated prefabs under the root `Farm` (`Barn`, `Yard`, `House`,
-`Fields`: `Prefabs/World/Farm/CLAUDE.md`) and the animals' boxes (`Herd`). Each falls back alone to its graybox from
+`Fields`: `Prefabs/World/Farm/CLAUDE.md`) and the animals (`Herd`: four stalled oxen, the mill's ox, two cows, two calves). Each falls back alone to its graybox from
 `Editor/World/Area1Farm`, built from these `layout.json` features: `farm-manager-house`, `tithe-barn`, `threshing-floor`, `ox-mill`, `ox-byre`, `ox-paddock`,
 `hay-yard`, `dung-heap`, `farm-well`, `farm-tally` and the five `field-*` (each with a `crop`: wheat, barley, oats, hay,
 garden).

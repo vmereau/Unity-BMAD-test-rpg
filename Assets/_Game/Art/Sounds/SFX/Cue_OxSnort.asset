@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30e9628c85695b843a105032e7abd939, type: 3}
+  m_Name: Cue_OxSnort
+  m_EditorClassIdentifier: Game::Game.Audio.SoundCueSO
+  clips:
+  - {fileID: 8300000, guid: a6db843d32c6497488f445a92979c437, type: 3}
+  - {fileID: 8300000, guid: 02544ea5f5ce05941819a9f8735a9a3a, type: 3}
+  - {fileID: 8300000, guid: cdd0405b67c348d40ad1083c706dd837, type: 3}
+  volume: 0.45
+  volumeJitter: 0.1
+  pitchMin: 0.92
+  pitchMax: 1.08
+  spatialBlend: 1
+  minDistance: 1.5
+  maxDistance: 15
+  cooldown: 0.5

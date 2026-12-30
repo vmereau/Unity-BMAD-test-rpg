@@ -24,7 +24,8 @@ The four prefabs are **generated**: never edit them by hand. Their scene instanc
 - `Tools/World/Build Area 1 Sites` seats them as `Farm/Barn`, `Yard`, `House`, `Fields`, each only while its plots of
   `layout.json` are where its model was built (`FarmBuilder.CanSeat`). A site that can't be seated logs an error and gets its
   graybox **alone**; the place command leaves such a site as it stands and settles the others.
-- The animals (`Farm/Herd`) are boxes from `Area1Farm.BuildHerd`, in no prefab.
+- The animals (`Farm/Herd`) are the livestock prefabs (`Prefabs/Entities/Monsters/CLAUDE.md`), placed by `Area1Farm.BuildHerd`, in none of the four
+  farm prefabs. Keep their names: each finds its `KilledFact_<name>` by it.
 - `HOUSE_PARTS` is a `const` for `SiteInteriors`: any other member of `FarmBuilder` read there starts the two classes in a ring.
 
 ## Pieces and contract

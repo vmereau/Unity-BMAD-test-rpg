@@ -12,6 +12,8 @@ namespace Game.Animations
     public abstract class AIAnimationDriver : MonoBehaviour
     {
         public virtual void DriveLocomotion(NavMeshAgent agent) { }
+        /// <summary>Walk / idle from a plain speed (m/s), for an animal that moves without a NavMesh agent (<c>Livestock</c>). Default no-op.</summary>
+        public virtual void DriveSpeed(float speed) { }
         public virtual void TriggerAttack() { }
         public virtual void TriggerGetHit() { }
 

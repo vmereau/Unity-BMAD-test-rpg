@@ -1,4 +1,8 @@
+using Game.AI;
+using Game.Core;
+using Game.World;
 using Unity.AI.Navigation;
+using UnityEditor;
 using UnityEngine;
 
 namespace Game.Editor.World
@@ -19,6 +23,9 @@ namespace Game.Editor.World
         private const float POST = 0.25f;
         private const int GABLE_TIERS = 4;
         private const int NOT_WALKABLE_AREA = 1;
+        private const string TAG = "[Area1Farm]";
+        private const string ANIMALS = "Assets/_Game/Prefabs/Entities/Monsters";
+        private const string KILLED_FACTS = "Assets/_Game/Data/Enemies/StartingTown/Generic";
 
         private const float HOUSE_DOOR_X = -2f;      // towards the ramp gate end
         private const float HOUSE_RAMP = 1.5f;       // flat ground: a short step, clear of the track
@@ -209,25 +216,52 @@ namespace Game.Editor.World
         }
 
         /// <summary>
-        /// The animals alone, for the generated yard (<see cref="FarmBuilder"/>): an ox in each of the byre's stalls, the
-        /// mill's ox, the cows and their calves in the paddock. Boxes until the animals are designed.
+        /// The animals alone, for the generated yard (<see cref="FarmBuilder"/>): an ox in each of the byre's stalls, its muzzle over the
+        /// manger, the mill's ox, the cows and their calves in the paddock (spec-ox-livestock). Each keeps its own KilledFact by name,
+        /// so a rebuild keeps the ones the player killed.
         /// </summary>
-        internal static void BuildHerd(Vector2 byre, Vector2 paddock, Terrain terrain, Material hide, Transform root)
+        internal static void BuildHerd(Vector2 byre, Vector2 paddock, Terrain terrain, Transform root)
         {
             Transform herd = new GameObject(FarmBuilder.HERD).transform;
             herd.SetParent(root, false);
-            void Beast(string name, Vector2 at, Vector3 size)
+            void Beast(string name, string kind, Vector2 at, float yaw, float roam)
             {
-                Transform beast = Area1RemoteSites.Local(name, herd, hide, Vector3.zero, size);
-                beast.position = new Vector3(at.x, Area1BlockoutBuilder.Ground(terrain, at) + size.y * 0.5f + 0.1f, at.y);
+                string path = $"{ANIMALS}/Monster_{kind} Variant.prefab";
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+                if (prefab == null)
+                {
+                    GameLog.Error(TAG, $"{path} is missing: {name} is not placed");
+                    return;
+                }
+                var beast = (GameObject)PrefabUtility.InstantiatePrefab(prefab, herd);
+                beast.name = name;
+                beast.transform.SetPositionAndRotation(new Vector3(at.x, Area1BlockoutBuilder.Ground(terrain, at), at.y), Quaternion.Euler(0f, yaw, 0f));
+                Write(beast.GetComponent<PersistentID>(), "_killedFact", property => property.objectReferenceValue = KilledFactOf(name));
+                Write(beast.GetComponent<Livestock>(), "_roamRadius", property => property.floatValue = roam);
             }
-            var ox = new Vector3(0.9f, 1.2f, 2.2f);
-            for (int i = 0; i < BYRE_STALLS; i++) Beast($"Ox_{i}", byre + new Vector2(-5.06f + i * 3.375f, -0.7f), ox);
-            Beast("Ox_Mill", paddock + new Vector2(-1.4f, 1.2f), ox);   // unyoked: nobody grinds at harvest
-            Beast("Cow_0", paddock + new Vector2(-4f, -1f), new Vector3(2f, 1.1f, 0.8f));
-            Beast("Cow_1", paddock + new Vector2(3.6f, 0.6f), new Vector3(0.8f, 1.1f, 2f));
-            Beast("Calf_0", paddock + new Vector2(-2.2f, -1.8f), new Vector3(1.2f, 0.7f, 0.5f));
-            Beast("Calf_1", paddock + new Vector2(5.2f, 1.2f), new Vector3(0.5f, 0.7f, 1.2f));
+            for (int i = 0; i < BYRE_STALLS; i++) Beast($"FarmOx_{i}", "OxStalled", byre + new Vector2(-5.06f + i * 3.375f, -1.05f), 180f, 0f);
+            Beast("FarmOx_Mill", "Ox", paddock + new Vector2(-0.6f, 1f), 75f, 1.8f);   // unyoked: nobody grinds at harvest
+            Beast("FarmCow_0", "Cow", paddock + new Vector2(-5f, -0.6f), 100f, 1.8f);
+            Beast("FarmCow_1", "Cow", paddock + new Vector2(4.6f, 0.2f), 250f, 1.8f);
+            Beast("FarmCalf_0", "Calf", paddock + new Vector2(-2.6f, -2.2f), 300f, 2.2f);
+            Beast("FarmCalf_1", "Calf", paddock + new Vector2(6.4f, 1.8f), 200f, 2.2f);
+        }
+
+        private static KilledFact KilledFactOf(string name)
+        {
+            string path = $"{KILLED_FACTS}/KilledFact_{name}.asset";
+            var fact = AssetDatabase.LoadAssetAtPath<KilledFact>(path);
+            if (fact != null) return fact;
+            fact = ScriptableObject.CreateInstance<KilledFact>().Init(System.Guid.NewGuid().ToString());
+            AssetDatabase.CreateAsset(fact, path);
+            return fact;
+        }
+
+        private static void Write(Object target, string field, System.Action<SerializedProperty> set)
+        {
+            var serialized = new SerializedObject(target);
+            set(serialized.FindProperty(field));
+            serialized.ApplyModifiedPropertiesWithoutUndo();
         }
 
         /// <summary>Three stacks and an open hay shed: fodder for both herds.</summary>

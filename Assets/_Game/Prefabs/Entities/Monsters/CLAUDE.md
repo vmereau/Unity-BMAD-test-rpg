@@ -47,6 +47,16 @@ Copy of the wolf variant with the pack's giant rat, `CreatureVisual` scale **0.9
 - Loot: `Item_RawRatMeat` ×1 (`Data/Items/monsters/giant_rat/`), roasted with `Recipe_RoastedRatMeat`.
 - Placed: `/Enemies/ShoreRats` (five), each with its own `KilledFact`.
 
+### Livestock: Monster_Ox, OxStalled, Cow, Calf Variant (spec-ox-livestock)
+
+Passive farm animals. `Livestock` (`Scripts/AI`) replaces the brain: **removed** from the variants are `EntityBrain`, `NavMeshAgent`,
+`FactionMember` (it logs an error without a faction), `EntityPerception` and `EntityStance`. `EntityHealth`, presence, loot and `SaveableObject` stay.
+- Cow and OxStalled are variants of Ox. OxStalled eats from a manger (`OxStalled.overrideController`), doesn't roam, and carries a `NotWalkable` volume.
+- Clips come from the driver's `_animatorOverride` (one `EnemyType_Ox` for two sets of clips). Slots: rest = head down / eat / head up, warning = look round.
+- `Livestock_<Animal>.asset` `walkSpeed` must match the clip's stride (printed by `make_ox.py`; ox 0.62, cow 0.55, calf 0.534), or the hooves slide.
+- `_roamRadius` is set on the scene instance. The model's script: `Tools/Blender/make_ox.py`; the fbx files are its output, never edited by hand.
+- Loot: ox 4 `Item_RawBeef` + `Item_OxHide`, cow 3 + 1, calf 1 beef.
+
 **Spider `HitBox` values** (sized to the skinned-mesh bounds, legs included): `BoxCollider`,
 `isTrigger = true`, center `(0, 0.293, -0.064)`, size `(1.73, 0.498, 1.43)`.
 

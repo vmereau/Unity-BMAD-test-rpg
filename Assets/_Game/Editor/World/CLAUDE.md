@@ -719,7 +719,7 @@ Each build tool replaces only the roots it owns; anything else in the scene is h
   builds the graybox yard, shed, shop and clamp.
 - `Farm/Barn`, `Farm/Yard`, `Farm/House` and `Farm/Fields` are **instances of the four generated farm prefabs** in movable pieces, each seated only
   while its plots are where its model was built (`FarmBuilder.CanSeat`); otherwise Sites logs an error and builds that one's
-  graybox. `Farm/Herd` (animal boxes) is built by `Area1Farm.BuildHerd` beside them.
+  graybox. `Farm/Herd` (the livestock prefabs) is built by `Area1Farm.BuildHerd` beside them.
 - `Garrison` is a Sites root, an **instance of the generated garrison prefab** in movable pieces, seated only while the
   layout's `garrison-barracks` is where the model was built (`GarrisonBuilder.CanSeat`); otherwise
   Sites logs an error and builds the graybox (`Area1Garrison`).
