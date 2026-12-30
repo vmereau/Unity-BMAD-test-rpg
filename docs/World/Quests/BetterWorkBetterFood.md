@@ -519,7 +519,7 @@ Checked for dead ends:
 - **The handcart** with rolled bedding beside the archway, clear of the guard's place (−4.6, −38.1), of the archway and of the road (x < −6).
   It's there from the start of the game, since nothing can show an object on a fact. A `WorldFactTrigger` box around it, outside the
   restricted area, with `DialogueFact_MovingList_Read` as its required fact.
-- **Under the keep:** left as it is for now, an empty dungeon with a barred opening. Getting in there is designed later, as a way to start this
+- **Under the keep:** an empty dungeon, two levels since 2026-12-30, behind locked doors whose keys nobody holds yet. Getting in there is designed later, as a way to start this
   investigation sooner (Valentin, 2026-12-24): `docs/IDEAS.md` → *Under the keep*. This quest can be built without it.
 - **`FactRemovedObject`** for Walter (`ElapsedFact_MovingList_LeftWat_12h`) and for Pascal (`_LeftJory_12h`), like Vogel and Pim. Built.
 - **Pascal:** folder, sheet, head and voice, a place at Walter's fire and a bed in the Corner.

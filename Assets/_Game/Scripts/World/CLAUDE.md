@@ -95,7 +95,7 @@
   message shown verbatim by `NotificationToastUI`), nothing consumed. Success → `InventorySystem.TryConsume` one
   lockpick **before** `Unlock()`, then `OnLockUnlocked`. A picked lock stays unlocked (no further cost). **Key:** a
   `Lockable._keyItem` travels in the open request (`keyItem`); if the player holds it, `LockpickResult.Key` wins over
-  skill + pick: unlock with nothing consumed and no skill needed.
+  skill + pick: unlock with nothing consumed and no skill needed. `_isKeyOnly` leaves the key as the only way.
 
 ---
 

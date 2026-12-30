@@ -201,7 +201,7 @@ World coordinates (x, y, z), metres.
 | Lantern | (−3.45, 2.5, −37.6), on the wall north of the archway |
 | Guard's place | Beside the north jamb, about (−4.6, −38.1), clear of the opening and of the worn line |
 | Passage | Archway's section to x −1.7, then x −1.7..1.2, z −40.9..−39.1, ceiling y 2.7 |
-| Dungeon room | x 1.2..8.2, z −43.5..−36.5, ceiling y 3.9. Barred opening in the east wall, z −41..−39 |
+| Dungeon room | x 1.2..8.2, z −43.5..−36.5, ceiling y 3.9. Barred opening in the east wall, z −41..−39 (a gate since 2026-12-30: `FORT_DUNGEON_CONCEPTS.md`) |
 | Corridor | x 2.0..3.4, z −36.5..−34, through the keep's south foundation |
 | Hatches | 1.0 wide × 1.15 deep, a landing strip of about 1.2 m behind each |
 

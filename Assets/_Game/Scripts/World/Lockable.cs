@@ -24,6 +24,8 @@ namespace Game.World
         [SerializeField] private ItemSO _keyItem;
         [Tooltip("While locked, no key, skill or lockpick opens it from this side: only its DoorLatch does (a door barred from inside).")]
         [SerializeField] private bool _isBarred = false;
+        [Tooltip("No skill or lockpick opens it: only its key item does.")]
+        [SerializeField] private bool _isKeyOnly = false;
 
         public bool IsLocked => _isLocked;
         public string RequiredSkillId => _requiredSkill != null ? _requiredSkill.skillId : null;
@@ -31,6 +33,8 @@ namespace Game.World
         public ItemSO KeyItem => IsBarred ? null : _keyItem;
         /// <summary>Locked by a bar, not a lock: nothing opens it but its <see cref="DoorLatch"/>.</summary>
         public bool IsBarred => _isBarred && _isLocked;
+        /// <summary>A lock nobody picks: only its <see cref="KeyItem"/> opens it.</summary>
+        public bool IsKeyOnly => _isKeyOnly;
 
         /// <summary>Raised with the new state whenever it changes (Unlock / Lock / RestoreLocked). Same-system only
         /// (<see cref="DoorNavLink"/> re-gates its NavMesh link).</summary>
@@ -39,8 +43,10 @@ namespace Game.World
         private void Awake()
         {
             // Every lock must define its skill; resolvers fall back to "lockpick only" when it is missing.
-            if (_isLocked && !_isBarred && _requiredSkill == null)
+            if (_isLocked && !_isBarred && !_isKeyOnly && _requiredSkill == null)
                 GameLog.Warn(TAG, $"{gameObject.name} is locked but has no required skill — assign one");
+            if (_isKeyOnly && _keyItem == null)
+                GameLog.Warn(TAG, $"{gameObject.name} opens with its key only but has no key item — nothing opens it");
         }
 
         /// <summary>Save/load: sets the lock state directly (can re-lock). No log; raises <see cref="LockChanged"/> on a change.</summary>

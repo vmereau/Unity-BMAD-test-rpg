@@ -229,9 +229,9 @@
   "Breach_Rubble": 468,
   "Breach_Timber": 536,
   "Breach_Deck": 180,
-  "Underkeep_Tower": 3694,
+  "Underkeep_Tower": 3684,
   "Underkeep_Floor": 514,
-  "Underkeep_Iron": 544,
+  "Underkeep_Iron": 400,
   "Underkeep_Gate": 336,
   "Keep_WatchTable_Furniture": 108,
   "Keep_WatchBench_Furniture": 84,
@@ -264,7 +264,7 @@
   "Underkeep_Bedding_Furniture": 36,
   "Underkeep_Bedding_Cloth": 280
  },
- "total": 60190,
+ "total": 60036,
  "pieces": [
   {
    "name": "Keep",
@@ -6394,24 +6394,6 @@
       0.57,
       0.2463,
       0.6
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Bars",
-     "centre": [
-      11.65,
-      -8.5,
-      0.0
-     ],
-     "size": [
-      0.1,
-      2.4,
-      2.0
      ],
      "euler": [
       0.0,

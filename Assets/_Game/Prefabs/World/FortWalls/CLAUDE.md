@@ -75,8 +75,8 @@ are in `Source~/fort_keep.py`, which `build_fort_walls.py` loads: run the latter
 - **Keep:** 8 × 8 m at (0.8, −31), rooms 6 × 6 m. Floors at y 5.2 (undercroft), 10 (store), 14.5 (guardroom, level with the
   wall-walk), 17.95 (upper room), 21.4 (watch room), 24.8 (roof); top 26.6. Its foot is a podium of old cut blocks
   (`M_Fort_AncientWorn`) up to y 11.5.
-- **Underkeep:** floor y 0.3. Ladder foot (2.6, −29.2) → corridor (x 2..3.4) → room (x 1.2..8.2, z −43.5..−36.5, a barred
-  opening in its east wall that leads nowhere) → passage → archway (front x −3.2, z −41.3..−38.7, crown y 3.9). The
+- **Underkeep:** floor y 0.3. Ladder foot (2.6, −29.2) → corridor (x 2..3.4) → room (x 1.2..8.2, z −43.5..−36.5, a gateway
+  in its east wall: the dungeon's gate, `Prefabs/World/FortDungeon/CLAUDE.md`) → passage → archway (front x −3.2, z −41.3..−38.7, crown y 3.9). The
   iron gate is a shape hung at y 2.75: no lever, it never moves.
 - **Six ladders** (`ladders` per piece in the parts file, built by `CampGatesBuilder.BuildLadder`): iron up to y 10, hut wood
   above. No two hatches in line, so a fall is one storey. Drop, climb and NavMesh rules: `Scripts/World/Ladders/CLAUDE.md`.
@@ -135,6 +135,8 @@ stretch leaves a gap), the stair's opening in the rail, the tower standing on a 
   the ground and rerun the script. The capture keeps its old heights over the keep's holes and at the archway's sill (lowered
   for the bake and the doorway): read as they are, they reshuffle the rock plan. The committed capture is older than the ground
   by the postern (x 23..27, z −34.5..−29.5): a new one changes the east and back walls' feet a little.
+- **Don't rebuild `FortWalls.prefab` for a small change:** a rebuild renumbers its objects and the scene loses five references into it. Edit the prefab with
+  `PrefabUtility.LoadPrefabContents` and change the script to match (done for the underkeep's bars, 2026-12-30).
 - **Changing `HOLES`:** the place command only opens cells and sinks corners. Close the old cells and raise their corners by hand,
   then capture the sculpt.
 - Sites and Hand Edits accept a moved `Keep` or `Underkeep`; only the place command refuses it.
@@ -144,5 +146,5 @@ stretch leaves a gap), the stair's opening in the rail, the tower standing on a 
 
 Furniture, small goods and chests are hand-owned objects under `Camp/FortKeep/Interior` and `Camp/FortKeep/Chests`, put there by
 `Tools/World/Furnish Area 1 Interiors`; daylight under `Environment/LookVolumes/CampInteriors` (`Editor/World/CLAUDE.md` → Interiors).
-The model is 60,190 triangles. The guardroom's settle and the rope stand clear of the head of `Ladder_Store`: a good within 0.6 m of it
+The model is 60,036 triangles. The guardroom's settle and the rope stand clear of the head of `Ladder_Store`: a good within 0.6 m of it
 cuts the upper floors off for NPCs.

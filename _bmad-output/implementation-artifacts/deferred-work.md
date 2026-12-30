@@ -1658,8 +1658,8 @@ The Meshy three-hit sword combo was rejected on look and reverted; sword and axe
   player must pass. Pre-existing bake; revisit with P5 / P10 (NPCs reach the basement, NPC doors).
 - **`WorldFactTrigger` NearSpot is flat (XZ):** an NPC on the gang house main floor right above `Spot_SmugglingMeeting`
   passes the meeting gate. Add a vertical tolerance if P8's doorman routine puts him there at 02–03.
-- **Owners hear through floors:** Brann at his stash hears a walking player in the basement below and searches upstairs.
-  Fine for now (he can't reach the basement); check it once the doorman guards the basement.
+- ~~**Owners hear through floors:** Brann at his stash hears a walking player in the basement below and searches upstairs.~~
+  Over since `spec-rocco-on-the-ramp-restricted-house` (2026-12-30): he stands on the ramp.
 
 ## Deferred from: spec-npc-door-traversal (2026-11-28)
 
@@ -3057,7 +3057,7 @@ The *Combat readability* idea (`docs/IDEAS.md`, archived) was cut to the NPC swi
 
 ## The fort keep and the underkeep (spec-area-1-fort-keep-interior, 2026-12-23)
 
-- **More dungeon:** one room so far; its barred opening leads nowhere yet. Tables, chests and beds in keep and dungeon are furniture without loot.
+- **More dungeon:** done 2026-12-30 (`spec-area-1-fort-dungeon.md`). Tables, chests and beds in keep and dungeon are furniture without loot.
 - **The roof (vista V3)** has no reward and no fast way down.
 - **Nobody watches the keep's two wall-walk doors**, and the archway stands unguarded for two to three in-game minutes at 06:00 and 18:00.
 - **No boot prints or puddle at the archway:** the decals stand at their cap (300 of 300).
@@ -3240,3 +3240,31 @@ Values fitted while the arms were held too close (2026-11-24 to 2026-12-29), lef
   slope and changing the older rocks along with the yard's `Rocks_CliffFoot`: one job of its own, to ask the user about. The route ends on a public path.
 - **`FightPitBuilder.HandEdits` finds a site's instance with `GameObject.Find`**: rebuilding a prefab while its root is switched off, or another scene is open, skips
   the rescue of hand-moved poses without a word. Every site that uses it.
+
+## Rocco's chests (2026-12-30, `spec-rocco-two-chests-gang-house.md`)
+
+- **Gang keys given back after a theft go into the catcher's inventory**, not back into `BrannsStash`: only `isQuestItem` goods return to their chest
+  (`EntityBrain`, `StolenGoodsLedger.TakeOutQuestItems`), and `Key_GangTunnel` / `Key_GangBasement` are not quest items. To settle with the big robbery of Rocco.
+- **`ContainerTakeFact` matches the item type only:** a player who puts their own bread in Rocco's chest and takes it back sets
+  `WorldFact_HiddenStash_Taken`, and so does looting him once he is dead.
+
+## Rocky way to the balcony (2026-12-30, `spec-gang-house-balcony-passage.md`)
+
+- **Over the palisade by the roof**, there before this work: from the big rock by the wilderness gate (`SM_Rock_06 (25)`) one jumps onto the gang house's roof, and
+  from the roof over the gang fence. Closing it means moving that rock: to ask the user about.
+- **A full `Build Area 1 Palisade Foot` run changes two places far from here**: it adds a `sw-out` strip that is missing today and drops the `gang-bank` scree.
+  Look at both before keeping a full run.
+
+## Rocco on the ramp (2026-12-30, `spec-rocco-on-the-ramp-restricted-house.md`)
+
+- **Two beds and a box in the forbidden room belong to nobody:** `Bed_WorkerPallet_0` / `_1` offer a plain "Sleep", and emptying the locked
+  `GangHouseBunkBox` is no theft. Older than the restricted area. Give them to `NPC_StashOwner`, or say whose they are.
+- **Cesare** stands on the deck 06-19 but owns no part of `RA_GangHouse`: he never reacts to somebody in the house.
+
+## Fort dungeon (2026-12-30, `spec-area-1-fort-dungeon.md`)
+
+- **Nobody holds the three keys** (`Key_FortDungeon`, `Key_FortDungeonCells`, `Key_FortDungeonDeep`), so the deep level can't be reached in normal play until the quests give them.
+- **Waiting for the explorers' group:** where their base stands in the bailey, and what lies on the workroom's five empty stands.
+- **No automatic test** of the key-only branch in `DoorSystem` and `ContainerSystem`, nor of `FortDungeonBuilder.Place` (rerun and refusals were tried by hand).
+- **NPC door keys:** 7 of the 8 `DoorNavAreas` slots are used. A ninth key closes its doors to every NPC, with one warning: raise the count before that.
+- **The quarry cleft's `CompanyDoor`** has a door link that never joins the NavMesh (both ends on a slope), so no NPC can cross it. Older than this work; found 2026-12-30.

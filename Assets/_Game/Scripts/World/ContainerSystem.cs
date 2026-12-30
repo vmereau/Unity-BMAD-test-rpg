@@ -59,16 +59,17 @@ namespace Game.World
 
                 // The key needs neither the skill nor the lockpick wiring, so it is checked first.
                 bool hasKey = data.keyItem != null && _playerInventory.CountOf(data.keyItem) > 0;
-                if (!hasKey && (_playerSkills == null || _lockpickItem == null))
+                bool isKeyOnly = data.container.TryGetComponent(out Lockable keyLock) && keyLock.IsKeyOnly;
+                if (!hasKey && !isKeyOnly && (_playerSkills == null || _lockpickItem == null))
                 {
                     GameLog.Warn(TAG, "PlayerSkills / lockpick item not assigned — cannot pick container lock");
                     return;
                 }
 
                 // Empty skill id = misconfigured lock (Lockable warns) — only the lockpick is required.
-                bool hasSkill = hasKey || string.IsNullOrEmpty(data.requiredSkillId) || _playerSkills.HasSkill(data.requiredSkillId);
-                int lockpicks = hasKey ? 0 : _playerInventory.CountOf(_lockpickItem);
-                LockpickResult result = LockpickRules.Evaluate(hasKey, hasSkill, lockpicks);
+                bool hasSkill = hasKey || isKeyOnly || string.IsNullOrEmpty(data.requiredSkillId) || _playerSkills.HasSkill(data.requiredSkillId);
+                int lockpicks = hasKey || isKeyOnly ? 0 : _playerInventory.CountOf(_lockpickItem);
+                LockpickResult result = LockpickRules.Evaluate(hasKey, isKeyOnly, hasSkill, lockpicks);
                 if (result != LockpickResult.Success && result != LockpickResult.Key)
                 {
                     GameLog.Info(TAG, $"Container stays locked — {result} (skill '{data.requiredSkillId}')");

@@ -23,6 +23,7 @@
 | `Place Area 1 Camp Decals` | `CampDecalPlacer` (+ `CampDecalRules`) | The scene root `CampGroundDecals`: draped decal meshes from the `decals` block of `camp-ground.json` |
 | `Place Area 1 Camp Marks` | `CampMarksPlacer` (+ `CampMarksRules`, `CampLandmarks`) | The scene root `CampMarks`: district marks, signpost, sign names, landmarks and trade signs from `docs/World/Areas/area-001/camp-marks.json` (see **Camp marks**) |
 | `Build Area 1 Camp Edge` | `Area1BlockoutBuilder` (+ `PalisadeMesh`, `PalisadeKit`, `BrokenStretchBuilder`, `BrokenStretchLayout`) | `Area1_Blockout/CampEdge` only, and the wall meshes in `Art/Environment/Camp/Generated/Palisade.asset` |
+| `Rebuild Area 1 Gang Fence` | `Area1BlockoutBuilder.RebuildLine` | `CampEdge/gang-fence` and its wall meshes only: every other line, rail and hand edit stays (a full Camp Edge run replaces them all). Other lines carry a gate, the broken stretch or a shared post: full run |
 | `Build Area 1 Palisade Foot` | `PalisadeFootBuilder` (+ `PalisadeFootRules`) | The scene root `PalisadeFoot`, replaced whole, and its meshes in `Art/Environment/Camp/Generated/PalisadeFoot.asset`, from `docs/World/Areas/area-001/palisade-foot.json` (see **Palisade feet**); after Camp Edge and Sites, then rebake |
 | `Build Palisade Bank Rocks Prefab`, `Place Area 1 Palisade Bank Rocks` | `PalisadeRocksBuilder` | `Prefabs/World/PalisadeBanks/PalisadeBankRocks.prefab` from `palisade-rocks.json`, then the hand-owned `Environment/Rocks/PalisadeBanks` when missing; rebake |
 | `Sink Area 1 Broken Stretch Ground` | `BrokenStretchBuilder` | Live terrain: a 0.3 m hollow and bare-earth paint outside the broken stretch (one-time; see **Broken stretch**) |
@@ -57,6 +58,7 @@
 | `Capture Fort Ground`, `Build Fort Materials`, `Build Fort Walls Prefab` | `FortWallsBuilder` | The ground capture the fort walls' model is fitted to, `Art/Environment/Fort/Materials/M_Fort_*` (each made only when missing), then `Prefabs/World/FortWalls/FortWalls.prefab` from the model and its parts file (pipeline: that folder's `CLAUDE.md`); Sites seats the prefab as the `Fort` root in movable pieces and Camp Edge leaves the `hill-palisade` panels out; rebake afterwards |
 | `Place Area 1 Fort Keep`, `Reset Fort Keep Restricted Area` | `FortKeepBuilder` | What the scene owns in the fort's keep and the dungeon under it: two terrain holes (cut again by a terrain run), two doors under `Camp/FortKeep`, `RA_FortKeep` and `LookVolumes/FortKeep` when missing (pipeline: `Prefabs/World/FortWalls/CLAUDE.md`); run after Sites; capture the sculpt, rebake, then paint, scatter and decals |
 | `Build Fort West Cliff Prefab`, `Place Area 1 Fort West Cliff` | `FortWestCliffBuilder` | `Prefabs/World/FortWalls/FortWestCliff.prefab` from the rock plan of `west_cliff.py`, then the hand-owned `Area1_Blockout/FortWestCliff` when missing; rebake, then paint, scatter and decals |
+| `Build Fort Dungeon Prefab`, `Place Area 1 Fort Dungeon`, `Reset Fort Dungeon Restricted Areas` | `FortDungeonBuilder` (+ `WaterPocket`) | `Prefabs/World/FortDungeon/FortDungeon.prefab` from the dungeon model and its parts file, then the hand-owned `Area1_Blockout/FortDungeon`, its stair's terrain hole (cut again by a terrain run), the dry pocket in the valley's water, two restricted areas, two look volumes and 33 spots (pipeline: that folder's `CLAUDE.md`); capture the sculpt, rebake |
 | `Capture Fort Side Ground`, `Build Fort Side Entrance Prefab`, `Place Area 1 Fort Side Entrance` | `FortSideEntranceBuilder` | The ground capture the side entrance's model and rock plan are fitted to, `Prefabs/World/FortSideEntrance/FortSideEntrance.prefab` from the model and its parts file (which also places 61 kit rocks), then the hand-owned `Area1_Blockout/FortSideEntrance` in movable pieces, with the graybox `WorkshopYard/Hoists` removed (pipeline: that folder's `CLAUDE.md`); rebake, then paint, scatter and decals |
 | `Place Area 1 East Shore` | `EastShoreBuilder` (+ `EastShoreRules`) | Hand-owned `Environment/Rocks/EastBank`: the rocks of `docs/World/Areas/area-001/east-shore.json`, the live terrain of the bank, and `M_Camp_RockTall` on the black `WarehouseShore` rocks; capture the sculpt, rebake, then paint, scatter and decals |
 | `Place Area 1 Wolf Den` | `Area1WolfDen` | The den's opening in the live terrain (`den.hole` of the wolf meadow in `wilds.json`), its own NavMesh `StartingTown/NavMesh-WolfDen.asset` and the link at its mouth (`Environment/WolfDenNavMesh`), and the farmhand's outline. Run after Sites; does not save the scene |
@@ -126,7 +128,8 @@ so ground can sit below y = 0. The sculpt, paint and forest come from `Tools/Wor
   same way right after (`GangHouseBuilder.CutBasementHole`; `Place Area 1 Gang House` cuts it in the scene), and so
   have the Wretches' burrow, shelf rooms and alcoves (`WretchesShelvesBuilder.CutHoles`) and the boss's cellar
   (`GangCornerBuilder.CutHoles`), the Short Measure's cellar (`ShortMeasureBuilder.CutHoles`) and the fort keep's rooms with the
-  passage behind the underkeep's archway (`FortKeepBuilder.CutHoles`: only when Sites would seat the generated fort).
+  passage behind the underkeep's archway (`FortKeepBuilder.CutHoles`: only when Sites would seat the generated fort), and the fort
+  dungeon's stair (`FortDungeonBuilder.CutHoles`).
 - A rebuild scatters the forest from the current heights, so the first run after a sculpt changes trees on the sculpted
   ground, and a sculpt's whole-centimetre rounding can move heights by one heightmap step (1.83 cm).
 - Water is one `Water_Volume` covering the valley, top at y = −2. Any non-water ground must stay above that, and
@@ -611,7 +614,7 @@ too. The furnished camp holds far more than ten: at runtime `SiteShadowBudget` k
 (`Scripts/World/FACT_OBJECTS.md`).
 
 A lantern that always burns in a room under the ground also goes through `SiteLights.Bury` (`BuriedLight`, out while the camera is above its
-rooms): its shadows draw every building over it. Five of them cost the gang house 2 ms and 2,000 shadow casters at noon.
+rooms; an optional second height puts it out for a camera on a level below): its shadows draw every building over it. Five of them cost the gang house 2 ms and 2,000 shadow casters at noon.
 
 ### Fires and smoke
 
@@ -706,7 +709,7 @@ Each build tool replaces only the roots it owns; anything else in the scene is h
   while the layout's four wall lines, `fort-tower` and `fort-cart-gate` are where the model was built
   (`FortWallsBuilder.CanSeat`); otherwise Sites logs an error and builds the graybox fort.
 - `PalisadeFoot` (a scene root) is **tool-owned**, replaced whole; `Environment/Rocks/PalisadeBanks` is hand-owned.
-- `FortWestCliff` (the rocks on the fort's west bank) and `Camp/FortKeep` (the keep's two doors) are hand-owned.
+- `FortWestCliff` (the rocks on the fort's west bank), `Camp/FortKeep` (the keep's two doors) and `FortDungeon` (the rooms under the bailey) are hand-owned.
 - `WorkshopYard` is a Sites root holding an **instance of the generated Stoneworks prefab** in movable pieces, seated
   only while the layout's `stone-lodge` is where the model was built (`StoneworksBuilder.CanSeat`); otherwise Sites
   logs an error and builds the graybox yard. The two ox boxes (`Oxen`) and `RubbleTip` are still built by
@@ -760,6 +763,9 @@ Each build tool replaces only the roots it owns; anything else in the scene is h
   panels (082–113) without building them, so every later `Panel_NNN` keeps its name. Its jitter is still drawn.
 - A line can be buried less deep than the others (`LineBury`): `gang-fence` panels reach 0.4 m under their lowest
   ground, not 1.5 m, because the smuggling tunnel passes under them (`Prefabs/World/GangHouse/CLAUDE.md` → Tunnel).
+
+- A fence may carry `leastTops` in `layout.json`: per panel along the line, the world height its top never comes under
+  (null: none). `gang-fence` uses it beside the gang house's balcony.
 
 ### Palisade log walls
 
@@ -1047,6 +1053,11 @@ These author hand-owned geometry once; they are not part of the run order.
   `Underkeep` is refused by name. Never saves, never bakes. **`Place Area 1 Fort West Cliff`** stands the rocks once and never
   touches them again. Contract: `Prefabs/World/FortWalls/CLAUDE.md`.
 
+- **`Tools/World/Place Area 1 Fort Dungeon`** (`FortDungeonBuilder.Place`) stands the hand-owned `Area1_Blockout/FortDungeon`, opens its stair's
+  terrain hole (sinks corners: capture the sculpt), splits `Environment/Water_Volume` and the two `NotWalkable_*` volumes round the hill,
+  and builds the areas, look volumes and spots that are missing. It refuses while `Underkeep` still has its old bars, or when a fixed piece was
+  moved. No undo, never saves, never bakes. Contract: `Prefabs/World/FortDungeon/CLAUDE.md`.
+
 - **`Tools/World/Place Area 1 East Shore`** (`EastShoreBuilder.Place`) edits the hand-owned `Environment/Rocks` by
   design, so it uses `GameObject.Find`. The rocks and the bank's new heights are laid once, while
   `EastBank/Layout_EastShore` is missing: after that a change to a rock, the bank, the shelf or the ramp in the plan
@@ -1076,6 +1087,9 @@ Site facts for all of them: `Scenes/STARTING_TOWN.md` → Gang corner and the bo
 
 - Set `Application.runInBackground = true` in one call, then test in the next: `Time.frameCount` stays at 2 for the rest
   of the first call.
+- **The main camera is a child of the player:** for a capture from a chosen point, move the player first, then the camera, on every update
+  (Cinemachine brain, `PlayerController` and canvases off). The other way round the view is off by the player's move.
+- **A test that holds a move key while the player walks up to a ladder, door or seat cancels that walk:** press it once the climb has begun.
 - **Random pushes miss climb routes.** To prove no roof or prop gives a jump over a wall, search every standable surface
   (a grid of rays, then jumps of the player's reach, about 1.55 m up, between neighbours): it found chains of props and
   roofs that held-jump pushes did not (garrison). **Search the terrain's own places too, and more than the highest point of each collider**: a search over

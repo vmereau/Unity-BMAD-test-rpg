@@ -53,8 +53,17 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void Evaluate_KeyOnlyLock_IsNeverPicked()
+        {
+            Assert.AreEqual(LockpickResult.MissingKey, LockpickRules.Evaluate(false, true, true, 5));
+            Assert.AreEqual(LockpickResult.Key, LockpickRules.Evaluate(true, true, false, 0));
+            Assert.AreEqual(LockpickResult.Success, LockpickRules.Evaluate(false, false, true, 1));
+        }
+
+        [Test]
         public void FailureMessage_MapsEachResult()
         {
+            Assert.AreEqual("This lock can't be picked. You need its key", LockpickRules.FailureMessage(LockpickResult.MissingKey));
             Assert.AreEqual("You lack the skill to pick this lock", LockpickRules.FailureMessage(LockpickResult.MissingSkill));
             Assert.AreEqual("You need a lockpick", LockpickRules.FailureMessage(LockpickResult.MissingLockpick));
             Assert.IsNull(LockpickRules.FailureMessage(LockpickResult.Success));

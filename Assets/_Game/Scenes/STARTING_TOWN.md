@@ -44,11 +44,14 @@ Stefan (`WorkSiteManagers/QuarryWorker`) stands at `QuarryWorker_Spot` on the qu
 
 ### HiddenStashQuest
 
-Hand-owned root outside the builders: Rocco, two routine spots, and `BrannsStash` inside the gang house.
+Hand-owned root outside the builders: Rocco, two routine spots, and his two chests inside the gang house (spec-rocco-two-chests-gang-house).
 
-- Rocco watches the chest 06:00–18:00, then stands at the gang fire in Pitside 18:00–06:00.
-- Chest stock is five bread/two apples/25 gold coins, owned and persistent, with no lock. Food and gold are in its
-  quest-take allowlist.
+- Rocco stands before his camp door, at the top of the ramp, 06:00–18:00, facing the camp (his chests are behind him, in
+  `RestrictedAreas/RA_GangHouse`: the room and the balcony, his and Ketch's, never legal), then stands at the gang fire in Pitside 18:00–06:00.
+- `BrannsFoodChest` (worker box, "Food Box"): five bread, two apples. `BrannsStash` (strongbox): 25 gold coins, the grain tally,
+  `Key_GangTunnel`, `Key_GangBasement`, a silver plate. Both his, persistent, with no lock. Food from the first or gold from the second sets
+  `WorldFact_HiddenStash_Taken`; `BrannsStash`'s list keeps bread and apple for saves older than the split.
+- His third chest is `Camp/GangHouse/Chests/GangHouseChest` (Beginner lock), by the camp door.
 - Recheck these placements if the gang house moves; do not run a builder to author this quest.
 
 ### Restricted areas
@@ -62,7 +65,8 @@ owners `NPC_StashOwner` and `NPC_GangDoorman` by entity, always, 1 warning befor
 stair landing to the lake wall, top under the main floor and clear of the deck, `TunnelNorthLeg` and `TunnelEastLeg`:
 the tunnel's gang half from the leg under the gateway to the landing; legal for the player while
 `DialogueFact_StashOwner_Run_Accepted`, until `DialogueFact_Warden_Smuggling_Reported` / `_ReportedAll` /
-`DialogueFact_StashOwner_Smuggling_Refused`: quest `GangNightRun`, see Gang run below). An area's shape is every box under it:
+`DialogueFact_StashOwner_Smuggling_Refused`: quest `GangNightRun`, see Gang run below) and `RA_GangHouse` (hand-placed, the house's room and balcony, same two owners,
+always, never legal, 1 warning before a fight). An area's shape is every box under it:
 `RA_Warehouse/TallyRoom`, `RA_WarehouseCellar/SideRoom` and `/Passage` and `RA_Docks/Quay` (the deck and the barge)
 are child boxes rebuilt by `Tools/World/Place Warehouse Cellar`. Guards' waypoints live under `NpcPatrolRoutes/<NPC>`; routine spots under `NpcRoutineSpots`.
 Keep all three out of `Area1_Blockout` (tool-rebuilt).
@@ -194,6 +198,10 @@ The plateau at y 10 is the fort, about 50 × 37 m.
   (−4.6, −38.1) day and night. `RA_FortKeep` covers the rooms and the roof at all hours, not the threshold, the
   wall-walks or the bailey. Two terrain holes (inside the keep; behind the archway). Look volume
   `Environment/LookVolumes/FortKeep`.
+- **Fort dungeon** (`spec-area-1-fort-dungeon`, contract in `Prefabs/World/FortDungeon/CLAUDE.md`): hand-owned `Area1_Blockout/FortDungeon`, behind the gate in
+  the underkeep's east wall (8.2, −40). Upper level at y 0.3 (x 8..35, z −47..−34), deep level at y −7 (x 2..38, z −62..−36). Second way in: the stone
+  shelter in the bailey (x 23.35..26.75, z −53.5..−45.8, door north onto the cobbled road from the cart gate). Both ways are locked and nobody holds a key
+  yet. `RA_FortDungeon`, `RA_FortDungeonDeep`; spots `NpcRoutineSpots/FortDungeon`; the valley's water is split round it.
 - **West bank rocks:** hand-owned `Area1_Blockout/FortWestCliff`, 36 kit rocks in five groups (`Rocks_North`, `_Podium`,
   `_Arch`, `_Portal`, `_Ramp`) from the keep's north-west foot to the gatehouse. Keep the archway, the guard's place and the
   road (x < −6) clear.
@@ -244,9 +252,9 @@ The camp's east side is open.
   `Prefabs/World/GangHouse/GangHouse.prefab` (contract, pipeline and known limits: that folder's `CLAUDE.md`; look:
   `Art/Environment/Camp/GANG_HOUSE_CONCEPTS.md`), at (43.5, 2.15, 53.5) turned 205°: one room on a rubble base, a
   ramp to its camp door, a balcony over the lake, a deck at y −0.5 along the base's foot, a pier out to the boat
-  (`GangDock` now holds the boat alone) and a walkway down its east end, the only way to the deck on foot. It
+  (`GangDock` now holds the boat alone) and a walkway down its east end, the way to the deck on foot (the rocky way at the other end also comes down there). It
   stands on the tents-to-ruins line, with the ridge at y 6.8 and the chimney at y 7.45; keep both under y 10.
-  `HiddenStashQuest` (Rocco, his two spots, `BrannsStash`) is unchanged, on the main floor's east half.
+  `HiddenStashQuest`'s two chests are on the main floor's east half; Rocco's day spot is on the ramp.
 - **Basement and smuggling tunnel:** behind the nets on the deck a door (`GangHouse/HiddenDoor`, locked: `Key_GangBasement` or Lockpicking 1) opens
   into a rubble basement under the house (a terrain **hole**: heights unchanged, sculpting under the house shows
   nothing). From its west end a shored tunnel runs about 23 m underground, under the gang fence, the wilderness
@@ -254,11 +262,13 @@ The camp's east side is open.
   y −1.7 from the gateway to the house, 0.3 m above the lake. Agents cannot path through it or through the hidden
   door. A locked door at each end of the tunnel (`Key_GangTunnel`; see Smuggling route holders below). Restricted: `RestrictedAreas/RA_GangBasement` (basement + the
   tunnel's gang half). The NavMesh reaches partway into the tunnel from the basement: an agent whose routine target is
-  unreachable walks in to about (32.7, −1.65, 51.7) and stops. Add nothing buried or heavy on its line (x 22..39, z 50.8..55) and
+  unreachable walks in to about (32.7, −1.65, 51.7) and stops. Add nothing buried or heavy on its line (x 22..39, z 50.8..55; the
+  rocky way's rocks there end above its roof, `GangHousePassageTests`) and
   do not lower the ground along the gang fence: the fence's panels would drop into it.
 - **Wilderness gate:** `Area1_Blockout/WildernessGate` at (31.95, 52), a cart gateway (2.5 m clear, leaves open
   toward the camp) between the north palisade's end and `CampEdge/gang-fence`, which runs over the rock clump, down
-  the bank 0.9 m west of the gang house and into the lake about 1 m deep (the player can swim round it). The five
+  the bank about 2 m west of the gang house (the rocky way to its balcony runs between: `Prefabs/World/GangHouse/CLAUDE.md`)
+  and into the lake about 1 m deep (the player can swim round it). The five
   hand-placed barricades of the old opening are gone; `TollGates/TollGate_Wilderness` stands in the gateway and
   the racket guard's post (`Spot_RacketGuard_WildernessGate`, (33, 49)) is 3 m inside it. The bridge is outside.
 - **East shore** (`spec-area-1-east-shore-rocks`; plan: `docs/World/Areas/area-001/east-shore.json`; command and
@@ -986,7 +996,7 @@ container is a `Base_Container` with `Ownership`, `SaveableObject`, a `Persisten
   against its north side (23.35, 4.65, 57.0, yaw 90), empty, owned by the Warehouse Guard, locked (Lockpicking 1 or
   `Key_WarehouseCellar`), `PersistentID` → `KilledFact_CompanyStrongbox`. Keep it clear of `TallyFurniture` (z < 55.8).
 - `Seizure` (`FactSeizure`): on `DialogueFact_Warden_Smuggling_Reported` / `_ReportedAll` it empties `BrannsStash`
-  (sparing `Item_BrannsTally` and both gang keys), `BasementCrate` (sparing `Item_DockTally`: its gold and any bundles go),
+  (sparing `Item_BrannsTally` and both gang keys), `BrannsFoodChest`, `GangHouseChest`, `BasementCrate` (sparing `Item_DockTally`: its gold and any bundles go),
   the run's `DropCrate` (the bundles, wherever they are when the Warden hears)
   and Rocco's purse (`GoldSystem`, authored 25) into `CompanyStrongbox`, then sets `WorldFact_Smuggling_GoodsSeized`.
   The basement's goods props vanish on that done fact (`Prefabs/World/GangHouse/CLAUDE.md` → Stores).

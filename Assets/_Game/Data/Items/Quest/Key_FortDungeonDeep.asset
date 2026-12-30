@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a9e6c0f8b64daf4a891bd290e6ddfa1, type: 3}
+  m_Name: Key_FortDungeonDeep
+  m_EditorClassIdentifier: Game::Game.Inventory.KeyItemSO
+  itemId: 164387e9f50e4668a3b42161c37ddb40
+  itemName: Deep Door Key
+  description: A small black key, kept oiled. It opens the door at the foot of the dungeon's stair.
+  icon: {fileID: 21300000, guid: 6d22be990cce1f34bb6758603536d8f9, type: 3}
+  maxStacks: 1
+  worldItemPrefab: {fileID: 0}
+  buyValue: 0
+  sellValue: 0
+  isIngredient: 0
+  isCraftingMaterial: 0
+  isQuestItem: 0
+  isTradeGood: 0
+  document: {fileID: 0}

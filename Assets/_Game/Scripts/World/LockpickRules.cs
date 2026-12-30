@@ -5,7 +5,8 @@ namespace Game.World
         Success,
         Key,
         MissingSkill,
-        MissingLockpick
+        MissingLockpick,
+        MissingKey
     }
 
     /// <summary>
@@ -18,7 +19,12 @@ namespace Game.World
     {
         public const string MissingSkillMessage = "You lack the skill to pick this lock";
         public const string MissingLockpickMessage = "You need a lockpick";
+        public const string MissingKeyMessage = "This lock can't be picked. You need its key";
         public const string BarredMessage = "It is barred from the inside";
+
+        /// <summary>As below, for a lock that may open with its key only (<see cref="Lockable.IsKeyOnly"/>).</summary>
+        public static LockpickResult Evaluate(bool hasKey, bool isKeyOnly, bool hasSkill, int lockpickCount) =>
+            isKeyOnly && !hasKey ? LockpickResult.MissingKey : Evaluate(hasKey, hasSkill, lockpickCount);
 
         public static LockpickResult Evaluate(bool hasKey, bool hasSkill, int lockpickCount)
         {
@@ -40,6 +46,7 @@ namespace Game.World
             {
                 case LockpickResult.MissingSkill: return MissingSkillMessage;
                 case LockpickResult.MissingLockpick: return MissingLockpickMessage;
+                case LockpickResult.MissingKey: return MissingKeyMessage;
                 default: return null;
             }
         }

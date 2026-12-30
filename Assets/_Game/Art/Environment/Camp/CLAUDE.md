@@ -27,7 +27,8 @@
 > The fort's stone curtain wall, keep, cart gatehouse and postern on the ancient podium (captures, prompts, build
 > brief, as built): `FORT_WALLS_CONCEPTS.md`; its model and prefab pipeline: `Prefabs/World/FortWalls/CLAUDE.md`. The keep's inside and
 > the dungeon under it, entered by the archway in the west bank (captures, prompts, build brief, as built):
-> `FORT_KEEP_CONCEPTS.md`.
+> `FORT_KEEP_CONCEPTS.md`. The rest of the dungeon, two levels under the bailey (captures, prompts, build brief, verdicts, as
+> built): `FORT_DUNGEON_CONCEPTS.md`; its model and prefab pipeline: `Prefabs/World/FortDungeon/CLAUDE.md`.
 > Stone for it is generated (`Art/Environment/Fort/Source~/make_fort_textures.py`): the CastleOfEternalMists
 > `T_Brick_*` textures are atlases, not tileable, and on a long wall any tone wider than a stone or two in a tiling
 > texture shows as a repeating pattern.

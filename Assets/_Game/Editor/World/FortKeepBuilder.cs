@@ -59,29 +59,35 @@ namespace Game.Editor.World
                 GameLog.Error(TAG, $"{problem}; the fort keep's holes are not cut (its lower rooms are under solid ground until Tools/World/Place Area 1 Fort Keep runs).");
                 return false;
             }
-            foreach (JToken hole in facts.Holes)
+            Open(holes, terrainMin, size, facts.Holes);
+            return true;
+        }
+
+        /// <summary>Opens a parts file's holes in a holes array.</summary>
+        internal static void Open(bool[,] holes, Vector2 terrainMin, float size, JArray list)
+        {
+            foreach (JToken hole in list)
             {
                 RectInt cells = GangCornerBuilder.HoleCells(hole, terrainMin, size, holes.GetLength(0));
                 for (int z = cells.yMin; z < cells.yMax; z++)
                     for (int x = cells.xMin; x < cells.xMax; x++)
                         holes[z, x] = false;
             }
-            return true;
         }
 
         /// <summary>The script cuts whole hole cells of the terrain it was written for. False when the scene's terrain has others.</summary>
-        private static bool HolesFit(Terrain terrain, FortWallsBuilder.Facts facts, out string problem)
+        internal static bool HolesFit(Terrain terrain, JArray holes, string script, out string problem)
         {
             TerrainData data = terrain.terrainData;
             Vector3 corner = terrain.transform.position;
             float cell = data.size.x / data.holesResolution;
-            foreach (JToken hole in facts.Holes)
+            foreach (JToken hole in holes)
             {
                 RectInt cells = GangCornerBuilder.HoleCells(hole, new Vector2(corner.x, corner.z), data.size.x, data.holesResolution);
                 if (cells.width > 0 && cells.height > 0 && Mathf.Approximately(data.size.x, data.size.z)
                     && Mathf.Abs(corner.x + cells.xMin * cell - (float)hole[0]) < POSE_TOLERANCE && Mathf.Abs(corner.z + cells.yMin * cell - (float)hole[1]) < POSE_TOLERANCE
                     && Mathf.Abs(corner.x + cells.xMax * cell - (float)hole[2]) < POSE_TOLERANCE && Mathf.Abs(corner.z + cells.yMax * cell - (float)hole[3]) < POSE_TOLERANCE) continue;
-                problem = $"the hole {hole.ToString(Newtonsoft.Json.Formatting.None)} does not fall on this terrain's hole cells ({cell:F4} m from {corner.x}, {corner.z}): change HOLES in fort_keep.py";
+                problem = $"the hole {hole.ToString(Newtonsoft.Json.Formatting.None)} does not fall on this terrain's hole cells ({cell:F4} m from {corner.x}, {corner.z}): change its holes in {script}";
                 return false;
             }
             problem = null;
@@ -93,12 +99,12 @@ namespace Game.Editor.World
         /// the floor there. A NavMesh bake collects the terrain without its holes: left as it was, the old hill would fill the
         /// undercroft. Nothing drawn or solid changes; it is a height edit, so capture the sculpt after.
         /// </summary>
-        private static (int opened, int sunk) CutSceneHoles(Terrain terrain, FortWallsBuilder.Facts facts)
+        internal static (int opened, int sunk) CutSceneHoles(Terrain terrain, JArray holes)
         {
             TerrainData data = terrain.terrainData;
             Vector3 corner = terrain.transform.position;
             int opened = 0, sunk = 0;
-            foreach (JToken hole in facts.Holes)
+            foreach (JToken hole in holes)
             {
                 RectInt rect = GangCornerBuilder.HoleCells(hole, new Vector2(corner.x, corner.z), data.size.x, data.holesResolution);
                 var cells = new HashSet<Vector2Int>();
@@ -151,14 +157,14 @@ namespace Game.Editor.World
             if (company == null) missing.Add(COMPANY);
             var look = AssetDatabase.LoadAssetAtPath<VolumeProfile>(LOOK_PATH);
             if (look == null) missing.Add(LOOK_PATH);
-            if (missing.Count == 0 && !HolesFit(terrain, facts, out string problem)) missing.Add(problem);
+            if (missing.Count == 0 && !HolesFit(terrain, facts.Holes, "fort_keep.py", out string problem)) missing.Add(problem);
             if (missing.Count > 0)
             {
                 GameLog.Error(TAG, $"Open StartingTown first. Missing: {string.Join("; ", missing)}; nothing changed.");
                 return false;
             }
 
-            (int opened, int sunk) = CutSceneHoles(terrain, facts);
+            (int opened, int sunk) = CutSceneHoles(terrain, facts.Holes);
             Transform own = camp.transform.Find(OWN);
             if (own == null)
             {

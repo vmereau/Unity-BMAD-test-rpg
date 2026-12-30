@@ -202,9 +202,14 @@ namespace Game.Editor.World
             Name = CompanyYardBuilder.ROOT, Seated = CompanyYardBuilder.SEATED, Parts = CompanyYardBuilder.PARTS,
         };
 
+        internal static readonly Site FortDungeon = new Site
+        {
+            Name = FortDungeonBuilder.ROOT, Seated = FortDungeonBuilder.SEATED, Parts = FortDungeonBuilder.PARTS_PATH,
+        };
+
         internal static readonly Site[] Sites =
         {
-            ShortMeasure, TimberYard, Garrison, ForgeStore, WorkerHuts, Warehouse, GangCorner, GangHouse, GuardPost, Keep, EastCourt, Warren, Stoneworks, WretchesShelves, Farm, CompanyYard,
+            ShortMeasure, TimberYard, Garrison, ForgeStore, WorkerHuts, Warehouse, GangCorner, GangHouse, GuardPost, Keep, EastCourt, Warren, Stoneworks, WretchesShelves, Farm, CompanyYard, FortDungeon,
         };
 
         /// <summary>A working chest of a parts file.</summary>

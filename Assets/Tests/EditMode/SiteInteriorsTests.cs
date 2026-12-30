@@ -40,6 +40,7 @@ namespace Tests.EditMode
             if (site == SiteInteriors.Farm.Name) Assert.IsEmpty(Chests(parts), "the manager's house holds no loot yet (spec-area-1-farm-yard-house-fields)");
             else if (site == SiteInteriors.CompanyYard.Name) Assert.IsEmpty(Chests(parts), "nobody lives at the tailor's yet (spec-area-1-company-yard)");
             else if (site == SiteInteriors.WretchesShelves.Name) Assert.IsEmpty(Chests(parts), "the wretches own no box");
+            else if (site == SiteInteriors.FortDungeon.Name) Assert.IsEmpty(Chests(parts), "loot comes with the dungeon's quests (spec-area-1-fort-dungeon)");
             else Assert.IsNotEmpty(Chests(parts));
         }
 

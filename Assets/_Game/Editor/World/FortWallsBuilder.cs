@@ -245,9 +245,9 @@ namespace Game.Editor.World
             return true;
         }
 
-        private static bool IsText(JToken token) => token != null && token.Type == JTokenType.String && ((string)token).Length > 0;
+        internal static bool IsText(JToken token) => token != null && token.Type == JTokenType.String && ((string)token).Length > 0;
 
-        private static bool TryPoint(JToken token, out Vector2 point)
+        internal static bool TryPoint(JToken token, out Vector2 point)
         {
             point = default;
             if (!(token is JArray array) || array.Count != 2 || !GuardPostBuilder.AllNumbers(array)) return false;
@@ -255,7 +255,7 @@ namespace Game.Editor.World
             return true;
         }
 
-        private static bool IsVector(JToken token) => token is JArray array && array.Count == 3 && GuardPostBuilder.AllNumbers(array);
+        internal static bool IsVector(JToken token) => token is JArray array && array.Count == 3 && GuardPostBuilder.AllNumbers(array);
 
         // ---------------------------------------------------------------------------------- ground
 
@@ -500,7 +500,7 @@ namespace Game.Editor.World
         }
 
         /// <summary>A bake sees the terrain without its holes: agents cross the bank's old surface on this link.</summary>
-        private static void BuildLink(Transform piece, JObject entry)
+        internal static void BuildLink(Transform piece, JObject entry)
         {
             var holder = new GameObject((string)entry["name"]);
             holder.transform.SetParent(piece, false);

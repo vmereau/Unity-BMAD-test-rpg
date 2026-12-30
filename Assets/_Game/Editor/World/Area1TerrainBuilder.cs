@@ -334,6 +334,8 @@ namespace Game.Editor.World
             ShortMeasureBuilder.CutHoles(holes, new Vector2(-TERRAIN_SIZE * 0.5f, -TERRAIN_SIZE * 0.5f), TERRAIN_SIZE);
             // The fort keep's rooms and the passage behind the underkeep's archway: not in the source asset either.
             FortKeepBuilder.CutHoles(holes, new Vector2(-TERRAIN_SIZE * 0.5f, -TERRAIN_SIZE * 0.5f), TERRAIN_SIZE, layout.Features);
+            // The fort dungeon's stair up into the bailey: not in the source asset either.
+            FortDungeonBuilder.CutHoles(holes, new Vector2(-TERRAIN_SIZE * 0.5f, -TERRAIN_SIZE * 0.5f), TERRAIN_SIZE);
             // The spider cave's mouth in the scarp face and its chimney exit on the scarp top; the wolf den's passage.
             layout.Wilds?.CutHoles(holes, new Vector2(-TERRAIN_SIZE * 0.5f, -TERRAIN_SIZE * 0.5f), TERRAIN_SIZE);
             data.SetHoles(0, 0, holes);

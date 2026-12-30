@@ -36,6 +36,7 @@
 | `World/Stoneworks/` | The Area 1 Stoneworks yard (masons' lodge, stone yard, masons' row, tally post, ox pen): generated prefab in movable pieces round a script-built Blender model (own `CLAUDE.md`) |
 | `World/Fishery/` | The Area 1 Company fishery and its pier: generated prefab in movable pieces round a script-built Blender model (own `CLAUDE.md`) |
 | `World/FortWalls/` | The Area 1 fort walls (stone curtain wall with a wall-walk, keep, towers, gatehouse, postern bridge, stairs, breach): generated prefab in movable pieces round a script-built Blender model (own `CLAUDE.md`) |
+| `World/FortDungeon/` | The Area 1 dungeon under the fort's bailey, two levels: generated prefab in movable pieces round a script-built Blender model (own `CLAUDE.md`) |
 | `World/FortSideEntrance/` | The Area 1 fort side entrance (kit-rock cliff, treadwheel crane and stage, wall hoist, foot path dressing, sentry corner, drop zone): generated prefab in movable pieces round a script-built Blender model and a rock plan (own `CLAUDE.md`) |
 | `World/Water_Volume` | Lakes, rivers: swimmable water — contract below |
 | `World/Containers/` | `Base_Container` |
@@ -91,6 +92,7 @@ New lake recipe:
    only after a rebake.
 
 `StartingTown` has one instance scaled to the whole valley, surface y −2, with its Not Walkable volume split around the ford.
+Its box is split in four round a **dry pocket** under the fort hill (`WaterPocket`, `World/FortDungeon/CLAUDE.md`): rooms dug below y −2 need one.
 
 ## Cooking stations (`World/CookingStations/`)
 

@@ -45,7 +45,7 @@ THRESHOLD = (-3.85, -42.05, -37.95)            # west edge, south and north ends
 GATE_X, GATE_FOOT, GATE_TOP = -2.68, 2.75, 5.5
 PASSAGE_Z, PASSAGE_TOP = (-40.9, -39.1), 2.7
 ROOM = (1.2, 8.2, -43.5, -36.5, 3.9)           # x, z, ceiling
-BARS_Z, BARS_TOP = (-41.0, -39.0), 2.7
+BARS_Z, BARS_TOP = (-41.0, -39.0), 2.7         # the way on into the dungeon: its gate and all behind it are build_fort_dungeon.py's
 CORRIDOR = (2.0, 3.4, -36.5, -31.6)            # x, z; the passage's ceiling
 SHAFT = (1.6, 3.8, -31.6, -28.0, 4.8)          # x, z, ceiling: the foot of the dungeon's ladder
 BACKING = (-1.97, -1.4, -42.2, -38.0)          # x, z: a dark sheet closing the terrain hole's edge over the block, behind the cliff's rocks (west_cliff.py)
@@ -567,7 +567,6 @@ class KeepRooms:
         # a lid over what the terrain does not cover from above, against the sun's shadow pass
         for x0, x1, a, b, y in ((BACK - 0.2, rx0, p0 - 0.3, p1 + 0.3, 3.0), (rx0 - 0.3, rx1 + 1.8, rz0 - 0.3, rz1 + 0.3, 4.3), (cx0 - 0.3, cx1 + 0.3, cz0, cz1, 3.0)):
             self.level(t, x0, x1, a, b, y, WORN)
-        self.barred_opening(t, iron)
         self.chains(iron)
         # -- what stops a body
         mass0, mass1 = z0, z1
@@ -645,23 +644,6 @@ class KeepRooms:
         for y in (GATE_FOOT + 0.34, GATE_FOOT + 0.82, GATE_FOOT + 1.4, GATE_FOOT + 2.0, GATE_TOP - 0.08):
             self.iron_box(mesh, GATE_X - 0.028, GATE_X - 0.012, y - 0.03, y + 0.03, ARCH_Z - half, ARCH_Z + half)
             self.iron_box(mesh, GATE_X + 0.012, GATE_X + 0.028, y - 0.03, y + 0.03, ARCH_Z - half, ARCH_Z + half)
-
-    def barred_opening(self, t, iron):
-        """The room's other way on: bars let into the stone, black behind them."""
-        x, back = ROOM[1], ROOM[1] + 1.6
-        (z0, z1), y1 = BARS_Z, BARS_TOP
-        self.panel(t, WEST, back, z0 - 0.4, z1 + 0.4, 0.0, y1 + 0.4, DARK)
-        for d, at in ((NORTH, z0 - 0.35), (SOUTH, z1 + 0.35)):
-            self.panel(t, d, at, x + 0.5, back, 0.0, y1 + 0.4, DARK)
-        self.level(t, x + 0.5, back, z0 - 0.4, z1 + 0.4, y1 + 0.35, DARK, up=False)
-        self.level(t, x, back, z0 - 0.4, z1 + 0.4, FLOOR - 0.02, DARK)
-        n = 9
-        for k in range(n):
-            z = z0 + (z1 - z0) * (k + 0.5) / n
-            self.iron_box(iron, x + 0.232, x + 0.268, FLOOR - 0.03, y1 + 0.03, z - 0.018, z + 0.018)
-        for y in (0.75, 1.5, 2.25):
-            self.iron_box(iron, x + 0.215, x + 0.285, y - 0.025, y + 0.025, z0 - 0.03, z1 + 0.03)
-        self.solid("Bars", x + 0.2, x + 0.3, FLOOR, y1, z0, z1)
 
     def chains(self, iron):
         """Two short chains on the north wall over the bench."""

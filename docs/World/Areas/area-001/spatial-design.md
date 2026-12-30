@@ -269,6 +269,7 @@ The camp is a stack. Each layer has its owners and its ways between layers.
 |-------|---|--------|----------------|
 | Underground | below 0 (tunnel floor −1.7) | warehouse cellar and side room, smuggling tunnel, gang basement | hatch, dock door, hidden door |
 | Under the fort | 0.3 – 5.2 | dungeon room and corridor, undercroft | the guarded archway in the west bank, ladders up into the keep |
+| Fort dungeon (built 2026-12-30) | 0.3, and −7 under it | gallery, lock-ups, the willing men's hall; below: cells, workroom, study | the gate from the dungeon room, a stair from the shelter in the bailey; a stair and a ladder between the two levels |
 | Water and decks | −2 … 0 | lake, docks, gang deck and pier, barge | swim, walkway, pier |
 | Camp ground | 0 – 1 | tents, square, pit floor, compound | — |
 | Raised camp | 1.2 – 6 | punishment stage, mafia decks, boss overlook, gang house floor, warehouse ramp | stairs, ramps |
@@ -302,7 +303,7 @@ Rules for later passes:
   Inside (built 2026-12-10): the ancient side room is entered only from above (chimney → slot → jump to the stub →
   corridor) and left through its floor breach into the pool gallery: a find for whoever came in the back way.
 - **Second ways round the gates:** tunnel (warehouse cellar ↔ gang basement), swim round the gang fence, the
-  goat track into Ruins 2. The fort's second way in is the dungeon
+  rocky way behind the gang house up to its balcony, the goat track into Ruins 2. The fort's second way in is the dungeon
   archway (built 2026-12-22, guarded day and night). Still to design: the hoists, and a way past the arrival gate.
 - **Valley loop (proposed):** today each work site is a dead-end spoke from the camp. Link the highlands into a
   ring the player discovers: hunting grounds → NW plateau (V4) → back along the river; ruins ridge (V1) → ridge path

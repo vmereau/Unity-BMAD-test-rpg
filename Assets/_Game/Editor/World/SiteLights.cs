@@ -27,11 +27,13 @@ namespace Game.Editor.World
         /// Puts out a lamp of a closed underground room while the camera is above it (<see cref="BuriedLight"/>): its shadows
         /// draw all the camp over it. Heights are in the prefab's frame.
         /// </summary>
-        public static void Bury(Light light, float lightHeight, float eyeTop)
+        /// <param name="eyeBottom">Also put it out while the camera is lower than this (a room on a level above another).</param>
+        public static void Bury(Light light, float lightHeight, float eyeTop, float? eyeBottom = null)
         {
             var so = new SerializedObject(light.gameObject.AddComponent<BuriedLight>());
             so.FindProperty("_light").objectReferenceValue = light;
             so.FindProperty("_reachUp").floatValue = eyeTop - lightHeight;
+            if (eyeBottom.HasValue) so.FindProperty("_reachDown").floatValue = lightHeight - eyeBottom.Value;
             so.ApplyModifiedPropertiesWithoutUndo();
         }
     }

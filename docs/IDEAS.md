@@ -90,7 +90,7 @@ Inventory / Crafting · UI / UX · Audio / Art · Tech / Tools
   investigation (`docs/World/Quests/BetterWorkBetterFood.md`) sooner, without waiting for the favours or for Hobb. Not on the Company path,
   which may lead there in its own way later.
 - **Settled (2026-12-29):** what is under the keep (`docs/World/Story/story-spine.md`): first the willing men, then the cells of those who said no.
-- **To explore:** the rooms behind the barred opening (today the dungeon is empty, and the opening leads nowhere); who they tell, and what Hobb
+- **To explore:** who stands in the rooms behind the gate (built empty on 2026-12-30, `spec-area-1-fort-dungeon.md`); who they tell, and what Hobb
   says to someone who already knows; whether the favours and What Zoller Took are still needed before the reveal; how the Company path gets there.
 
 ### The fort's people: elite guards, the Company's mage, the Expeditional Corps

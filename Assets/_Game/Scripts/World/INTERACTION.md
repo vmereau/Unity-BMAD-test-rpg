@@ -185,8 +185,8 @@ player, the legal window counts as closed (read live); the hours window still ap
 - The reaction lives in `EntityPerception` / `EntityBrain` (`Scripts/AI/PERCEPTION.md` → Trespass).
 - **Owners of neutral NPCs go in `_ownerEntities`, never `_ownerFactions`:** `Faction_Neutral` holds most workers, so
   listing it makes all of them owners (e.g. `RA_GangBasement` lists `NPC_StashOwner`, not Rocco's faction).
-- Owners hear through floors: an owner standing right above an area (Rocco at his stash over the gang basement) hears a
-  walking trespasser below and goes Suspicious / searches, but only catches one he can path to.
+- Owners hear through floors: an owner right above or below an area (Ketch on the deck under Rocco's balcony, `RA_GangHouse`) hears a
+  walking trespasser there and goes Suspicious / searches, but only catches one he can path to.
 - Place areas under the scene root `RestrictedAreas`, never inside a tool-built root — except the worker hut shells,
   whose builder creates an inactive `RestrictedArea` child itself (`Prefabs/World/Huts/CLAUDE.md`).
 
@@ -224,11 +224,14 @@ side), the leaf moves at `doorPushTime`. The lock is checked at the press, so a 
 
 **`Lockable`** — reusable lock-data holder (`IsLocked`, `RequiredSkillId`, `LockedPrompt`, optional `KeyItem`) +
 `Unlock()`. Single source of lock truth shared by doors and containers via `GetComponent`; absence = never locked.
-Every locked lock must set `_requiredSkill` (`Awake` warns otherwise; resolvers then require only the lockpick).
+Every locked lock but a barred or key-only one must set `_requiredSkill` (`Awake` warns otherwise; resolvers then require only the lockpick).
 
 **`LockpickRules`** — **static, pure.** `Evaluate(hasKey, hasSkill, lockpickCount)` → `Key` (checked first) /
 `Success` / `MissingSkill` / `MissingLockpick` (skill checked before the lockpick, so missing both reports only the
 skill; the 2-arg overload skips the key) + `FailureMessage` toast text. Tested by `LockpickRulesTests`.
+
+**Key-only locks** (`Lockable._isKeyOnly`, doors and containers) — the key opens it, no skill or lockpick does: without the key,
+`LockpickResult.MissingKey` and its toast. It needs a `_keyItem` and no `_requiredSkill`. Used by the fort dungeon's deep door.
 
 **Barred doors** (`Lockable._isBarred`) — locked by a bar: no key, skill or lockpick, only the door's `DoorLatch`. `IsBarred` and the
 hidden `KeyItem` end with the unlock. The latch's optional `_shownWhileLocked` is the bar itself, hidden once it is lifted.
@@ -250,12 +253,12 @@ treats it as legal), so focusing the leaf from inside is never a theft and spend
   closed leaf: in every variant's root frame the leaf runs along +X from the hinge at z 0) and `DoorNavLink`. Before it,
   the bake ran straight under closed and locked leaves, so agents walked through them. In `Start`, `DoorNavLink` builds a
   bidirectional `NavMeshLink` (runtime child `NavLink`) across the leaf's middle; it probes for NavMesh 0.45–1.6 m out
-  on each side; `_authoredEnds` replace the probe on the side they stand on and `_via` points are walked between the ends (the hidden door: out behind the nets to their east end, set by `GangHouseBuilder`); it warns when it finds no end. Its cost is
+  on each side and sets each end 0.05 m in from the NavMesh's edge (exactly on it, a link may not connect: one cell was cut off); `_authoredEnds` replace the probe on the side they stand on and `_via` points are walked between the ends (the hidden door: out behind the nets to their east end, set by `GangHouseBuilder`); it warns when it finds no end. Its cost is
   `_crossingCost` (10, about 10 m of walking), so NPCs don't cut through houses. **Rebake after changing the cut.**
 - **Areas and per-agent gating.** `ProjectSettings/NavMeshAreas`: 3 `Door`, 4 `LockedDoor`, 5–12 `DoorKey1..8`
   (13 `Ladder`, 14 `Burrow`: the wolf den, open to wolves only).
   The link's area follows `Lockable.LockChanged` (`DoorNavRules.LinkArea`): `Door` when unlocked, the key's area when
-  locked (`DoorNavAreas.AreaForKey`, assigned first come at runtime, 8 at most, overflow warned → `LockedDoor`),
+  locked (`DoorNavAreas.AreaForKey`, assigned first come at runtime, 8 at most, 7 used in StartingTown, overflow warned → `LockedDoor`),
   `LockedDoor` for a lock with no key. `Entity_base`'s agent mask leaves areas 3–12 and 14 out, so monsters never path through
   a door. `NpcDoorUser` (on `NPC_base Variant`) adds `Door` plus the area of each key it carries (polled every 1 s).
   A door it can't open is a wall to its pathfinding. A door the player leaves unlocked opens to every NPC.
