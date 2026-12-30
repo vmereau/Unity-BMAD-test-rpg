@@ -65,7 +65,7 @@
 | # | Giver | Favour | State |
 |---|---|---|---|
 | 1 | Stefan (quarry) | **The Sealed Passage:** find out what became of Luc, his missing lad | In the game (`SealedPassage`) |
-| 2 | Fabien (campfire) | **Food for Fabien:** he was beaten and he's hungry. Bring him something to eat | In the game (`HiddenStash`) |
+| 2 | Fabien (campfire) | **Food for Fabien:** he never says no to something to eat. Bring him some | In the game (`HiddenStash`), rewrite ready |
 | 3 | Marten, the carpenter (timber yard, `CampWorker_Timber7`) | **A pair of crutches:** he made them for Walter, who can't come and fetch them. Take them to the Wretches' Corner | New, spec ready: `docs/World/Quests/PairOfCrutches.md`. Introduces Walter |
 | 4 | Pim (farm) | **Left in the meadow:** Reeve Tellier hinted that he should deal with the wolves. He went, ran at the first one, and left his scythe behind. It goes on his debt if Tellier finds out. Bring it back to him | New, spec ready: `docs/World/Quests/LeftInTheMeadow.md` |
 | 5 | Jordi, a porter (quay, `CampWorker_Dock1`) | **The one that floated off:** he dropped a crate of beer in the river, and it's stuck near the far bank. He can't swim, and he pays for it if it's lost. Swim out and bring it back | New, spec ready: `docs/World/Quests/OneThatFloatedOff.md` |

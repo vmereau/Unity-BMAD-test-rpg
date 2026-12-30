@@ -64,6 +64,7 @@
 | ID | Name | Giver | Area | Faction Path | Status |
 |----|------|-------|------|-------------|--------|
 | quest-001 | The Hidden Stash | npc-002 (informant) | area-001 | neutral | implemented |
+| EverythingRoccoOwns | Everything Rocco Owns (`EverythingRoccoOwns`) | npc-002 | area-001 (gang house) | neutral / gang | ready |
 | quest-002 | The Sealed Passage (`SealedPassage`) | npc-009 | area-002 | worker / independent | implemented (door route, Krantz's key, goat track) |
 | TitheBarnShortfall | Counted Twice (`TitheBarnShortfall`) | npc-016 | area-001 (farm) | Company / mafia hook | implemented |
 | WolvesAtTheFarm | One Calf Short (`WolvesAtTheFarm`) | npc-016 | area-001 (farm / wolf meadow) | Company | implemented |

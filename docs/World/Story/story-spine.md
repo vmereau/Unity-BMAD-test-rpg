@@ -47,7 +47,7 @@
   restricted access and no way out. Those who say no are experimented on all the same, against their will, in cells deep under. The player finds it out in
   two steps: first the willing men, then the cells.
 - **Somebody the player knows is under the keep** (Valentin, 2026-12-29): an early NPC whom the player is strongly encouraged to get close to (quests, talks), and
-  who is sent to the fort whatever the player does. **He is Fabien** (see *Fabien*).
+  who can be sent to the fort. **He is Fabien** (see *Fabien*). Since 2026-12-30 it depends on what the player does, and there may be several, or none.
 - **D4 (Valentin, 2026-12-29): an ending is a scene in the game, the last look back over the valley from above, then texts on pictures.** What the valley looks like
   from there, and how many texts, are designed later, once the events that define the story are fixed. A destroyed camp is one possible ending.
 - **D5 (Valentin, 2026-12-29): the ancients took the same road.** They made themselves stronger, stopped sleeping, and forgot who they were. They lost control of the
@@ -152,8 +152,8 @@ in each ending.
 
 ## Fabien
 
-*Settled (Valentin, 2026-12-29):* he is the man the player finds under the keep. Everybody sees him beaten on the stage at the arrival, he has the first quest, and once
-fed he says "I won't forget it, I promise you that." Under the keep, he has.
+*Settled (Valentin, 2026-12-29):* he is the man the player finds under the keep. He has the first quest, and if the player brings him a cooked meal he says "I won't
+forget it, I promise you that." Under the keep, he has.
 
 - **Several quests and talks have to be designed** (`/quests:design`), so that the player becomes his friend. A player can close this with a harsh answer; most won't on
   their first game.
@@ -161,8 +161,39 @@ fed he says "I won't forget it, I promise you that." Under the keep, he has.
 - *Proposed:* he is caught and beaten so badly that he counts among the hurt, which keeps the rule on who is taken. It fits what Hobb says of the fort: "If they catch
   you, there won't be a fine. You'll go in under the keep with the others."
 - **Where the player finds him:** in a cell, or something like it, not behind a mask (Valentin, 2026-12-29).
-- *To design:* when he goes (after his part in `HiddenStash` and `TitheBarnShortfall`, before V5); what changes if the player wasn't his friend, or offers to go with him; what
-  he still remembers; who takes his place if the player has killed him (Walter, Pascal, or one of the cutters).
+- **What he goes to steal** (Valentin, 2026-12-30): an artifact of the ancients, to be rich. *Open:* which one, whose it is (it depends on the explorers), and who would buy it
+  with the pass closed.
+- **An NPC can follow the player, or lead them** (Valentin, 2026-12-30). It doesn't exist yet and has to be designed and built: going to the fort with him is allowed.
+- **His absence is noticed by his workmates and friends** (Valentin, 2026-12-30), even if the Company doesn't look for him.
+- **The arrival has to be reworked** (Valentin, 2026-12-30): poor work is no longer a reason for the beating. Nothing holds the workers in the camp but the wild and their
+  lack of skill to live in it, and a man who doesn't work isn't paid, is moved to the Wretches' Corner, or is sent to the fort. The arrival becomes an interactive
+  tutorial, designed on its own.
+- **His first talk with the player no longer depends on the arrival** (Valentin, 2026-12-30): he keeps a black eye, and the talk starts from it.
+- **Rocco hit him** (Valentin, 2026-12-30). Fabien is mischievous: not starving, only fond of good food, and he knows that Rocco keeps some. He dislikes him, finds him stupid, and
+  tried to rob him in broad daylight for the sport. He was caught through his own mistake. He hasn't given up: he wants to take everything Rocco owns.
+- **His quests so far:** *Food for Fabien*, rewritten (`HiddenStash.md` → Rewrite). Next, ready to build: *Everything Rocco Owns*, in broad
+  daylight. Fabien keeps Rocco talking while the player empties the house (Valentin, 2026-12-30).
+- **The robbery of Rocco** (Valentin, 2026-12-30): Fabien keeps him outside, at the foot of the ramp to the camp door. The player slips between the palisade and the house,
+  over the rocks, and gets in by the balcony. Everything can be taken, papers included. The locked chest by the camp door opens with the first level of lockpicking, and is a
+  bonus of the quest. When Rocco finds out, he says that Fabien's talk and the player's arrival came at a strange time, that he has his eye on them both, and that they should
+  sleep with one eye open. He still gives the player work afterwards, but he is wary (Valentin, 2026-12-30). *Proposed:* he pays a little less until the player carries Emil's
+  coin honestly (`GatePayment`). The quest: `docs/World/Quests/EverythingRoccoOwns.md`.
+- **The player can betray him** (Valentin, 2026-12-30) by warning Rocco of the robbery: it ends the friendship. *Proposed:* Rocco catches him, pays the player and trusts them;
+  Fabien gets a second black eye and knows who told. He still goes to the fort, without a word to the player.
+- **He can't leave for the fort before the end of this quest** (Valentin, 2026-12-30).
+- **He tells the player about the fort, and nobody can hold him back** (Valentin, 2026-12-30): he is stubborn and thinks he can do it. A player who has proof can warn him that
+  strange things may be happening up there (the list: twenty-three men went up, nobody came back), and he insists. He thinks that it is a job for two, with the player's help, but he
+  has to look the place over first, alone: he'll be quicker and quieter that way. He goes, and doesn't come back.
+- **Aldo asks the player to find him** (Valentin, 2026-12-30). He doesn't know exactly what Fabien was up to, but he knows him, and suspects something.
+- **In the cell he remembers pieces** (Valentin, 2026-12-30). *Proposed:* he doesn't know the player's face, and what they did together (the hot meal, the robbery, the inn) can bring a
+  piece back; if the player betrayed him, he remembers that somebody did.
+- **The dungeon holds the people whom the player's actions sent there** (Valentin, 2026-12-30): Fabien, Walter, several of them, or nobody the player knows. The aim is a familiar
+  face, not a fixed one, so nobody has to be there and nobody takes Fabien's place. This replaces "sent to the fort whatever the player does" (2026-12-29). *Proposed:* Fabien stays
+  in the camp if the robbery never happens or if his friendship was closed at the first talk.
+- **His dream** (Valentin, 2026-12-30): to be rich enough to buy an inn, with Aldo, who had one in the capital. *Proposed:* Aldo runs it, Fabien eats at the best table, and
+  the player eats for free. It is what the player can remind him of in the cell.
+- **Put off (Valentin, 2026-12-30): the rest of his questline**, until the dungeon under the fort is designed and built. Left to design: how long after the robbery he goes, the talk by the
+  fire, the talk with Aldo, the scene in the cell, whether and when the player can get him out, and the quest that holds all this together.
 
 ## Endings
 
