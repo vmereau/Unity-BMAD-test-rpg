@@ -240,8 +240,9 @@ Constraints:
   gateway. **Kept where they are:** the flag `SM_Flag_UV_SM_Flag_UV` (34.6, 50.5), 1.2 m east of the gate's east post;
   `NpcRoutineSpots/Spot_RacketGuard_WildernessGate` (33, 49), 3 m south of the gateway; the bench and barrels by the
   palisade's end.
-- **`HiddenStashQuest`** is hand-owned: Rocco and `Brann_DaySpot` (44.6, 2.18, 52.8) and `BrannsStash`
-  (45.6, 2.45, 53.0) stand on the main floor, which keeps its height. Furniture leaves both clear.
+- **`HiddenStashQuest`** is hand-owned: Rocco and `Brann_DaySpot` (since 2026-12-30 at the top of the ramp, (43.85, 1.99, 49.53)) and his two
+  chests (`BrannsStash` (46.9, 2.15, 54.7), `BrannsFoodChest` (44.6, 2.15, 55.7)) on the main floor, which keeps its height.
+  Furniture leaves them clear.
 - **`CampEdge/ShoreRail`** ends 1.5 m south-east of the walkway's head (its last post near (47.5, 48.5)): the
   walkway starts beyond it.
 - **Paths that must stay complete** after the rebake: gang fire (33, 19.5) → Rocco's spot; the racket guard's

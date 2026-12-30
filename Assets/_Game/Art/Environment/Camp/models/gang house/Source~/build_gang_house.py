@@ -67,7 +67,7 @@ ROOM = (-3.0, 3.0, -2.4, 1.5)        # inside faces: min x, max x, min z (the la
                                      # end walls are 1.5 m thick: they hide the ragged edge of the terrain hole
 HOLE = (-4.45, -2.95, 4.45, 2.95)    # terrain hole cells must lie wholly inside: min x, min z, max x, max z (this frame, turned)
 TUNNEL_WORLD_Y = -1.7                # its floor under the gang fence's footings and into the room (the water is at -2):
-                                     # the fence's logs end at world y 0.65 there, the tunnel's roof 0.62
+                                     # the fence's logs end at world y 1.0 there, the tunnel's roof 0.8
 TUNNEL_W, TUNNEL_H = 1.3, 2.1        # clear width between the lagging, clear height under the caps
 STEP = 0.2                           # the well's risers, from the tunnel's floor up to the room's
 TREAD = 0.45
@@ -810,14 +810,17 @@ class GangHouse:
         frame.log((-HX - 0.2, plate + 0.06, z_out + 0.1), (HX + 0.2, plate + 0.06, z_out + 0.1), 0.07, FRAME, sides=8, rings=6)
         frame.box((-HX + 0.05, LEAN[0] - 0.16, -HZ - 0.07), (HX - 0.05, LEAN[0] - 0.03, -HZ), 0, FRAME)   # ledger on the wall
         self.lean_roof("Roof_Balcony", -HX, HX, -HZ - 0.02, z_out - 0.05, LEAN[0], LEAN[1])
-        # one pole rail along the front and across both ends
+        # one pole rail along the front and across the end away from the palisade: the other end is open, onto the rocks
+        # that come up between the house and the palisade (its pole is still drawn, into nothing: the random stream stays the same)
         rail = 0.95
         piles.log((-HX, rail, z_out + 0.1), (HX, rail, z_out + 0.1), 0.04, FRAME, sides=6, rings=7, wobble=0.012)
         self.box_collider("BalconyRail", "Rails", (-HX, 0.0, z_out + 0.04), (HX, rail + 0.1, z_out + 0.16))
         for side in (-1, 1):
             x = side * (HX - 0.08)
-            piles.log((x, rail, z_out + 0.1), (x, rail, -HZ), 0.035, FRAME, sides=6, rings=3, wobble=0.008)
-            self.box_collider("BalconyRail_End", "Rails", (x - 0.06, 0.0, z_out), (x + 0.06, rail + 0.1, -HZ))
+            into = piles if side < 0 else Mesh(self.rng)
+            into.log((x, rail, z_out + 0.1), (x, rail, -HZ), 0.035, FRAME, sides=6, rings=3, wobble=0.008)
+            if side < 0:
+                self.box_collider("BalconyRail_End", "Rails", (x - 0.06, 0.0, z_out), (x + 0.06, rail + 0.1, -HZ))
         # the deck's lantern hangs on the second post, over the deck
         bx = BALCONY_POSTS[1]
         iron = self.parts["Iron"]
@@ -980,8 +983,8 @@ class GangHouse:
         put(crate, 3.9, DECK_Y, DECK[2] + 0.6, 30.0, 0.9)
         put(sack, -2.1, DECK_Y, base - 0.4, 70.0, solid=False)
         put(sack2, -1.75, DECK_Y, base - 0.75, 160.0, solid=False)
-        # the room: a cask by the lake wall, a crate and sacks in the camp-side corner by the hearth
-        put(cask, -0.35, 0.0, -HZ + INNER + BOARD + 0.42, 50.0)
+        # the room: a cask by the lake wall, between Rocco's crates and his larder, a crate and sacks in the camp-side corner by the hearth
+        put(cask, -1.0, 0.0, -HZ + INNER + BOARD + 0.42, 50.0)
         put(crate, 3.75, 0.0, HZ - INNER - BOARD - 0.45, -8.0, 0.9)
         put(sack, 2.95, 0.0, HZ - INNER - BOARD - 0.38, 100.0, solid=False)
         # the basement: casks against the lake wall east of the door, crates and sacks along the east wall
@@ -1023,6 +1026,7 @@ def _site():
     For this script's own `main` only (the scripts that load this one take `GangHouse`). interior_dressing.py names prefabs (`goods`) and real
     chests (`containers`); interior_surfaces.py gives the faces that look into a room the interior kit's slots. The outside, and everything
     the random stream builds, stays as it was."""
+    GOODS_X, LARDER_X = -2.6, -0.3   # over the middle of Rocco's goods chest and beside his food chest, on the lake wall
     models = os.path.dirname(os.path.dirname(_HERE))
     dr = runpy.run_path(os.path.join(models, "warehouse", "Source~", "interior_dressing.py"), run_name="dressing_lib")
     fish = runpy.run_path(os.path.join(models, "fishery", "Source~", "build_fishery.py"), run_name="fishery_lib")   # its frame turns by a yaw
@@ -1051,6 +1055,7 @@ def _site():
             IN.rules.setdefault("Basement", {}).update({EARTH: None})
             self.great_room()
             self.stores()
+            self.rocco_corners()
             rx0, rx1, rz0, rz1 = ROOM
             pick = lambda names: {n: self.parts[n] for n in names if n in self.parts}
             IN.piece(pick(("Frame", "Walls", "Floor", "Roof", "Hearth", "Furniture", "Doors")), self.hut_rooms("x", HZ, HX, (0.0, 0.0, 0.0), WALL, TAN, wall=INNER + BOARD * 0.5),
@@ -1084,7 +1089,7 @@ def _site():
             self.pegs(x0, 1.7, 0.0, 90.0, cloak=-0.3)
             self.chest("GangHouseBunkBox", "Container_WorkerBox_B", "GangHouse", x0 + 0.27, 0.0, 0.0, 90.0, (("Item_ClayPipe", 1), ("Item_WorkersSandwich", 1), ("Item_Gold", 5)), "Beginner")
             self.chest("GangHouseChest", "Container_CompanyChest", "GangHouse", -0.35, 0.0, z1 - 0.34, 180.0,
-                       (("Item_SilverPlate", 1), ("Item_BrassScales", 1), ("Item_Health_Potion", 1), ("Item_Gold", 25)), "Expert")
+                       (("Item_SilverPlate", 1), ("Item_BrassScales", 1), ("Item_Health_Potion", 1), ("Item_Gold", 25)), "Beginner", "StashOwner")
             # the table: a light, a board with what is left of a meal
             self.good("Candle_Dish", 0.72, 0.8, 0.86, 0.0)
             self.good("Meal_Plate", 2.0, 0.8, 0.5, 80.0)
@@ -1111,12 +1116,28 @@ def _site():
                 x, z = at(a)
                 self.good(kit, x, 1.52, z, self.rng.uniform(0.0, 360.0))
             # what came up from below and has not gone out yet: two nailed crates and a cask by the lake wall
-            self.packing(f, -1.35, 0.0, z0 + 0.34, 4.0, name="Crate_A")
-            self.packing(f, -1.3, 0.56, z0 + 0.36, -7.0, w=0.5, d=0.44, h=0.36)
-            self.good("SM_Rope_Bundle_01", -2.0, 0.0, z0 + 0.3, 30.0)
+            self.packing(f, -1.75, 0.0, z0 + 0.34, 4.0, name="Crate_A")
+            self.packing(f, -1.7, 0.56, z0 + 0.36, -7.0, w=0.5, d=0.44, h=0.36)
             self.mark(self.MUD, (-2.0, z1), (-1.7, 0.9), 0.55, 0.014)
             self.mark(self.LANE, (-1.6, 1.5), (1.0, -1.2), 0.5, 0.012, (0.0, 2.6))
             self.mark(self.MARK_SOOT, (HEARTH[0] - 0.7, 0.0), (HEARTH[0] + 0.05, 0.0), 0.7, 0.016)
+
+        def rocco_corners(self):
+            """What tells Rocco's two chests apart from the door (the chests are the scene's own: HiddenStashQuest). Along the lake wall, east
+            to west: his goods under a shelf of ledgers, the crates and the cask, his food under a larder shelf. A random stream of its own:
+            the rooms drawn before and after stay as they were."""
+            f, z0, kept = self.m("Furniture"), -HZ + INNER + BOARD, self.rng
+            self.rng = random.Random(811)
+            at = self.shelf(GOODS_X, z0, 1.5, 1.1, 0.0)
+            self.ledgers(f, z0 + 0.12, 1.5, GOODS_X - 0.5, GOODS_X - 0.17, along_x=True)
+            for kit, a, yaw in (("Scale_01", 0.13, 10.0), ("Candle_Dish", 0.42, 0.0)):
+                x, z = at(a)
+                self.good(kit, x, 1.5, z, yaw)
+            at = self.shelf(LARDER_X, z0, 1.5, 1.4, 0.0)
+            for kit, a, yaw in (("SM_FoodKitBread_01a", -0.48, 20.0), ("SM_WickedBasket_01a", -0.08, 80.0), ("Glass_Jar_01", 0.27, 130.0), ("Meal_Jug", 0.55, 200.0)):
+                x, z = at(a)
+                self.good(kit, x, 1.5, z, yaw)
+            self.rng = kept
 
         def stores(self):
             """The basement keeps its goods. Added: a few flags trodden into the earth."""

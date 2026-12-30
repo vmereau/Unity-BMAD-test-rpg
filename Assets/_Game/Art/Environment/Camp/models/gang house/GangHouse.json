@@ -15,10 +15,10 @@
   "Hearth": 960,
   "Base": 8112,
   "Iron": 120,
-  "Furniture": 1096,
+  "Furniture": 1252,
   "Shelters": 704,
   "Decks": 2628,
-  "Piles": 2196,
+  "Piles": 2164,
   "Nets": 1368,
   "Basement": 724,
   "BasementWalls": 6540,
@@ -26,7 +26,7 @@
   "TunnelTimber": 4410,
   "Marks": 10
  },
- "total": 48220,
+ "total": 48344,
  "objects": [
   "Frame",
   "Walls",
@@ -1476,25 +1476,6 @@
    ]
   },
   {
-   "name": "BalconyRail_End",
-   "group": "Rails",
-   "centre": [
-    4.42,
-    0.525,
-    -3.75
-   ],
-   "size": [
-    0.12,
-    1.05,
-    1.5
-   ],
-   "euler": [
-    0.0,
-    0.0,
-    0.0
-   ]
-  },
-  {
    "name": "WalkwayPost_0",
    "group": "Structure",
    "centre": [
@@ -1707,7 +1688,7 @@
    "name": "Crate_A",
    "group": "Furniture",
    "centre": [
-    -1.35,
+    -1.75,
     0.28,
     -2.42
    ],
@@ -1947,7 +1928,7 @@
   {
    "kit": "SM_WoodBarrel_01a",
    "position": [
-    -0.35,
+    -1.0,
     0.0,
     -2.34
    ],
@@ -2532,21 +2513,104 @@
    "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Jug_01.prefab"
   },
   {
-   "kit": "SM_Rope_Bundle_01",
+   "kit": "Scale_01",
    "position": [
-    -2.0,
-    0.0,
-    -2.46
+    -2.47,
+    1.5,
+    -2.64
    ],
    "euler": [
     0.0,
-    30.0,
+    10.0,
     0.0
    ],
-   "scale": 0.7,
+   "scale": 0.8,
    "solid": false,
    "by": "base",
-   "prefab": "Assets/Hivemind/HDRP(Default)/Medieval_Docks/Art/Prefabs/SM_Rope_Bundle_01.prefab"
+   "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Books And Alchemy/Scale_01.prefab"
+  },
+  {
+   "kit": "Candle_Dish",
+   "position": [
+    -2.18,
+    1.5,
+    -2.64
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": 1.0,
+   "solid": false,
+   "by": "pivot"
+  },
+  {
+   "kit": "SM_FoodKitBread_01a",
+   "position": [
+    -0.78,
+    1.5,
+    -2.64
+   ],
+   "euler": [
+    0.0,
+    20.0,
+    0.0
+   ],
+   "scale": 1.0,
+   "solid": false,
+   "by": "base",
+   "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_FoodKitBread_01a.prefab"
+  },
+  {
+   "kit": "SM_WickedBasket_01a",
+   "position": [
+    -0.38,
+    1.5,
+    -2.64
+   ],
+   "euler": [
+    0.0,
+    80.0,
+    0.0
+   ],
+   "scale": 1.0,
+   "solid": false,
+   "by": "base",
+   "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_WickedBasket_01a.prefab"
+  },
+  {
+   "kit": "Glass_Jar_01",
+   "position": [
+    -0.03,
+    1.5,
+    -2.64
+   ],
+   "euler": [
+    0.0,
+    130.0,
+    0.0
+   ],
+   "scale": 0.8,
+   "solid": false,
+   "by": "base",
+   "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Books And Alchemy/Glass_Jar_01.prefab"
+  },
+  {
+   "kit": "Meal_Jug",
+   "position": [
+    0.25,
+    1.5,
+    -2.64
+   ],
+   "euler": [
+    0.0,
+    200.0,
+    0.0
+   ],
+   "scale": 1.0,
+   "solid": false,
+   "by": "pivot"
   }
  ],
  "containers": [
@@ -2587,8 +2651,8 @@
     2.42
    ],
    "yaw": 180.0,
-   "lock": "Expert",
-   "owner": null,
+   "lock": "Beginner",
+   "owner": "StashOwner",
    "items": [
     {
      "item": "Item_SilverPlate",

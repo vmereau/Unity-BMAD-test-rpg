@@ -23,9 +23,8 @@ namespace Tests.EditMode
         private const float DOOR_WIDTH = 1f, DOOR_HEIGHT = 2.1f;       // STARTING_TOWN.md -> Camp centre
         private const float SIGHT_LINE = 10f;                          // STARTING_TOWN.md -> Lakeside: ridge and chimney under y 10
         private const float WATER = -2f;
-        // HiddenStashQuest (hand-owned): where Rocco stands by day and where his chest lies, in the world.
-        private static readonly Vector3 BrannSpot = new Vector3(44.6f, 2.18f, 52.8f);
-        private static readonly Vector3 Stash = new Vector3(45.57f, 2.45f, 52.98f);
+        // HiddenStashQuest (hand-owned): where Rocco's two chests lie, in the world.
+        internal static readonly Vector3 Stash = new Vector3(46.921f, 2.4f, 54.686f), FoodChest = new Vector3(44.643f, 2.4f, 55.715f);
         // Far from anything a loaded scene holds, so only the prefab's own colliders answer the overlap tests.
         private static readonly Vector3 Away = new Vector3(0f, 5000f, 600f);
 
@@ -106,21 +105,20 @@ namespace Tests.EditMode
         }
 
         [Test]
-        public void BrannAndHisChest_AreLeftClear()
+        public void BrannsChests_AreLeftClear()
         {
             GangHouseBuilder.HouseFacts house = House();
             float[] room = house.Anchor("room");   // min x, max x, min z, max z, wall height
             foreach ((string what, Vector3 world, Vector3 size) in new[]
                      {
-                         ("Brann's spot", BrannSpot + Vector3.up * 0.9f, new Vector3(0.7f, 1.7f, 0.7f)),
-                         ("Brann's chest", Stash, new Vector3(1.0f, 0.5f, 1.0f)),
+                         ("Brann's strongbox", Stash, new Vector3(0.7f, 0.4f, 0.45f)),
+                         ("Brann's food box", FoodChest, new Vector3(0.9f, 0.4f, 0.5f)),
                      })
             {
                 Vector3 local = Local(house, world);
                 Assert.IsTrue(local.x > room[0] && local.x < room[1] && local.z > room[2] && local.z < room[3], $"{what} is outside the room");
                 Assert.IsNull(Blocking(local, size), $"{what} is inside a collider");
             }
-            Assert.AreEqual(0f, Local(house, BrannSpot).y, 0.1f, "Brann stands on the main floor");
         }
 
         [Test]

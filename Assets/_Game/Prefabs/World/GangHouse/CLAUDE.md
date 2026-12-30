@@ -20,7 +20,7 @@
 | 2 | `Tools/World/Build Gang House Prefab` (`Editor/World/GangHouseBuilder`) | `GangHouse.prefab` |
 | 3 | `models/wilderness gate/Source~/build_wilderness_gate.py`, then `Tools/World/Build Wilderness Gate Prefab` (`DockGateBuilder`) | `WildernessGate.fbx`, `.json`, `WildernessGate.prefab` |
 | 4 | `Tools/World/Place Area 1 Gang House`, with `StartingTown` open (once; again if the deck's, the basement's or the tunnel's plan changes) | Live terrain: the bank under the deck lowered, the hole over the basement; the old opening's barricades removed; `TollGates/TollGate_Wilderness` moved into the gateway |
-| 5 | `Tools/World/Capture Area 1 Terrain Sculpt` if step 4 lowered anything, then `Build Area 1 Camp Edge` (the `gang-fence` line) and `Build Area 1 Sites` (both prefabs, the goods, the boat), rebake, save | The scene roots, `terrain-sculpt.bin`, the palisade's meshes, the NavMesh |
+| 5 | `Tools/World/Capture Area 1 Terrain Sculpt` if step 4 lowered anything, then `Rebuild Area 1 Gang Fence` and `Build Area 1 Sites` (both prefabs, the goods, the boat), rebake, save | The scene roots, `terrain-sculpt.bin`, the palisade's meshes, the NavMesh |
 
 - The house's script loads the warehouse's (`models/warehouse/Source~/build_warehouse.py`) as a library: mesh
   helpers, materials, export. The gate's script loads the **dock gate's** and builds its `gate` and `leaf` parts
@@ -32,8 +32,8 @@
   tunnel's line (`tunnel.nodes`). **Written twice:** the house's pose (`CENTRE`, `YAW` in the script and the
   layout's `gang-house`: Sites builds the graybox house when they differ by more than 5 cm or 0.5°); the gate's
   (`CENTRE`, `YAW` and the layout's `wilderness-gate`, which is what places it); the palisade's line (the layout's
-  `gang-fence`, laid 0.9 m off the house's west gable by hand); the tunnel's first point (`TUNNEL_PATH[0]` here and
-  `SIDE_TUNNEL` in the warehouse's script: a test and the place command compare them); Rocco's and the chest's
+  `gang-fence`, laid about 2 m off the house's west gable by hand); the tunnel's first point (`TUNNEL_PATH[0]` here and
+  `SIDE_TUNNEL` in the warehouse's script: a test and the place command compare them); the two chests'
   world positions (the tests).
 - **No ground capture.** The base, the piles and the ramp's feet are modelled deeper than the ground. The heights
   the script assumes (`CAMP_GROUND`, `WALKWAY_HEAD_Y`, `WATER`) were measured on the site: after a sculpt there,
@@ -58,12 +58,12 @@ Local frame of the house: x along the house toward its **west** end (the chimney
 - **Room** 9 × 6 m, plates 2.6 m above the floor, ridge at world y 6.8, chimney top 7.45 (limit 10: the
   tents-to-ruins line). Camp door local x −2.55..−1.45 in the +z wall, balcony door x 0.55..1.65 in the −z wall,
   both 2.1 m high with fixed leaves standing open inward. **No hatch**: nothing joins the room and the basement.
-- **Kept clear for `HiddenStashQuest`** (hand-owned, not moved): Rocco's spot at local (−1.3, 0, 0.2) and his
-  chest at (−2.1, 0.3, −0.4), in the room's east half. The table and benches are west of the middle, the bunks
-  along the east gable.
+- **Kept clear for `HiddenStashQuest`** (hand-owned): Rocco's day spot at the top of the ramp, local (−2, −0.16, 3.45), facing the camp
+  (spec-rocco-on-the-ramp-restricted-house), and his two chests against the lake wall: the goods chest at (−2.6, 0, −2.52), the food chest at
+  (−0.1, 0, −2.49). The table and benches are west of the middle, the bunks along the east gable.
 - **Deck** local x −5.8..4.8, z −6.5..−3.05 at world y −0.5; **pier** x 0..2.4 out to z −15, same height, with
-  mooring stubs on its east side; **balcony** z −4.5..−3 at the main floor, railed, reached only through the
-  balcony door; **walkway** along the east end from the ground at z 0.6 down to the deck (10.8°), a pole rail on
+  mooring stubs on its east side; **balcony** z −4.5..−3 at the main floor, railed along the front and at its east
+  end, open at its west end onto the rocks (see **Rocky way**), else reached through the balcony door; **walkway** along the east end from the ground at z 0.6 down to the deck (10.8°), a pole rail on
   its outer side. The ground south of the walkway's head is the path: nothing is built on it.
 - **Net frame** local x 0.9..3.3 at z −4.0, 0.95 m in front of the hidden door: solid, Not Walkable. The player
   slips behind it from either end.
@@ -76,7 +76,7 @@ Local frame of the house: x along the house toward its **west** end (the chimney
   the top of `GangHouseBuilder`.
 - **Wilderness gate:** the dock gate's gateway (2.5 m clear, 3.2 m under the lintel, two leaves standing open) at
   the layout's `wilderness-gate` (31.95, 52), turned 90° so its leaves stand on the camp side. No lean-to, no fire.
-- Tests: `Tests/EditMode/GangHousePrefabTests` (doorways, walk boxes, deck above the water, Rocco and his chest
+- Tests: `Tests/EditMode/GangHousePrefabTests` (doorways, walk boxes, deck above the water, Rocco's chests
   clear, heights, night and always-on lights, bake modifiers, the hidden door, the tunnel clear from end to end
   and meeting the warehouse's opening, the hole's cells, malformed parts refused, the gateway's opening).
 
@@ -107,7 +107,39 @@ at world y −0.5 (the deck's), 2.35 m to the joists.
   every goods prop below local y −1 (the basement's) under `Goods/BasementStores`, and adds a `FactRemovedObject` on
   `Goods` that hides it once `WorldFact_Smuggling_GoodsSeized` is true (set by Brossard's seizure,
   `SmugglersTunnel/Seizure`, spec-fact-driven-seizure); the room's three props stay. Wired by `GangHouseBuilder.BuildGoods`, so a rerun keeps it.
-- No restricted area yet (later spec).
+- Off limits too: `RA_GangBasement` (see `Scenes/STARTING_TOWN.md`, Restricted areas).
+
+## Off limits
+
+`RestrictedAreas/RA_GangHouse` (hand-owned; boxes `Room` and `Balcony`, local x −4.5..4.5, z −4.5..2.9, floor to plates), owners `NPC_StashOwner` and
+`NPC_GangDoorman`, at any hour, never legal, for the gang's members too. The ramp, the deck, the walkway and the rocky way are outside it. Rocco gives his
+work on the ramp, so no talk needs the player inside (what is in his chests does). By day he stands on the ramp's middle, before the
+door: an agent pushes him aside and he steps back to his place. The basement has its own area (`RA_GangBasement`), with a legal window.
+
+Who hears (flat distance, halved through a wall or a floor: a walker 4 m or 2 m, a runner 8 m or 4 m, a sneaker never):
+
+| Hours | Rocco | Ketch |
+|---|---|---|
+| 06–18 | on the ramp: the room near his door | on the deck: the balcony's middle (local x −1..3) and the room round the food chest |
+| 18–21 | at the gang fire | still on the deck, same places |
+| 21–02, 03–06 | at the gang fire | asleep in the gang's hut: nobody hears |
+| 02–03 | at the gang fire | in the basement, under the room's middle: he hears it and comes up |
+
+The balcony's open end, where the rocky way arrives, is out of Ketch's hearing for a walker.
+
+## Rocky way
+
+A way in for the player only (spec-gang-house-balcony-passage), open at all times: from the pocket behind the big rock by
+the wilderness gate, between the west gable and the palisade, over three step rocks to the balcony's open end, two or
+three jumps. A missed jump lands on the bank beside the deck, which can be reached that way too. No NavMesh joins it to the balcony.
+
+- **Rocks:** hand-owned `Camp/GangHouse/BalconyPassage`, twelve kit rocks (`SM_Rock_06`, `08`, `09`, one `07`), no terrain change:
+  `Step_Upper`, `Step_Middle`, `Step_Lower` are the way; `Flank_*`, `Foot_*`, `Lean_*` make it a bank; `Screen_Corner`, against the
+  house's corner, hides the pocket from the ramp and its foot (only a head standing at the pocket's mouth shows, from 8.5 m; Rocco's sight range is 8 m, and he faces the camp).
+- **The palisade is part of it:** the layout's `leastTops` keep its last three panels above a jump from the balcony's rail.
+  Moving a rock, the rail or the fence means trying again, with the walk harness, that nobody gets over.
+- **Who sees:** the racket guard sees the pocket (walking there is no crime). Ketch stands under the balcony's floor: he can't.
+- Tests: `Tests/EditMode/GangHousePassageTests`.
 
 ## Tunnel
 
@@ -118,11 +150,11 @@ gateway itself (x 32.4), east again along z 54.2 into the house's west wall. Its
 
 - **Depth:** its floor is at world y 0.1 at the side room, falls to −1.55 by x 30 and runs at **−1.7** from the
   gateway to the house (the water is at −2; no swimming starts there). It has to: the gate's west post is buried
-  to y 1.04 at x 30.4, and the gang fence's logs to y 0.65 where the tunnel passes under them (x 37.5..38.5).
+  to y 1.04 at x 30.4, and the gang fence's logs to y 1.0 where the tunnel passes under them (x 33.6, then 36.5..37).
 - **The gang fence is shallow for that reason:** `Area1BlockoutBuilder.LineBury` gives `gang-fence` panels 0.4 m
   under their lowest ground instead of 1.5 m. Lowering the ground under that line (a wider ground cut did, once)
-  drops its panels into the tunnel: after any terrain change near local x 4.5..6, z −1..3, run Camp Edge and
-  `GangHousePrefabTests`, and sweep the tunnel in the scene.
+  drops its panels into the tunnel: after any terrain change near local x 4.5..7.5, z −1..3, run `Rebuild Area 1 Gang Fence`, rebuild the
+  palisade feet, rebake, run `GangHousePrefabTests` and `GangHousePassageTests`, and sweep the tunnel in the scene.
 - **Route chosen against the rocks:** `SM_Rock_06 (17)`, `(18)`, `(19)` are buried from x 24 to 32, z 52 to 57,
   and the clump at x 34..39, z 46..53 goes deeper than the tunnel. Before moving the line, ray-test it against
   every collider from y −2.3 up.
@@ -174,7 +206,9 @@ gateway itself (x 32.4), east again along z 54.2 into the house's west wall. Its
 - The palisade's panels follow the terrain: between the gate and the house's corner the `gang-fence` logs start
   inside two boulders (`SM_Rock_07 (7)`, `SM_Rock_06 (25)`).
 - The palisade ends in the lake about 1 m deep: the player can swim round it.
-- The camp and balcony doors are fixed open leaves; restricted areas are a later spec (SmugglersTunnel P6).
+- From the top of the big rock by the gate (`SM_Rock_06 (25)`) one jumps onto the house's roof, and from the roof over
+  the palisade. It was so before the rocky way; not closed.
+- The camp and balcony doors are fixed open leaves; they never close; what keeps people out is the restricted area.
 - The balcony's lean-to roof is rough boards on pole rafters (the artwork drew shingles).
 - The nets are two layers of cord: the hidden door shows through them from close by.
 - 19 kit props (`Goods`) are 24,280 triangles at LOD 0 and the six kit lanterns about 12,000: with them the whole
@@ -186,4 +220,10 @@ gateway itself (x 32.4), east again along z 54.2 into the house's west wall. Its
 
 Furniture, small goods and chests are hand-owned objects under `Camp/GangHouse/Interior` and `Camp/GangHouse/Chests`, put there by
 `Tools/World/Furnish Area 1 Interiors`; daylight under `Environment/LookVolumes/CampInteriors` (`Editor/World/CLAUDE.md` → Interiors).
-The model is 48,220 triangles. The quest containers (`CompanyStrongbox`, `BasementCrate`, `DropCrate`…) are not part of it.
+The model is 48,344 triangles. The quest containers (`CompanyStrongbox`, `BasementCrate`, `DropCrate`, Rocco's two chests…) are not part of it.
+
+**Rocco's corners** (`rocco_corners()` in the model's script) say what each chest holds: a larder shelf (bread, basket, jar, jug) at x −0.3 over the
+food chest, a shelf with ledgers, scales and a candle dish at x −2.6 over the goods chest, a barrel and two crates between them. Rocco also owns
+`GangHouseChest`, by the camp door (Beginner lock): if it is ever deleted and furnished again, put it back in
+`SmugglersTunnel/Seizure._containers` by hand. In Play the room's daylight only comes on with the **player's camera** inside: a capture from a
+temporary camera shows it dark otherwise.

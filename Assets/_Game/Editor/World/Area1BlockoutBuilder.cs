@@ -29,7 +29,7 @@ namespace Game.Editor.World
             "outer-fence", "outer-fence-stub", "outer-fence-2", "outer-fence-3", "outer-fence-4", "outer-fence-5", "hill-palisade",
             "inner-fence-west", "inner-fence-east", "dock-fence-upper", "dock-fence-lower",
             "compound-fence-upper", "compound-fence-lower",
-            "gang-fence",   // last: panel numbers count across lines, so a line added earlier would rename every later panel
+            GANG_FENCE,   // last: panel numbers count across lines, so a line added earlier would rename every later panel
         };
 
         /// <summary>
@@ -45,7 +45,7 @@ namespace Game.Editor.World
             { "dock-fence-lower", new Vector2(0f, 64f) },
             { "compound-fence-upper", new Vector2(-9.5f, 64f) },
             { "compound-fence-lower", new Vector2(-9.5f, 64f) },
-            { "gang-fence", new Vector2(45f, 45f) },   // the gang house's side: the bridge is outside
+            { GANG_FENCE, new Vector2(45f, 45f) },   // the gang house's side: the bridge is outside
         };
         private static readonly Vector2 CampMiddle = new Vector2(0f, 0f);
 
@@ -56,7 +56,7 @@ namespace Game.Editor.World
         /// Lines whose panels reach less deep than <see cref="PANEL_BURY"/>: the smuggling tunnel passes 0.9 m under
         /// the gang fence's ground on its way into the gang house (Prefabs/World/GangHouse/CLAUDE.md -> Tunnel).
         /// </summary>
-        private static readonly Dictionary<string, float> LineBury = new Dictionary<string, float> { { "gang-fence", 0.4f } };
+        private static readonly Dictionary<string, float> LineBury = new Dictionary<string, float> { { GANG_FENCE, 0.4f } };
 
         private const float POST_CLEAR = 0.8f;            // of a post's radius: the logs beside a post press into it a little
         // The warehouse's junction logs stand 0.14 m inside its footprint and are 0.2 m in radius (build_warehouse.py),
@@ -82,6 +82,9 @@ namespace Game.Editor.World
         private const string WAREHOUSE_FEATURE = "warehouse";
         private const string SHORE_RAIL_FEATURE = "shore-rail";
         private const string RAMP_RAIL_FEATURE = "ramp-rail";
+
+        private const string GANG_FENCE = "gang-fence";
+        private const string LEAST_TOPS = "leastTops";   // optional on a fence: per panel along the line, the world height its top never comes under (null: none)
 
         private const string BLOCKER_LAYER = "Ignore Raycast";
 
@@ -186,13 +189,78 @@ namespace Game.Editor.World
             return true;
         }
 
+        [MenuItem("Tools/World/Rebuild Area 1 Gang Fence")]
+        private static void RebuildGangFence()
+        {
+            if (EditorApplication.isPlaying)
+            {
+                GameLog.Error(TAG, "Leave play mode first; nothing changed.");
+                return;
+            }
+
+            if (!RebuildLine(GameObject.Find(BLOCKOUT_ROOT), GANG_FENCE, out string problem)) GameLog.Error(TAG, problem);
+        }
+
+        /// <summary>
+        /// Rebuilds one palisade line from the layout and leaves the rest of CampEdge as it stands: the other lines'
+        /// panels and wall meshes, the rails, the gate and what was changed by hand there. Panel numbers stay the full run's.
+        /// </summary>
+        internal static bool RebuildLine(GameObject root, string line, out string problem)
+        {
+            Terrain terrain = Terrain.activeTerrain;
+            Material timber = AssetDatabase.LoadAssetAtPath<Material>(TIMBER);
+            Transform edge = root != null ? root.transform.Find(CAMP_EDGE) : null;
+            if (terrain == null || edge == null || timber == null)
+            {
+                problem = $"Need an active terrain, {BLOCKOUT_ROOT}/{CAMP_EDGE} and {TIMBER}; nothing changed.";
+                return false;
+            }
+            if (!FenceIds.Contains(line))
+            {
+                problem = $"'{line}' is not a palisade line; nothing changed.";
+                return false;
+            }
+            if (!TryLoadFeatures(out Dictionary<string, JObject> features, out problem))
+            {
+                problem = $"{problem}; nothing changed.";
+                return false;
+            }
+            if (!Area1HandEdits.TryLoad(out Area1HandEdits edits, out problem)) return false;
+
+            if (!PalisadeKit.TryLoad(out _, out _, out problem))
+            {
+                problem = $"{problem}; nothing changed.";
+                return false;
+            }
+
+            // Built before the old one goes: a build that throws leaves the old line standing.
+            Transform old = edge.Find(line);
+            List<PanelInfo> panels = BuildPalisade(features, terrain, timber, edge, Position(features["fence-break"]), line);
+            Transform fresh = edge.GetChild(edge.childCount - 1);
+            // Panels taken away by hand are fine; a line changed in the layout and not built yet shifts every later number.
+            string[] missing = panels.Where(p => p.Panel == null).Select(p => p.Line).Distinct().ToArray();
+            if (missing.Length > 0) GameLog.Warn(TAG, $"Panels the layout draws are not in the scene: {string.Join(", ", missing)}. If those lines changed in the layout, build the whole Camp Edge.");
+            if (old != null)
+            {
+                fresh.SetSiblingIndex(old.GetSiblingIndex());
+                UnityEngine.Object.DestroyImmediate(old.gameObject);
+            }
+
+            edits.Apply(root.transform, path => path == $"{CAMP_EDGE}/{line}" || path.StartsWith($"{CAMP_EDGE}/{line}/"));
+            EditorSceneManager.MarkSceneDirty(root.scene);
+            string wall = DressPalisade(panels, terrain, line);
+            GameLog.Info(TAG, $"Rebuilt '{line}' alone: {wall}. Save the scene (the wall meshes are already on disk), rebuild the palisade feet and rebake the NavMesh.");
+            return true;
+        }
+
         internal static IEnumerable<Transform> OwnedTops(Transform root)
         {
             Transform edge = root.Find(CAMP_EDGE);
             if (edge != null) yield return edge;
         }
 
-        private static List<PanelInfo> BuildPalisade(Dictionary<string, JObject> features, Terrain terrain, Material timber, Transform edge, Vector2 breakPoint)
+        /// <param name="onlyLine">Build this line only. The others are counted as in a full run and their standing panels taken as they are.</param>
+        private static List<PanelInfo> BuildPalisade(Dictionary<string, JObject> features, Terrain terrain, Material timber, Transform edge, Vector2 breakPoint, string onlyLine = null)
         {
             var built = new List<PanelInfo>();
             int count = 0;
@@ -216,8 +284,10 @@ namespace Game.Editor.World
             }
             foreach (string id in FenceIds)
             {
-                var group = new GameObject(id).transform;
-                group.SetParent(edge, false);
+                bool keeps = onlyLine != null && id != onlyLine;
+                Transform group = keeps ? edge.Find(id) : new GameObject(id).transform;
+                if (!keeps) group.SetParent(edge, false);
+                var leastTops = features[id][LEAST_TOPS] as JArray;
 
                 var random = new System.Random(SEED ^ StableHash(id)); // from the id, so adding or changing a line leaves the others' heights alone
                 int inLine = 0;
@@ -249,8 +319,17 @@ namespace Game.Editor.World
                         continue;
                     }
 
+                    if (keeps)
+                    {
+                        Transform standing = group != null ? group.Find($"Panel_{count:000}") : null;
+                        built.Add(new PanelInfo { Panel = standing, Line = id, ClippedStart = a != start, ClippedEnd = b != end });
+                        count++;
+                        continue;
+                    }
+
                     GroundUnder(terrain, a, b, out float low, out float mean, out float high);
                     float top = Mathf.Max(mean + PANEL_HEIGHT + jitter, high + PANEL_MIN_CLEARANCE);
+                    if (leastTops != null && inLine <= leastTops.Count && IsNumber(leastTops[inLine - 1])) top = Mathf.Max(top, (float)leastTops[inLine - 1]);
                     float bottom = low - (LineBury.TryGetValue(id, out float bury) ? bury : PANEL_BURY);
 
                     Vector2 middle = (a + b) * 0.5f;
@@ -275,6 +354,7 @@ namespace Game.Editor.World
                     runsOnFrom = b;
                     canRunOn = !info.ClippedEnd;
                 }
+                if (!keeps && leastTops != null && leastTops.Count != inLine) GameLog.Warn(TAG, $"'{id}' has {inLine} panels and {leastTops.Count} {LEAST_TOPS}: the heights are on the wrong panels.");
             }
             return built;
         }

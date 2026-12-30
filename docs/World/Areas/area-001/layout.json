@@ -809,19 +809,20 @@
       "name": "Palisade, gang house",
       "width": 1,
       "art": [],
-      "note": "From the wilderness gate's east post over the rock clump, down the bank between the bridge and the gang house, into the lake.",
+      "note": "From the wilderness gate's east post over the rock clump, down the bank between the bridge and the gang house, into the lake. It stands about 2 m off the house: the rocky way up to the balcony runs between them. leastTops (world y, one per panel) keeps a jump from the balcony's rail under the logs.",
+      "leastTops": [null, null, null, null, null, 5.2, 5.0, 4.9],
       "points": [
         [
           33.6,
           52.05
         ],
         [
-          37.3,
-          53
+          36.23,
+          53.52
         ],
         [
-          39.9,
-          58.5
+          38.7,
+          59.05
         ],
         [
           41.6,
