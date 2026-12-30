@@ -18,6 +18,7 @@ namespace Game.World
         private const string TAG = "[DoorNav]";
         private const float SAMPLE_RADIUS = 0.25f;     // how far a probe point may be from the NavMesh
         private const float MAX_FLOOR_STEP = 0.5f;     // an end higher / lower than this off the leaf's foot is refused
+        private const float EDGE_INSET = 0.05f;        // an end is moved this far in: right on the edge, a link may not connect
 
         [Tooltip("Distance from the leaf where the search for each end starts, and where it gives up (m).")]
         [SerializeField] private float _minReach = 0.45f;
@@ -149,7 +150,9 @@ namespace Game.World
                 if (NavMesh.SamplePosition(probe, out NavMeshHit hit, SAMPLE_RADIUS, NavMesh.AllAreas)
                     && Mathf.Abs(hit.position.y - center.y) <= MAX_FLOOR_STEP)
                 {
-                    end = hit.position;
+                    end = NavMesh.SamplePosition(hit.position + dir * EDGE_INSET, out NavMeshHit inner, EDGE_INSET, NavMesh.AllAreas)
+                        ? inner.position
+                        : hit.position;
                     return true;
                 }
             }
