@@ -224,6 +224,8 @@
 
 ## What Was Sent Ahead (`Quest_StolenBelongings`)
 
+*Since 2026-12-31 the quest is called "Unloaded at the Docks" and has new texts: 35 and 36 are history.*
+
 ### 35. StolenBelongings · description
 - **Was:** The recruiter swore the player's belongings would travel ahead on the Company's baggage cart. No cart is waiting at the camp, but the belongings must be somewhere in it.
 - **Now:** The recruiter promised that my belongings would travel ahead on the Company's baggage cart. There is no cart at the camp, but my things must be somewhere in it.

@@ -21,7 +21,7 @@ namespace Game.Editor.NPCs
     {
         internal const string OPENING = "Assets/_Game/Data/World/PassOpening_Event000.asset";
         internal const string GROUP = "Convoy";
-        private const string FACTS = "Assets/_Game/Data/Facts", DOCUMENTS = "Assets/_Game/Data/Items/Documents", QUEST_ITEMS = "Assets/_Game/Data/Items/Quest";
+        private const string FACTS = "Assets/_Game/Data/Facts", DOCUMENTS = "Assets/_Game/Data/Items/Documents", QUEST_ITEMS = "Assets/_Game/Data/Items/Quest", BEER = "Assets/_Game/Data/Items/Item_Beer.asset";
         private const float CONVOY_WALK = 2.9f;     // the road down is 900 m: he sets the player's pace
 
         internal const string SERGEANT = "Hartmann", CARTER = "Lorenz", FIGHTER = "Viktor", WORKER = "Theo";
@@ -88,15 +88,15 @@ namespace Game.Editor.NPCs
             WorldFact asked = World("Pass_TheoAsked");   // set when he comes over: his talk may be cut short
             DialogueFact come = Talk(WORKER, "Come"), refused = Talk(WORKER, "Refused"), daughter = Talk(WORKER, "Daughter");
             DialogueFact told = Talk(SERGEANT, "ToldOfTheo"), skip = Talk(SERGEANT, "WakeAtTheCamp");
-            DialogueFact ate = Talk(CARTER, "Stew"), beer = Talk(FIGHTER, "Beer"), rules = Talk(FIGHTER, "Rules");
+            DialogueFact ate = Talk(CARTER, "Stew"), beer = Talk(FIGHTER, "Beer"), beerGone = Talk(FIGHTER, "BeerGone"), rules = Talk(FIGHTER, "Rules");
             o.ateFact = ate;
             o.comeFact = come;
             o.skipFact = skip;
-            o.eveningTalkFacts = new Fact[] { asked, refused, daughter, beer, rules, Talk(SERGEANT, "SaidHeFell") };   // told stays: a later part may know it
+            o.eveningTalkFacts = new Fact[] { asked, refused, daughter, beer, beerGone, rules, Talk(SERGEANT, "SaidHeFell") };   // told stays: a later part may know it
 
             Sergeant(o, asked, daughter, told, skip);
             Carter(ate);
-            Fighter(o, beer, rules);
+            Fighter(o, beer, beerGone, rules);
             Worker(o, asked, come, refused, daughter);
             Lines(o);
             EditorUtility.SetDirty(o);
@@ -114,18 +114,14 @@ namespace Game.Editor.NPCs
             w.Topic("Welcome");
             TextDialogueNode good = w.Say("Good", "Good. Roll call is at first light, by the wagon. I count everybody, and then we leave.");
             ChoiceDialogueNode more = w.Ask("More", "Anything else?");
-            TextDialogueNode things = w.Say("Things", "On the baggage cart. It's lighter than this one, so it went ahead this morning, and your things are waiting for you down at the camp. " +
-                "This wagon carries tools and salt, and all of it belongs to the Company. Keep your hands off it.", more);
-            TextDialogueNode far = w.Say("Far", "Less than an hour, and it's all downhill. You should have come by barge, up the river. But a storm brought half a cliff down into the water last week, " +
-                "and no boat gets through until it's cleared. So we walk.", more);
-            TextDialogueNode tonight = w.Say("Tonight", "You can't. The gate on the stone bridge is shut until morning, and the road has no wall on the river side. A carter went over the edge in " +
-                "spring, with his ox. Nobody walks it in the dark.", more);
+            TextDialogueNode tonight = w.Say("Tonight", "You can't. Last week's storm brought half a cliff down, right next to the road, and we haven't finished making it safe. In the dark you " +
+                "don't see where the edge has broken off. The gate on the stone bridge stays shut until morning.", more);
             TextDialogueNode wake = w.Say("Wake", "You've walked this road before, then. Fine. Sleep now, and I'll have you at the camp gate in the morning.");
             ChoiceOption[] Questions()
             {
                 ChoiceOption again = Closing("I know this road. Wake me when we're at the camp gate.", wake, skip);
                 again.requiredMemory = known;
-                return new[] { Answer("Where are my things?", things), Answer("How far is it to the camp?", far), Answer("I'd rather go on tonight.", tonight), again, Answer("All right.", good) };
+                return new[] { Answer("I'd rather go on tonight.", tonight), again, Answer("All right.", good) };
             }
             ChoiceDialogueNode first = w.Ask(null, "That's the last of you, and the gate behind you is shut for the night. I'm Sergeant Hartmann. We sleep here and go down to the camp in the " +
                 "morning. Take a free bedroll, and get some stew from Lorenz while there's still some left.");
@@ -179,26 +175,26 @@ namespace Game.Editor.NPCs
             var w = new DialogueWriter(CARTER);
             w.Topic("Stew");
             w.Memory("Stew", w.Start("Is there any food left?", w.Say(null, "There is. Salt pork, turnips, and an onion I was saving for myself. Here, take a bowl. Eat it while it's hot, it helps against " +
-                "the bruises as well. I drove over every stone on that road today, so I know you have some."), ate), new Fact[0], new Fact[] { ate });
+                "the bruises as well. You've walked over every stone on that road today, so your feet will be glad of it too."), ate), new Fact[0], new Fact[] { ate });
 
             w.Topic("Load");
             ChoiceDialogueNode load = w.Ask(null, "Shovels, saw blades, nails and forty sacks of salt. No beer, before you ask. The only beer on this road is mine, and it stays in the box next to my wheel.");
             Answers(load,
-                Answer("And our things?", w.Say("Things", "They're on the other cart, with the light load. It left before us this morning. If you've packed anything good, pick it up quickly when you get to the camp.", load)),
+                Answer("And our things?", w.Say("Things", "They're on the wagon too, at the back, under the cover. They stay there tonight. When we get to the camp I drive it straight down to the docks, " +
+                    "and everything is unloaded there, your bags as well.", load)),
                 Answer("Why don't you go by river?", w.Say("River", "I used to put everything on a barge down at the lake, and I sat on it and slept. Then the storm came. Now the river's blocked, the docks at the camp are empty, " +
                     "and I'm walking next to an ox.", load)),
                 Answer("Good night.", null));
             w.Memory("Load", w.Start("What are you carrying?", load), new Fact[0], new Fact[0]);
         }
 
-        private static void Fighter(PassOpeningSO o, DialogueFact beer, DialogueFact rules)
+        private static void Fighter(PassOpeningSO o, DialogueFact beer, DialogueFact beerGone, DialogueFact rules)
         {
             var w = new DialogueWriter(FIGHTER);
             var signal = CampCastAssets.Asset<DialogueSignalSO>($"{CampCast.NPCS}/{FIGHTER}/Dialogues/Fight/Signal_Viktor_Fight.asset", _ => { }, new List<string>());
 
             w.Topic("Fight");
-            ChoiceDialogueNode ask = w.Ask(null, "I've been sitting on salt sacks for three days and I can't feel my legs any more. How about a fight, you and me? Only fists, no weapons. Whoever falls down first has lost, " +
-                "and we're still friends after it.");
+            ChoiceDialogueNode ask = w.Ask(null, "We've been walking all day, and my hands and feet are stiff. How about a little friendly sparring, to loosen them up? Only fists, no weapons. Whoever falls down first has lost.");
             const string HOW = "Keep your fists up when I swing, then it hardly hurts. Or step back and let me miss. When I've missed, I need a moment to stand straight again, and that's when you hit me.";
             void Offer(ChoiceDialogueNode node) =>
                 Answers(node, Fight("All right. Come on.", signal), Answer("How do you fight without getting hurt?", w.Say("How", HOW, node), rules), Answer("Not now.", null));
@@ -210,9 +206,19 @@ namespace Game.Editor.NPCs
             Offer(again);
             w.Memory("FightAgain", w.Start("Another round?", again), new Fact[] { o.foughtFact }, new Fact[] { o.morningFact });
 
+            // His beer may be in the player's pocket already, taken while he was on the ground.
+            var robbed = CampCastAssets.Asset<NpcLacksItemFact>($"{FACTS}/NpcLacksItemFact_{FIGHTER}_Beer.asset",
+                f => f.Init(AssetDatabase.LoadAssetAtPath<NPCEntity>($"{CampCast.NPCS}/{FIGHTER}/NPC_{FIGHTER}.asset"), AssetDatabase.LoadAssetAtPath<ItemSO>(BEER)), new List<string>());
+            w.Topic("BeerGone");
+            ChoiceDialogueNode gone = w.Ask(null, "My jaw hurts, but my legs are fine again. You hit hard! I wanted to give you my beer for that. But it was in my pocket before the fight, and now it isn't. Did you take it?");
+            Answers(gone,
+                Answer("I did. You were on the ground.", w.Say("Took", "Ha! Then drink it, it was going to be yours anyway. But next time, wait until I'm standing up again and ask me."), beerGone),
+                Answer("No.", w.Say("Denied", "You were the only one near me, so I don't believe you. Keep it. I'd just rather you had told me."), beerGone));
+            w.Memory("BeerGone", w.Start("Are you all right?", gone), new Fact[] { o.wonFact, robbed }, new Fact[] { beer, beerGone });
+
             w.Topic("Thanks");
             w.Memory("Thanks", w.Start("Are you all right?", w.Say(null, "My jaw hurts, but my legs are fine again. You hit hard! Here, I was keeping this beer for the camp. You've earned it."), beer),
-                new Fact[] { o.wonFact }, new Fact[] { beer });
+                new Fact[] { o.wonFact }, new Fact[] { beer, beerGone, robbed });
 
             w.Topic("Camp");
             w.Memory("Camp", w.Start("Why did you sign up?", w.Say(null, "I've dug ditches for a farmer for six years, and the Company pays twice as much. They said the work is hard but there's plenty of it. " +
@@ -261,7 +267,7 @@ namespace Game.Editor.NPCs
             o.comeInBarks = Barks(SERGEANT, "ComeIn", shout, "You there! Come over to the fire, we're closing the gate!");
             o.rollCallBarks = Barks(SERGEANT, "RollCall", shout, "Roll call! Everybody to the wagon!", "Get up! I'm counting!");
             o.keepUpBarks = Barks(SERGEANT, "KeepUp", shout, "Keep up! We're waiting for you!", "Stay with us! The road is narrow!");
-            o.farewellBarks = Barks(SERGEANT, "Farewell", plain, "This is the camp gate. The guards will take over from here. I'm going back up to help with the wagon.");
+            o.farewellBarks = Barks(SERGEANT, "Farewell", plain, "The guards take over from here. I'm going back up to bring the wagon down to the docks. Your bags are unloaded there.");
             o.followMeBarks = Barks(WORKER, "FollowMe", plain, "This way, behind the rocks. There's a rock bridge down there.");
             o.beforeJumpBarks = Barks(WORKER, "BeforeJump", plain, "Do you see that rock? It's cracked, but it looks worse than it is. I'll jump first.");
             o.fallBarks = Barks(WORKER, "Fall", shout, "It's moving! No!");
@@ -270,7 +276,7 @@ namespace Game.Editor.NPCs
                 Beat(4, 0, 0f, Barks(SERGEANT, "Wagon", plain, "The wagon comes behind us. The ox is slow, so we don't wait for it.")),
                 Beat(17, 0, 9f, Barks(SERGEANT, "Corner", plain, "Stop here for a moment. That's the camp, down there. The stone walls above it are the Company's fort.")),
                 Beat(17, 1, 0f, Barks(FIGHTER, "Corner", plain, "I didn't think it would be that big.")),
-                Beat(24, 0, 8f, Barks(SERGEANT, "Slide", plain, "Look down at the river. That's the cliff that fell in the storm. No barge gets past it, so the docks are closed until it's cleared.")),
+                Beat(24, 0, 8f, Barks(SERGEANT, "Slide", plain, "Look down at the river. That's the cliff that fell in the storm. No barge gets past it until it's cleared, so everything comes over this road.")),
                 Beat(31, 0, 0f, Barks(SERGEANT, "Guards", plain, "When we get to the gate, do what the guards say, and you'll have a bed tonight.")),
             };
         }

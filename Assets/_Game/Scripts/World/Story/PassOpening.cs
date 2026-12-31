@@ -140,6 +140,9 @@ namespace Game.World
                 start = PassStart.Over;
                 GameLog.Info(TAG, "opening skipped (dev)");
             }
+            // The arrival was skipped by a play scenario: what waits for the end of the road (the belongings quest) waits for this fact.
+            // An older save gets it while it is read (SaveMigrations): set here, a finished quest would pay again.
+            else if (start == PassStart.Over && !Is(_config.doneFact)) Set(_config.doneFact);
             if (_slab != null) _slab.SetBroken(Is(_config.fallenFact) || IsDead(_worker) || start == PassStart.Over);
             _workerStep = IsDead(_worker) ? WorkerStep.Gone : WorkerStep.InCamp;
             SetGate(_passageGate, start == PassStart.NewGame, true);

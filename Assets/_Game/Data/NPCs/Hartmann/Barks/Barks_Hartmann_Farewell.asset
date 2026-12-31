@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Barks_Hartmann_Farewell
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
   _entries:
-  - id: 1
-    text: This is the camp gate. The guards will take over from here. I'm going back up to help with the wagon.
+  - id: 3
+    text: The guards take over from here. I'm going back up to bring the wagon down to the docks. Your bags are unloaded there.
     delivery: 0
-  _nextId: 2
+  _nextId: 4

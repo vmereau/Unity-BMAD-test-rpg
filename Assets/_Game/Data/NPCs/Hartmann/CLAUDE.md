@@ -43,4 +43,5 @@ He brings convoys over the pass. He told everybody in the morning to stay off th
 
 - Whatever the player tells him, Theo's fate doesn't change
 - He always answers the question, then goes back to his work
+- He doesn't explain the storm or the route (a cinematic will), nor the workers' belongings (Lorenz does): only why nobody goes on at night
 - He knows how Theo died in every case by roll call (his guard looked over the edge)

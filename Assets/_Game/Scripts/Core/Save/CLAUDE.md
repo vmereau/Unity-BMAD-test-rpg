@@ -73,6 +73,8 @@ Spec: `_bmad-output/implementation-artifacts/tech-spec-save-load-system.md`.
   region scene: add its row to the region list in `MenusSlateLayoutBuilder` and re-run it (the builder rewrites the
   catalog, so a row added only to the asset is lost).
 - `SaveData` — plain classes, no Unity types (`SVector3` / `SQuaternion`); Newtonsoft Json.
+- **A new fact that older saves should already have** goes into `SaveMigrations.Facts` (applied before `RestoreFacts`), never into a scene component after the load: the quest
+  events compare with the state at the end of the load, so a late fact raises started / completed and pays the reward again.
 - **Restore without events:** restore methods set state directly and raise only value-changed events — never
   `_onLevelUp`, `_onSkillLearned`, `_onXPGained`, `RegisterKill` / `RegisterDeath` (they grant LP / XP / toasts).
 - Object identity: `SaveableObject` (`Scripts/World/CLAUDE.md` → Persistence and save ids); item identity: `ItemSO.itemId` + `ItemCatalog`

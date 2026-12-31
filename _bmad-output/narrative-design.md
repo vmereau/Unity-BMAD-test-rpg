@@ -146,8 +146,8 @@ changes everything. No ending is presented as correct.
    start working in a Company encampment in a remote frontier region.
 2. **Stripped** — Belongings are confiscated during transit. The protagonist arrives
    with nothing. The player's chosen **origin** (`docs/World/player-origins.md`) decides what was
-   promised: its belongings were "sent ahead by cart" and are never returned, and the Company
-   denies the cart existed. Only the origin's small stat bonus and starting skill survive. A
+   promised: its belongings travel on the convoy's wagon and are never returned: the Company
+   counts everything on it as its own. Only the origin's small stat bonus and starting skill survive. A
    **Wretch** origin owns nothing to lose.
 3. **Reality Check** — The encampment is revealed as a debt-bondage operation.
    Poor living conditions, armed guards, no way out. The contract was a lie.

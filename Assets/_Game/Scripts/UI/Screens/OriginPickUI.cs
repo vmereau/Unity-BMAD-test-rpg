@@ -13,13 +13,13 @@ namespace Game.UI
     /// Start-menu origin pick (Slate &amp; Bone 30B, MainMenu scene): one word row per <see cref="OriginCatalogSO"/> origin
     /// in the slate column (the picked row stays lit), and the picked origin as a page: its painting
     /// (<see cref="OriginSO.artwork"/>, hidden when null) beside the name, description, Bonus / Skill lines, the
-    /// belongings heading with its list ("sent ahead with the Company baggage cart") or "You arrive with nothing.", and
+    /// belongings heading with its list ("On the Company's wagon") or "You arrive with nothing.", and
     /// Begin. Driven by <see cref="MainMenuUI"/>: <see cref="Show"/> / <see cref="Hide"/>.
     /// </summary>
     public class OriginPickUI : MonoBehaviour
     {
         private const string TAG = "[MainMenu]";
-        public const string BELONGINGS_HEADER = "Sent ahead with the Company baggage cart:";
+        public const string BELONGINGS_HEADER = "On the Company's wagon:";
         public const string NO_BELONGINGS_HEADER = "Belongings";
         public const string NO_BELONGINGS_TEXT = "You arrive with nothing.";
         public const string NONE = "none";

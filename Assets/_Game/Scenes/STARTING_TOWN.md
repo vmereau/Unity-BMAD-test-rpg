@@ -1033,10 +1033,13 @@ Basile Perrin, the warehouse clerk (spec-place-warehouse-manager; quest `docs/Wo
 
 ## Stolen belongings (`Quests/StolenBelongings`, hand-owned)
 
-What the player sent ahead (spec-stolen-belongings-quest; `docs/World/Quests/StolenBelongings.md`). `BelongingsCrate`, unlocked and
+What came on the convoy's wagon (spec-stolen-belongings-quest; `docs/World/Quests/StolenBelongings.md`). `BelongingsCrate`, unlocked and
 nobody's, on the south side of the warehouse cellar's main room (17.35, 0.1, 51.3), inside `RA_WarehouseCellar`: opening it sets
 `WorldFact_Belongings_Found`. The root's `FactStock` fills it with the picked origin's belongings (done fact
 `WorldFact_Belongings_CrateFilled`); a `FactRemovedObject` hides it for the Wretch. It cuts its own hole in the NavMesh.
+
+`UnloadedWagon` on the beach west of the quay (-6.9, 61): a copy of the Company yard's `ConvoyWagon` without its load, with one carving obstacle in place
+of its bake volumes. It stands clear of the dock worker's way. It is there from the start: nobody can see it before the arrival.
 
 ---
 

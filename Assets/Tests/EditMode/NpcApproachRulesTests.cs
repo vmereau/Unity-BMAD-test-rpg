@@ -32,6 +32,19 @@ namespace Tests.EditMode
         [Test] public void IsInRadius_FloorAbove_False() => Assert.IsFalse(NpcApproachRules.IsInRadius(2f, 3.5f, 8f, 3f));
         [Test] public void GivesUpWaiting_BeforeTimeout_False() => Assert.IsFalse(NpcApproachRules.GivesUpWaiting(19.9f, 20f));
         [Test] public void GivesUpWaiting_AtTimeout_True() => Assert.IsTrue(NpcApproachRules.GivesUpWaiting(20f, 20f));
+
+        private static float Quiet(bool cursorLocked = true, bool playerUp = true, bool playerFighting = false) =>
+            NpcApproachRules.QuietFor(1f, 0.5f, cursorLocked, playerUp, playerFighting);
+
+        [Test] public void QuietFor_PlayerFree_AddsUp() => Assert.AreEqual(1.5f, Quiet(), 0.0001f);
+        [Test] public void QuietFor_DialogueOrMenuOpen_StartsAgain() => Assert.AreEqual(0f, Quiet(cursorLocked: false));
+        [Test] public void QuietFor_InAFight_StartsAgain() => Assert.AreEqual(0f, Quiet(playerFighting: true));
+        [Test] public void QuietFor_PlayerDown_StartsAgain() => Assert.AreEqual(0f, Quiet(playerUp: false));
+        [Test] public void CallsOff_AFightOnTheWay_True() => Assert.IsTrue(NpcApproachRules.CallsOff(true, true));
+        [Test] public void CallsOff_PlayerDown_True() => Assert.IsTrue(NpcApproachRules.CallsOff(false, false));
+        [Test] public void CallsOff_PlayerFree_False() => Assert.IsFalse(NpcApproachRules.CallsOff(true, false));
+        [Test] public void HasWalkedOff_StillBesideHim_False() => Assert.IsFalse(NpcApproachRules.HasWalkedOff(2.5f, 1.8f));
+        [Test] public void HasWalkedOff_FarAway_True() => Assert.IsTrue(NpcApproachRules.HasWalkedOff(4f, 1.8f));
         [Test] public void IsInRadius_FloorBelow_False() => Assert.IsFalse(NpcApproachRules.IsInRadius(2f, -3.5f, 8f, 3f));
     }
 }

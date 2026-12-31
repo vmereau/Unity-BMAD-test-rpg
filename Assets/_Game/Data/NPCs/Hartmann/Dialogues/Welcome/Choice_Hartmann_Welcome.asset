@@ -19,36 +19,6 @@ MonoBehaviour:
   _mood: 0
   _id: 47fa356f2c96e8048b4a29e0e6bcafb8
   choices:
-  - text: Where are my things?
-    requiredMemory: {fileID: 0}
-    nextNode: {fileID: 11400000, guid: 99623f58627f1de44b02dc8b9c627098, type: 2}
-    closesDialogue: 0
-    dialogueFact: {fileID: 0}
-    extraFacts: []
-    goldCost: 0
-    requiredItem: {fileID: 0}
-    requiredCount: 0
-    giveToNpc: 0
-    requiredCategory: 0
-    hideWhenMissing: 0
-    hideGoodsLabel: 0
-    signal: {fileID: 0}
-    factionActs: []
-  - text: How far is it to the camp?
-    requiredMemory: {fileID: 0}
-    nextNode: {fileID: 11400000, guid: 91f9597c7b34b494b9d746a26a9fbf8c, type: 2}
-    closesDialogue: 0
-    dialogueFact: {fileID: 0}
-    extraFacts: []
-    goldCost: 0
-    requiredItem: {fileID: 0}
-    requiredCount: 0
-    giveToNpc: 0
-    requiredCategory: 0
-    hideWhenMissing: 0
-    hideGoodsLabel: 0
-    signal: {fileID: 0}
-    factionActs: []
   - text: I'd rather go on tonight.
     requiredMemory: {fileID: 0}
     nextNode: {fileID: 11400000, guid: 3fb45a483bf130d41950541b83ad9ac9, type: 2}

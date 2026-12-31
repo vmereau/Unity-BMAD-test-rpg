@@ -27,7 +27,7 @@ written before them.
 ## Audit: 34 quests, 26 to rewrite
 
 **Fine as they are (8):** Shut the Door, Rats on the Shore, The Snare Line, Left in the Meadow, One Calf Short, Before the Count, Counted Once More, and What Was Sent
-Ahead (vague on purpose).
+Ahead (vague on purpose; since 2026-12-31 it is *Unloaded at the Docks*, with a direction to the docks).
 
 ### The texts
 

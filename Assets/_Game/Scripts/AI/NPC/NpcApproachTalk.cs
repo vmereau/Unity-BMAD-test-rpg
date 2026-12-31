@@ -11,7 +11,9 @@ namespace Game.AI
     /// as a toll collector does) and opens <c>_topic</c> as a forced topic; <c>_played</c> is set once the dialogue really
     /// opened, so it never walks up again (expose the same topic through a memory unlocked by <c>_played</c>, not by the
     /// condition: an unanswered plea stays reachable on Talk, and can't be answered before the walk-up forces it again).
-    /// No walk-up while the player is in a fight; reached but a menu still open after <c>_timeout</c> → gives up.
+    /// The player must have been free (up, no menu or dialogue, no fight) for <c>_quietSeconds</c>, both to set off and to speak, so a
+    /// fight that a dialogue starts is never talked into. A fight on the way calls the walk-up off, and he comes again after it.
+    /// Reached but a menu still open after <c>_timeout</c> → gives up.
     /// An aborted walk-up (hit, timeout, hostile) re-arms once the player has left the radius. Runtime state is not saved.
     /// Needs <see cref="EntityBrain"/>, <see cref="NPCPresence"/> and <see cref="EntityHealth"/> on the same GameObject.
     /// </summary>
@@ -36,6 +38,8 @@ namespace Game.AI
         [SerializeField, Min(0.5f)] private float _talkDistance = 1.8f;
         [Tooltip("Seconds the NPC tries to reach the player before giving up.")]
         [SerializeField, Min(1f)] private float _timeout = 20f;
+        [Tooltip("Seconds the player must have been free (no menu, dialogue or fight) before the NPC sets off, and before it speaks.")]
+        [SerializeField, Min(0f)] private float _quietSeconds = 1.5f;
 
         private EntityBrain _brain;
         private NPCPresence _presence;
@@ -45,6 +49,7 @@ namespace Game.AI
         private bool _armed = true;
         private bool _valid;
         private float _waitedAtPlayer; // reached, waiting for a menu to close
+        private float _quietFor;       // seconds the player has been free
 
         private void Awake()
         {
@@ -91,6 +96,7 @@ namespace Game.AI
             if (!inRadius)
             {
                 _armed = true;
+                _quietFor = _quietSeconds; // a player who walks in is busy or not from his first frame in the radius
                 return;
             }
 
@@ -98,11 +104,13 @@ namespace Game.AI
             if (wsm == null) return;
             bool playerUp = !player.Damageable.IsDead && !player.Damageable.IsUnconscious;
             bool playerFighting = EntityBrain.IsAnyFighting(player);
+            _quietFor = NpcApproachRules.QuietFor(_quietFor, Time.deltaTime, CursorManager.IsLocked, playerUp, playerFighting);
             bool npcFree = _brain.IsInNonCombatRoutine && !_health.IsDead && !_health.IsUnconscious;
             bool hostile = PlayerRelationship.AreHostile(_member.Faction, player.Faction);
             // Sight (a raycast) last, only once every cheap gate passed.
             if (!NpcApproachRules.ShouldApproach(wsm.GetFact(_condition), wsm.GetFact(_played), _armed, CursorManager.IsLocked,
                     playerUp, playerFighting, npcFree, hostile, true, true)) return;
+            if (_quietFor < _quietSeconds) return;
             if (_needsSight && !_brain.SeesTheftBy(player)) return;
 
             if (!_brain.BeginIntercept(player, _talkDistance, _timeout)) return;
@@ -113,10 +121,39 @@ namespace Game.AI
 
         private void TickApproaching(FactionMember player)
         {
+            // The player spoke to him first, on the way or beside him, and has answered: nothing is left to ask.
+            WorldStateManager wsm = WorldStateManager.Instance;
+            if (wsm != null && wsm.GetFact(_played))
+            {
+                if (!CursorManager.IsLocked) return; // that talk is still open
+                _brain.EndIntercept();
+                EndEncounter("already asked", rearm: false);
+                return;
+            }
+
+            // His own fight with the player is no interruption by somebody else: he doesn't come back to chat right after it.
+            if (_brain.IsFightingOrEngaging(player))
+            {
+                if (!_brain.IsFighting(player)) return; // staggered: he engages once he is up
+                _brain.ClearIntercept();
+                EndEncounter("the player attacked him", rearm: false);
+                return;
+            }
+
+            bool playerUp = !player.Damageable.IsDead && !player.Damageable.IsUnconscious;
+            bool playerFighting = EntityBrain.IsAnyFighting(player);
+            _quietFor = NpcApproachRules.QuietFor(_quietFor, Time.deltaTime, CursorManager.IsLocked, playerUp, playerFighting);
+            if (NpcApproachRules.CallsOff(playerUp, playerFighting))
+            {
+                _brain.EndIntercept();
+                EndEncounter("the player is in a fight or down, he comes again later", rearm: true);
+                return;
+            }
+
             switch (_brain.Intercept)
             {
                 case EntityBrain.InterceptStatus.Reached:
-                    OpenTopic();
+                    OpenTopic(player);
                     return;
                 case EntityBrain.InterceptStatus.Approaching:
                     return; // the intercept's own timeout ends a chase the NPC can't win
@@ -127,7 +164,7 @@ namespace Game.AI
             }
         }
 
-        private void OpenTopic()
+        private void OpenTopic(FactionMember player)
         {
             // A menu opened since he reached the player: wait, but not forever (the brain stops its own timeout once the
             // target is reached).
@@ -137,6 +174,16 @@ namespace Game.AI
                 if (!NpcApproachRules.GivesUpWaiting(_waitedAtPlayer, _timeout)) return;
                 _brain.EndIntercept();
                 EndEncounter("a menu stayed open", rearm: false);
+                return;
+            }
+
+            // A dialogue has just closed: it may start a fight, and it is no moment to be spoken to again.
+            if (_quietFor < _quietSeconds) return;
+            Vector3 offset = player.Transform.position - transform.position;
+            if (NpcApproachRules.HasWalkedOff(new Vector2(offset.x, offset.z).magnitude, _talkDistance))
+            {
+                _brain.EndIntercept();
+                EndEncounter("the player walked off, he follows", rearm: true);
                 return;
             }
 

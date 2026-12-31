@@ -41,5 +41,5 @@ He used to bring goods up by barge until the storm brought half a cliff down int
 
 ## Dialogue Writing Rules (NPC-specific)
 
-- He is the one who explains the blocked river and the baggage cart in everyday words
+- He is the one who explains the blocked river in everyday words, and that the workers' bags stay on his wagon until the docks
 - He gives the stew once, without asking for anything

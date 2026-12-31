@@ -22,6 +22,10 @@
 - **Why the road and not the river:** people and goods normally take the river. A recent storm brought down a landslide that blocks it and has to be
   cleared, so this convoy takes the road. The player sees the slide from the road.
 - **Until the slide is cleared, the docks are on hold** and goods go by the road, which stays the camp's supply route after the introduction.
+- **A cinematic before the gameplay** explains the storm, the blocked river and why the convoy takes the road (the user, 2026-12-31). Sergeant Hartmann no longer
+  does. Not made yet: until then only Lorenz and one bark on the road say it.
+- **The workers' belongings travel with them** on the convoy's wagon (the user, 2026-12-31). At the camp it goes to the docks to be unloaded, and the belongings
+  quest starts there, not on the pass.
 - **The plan of the pass is agreed** (map: `../Areas/area-001/mountain-pass-plan.png`, spec: `spec-area-1-design-mountain-pass.md`, approved, nothing built).
   In the convoy's order: a tunnel whose gate shuts behind the last wagon, the night camp, one stone bridge built by the Company on far older footings,
   the corner with the view, a hairpin above the landslide, the valley, the camp's gate. 1,136 m, about 6 min at a walk.
@@ -81,8 +85,7 @@
 
 - `WorldFact_Arrival_Done` opens Fabien, *The Warden's Errand*, two topics each of Brossard, Tellier and Stefan, Esteban's snares, and Brossard's
   glossary entry. It has to be set at the end of the new introduction, whatever the player did.
-- The five origins must work. The belongings were sent ahead on the Company's baggage cart (`../player-origins.md`), and the player now travels with
-  a convoy: somebody has to say that this isn't the same cart.
+- The five origins must work. The belongings are on the convoy's wagon (`../player-origins.md`).
 - The war closes the pass just after the player's batch (`story-spine.md`).
 - Skippable on a second game. Saving must work during the evening (`ArrivalSequence` blocks it today). No invisible walls.
 - What later parts remember of it: three facts at most (S3).
@@ -90,7 +93,7 @@
 ## Open
 
 - About 20 game texts still say that barges come and go (proposed as their own task by the pass's session). Rocco's night run needs another way out for its goods.
-- Whether the belongings "sent ahead on the baggage cart" went by road or by river, now that the river is the usual way.
+- The cinematic before the gameplay: its pictures, its text, its length.
 - What the ruins say about the ancients (`story-spine.md`, Mystery 2 and D5).
 - What each activity changes later, and which facts are kept.
 - The worker's name, his loot, and his note.

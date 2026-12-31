@@ -4175,7 +4175,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Sent ahead with the Company baggage cart:'
+  m_text: 'On the Company''s wagon:'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 97e31814db64e1b4981e5c6220ee5097, type: 2}
   m_sharedMaterial: {fileID: 6794572897442622336, guid: 97e31814db64e1b4981e5c6220ee5097, type: 2}

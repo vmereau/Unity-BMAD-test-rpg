@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Hartmann_Welcome_Tonight
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: You can't. The gate on the stone bridge is shut until morning, and the road has no wall on the river side. A carter went over the edge in spring, with his ox. Nobody walks it in the dark.
+  text: You can't. Last week's storm brought half a cliff down, right next to the road, and we haven't finished making it safe. In the dark you don't see where the edge has broken off. The gate on the stone bridge stays shut until morning.
   nextNode: {fileID: 11400000, guid: a3e007b80da979f418ec7928271418ab, type: 2}
   _voiced: 0
   _delivery: 0

@@ -59,9 +59,11 @@ facts are written by `Editor/NPCs/PassCast`, people and places by `Editor/World/
 - **`ArrivalSequence` waits for `PassOpening.IsOver`** (its optional `_opening`) and then starts by itself. This class never sets `Arrival_Done`.
 - **Resumed from facts, not blocked:** `StartAt` reads begun / morning / roll call / done and puts the cast back. The march starts again at the
   lane point nearest to the player. All `Pass_*` facts but `Pass_Done` are cleared at the end.
+- **`Pass_Done` starts the belongings quest** (`CountFact_Belongings_Unloaded_2`). A save made at the camp before the pass existed gets it
+  while it is read (`SaveMigrations`), never after: a fact set after the load reports a finished quest again and pays it twice.
 - **Autosaves** at the very start, after the sergeant's welcome and after the roll call (`SaveSystem.RequestAutosave`): the pass has deadly falls.
 - **Evening:** the sergeant's welcome opens by itself within `welcomeDistance`; the offer is ready after a meal, a fight or `offerPatience`, then
-  Theo comes over (`NpcApproachTalk`, `_needsSight` off: he stands with his back to the camp). Spoken to first, he opens the same topic.
+  Theo comes over (`NpcApproachTalk`, `_needsSight` off: he stands with his back to the camp), once the player has been free of talks and fights for a moment. Spoken to first, he opens the same topic.
 - **Theo dies in every case:** asked along he leads, jumps on the loose rock (`BreakingSlab`), and both fall along `_fallWay` / `_wayDown` (`PassOpeningRules.FallAlong`: straight down to the slope, then along it); refused or ignored he is found dead at the roll call (`KillWorker`).
   He goes on when the player is ahead of him (`WorkerGoesOn`), or a player waiting at the ledge would wait for ever.
 - **The loose rock breaks under the player too.** With it gone the ledge is still the only way to the ruins and back: gaps of 4.1 (a running jump), 2.4 and 2.4 m

@@ -33,11 +33,12 @@
 | **Voice** | Lent for now (`_voiceIsTemporary`): no line recorded |
 
 **Sample line:**
-> "Only fists, no weapons. Whoever falls down first has lost, and we're still friends after it."
+> "How about a little friendly sparring, to loosen them up? Only fists, no weapons. Whoever falls down first has lost."
 
 ## Background
 
-He offers the friendly fist fight, which is where the player learns to block, step back and hit after a miss. Beaten, he gives the player his beer.
+He offers the friendly fist fight, which is where the player learns to block, step back and hit after a miss. Beaten, he gives the player his beer, or asks for it when it was taken from his pocket
+during the fight (`NpcLacksItemFact_Viktor_Beer`, topic `BeerGone`): he never hands over what he no longer has.
 
 ## Dialogue Writing Rules (NPC-specific)
 

@@ -18,9 +18,9 @@ gives three things:
 | Optional starting skill | **Yes** |
 | Belongings: gold and origin items | **No**. Always taken on arrival |
 
-The belongings are the bait. The recruiter promised they would travel separately (a baggage cart / sealed chest) and be
-handed back at the camp. They never are. When the player asks about them, everyone in authority denies the cart ever
-existed and tells them to forget it. The player should come away understanding that the "starting gear" was a lure and
+The belongings are the bait. They travel with the player, on the convoy's wagon, and should be handed back at the camp. They never
+are: the wagon goes to the docks, and what comes off it is counted as the Company's. Anyone in authority who is asked says so and tells
+the player to forget it. (Until 2026-12-31 they were sent ahead on a baggage cart that everyone denied.) The player should come away understanding that the "starting gear" was a lure and
 that they have been robbed. Only the stat bonus and the skill remain, because the Company can't take what's in their
 head and hands.
 
@@ -54,8 +54,8 @@ would be the blunter alternative.
 lines, XP) may be revisited later.
 
 The narrative premise ("a destitute young man fleeing a homeland at war") still holds. Every origin is someone with
-nowhere else to go. The Wretch is the literal version of it, and the others had *something* left and were talked into
-sending it ahead.
+nowhere else to go. The Wretch is the literal version of it, and the others had *something* left and put it on the
+Company's wagon.
 
 ## Player flow
 
@@ -63,19 +63,19 @@ sending it ahead.
    pick. A start menu doesn't exist yet (today a new game only starts on project launch or via
    `SaveSystem.RestartNewGame` from the death screen), so the menu is a prerequisite: its own spec, or part of the
    origins spec. The screen lists each origin with its stat bonus, skill and belongings.
-   Belongings are labelled as "sent ahead with the Company baggage cart", which is the promise in the contract.
-2. **Arrival.** Stats and skill are applied at once. The belongings were already taken in transit: they never reach the
-   player's inventory in Area 1. At the arrival gate a guard / clerk line can confirm "your effects come up with the
-   cart" as a final reassurance before the escort.
+   Belongings are listed under "On the Company's wagon:".
+2. **Arrival.** Stats and skill are applied at once. The belongings are on the wagon: they never reach the
+   player's inventory on the way. In the night camp Lorenz says that they are unloaded at the docks, and Sergeant Hartmann repeats it at the
+   camp's gate.
 3. **Asking.** After event-001 (`WorldFact_Arrival_Done`), NPCs in authority get a **"Where are my belongings?"**
    topic, shown only when the origin had belongings.
-   - **First cut: Brossard only.** He is cold and final: there is no cart and no record of one. The player came in with
+   - **First cut: Brossard only.** He is cold and final: everything on a Company wagon is the Company's. The player came in with
      what they're wearing and should forget it and think about their debt. His line alone has to make the theft
-     clear: the denial is too flat, and too practiced, to be a mistake.
-   - *Later:* escort / gate guards ("What cart?"), the storekeeper / Debt Manager (nothing in the ledger, but "lost"
-     goods can be bought back on credit), and **Hobb**, who says it plainly: nobody's cart ever arrives, it's how they
-     get men to come.
-4. **Close.** Since 2026-12-23: a journal quest from the start of the game (*What Was Sent Ahead*), closed by finding the
+     clear.
+   - *Later:* escort / gate guards ("Ask at the docks."), the storekeeper / Debt Manager (nothing in the ledger, but "lost"
+     goods can be bought back on credit), and **Hobb**, who says it plainly: nobody ever gets back what was on the
+     wagon.
+4. **Close.** Since 2026-12-23: a journal quest (*Unloaded at the Docks*), since 2026-12-31 from the camp's gate on, closed by finding the
    crate in the warehouse cellar. Asking Brossard is optional and adds a note to it.
 
 ## Possible payoffs (later specs, not in the first cut)

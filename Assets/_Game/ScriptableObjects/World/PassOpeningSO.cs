@@ -26,7 +26,7 @@ namespace Game.World
         }
 
         [Header("State: kept for later parts")]
-        [Tooltip("The opening is over: the arrival at the camp may start.")]
+        [Tooltip("The opening is over: the arrival at the camp may start, and the quest about the player's belongings.")]
         public WorldFact doneFact;
         [Tooltip("The player was there when the worker fell.")]
         public WorldFact sawFallFact;

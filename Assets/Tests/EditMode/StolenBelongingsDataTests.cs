@@ -14,7 +14,7 @@ using UnityEngine.SceneManagement;
 namespace Tests.EditMode
 {
     /// <summary>
-    /// The quest StolenBelongings (spec-stolen-belongings-quest): starts for every origin but the Wretch, ends on opening
+    /// The quest StolenBelongings (spec-stolen-belongings-quest): starts at the camp's gate for every origin but the Wretch, ends on opening
     /// the crate, whose content is the picked origin's belongings. Also: no container is named after its owner or the
     /// Company (spec-camp-playtest-fixes).
     /// </summary>
@@ -45,10 +45,12 @@ namespace Tests.EditMode
         private static Object Ref(Object target, string field) => new SerializedObject(target).FindProperty(field).objectReferenceValue;
 
         [Test]
-        public void Quest_StartsWithTheOrigin_AndEndsOnTheCrate()
+        public void Quest_StartsAtTheCampsGate_AndEndsOnTheCrate()
         {
             var quest = Load<QuestSO>("Data/Quests/StolenBelongings/Quest_StolenBelongings.asset");
-            Assert.AreEqual("WorldFact_Origin_HadBelongings", quest.startPart.fact.name);
+            var unloaded = (CountFact)quest.startPart.fact;
+            Assert.AreEqual(2, unloaded.Needed, "both: he had belongings, and the road over the pass is behind him");
+            CollectionAssert.AreEquivalent(new[] { "WorldFact_Origin_HadBelongings", "WorldFact_Pass_Done" }, unloaded.Facts.Select(f => f.name));
             Assert.AreEqual("WorldFact_Belongings_Found", quest.completedParts.Single().fact.name);
             Assert.IsEmpty(quest.failedParts);
             Assert.AreEqual("DialogueFact_Warden_Belongings", quest.notes.Single().fact.name);
@@ -85,6 +87,36 @@ namespace Tests.EditMode
             Object excuse = Ref(first, "nextNode");
             Assert.AreEqual("Text_Warden_Belongings_Excuse", excuse.name);
             Assert.AreEqual("Text_Warden_Belongings_2", Ref(excuse, "nextNode").name);
+        }
+
+        [Test]
+        public void NoTextOfTheRoadOrTheQuest_SaysTheBelongingsWentAhead()
+        {
+            string[] folders = { "Hartmann", "Viktor", "Lorenz", "Theo", "Warden" };
+            foreach (string guid in AssetDatabase.FindAssets("t:DialogueNode", folders.Select(f => "Assets/_Game/Data/NPCs/" + f).ToArray()))
+            {
+                var node = AssetDatabase.LoadAssetAtPath<DialogueNode>(AssetDatabase.GUIDToAssetPath(guid));
+                StringAssert.DoesNotContain("baggage cart", node.text, node.name);
+            }
+            var quest = Load<QuestSO>("Data/Quests/StolenBelongings/Quest_StolenBelongings.asset");
+            foreach (string text in new[] { quest.title, quest.description, quest.startPart.entry, quest.notes.Single().entry })
+            {
+                StringAssert.DoesNotContain("ahead", text);
+                StringAssert.DoesNotContain("baggage cart", text);
+            }
+        }
+
+        [Test]
+        public void Viktor_ReactsToHisBeer_WhenItIsAlreadyGone()
+        {
+            var thanks = Load<NPCMemoryEntrySO>("Data/NPCs/Viktor/Memories/Mem_Viktor_Thanks.asset");
+            var gone = Load<NPCMemoryEntrySO>("Data/NPCs/Viktor/Memories/Mem_Viktor_BeerGone.asset");
+            CollectionAssert.Contains(thanks.invalidationConditions.Select(f => f.name), "NpcLacksItemFact_Viktor_Beer", "he can't hand over what he lost");
+            CollectionAssert.AreEquivalent(new[] { "WorldFact_Pass_Won", "NpcLacksItemFact_Viktor_Beer" }, gone.unlockConditions.Select(f => f.name));
+            CollectionAssert.AreEquivalent(new[] { "DialogueFact_Viktor_Beer", "DialogueFact_Viktor_BeerGone" }, gone.invalidationConditions.Select(f => f.name));
+            var lacks = Load<NpcLacksItemFact>("Data/Facts/NpcLacksItemFact_Viktor_Beer.asset");
+            Assert.AreEqual("NPC_Viktor", lacks.Npc.name);
+            Assert.AreEqual("Item_Beer", lacks.Item.name);
         }
 
         [Test]

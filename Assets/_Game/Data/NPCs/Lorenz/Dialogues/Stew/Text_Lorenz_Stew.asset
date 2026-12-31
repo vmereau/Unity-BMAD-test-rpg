@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Lorenz_Stew
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: There is. Salt pork, turnips, and an onion I was saving for myself. Here, take a bowl. Eat it while it's hot, it helps against the bruises as well. I drove over every stone on that road today, so I know you have some.
+  text: There is. Salt pork, turnips, and an onion I was saving for myself. Here, take a bowl. Eat it while it's hot, it helps against the bruises as well. You've walked over every stone on that road today, so your feet will be glad of it too.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

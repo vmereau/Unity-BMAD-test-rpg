@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: Quest_StolenBelongings
   m_EditorClassIdentifier: Game::Game.Quest.QuestSO
   questId: StolenBelongings
-  title: What Was Sent Ahead
+  title: Unloaded at the Docks
   giver: 
-  description: The recruiter promised that my belongings would travel ahead on the Company's baggage cart. There is no cart at the camp, but my things must be somewhere in it.
+  description: My belongings came over the mountains on the Company's wagon. It went on to the docks to be unloaded, and I haven't seen my things since.
   startPart:
-    fact: {fileID: 11400000, guid: f34cafdc7d0b56440afd7dcc02dfa3fe, type: 2}
-    entry: The recruiter had me send my belongings ahead on the Company's baggage cart. I walked in with nothing, and I have seen no cart. My things must be somewhere in this camp.
+    fact: {fileID: 11400000, guid: 919f602b0a89b864c915f2d9fbe31a4a, type: 2}
+    entry: We've reached the camp. The wagon with my belongings goes straight to the docks to be unloaded, so that's where I have to get them back.
   completedParts:
   - fact: {fileID: 11400000, guid: c1f1dbb5b8121ab4aa00f6729dacaf4c, type: 2}
     entry: My belongings were in a crate in the warehouse cellar, set aside with the rest of the Company's goods. They were never going to give them back.
@@ -26,12 +26,12 @@ MonoBehaviour:
   joinChainOf: {fileID: 0}
   joinChainClosedEntry: 
   steps:
-  - title: Find my belongings
-    description: Search the camp for my belongings. Someone put them away somewhere.
+  - title: Get my belongings back
+    description: 'Find out where my belongings were put when the wagon was unloaded. The docks are by the river, behind the Company''s warehouse: up the long ramp beside the Washing Yard.'
     progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: c1f1dbb5b8121ab4aa00f6729dacaf4c, type: 2}
       entry: 
   notes:
   - fact: {fileID: 11400000, guid: 188cb383e546f6f47b6547370ca05fbc, type: 2}
-    entry: I asked Warden Brossard. He says there is no cart, and that if there was one, it was lost on the road. I don't believe him. Everything that comes into this camp goes through the warehouse.
+    entry: I asked Warden Brossard. He says that everything that is unloaded from the wagon is counted as the Company's, my things as well. Then they must still be somewhere in the warehouse.

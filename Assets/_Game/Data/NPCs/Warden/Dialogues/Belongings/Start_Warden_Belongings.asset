@@ -12,7 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac92814fd7f780849a2ffc435cc5ae4b, type: 3}
   m_Name: Start_Warden_Belongings
   m_EditorClassIdentifier: Game::Game.Dialogue.StartDialogueNode
-  text: Where are my belongings? They were sent ahead on the Company baggage cart.
+  text: Where are my belongings? They came here with me, on the Company's wagon.
   nextNode: {fileID: 11400000, guid: a954def828fde1a4b9401d237eb14aba, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: 9f7413b0e456e884e94ded5973bbda26
   dialogueFact: {fileID: 11400000, guid: 188cb383e546f6f47b6547370ca05fbc, type: 2}
+  shunnedAccess: 0
+  shunnedQuest: {fileID: 0}

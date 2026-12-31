@@ -500,7 +500,7 @@ namespace Game.Core
             _autosavePending = false;
             _onLoadStarted?.Raise(true);
 
-            WorldStateManager.Instance?.RestoreFacts(data.worldFacts);
+            WorldStateManager.Instance?.RestoreFacts(SaveMigrations.Facts(data.worldFacts));
             WorldStateManager.Instance?.RestoreRecipeCrafts(data.recipeCrafts);
             WorldStateManager.Instance?.RestoreDailyRations(data.dailyRations);
             WorldStateManager.Instance?.RestoreJournalSeen(data.journalSeen);

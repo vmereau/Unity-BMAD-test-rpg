@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Barks_Hartmann_Slide
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
   _entries:
-  - id: 1
-    text: Look down at the river. That's the cliff that fell in the storm. No barge gets past it, so the docks are closed until it's cleared.
+  - id: 2
+    text: Look down at the river. That's the cliff that fell in the storm. No barge gets past it until it's cleared, so everything comes over this road.
     delivery: 0
-  _nextId: 2
+  _nextId: 3

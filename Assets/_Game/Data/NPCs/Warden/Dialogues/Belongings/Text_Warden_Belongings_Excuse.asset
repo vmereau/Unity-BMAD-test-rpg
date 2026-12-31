@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Warden_Belongings_Excuse
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: And if there had been, it went off the road below the pass. Carts do. Nobody wrote down what was on it.
+  text: It was a Company wagon, and a Company wagon carries Company goods. Did anybody promise you in writing that you would get something back? No. They never do.
   nextNode: {fileID: 11400000, guid: 0963a383e8f50c947ad6a48078ef501c, type: 2}
   _voiced: 0
   _delivery: 0

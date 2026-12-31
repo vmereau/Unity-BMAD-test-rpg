@@ -69,8 +69,8 @@ Brossard runs Altenau Camp for the Company. He uses punishment as theater: every
   whiffed (known humanoid reach gap, `deferred-work.md`).
 - Stripped beat (spec-player-origins): one-shot topic `Dialogues/Belongings/Start_Warden_Belongings` ("Where are my
   belongings?") via `Mem_Warden_Belongings`: unlocks on `WorldFact_Arrival_Done` + `WorldFact_Origin_HadBelongings` (never for
-  the Wretch), invalidated by `DialogueFact_Warden_Belongings` or `WorldFact_Belongings_Found`. He denies any baggage cart exists, then says
-  that if there was one it was lost on the road (`Text_Warden_Belongings_Excuse`, not voiced yet). Asking adds a note to
+  the Wretch), invalidated by `DialogueFact_Warden_Belongings` or `WorldFact_Belongings_Found`. He says that what came off the
+  convoy's wagon was counted as the Company's, and that nobody promised anything in writing (`Text_Warden_Belongings_Excuse`). Texts of 2026-12-31, not voiced yet. Asking adds a note to
   `Quest_StolenBelongings` (`docs/World/Quests/StolenBelongings.md`).
 - SmugglersTunnel (quest giver and turn-in): `Dialogues/Smuggling/` ("Tellier said you wanted to see me.", one version per
   Counted Twice ending: `Mem_Warden_Smuggling_Venn` / `_Pim`, both set `DialogueFact_Warden_Smuggling_Assigned`, shared tail

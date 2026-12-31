@@ -188,9 +188,11 @@ the exception goes above the everyday block. Sleep blocks can also list `otherBe
   `FactionMember`, else error + disabled): the NPC walks up to the player **once** and opens a topic itself. While
   `_condition` is true and `_played` false, the player within `_noticeRadius` (flat, ±3 m height) and seen
   (`EntityBrain.SeesTheftBy`: the witness vision cone, so the NPC needs a witness profile; `_needsSight` off skips it, for somebody who stands with his back to the player, as Theo on the mountain pass), the NPC free
-  (`IsInNonCombatRoutine`, conscious; asleep / fighting = not free), the player in no fight (`EntityBrain.IsAnyFighting`), not hostile and the cursor locked →
+  (`IsInNonCombatRoutine`, conscious; asleep / fighting = not free), the player in no fight (`EntityBrain.IsAnyFighting`), not hostile and the cursor locked, the last three
+  for `_quietSeconds` (1.5 s; a `DialogueBrawl` starts a frame or more after its dialogue closed) →
   `BeginIntercept` → `Reached` → `RequestForcedTopic` (chain end closes) → `_played` set only if it really opened. Aborted /
-  refused, or reached but a menu still open after `_timeout` (the brain's own timeout stops at Reached) → waits until the player leaves the radius. Pure gate `NpcApproachRules` (`NpcApproachRulesTests`). Expose the
+  refused, or reached but a menu still open after `_timeout` (the brain's own timeout stops at Reached) → waits until the player leaves the radius. A fight or a knockout on the way calls it off and
+  re-arms at once: he comes again when the player has been free for that long. The quiet time counts before he speaks too. Spoken to first (`_played` already set), or attacked himself, he doesn't come again. Pure gate `NpcApproachRules` (`NpcApproachRulesTests`). Expose the
   same topic through a memory **unlocked by `_played`** (not the condition), so an Escape-closed plea stays reachable on
   Talk and can't be answered before the walk-up forces it again. The Quest Explorer doesn't index it:
   `_played` reads "never set". First user: Nando after his arena loss (`Data/NPCs/Ebb/CLAUDE.md`).
