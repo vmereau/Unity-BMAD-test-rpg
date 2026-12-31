@@ -23,6 +23,7 @@
 | `Wilds/WOLF_MEADOW_CONCEPTS.md` | Generating or judging a wolf meadow artwork (M1–M6), or before building the wolves' bowl, den, drag trail and the first patch of designed forest (captures, prompts, build brief, verdicts) |
 | `Wilds/BLACK_FIRS_CONCEPTS.md` | Generating or judging an artwork of the Felling or the Black Firs (B1–B5), or before building the wood camp, the charcoal clamp or the dark glade (captures, prompts, build brief, as built) |
 | `Wilds/OLD_BEECHES_CONCEPTS.md` | Generating or judging an artwork of the Old Beeches (O1–O4), or before building the hunting camp, the old watchtower or the back valley (captures, prompts, build brief, as built) |
+| `Pass/ROCK_BRIDGE_CONCEPTS.md` | Generating or judging a rock bridge artwork (R1–R7), or before building the hidden way in, the rock arch or the broken ledge to the pass's ruins (captures, prompts, build brief, verdicts) |
 
 ---
 
