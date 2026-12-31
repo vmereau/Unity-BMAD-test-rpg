@@ -12,6 +12,8 @@ namespace Game.World
     /// <summary>Pure decisions behind <see cref="PassOpening"/> (tested by <c>PassOpeningRulesTests</c>).</summary>
     public static class PassOpeningRules
     {
+        private const float TUMBLE_SHARE = 0.65f, SLOWEST_TUMBLE = 6f;    // of the speed at the first hit; metres a second
+
         /// <summary>
         /// Over once its own fact or the arrival's is set (a save from before the pass existed never plays it). Otherwise the furthest
         /// stage its facts tell: nothing yet = a new game.
@@ -35,7 +37,7 @@ namespace Game.World
             metSergeant && (ate || fought || secondsSinceMet >= patience);
 
         /// <summary>
-        /// The worker leading the player to the old bridge goes on when the player is near him, or already closer to the bridge. He jumps
+        /// The worker leading the player to the broken ledge goes on when the player is near him, or already closer to it. He jumps
         /// (<paramref name="last"/>) only with the player near.
         /// </summary>
         public static bool WorkerGoesOn(float playerDistance, float followDistance, float playerToEdge, float workerToEdge, bool last) =>
@@ -78,5 +80,33 @@ namespace Game.World
 
         /// <summary>Metres fallen after <paramref name="seconds"/>.</summary>
         public static float Fallen(float seconds) => 0.5f * 9.81f * seconds * seconds;
+
+        /// <summary>
+        /// Something falling off a cliff: straight down from the first point to the second (the first ground under it), then tumbling along
+        /// the others at a share of the speed it hit with. False, at the last point, once it is there.
+        /// </summary>
+        public static bool FallAlong(IReadOnlyList<Vector3> way, float seconds, out Vector3 at)
+        {
+            at = way[way.Count - 1];
+            if (way.Count < 2) return false;
+            float drop = Mathf.Max(0f, way[0].y - way[1].y), hit = Mathf.Sqrt(2f * drop / 9.81f);
+            if (seconds < hit)
+            {
+                at = way[0] + Vector3.down * Fallen(seconds);
+                return true;
+            }
+            float left = (seconds - hit) * Mathf.Max(SLOWEST_TUMBLE, TUMBLE_SHARE * 9.81f * hit);
+            for (int i = 2; i < way.Count; i++)
+            {
+                float leg = Vector3.Distance(way[i - 1], way[i]);
+                if (left < leg)
+                {
+                    at = Vector3.Lerp(way[i - 1], way[i], left / leg);
+                    return true;
+                }
+                left -= leg;
+            }
+            return false;
+        }
     }
 }

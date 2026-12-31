@@ -63,5 +63,31 @@ namespace Tests.EditMode
             Assert.AreEqual(b, PassOpeningRules.Leap(a, b, 1f, 1f));
             Assert.AreEqual(60.9f, PassOpeningRules.Leap(a, b, 1f, 0.5f).y, 0.001f);
         }
+    
+        [Test]
+        public void FallAlong_DropsStraightThenFollowsTheSlopeToItsEnd()
+        {
+            var way = new List<Vector3> { new Vector3(0f, 60f, 0f), new Vector3(0f, 38f, 0f), new Vector3(5f, 20f, 8f), new Vector3(12f, -4f, 18f) };
+            Assert.IsTrue(PassOpeningRules.FallAlong(way, 1f, out Vector3 at));
+            Assert.AreEqual(0f, at.x + at.z, 0.001f, "straight down first");
+            Assert.AreEqual(60f - 4.905f, at.y, 0.001f);
+            float last = at.y;
+            float seconds = 1f;
+            while (PassOpeningRules.FallAlong(way, seconds += 0.05f, out at) && seconds < 20f)
+            {
+                Assert.LessOrEqual(at.y, last + 0.001f, "never up again");
+                last = at.y;
+            }
+            Assert.AreEqual(way[3], at);
+            Assert.Less(seconds, 8f);
+        }
+
+        [Test]
+        public void FallAlong_WithoutAPlaceToGo_IsThereAtOnce()
+        {
+            var one = new List<Vector3> { new Vector3(1f, 2f, 3f) };
+            Assert.IsFalse(PassOpeningRules.FallAlong(one, 0f, out Vector3 at));
+            Assert.AreEqual(one[0], at);
+        }
     }
 }

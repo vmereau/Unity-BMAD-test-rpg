@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Hartmann_RollCall_Saw
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: So the bridge really did give way under him. I said it was closed, and I said why.
+  text: So the ledge really did give way under him. I told him not to go there, and I told him why.
   nextNode: {fileID: 11400000, guid: ac4794c39129b414b9032ce2bb50fd3c, type: 2}
   _voiced: 0
   _delivery: 0

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Barks_Theo_FollowMe
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
   _entries:
-  - id: 1
-    text: This way. The old bridge is right over there.
+  - id: 2
+    text: This way, behind the rocks. There's a rock bridge down there.
     delivery: 0
-  _nextId: 2
+  _nextId: 3

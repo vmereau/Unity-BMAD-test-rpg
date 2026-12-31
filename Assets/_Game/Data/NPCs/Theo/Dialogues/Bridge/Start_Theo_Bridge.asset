@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac92814fd7f780849a2ffc435cc5ae4b, type: 3}
   m_Name: Start_Theo_Bridge
   m_EditorClassIdentifier: Game::Game.Dialogue.StartDialogueNode
-  text: About the old bridge.
+  text: About the ruins.
   nextNode: {fileID: 11400000, guid: ac2bcbc51fdf69b47b8f5ca1d912bd5c, type: 2}
   _voiced: 0
   _delivery: 0

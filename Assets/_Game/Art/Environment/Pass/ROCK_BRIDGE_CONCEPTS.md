@@ -201,7 +201,7 @@ stony ground at the turn-off, no grass on the arch or the ledge except in cracks
 
 ---
 
-## Build plan (2026-12-31, waits for the user's go-ahead)
+## Build plan (2026-12-31, agreed by the user)
 
 **Pipeline:** the pass's own. `build_mountain_pass.py` (Blender, headless) stays the only source of sizes, `MountainPassBuilder` makes the prefab,
 `pass.json` the ground, `pass-dressing.json` the boulders, `PassOpeningPlacer` the fall.
@@ -248,3 +248,19 @@ breaks. Kit materials stay untouched.
 goes over the rock arch, the storm cracked the ledge behind it. Theo: the rock has always been there, one jump and we are over.
 
 **Order:** ground → model and its check → prefab, dressing, opening → tests → rebake → captures by day and at 23:00 in Play → **pause**.
+
+---
+
+## As built (2026-12-31)
+
+Captures: `Art/Artworks/Starting area/Rock bridge/built/` (09:00, 13:00, 19:30 and 23:00 in Play). Pieces and contract: `Prefabs/World/MountainPass/CLAUDE.md`.
+
+- **Triangles:** arch and ledge 19,400, way in about 14,500, together about 33,900 of 35,000. With the old bridge gone the pass gains about 11,000.
+- **The ledge runs along a rib of rock** that no artwork shows, 3 to 6 m over it, broken into slabs of uneven height (`SLABS` in `pass_rocks.py`). The ground behind the stones is a slope: without the rib a
+  player walks round the gaps, and a body that touches a slope slides down unhurt. The stones and the ledge are cut back underneath for the same reason.
+- **Falls:** 21 to 28 m in the three gaps, 30 m and more over the ledge's edge. The first 15 m of the arch stand over its own foot: 1 to 17 m there.
+- **Small stones:** walk and jump. A running jump (6.1 m) overshoots them.
+- **The way in** stands behind eight kit rocks. From the west and from the camp's side no floor shows between them. The first ones were kit `SM_Rock_06`, whose colour texture is plain black: never use that piece. Clue: flat stones trodden into its floor, one gap 2.5 m wide.
+- **Theo lands** at (−680.5, −5, 105.2), 3 m from the planned place: a boulder of the gorge bed stood there.
+- **Gone from the night camp:** the lantern at (−664.8, 157.5) and four edge stones that stood in the way in.
+- **Light:** the gorge's south wall is in shadow most of the day, and nothing is lit at 23:00, so the ledge is much darker than in R7. By day two things lighten it: a paler tint on the pass's own rock materials, and the box `Haze_Ledge` (`pass.json` → `water.haze`, `sky` 1.5), which raises the daytime shade while the camera is near the arch, the ledge or the way in. The cliff behind stays darker and bluer than in the artworks. In the opening Theo goes in the evening, by daylight.

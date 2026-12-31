@@ -47,6 +47,16 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Ps_Rock
+    second: {fileID: 2100000, guid: 77578f5063b82414c901808a009b128a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Ps_RockFresh
+    second: {fileID: 2100000, guid: d52e21804194b0c40b17f6f6f97cbd03, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Ps_Rubble
     second: {fileID: 2100000, guid: f304c6732b18aa341b7e74f21675c6ea, type: 2}
   - first:

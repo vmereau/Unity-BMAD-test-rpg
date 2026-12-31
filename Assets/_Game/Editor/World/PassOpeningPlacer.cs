@@ -19,12 +19,13 @@ namespace Game.Editor.World
     /// Puts the opening on the mountain pass into the open StartingTown (spec-area-1-design-mountain-pass), after the pass's ground and
     /// <c>Place Mountain Pass</c>. Two steps with a NavMesh bake between them: <see cref="PlaceCamp"/> (root <c>PassCamp</c>, built anew on
     /// every run: fire, wagon, bedrolls, lanterns; its chests are kept) and <see cref="PlaceOpening"/> (root <c>PassOpening</c>: spots, the
-    /// road's points, gates, slab, the sequence; the convoy under <c>NPCs/Convoy</c>, whose bodies are kept). Neither saves the scene.
+    /// road's points, gates, loose rock, the sequence; the convoy under <c>NPCs/Convoy</c>, whose bodies are kept). Neither saves the scene.
     /// People and lines: <see cref="PassCast"/>.
     /// </summary>
     public static class PassOpeningPlacer
     {
         private const string TAG = "[PassOpeningPlacer]", CAMP = "PassCamp", OPENING = "PassOpening", PASS = "MountainPass", CHESTS = "PassChests";
+        private const int FALL_POINTS = 8;   // between the ledge and the bed
         private const string BEDS = "Assets/_Game/Prefabs/World/Beds/", SEATS = "Assets/_Game/Prefabs/World/Seats/", EVENTS = "Assets/_Game/Data/Events/";
         private const string OX = "Assets/_Game/Prefabs/Entities/Monsters/Monster_OxStalled Variant.prefab";
         private const string GOBLIN = "Assets/_Game/Prefabs/Entities/Monsters/Monster_Goblin Variant.prefab", GOBLINS = "PassGoblins";
@@ -44,7 +45,7 @@ namespace Game.Editor.World
 
         private static readonly (float x, float y, float z)[] Lanterns =
         {
-            (-762.5f, 64f, 166.4f), (-690f, 60.9f, 176.5f), (-669f, 60f, 184.6f), (-655.5f, 60f, 176f), (-664.8f, 60f, 157.5f), (-612.5f, 58.2f, 149.5f), (-585.8f, 57.8f, 74.4f), (-334f, 48.9f, 24f),
+            (-762.5f, 64f, 166.4f), (-690f, 60.9f, 176.5f), (-669f, 60f, 184.6f), (-655.5f, 60f, 176f), (-612.5f, 58.2f, 149.5f), (-585.8f, 57.8f, 74.4f), (-334f, 48.9f, 24f),
         };
 
         // The road down: the ways of pass.json and the arrival road, camp to gate.
@@ -315,27 +316,37 @@ namespace Game.Editor.World
             Handover(brains[PassCast.CARTER].gameObject, config.ateFact, "Item_WorkersSoup");
             Handover(brains[PassCast.FIGHTER].gameObject, PassCast.Talk(PassCast.FIGHTER, "Beer"), "Item_Beer");
 
-            // Theo's last way, the slab, the gates.
+            // Theo's last way: the hidden way in, the rock arch, the ledge. Then the loose rock and the gates.
             Transform[] steps =
             {
-                Point(way, "Step_1", new Vector3(-664.5f, 60f, 162f), 180f, warnings), Point(way, "Step_2", new Vector3(-664.6f, 60f, 143f), 184f, warnings),
-                Point(way, "Step_3", new Vector3(-666f, 60f, 122f), 182f, warnings), Point(way, "Edge", new Vector3(-666.5f, 60.04f, 115.2f), 184f, warnings),
+                Point(way, "Step_1", new Vector3(-690f, 60.9f, 171.5f), 260f, warnings), Point(way, "Step_2", new Vector3(-701.8f, 61.3f, 166.7f), 225f, warnings),
+                Point(way, "Step_3", new Vector3(-709f, 59.6f, 156f), 180f, warnings), Point(way, "Step_4", new Vector3(-709f, 57.2f, 141f), 183f, warnings),
+                Point(way, "Step_5", new Vector3(-711.2f, 58.5f, 113f), 180f, warnings), Point(way, "Step_6", new Vector3(-709f, 59.8f, 89f), 165f, warnings),
+                Point(way, "Edge", new Vector3(-698.9f, 60f, 85.8f), 90f, warnings),
             };
-            Transform jump = Free(way, "JumpTo", new Vector3(-666.9f, 60.04f, 109.2f), 184f), end = Free(way, "FallEnd", OnGround(new Vector3(-664.9f, 0f, 118.8f)), 250f);
-            Transform far = pass.Find("Pieces/FarSlab"), slabAt = Free(way, "FarSlabTrigger", new Vector3(-666.9f, 61f, 108.9f), 184f);
+            // Theo's landing and the trigger go with a rock moved by hand.
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>(MountainPassBuilder.PREFAB_PATH);
+            Transform loose = pass.Find("Pieces/LooseRock"), home = model != null ? model.transform.Find("Pieces/LooseRock") : null;
+            Vector3 moved = loose != null && home != null ? loose.position - pass.TransformPoint(home.localPosition) : Vector3.zero;
+            Transform jump = Free(way, "JumpTo", new Vector3(-695.9f, 60f, 85.8f) + moved, 90f), end = Free(way, "FallEnd", OnGround(new Vector3(-680.5f, 0f, 105.2f)), 250f);
+            // Straight down on the slope under the ledge, then down it to the stream's bed.
+            var fall = new List<Transform>();
+            for (int i = 0; i <= FALL_POINTS; i++) fall.Add(Free(way, $"Fall_{i}", OnGround(Vector3.Lerp(jump.position, end.position, i / (FALL_POINTS + 1f))), 90f));
+            Transform slabAt = Free(way, "LooseRockTrigger", new Vector3(-695.9f, 61f, 85.8f) + moved, 0f);
             slabAt.gameObject.layer = LayerMask.NameToLayer("Ignore Raycast");
             var box = slabAt.gameObject.AddComponent<BoxCollider>();
             box.isTrigger = true;
-            box.size = new Vector3(3.6f, 2f, 2.4f);
+            box.size = new Vector3(2.2f, 2f, 3.2f);
             var slab = slabAt.gameObject.AddComponent<BreakingSlab>();
             Fill(slab, so =>
             {
-                so.FindProperty("_slab").objectReferenceValue = far;
+                so.FindProperty("_slab").objectReferenceValue = loose;
+                List(so, "_wayDown", fall.Append(end));
                 so.FindProperty("_breakCue").objectReferenceValue = Cue("StoneBreak");
                 so.FindProperty("_landCue").objectReferenceValue = Cue("StoneCrash");
                 so.FindProperty("_onSfxRequested").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Object>(EVENTS + "OnSfxRequested.asset");
             });
-            if (far == null) warnings.Add("no Pieces/FarSlab: the bridge does not break");
+            if (loose == null) warnings.Add("no Pieces/LooseRock: nothing gives way under Theo");
 
             Goblins(warnings);
 
@@ -369,6 +380,7 @@ namespace Game.Editor.World
                 List(so, "_lane", points);
                 List(so, "_workerWay", steps);
                 so.FindProperty("_jumpTo").objectReferenceValue = jump;
+                List(so, "_fallWay", fall);
                 so.FindProperty("_fallEnd").objectReferenceValue = end;
                 so.FindProperty("_slab").objectReferenceValue = slab;
                 so.FindProperty("_passageGate").objectReferenceValue = Gate(pass, "PassPortal", warnings);

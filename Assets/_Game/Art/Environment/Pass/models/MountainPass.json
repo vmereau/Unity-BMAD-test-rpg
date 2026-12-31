@@ -1,16 +1,16 @@
 {
  "version": 1,
- "total": 39364,
- "solidTriangles": 9312,
+ "total": 33302,
+ "solidTriangles": 24770,
  "triangles": {
   "StoneBridge_Floor": 22,
-  "StoneBridge_Masonry": 163,
+  "StoneBridge_Masonry": 162,
   "StoneBridge_Dressed": 1340,
   "StoneBridge_Parapet": 836,
   "StoneBridge_Ancient": 1598,
   "BridgeApproach_Floor": 24,
   "BridgeApproach_Masonry": 18,
-  "BridgeApproach_Parapet": 366,
+  "BridgeApproach_Parapet": 236,
   "BridgeGate_Dressed": 984,
   "BridgeGate_Frame": 56,
   "BridgeGate_Masonry": 70,
@@ -22,18 +22,13 @@
   "PassPortal_Dark": 4,
   "PassPortal_Rocks": 622,
   "PassPortal_Parapet": 290,
-  "OldBridge_Body": 5034,
-  "OldBridge_Piers": 4666,
-  "OldBridge_Deck": 814,
-  "OldBridge_Kerbs": 430,
-  "CrackedSlab_Slab": 60,
-  "FarSlab_Slab": 60,
-  "OldBridge_Gallery_Body": 8386,
-  "OldBridge_Gallery_Inside": 4573,
-  "OldBridge_Gallery_Floor": 622,
-  "OldBridge_Gallery_Roof": 390,
-  "OldBridge_Gallery_Kerbs": 170,
-  "FallenBlock_Block": 24,
+  "RockArch_Rock": 6400,
+  "LedgeFace_Rock": 5200,
+  "LedgeNear_Rock": 2300,
+  "LooseRock_Rock": 900,
+  "LedgeStone_1_Rock": 1300,
+  "LedgeStone_2_Rock": 1300,
+  "LedgeFar_Rock": 1898,
   "RuinsArch_Stone": 384,
   "RuinsHall_Stone": 1286,
   "RuinsHall_Floor": 280,
@@ -64,7 +59,9 @@
   "Ps_Rubble",
   "Ps_Wood",
   "Ps_Frame",
-  "Ps_Iron"
+  "Ps_Iron",
+  "Ps_Rock",
+  "Ps_RockFresh"
  ],
  "holes": [
   [
@@ -390,11 +387,38 @@
    ]
   },
   {
-   "name": "OldBridge",
+   "name": "RockArch",
    "position": [
-    -665.011,
+    -711.84,
+    58.718,
+    113.0
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "RockArch_Rock",
+     "part": "Rock",
+     "nav": "walk"
+    },
+    {
+     "object": "RockArch_Solid",
+     "part": "Solid",
+     "nav": "walk"
+    }
+   ]
+  },
+  {
+   "name": "LedgeFace",
+   "position": [
+    -695.0,
     60.0,
-    137.034
+    80.0
    ],
    "yaw": 0.0,
    "walk": [],
@@ -405,65 +429,23 @@
    "goods": [],
    "meshes": [
     {
-     "object": "OldBridge_Body",
-     "part": "Body",
+     "object": "LedgeFace_Rock",
+     "part": "Rock",
      "nav": "walk"
     },
     {
-     "object": "OldBridge_Solid",
-     "part": "Solid",
-     "nav": "walk"
-    },
-    {
-     "object": "OldBridge_Piers",
-     "part": "Piers",
-     "nav": "walk"
-    },
-    {
-     "object": "OldBridge_Deck",
-     "part": "Deck",
-     "nav": "walk"
-    },
-    {
-     "object": "OldBridge_Kerbs",
-     "part": "Kerbs",
-     "nav": "notWalkable"
-    }
-   ]
-  },
-  {
-   "name": "CrackedSlab",
-   "position": [
-    -666.47,
-    60.04,
-    115.438
-   ],
-   "yaw": 0.0,
-   "walk": [],
-   "colliders": [],
-   "notWalkable": [],
-   "lanterns": [],
-   "lights": [],
-   "goods": [],
-   "meshes": [
-    {
-     "object": "CrackedSlab_Slab",
-     "part": "Slab",
-     "nav": "walk"
-    },
-    {
-     "object": "CrackedSlab_Solid",
+     "object": "LedgeFace_Solid",
      "part": "Solid",
      "nav": "walk"
     }
    ]
   },
   {
-   "name": "FarSlab",
+   "name": "LedgeNear",
    "position": [
-    -666.912,
-    60.04,
-    108.898
+    -704.0,
+    60.0,
+    83.0
    ],
    "yaw": 0.0,
    "walk": [],
@@ -474,23 +456,23 @@
    "goods": [],
    "meshes": [
     {
-     "object": "FarSlab_Slab",
-     "part": "Slab",
+     "object": "LedgeNear_Rock",
+     "part": "Rock",
      "nav": "walk"
     },
     {
-     "object": "FarSlab_Solid",
+     "object": "LedgeNear_Solid",
      "part": "Solid",
      "nav": "walk"
     }
    ]
   },
   {
-   "name": "OldBridge_Gallery",
+   "name": "LooseRock",
    "position": [
-    -662.506,
-    51.0,
-    111.808
+    -695.9,
+    59.1,
+    85.8
    ],
    "yaw": 0.0,
    "walk": [],
@@ -501,43 +483,23 @@
    "goods": [],
    "meshes": [
     {
-     "object": "OldBridge_Gallery_Body",
-     "part": "Body",
+     "object": "LooseRock_Rock",
+     "part": "Rock",
      "nav": "walk"
     },
     {
-     "object": "OldBridge_Gallery_Inside",
-     "part": "Inside",
-     "nav": "walk"
-    },
-    {
-     "object": "OldBridge_Gallery_Floor",
-     "part": "Floor",
-     "nav": "walk"
-    },
-    {
-     "object": "OldBridge_Gallery_Roof",
-     "part": "Roof",
-     "nav": "notWalkable"
-    },
-    {
-     "object": "OldBridge_Gallery_Solid",
+     "object": "LooseRock_Solid",
      "part": "Solid",
      "nav": "walk"
-    },
-    {
-     "object": "OldBridge_Gallery_Kerbs",
-     "part": "Kerbs",
-     "nav": "notWalkable"
     }
    ]
   },
   {
-   "name": "FallenBlock",
+   "name": "LedgeStone_1",
    "position": [
-    -661.138,
-    60.04,
-    153.561
+    -692.7,
+    60.0,
+    85.8
    ],
    "yaw": 0.0,
    "walk": [],
@@ -548,12 +510,66 @@
    "goods": [],
    "meshes": [
     {
-     "object": "FallenBlock_Block",
-     "part": "Block",
+     "object": "LedgeStone_1_Rock",
+     "part": "Rock",
      "nav": "walk"
     },
     {
-     "object": "FallenBlock_Solid",
+     "object": "LedgeStone_1_Solid",
+     "part": "Solid",
+     "nav": "walk"
+    }
+   ]
+  },
+  {
+   "name": "LedgeStone_2",
+   "position": [
+    -687.7,
+    59.8,
+    85.8
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "LedgeStone_2_Rock",
+     "part": "Rock",
+     "nav": "walk"
+    },
+    {
+     "object": "LedgeStone_2_Solid",
+     "part": "Solid",
+     "nav": "walk"
+    }
+   ]
+  },
+  {
+   "name": "LedgeFar",
+   "position": [
+    -681.0,
+    60.0,
+    81.0
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "LedgeFar_Rock",
+     "part": "Rock",
+     "nav": "walk"
+    },
+    {
+     "object": "LedgeFar_Solid",
      "part": "Solid",
      "nav": "walk"
     }
@@ -878,100 +894,118 @@
     68.4
    ]
   ],
-  "ledge": [
+  "wayIn": [
    [
-    -592.33,
-    58,
-    92.408
+    -701.5,
+    61.3,
+    167.0
    ],
    [
-    -589.938,
-    58,
-    85.83
+    -709,
+    60.2,
+    159.5
    ],
    [
-    -587.8,
-    57.9,
-    81.4
+    -709,
+    58.7,
+    150
    ],
    [
-    -589.4,
-    57.8,
-    78.9
+    -709,
+    57.4,
+    141.6
    ],
    [
-    -600,
-    58,
-    70
+    -709.0,
+    57.3,
+    141.0
    ],
    [
-    -615,
-    58.4,
-    65
+    -709.512,
+    57.791,
+    134.0
    ],
    [
-    -645,
-    59.4,
-    59
+    -710.347,
+    57.992,
+    127.0
    ],
    [
-    -658,
-    60,
-    60
+    -711.321,
+    58.029,
+    120.0
    ],
    [
-    -664,
-    60,
-    60
+    -711.84,
+    58.718,
+    113.0
    ],
    [
-    -670,
-    60,
-    60
+    -711.493,
+    59.054,
+    106.0
    ],
    [
-    -673,
-    60,
-    58.5
+    -710.495,
+    59.562,
+    99.0
    ],
    [
-    -673,
-    60,
-    53
+    -709.469,
+    59.389,
+    92.0
    ],
    [
-    -673,
-    60,
-    48.5
+    -709.0,
+    60.0,
+    85.0
+   ],
+   [
+    -704.0,
+    60.0,
+    85.9
+   ],
+   [
+    -698.6,
+    60.0,
+    85.8
    ]
   ],
-  "oldBridgeNear": [
+  "ruinsSide": [
    [
-    -663.461,
-    60,
-    159.982
+    -683.5,
+    60.0,
+    85.8
    ],
    [
-    -666.524,
-    60.04,
-    114.645
-   ]
-  ],
-  "oldBridgeFar": [
-   [
-    -666.855,
-    60.04,
-    109.746
+    -683.0,
+    60.0,
+    85.8
    ],
    [
-    -669.326,
-    60,
-    73.18
+    -681.8,
+    60.0,
+    84.0
    ],
    [
-    -669.649,
+    -681.5,
+    60.0,
+    79.5
+   ],
+   [
+    -681.5,
+    60.0,
+    74.4
+   ],
+   [
+    -681.5,
     60,
-    68.391
+    70.5
+   ],
+   [
+    -676.5,
+    60,
+    71.6
    ],
    [
     -673,
@@ -987,73 +1021,6 @@
     -673,
     60,
     48.5
-   ]
-  ],
-  "gallery": [
-   [
-    -663.461,
-    60,
-    159.982
-   ],
-   [
-    -662.401,
-    60,
-    154.899
-   ],
-   [
-    -659.533,
-    60.04,
-    154.324
-   ],
-   [
-    -659.52,
-    60.04,
-    152.299
-   ],
-   [
-    -659.823,
-    60.04,
-    151.517
-   ],
-   [
-    -660.613,
-    51.0,
-    139.824
-   ],
-   [
-    -663.995,
-    51.0,
-    89.778
-   ],
-   [
-    -664.785,
-    60.04,
-    78.085
-   ],
-   [
-    -665.0,
-    60,
-    74.892
-   ],
-   [
-    -668.115,
-    60,
-    73.298
-   ],
-   [
-    -669.649,
-    60,
-    68.391
-   ],
-   [
-    -673,
-    60,
-    68.4
-   ],
-   [
-    -673,
-    60,
-    60
    ]
   ],
   "vistaRock": [

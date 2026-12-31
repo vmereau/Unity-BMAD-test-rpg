@@ -119,16 +119,17 @@ namespace Game.Core
             _moon.color = _config.moonColor;
             _moon.enabled = daylight < 1f && _config.moonIntensity > 0f;
 
-            RenderSettings.ambientSkyColor = Color.Lerp(_config.nightSkyAmbient, _config.daySkyAmbient, daylight);
-            RenderSettings.ambientEquatorColor = Color.Lerp(_config.nightEquatorAmbient, _config.dayEquatorAmbient, daylight);
-            RenderSettings.ambientGroundColor = Color.Lerp(_config.nightGroundAmbient, _config.dayGroundAmbient, daylight);
+            if (_camera == null) _camera = Camera.main;
+            float sky = _camera != null ? HazeArea.SkyAt(_camera.transform.position) : 1f;
+            RenderSettings.ambientSkyColor = Color.Lerp(_config.nightSkyAmbient, _config.daySkyAmbient * sky, daylight);
+            RenderSettings.ambientEquatorColor = Color.Lerp(_config.nightEquatorAmbient, _config.dayEquatorAmbient * sky, daylight);
+            RenderSettings.ambientGroundColor = Color.Lerp(_config.nightGroundAmbient, _config.dayGroundAmbient * sky, daylight);
             RenderSettings.reflectionIntensity = Mathf.Lerp(_config.nightReflectionIntensity, _config.dayReflectionIntensity, daylight);
             if (RenderSettings.fog != _config.fogEnabled) RenderSettings.fog = _config.fogEnabled; // config toggled in Play
             if (_config.fogEnabled)
             {
                 RenderSettings.fogColor = Color.Lerp(_config.nightFogColor, _config.dayFogColor, daylight);
                 RenderSettings.fogDensity = DayNightMath.FogDensity(daylight, _config.dayFogDensity, _config.nightFogDensity);
-                if (_camera == null) _camera = Camera.main;
                 if (_camera != null) RenderSettings.fogDensity *= HazeArea.FactorAt(_camera.transform.position);
             }
             if (_skybox != null)

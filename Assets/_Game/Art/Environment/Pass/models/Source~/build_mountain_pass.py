@@ -28,12 +28,13 @@ _ROOT = os.path.abspath(os.path.join(_ENV, "..", "..", "..", ".."))
 _F = runpy.run_path(os.path.join(_ENV, "Fort", "models", "fort walls", "Source~", "build_fort_walls.py"), run_name="fort_walls_lib")
 Mesh, Frame, export, to_blender, _normal = (_F[n] for n in ("Mesh", "Frame", "export", "to_blender", "_normal"))
 _TILE = _F["_LIB"]["TILE_OF"]
+_R = runpy.run_path(os.path.join(_HERE, "pass_rocks.py"), run_name="pass_rocks_lib")   # the rock arch and the broken ledge
 NAME = "MountainPass"
 
 SLOTS = (("Ps_Masonry", (0.36, 0.37, 0.37)), ("Ps_Dressed", (0.42, 0.42, 0.41)), ("Ps_Ancient", (0.17, 0.2, 0.25)), ("Ps_Worn", (0.3, 0.32, 0.34)),
          ("Ps_Cracked", (0.27, 0.29, 0.29)), ("Ps_Cut", (0.42, 0.45, 0.5)), ("Ps_Dark", (0.02, 0.02, 0.02)), ("Ps_Rubble", (0.24, 0.21, 0.18)),
-         ("Ps_Wood", (0.27, 0.19, 0.12)), ("Ps_Frame", (0.17, 0.12, 0.08)), ("Ps_Iron", (0.1, 0.1, 0.11)))
-MASONRY, DRESSED, ANCIENT, WORN, CRACKED, CUT, DARK, STONE, WOOD, FRAME, IRON = range(100, 100 + len(SLOTS))   # past the library's own numbers
+         ("Ps_Wood", (0.27, 0.19, 0.12)), ("Ps_Frame", (0.17, 0.12, 0.08)), ("Ps_Iron", (0.1, 0.1, 0.11)), ("Ps_Rock", (0.3, 0.28, 0.25)), ("Ps_RockFresh", (0.5, 0.47, 0.42)))
+MASONRY, DRESSED, ANCIENT, WORN, CRACKED, CUT, DARK, STONE, WOOD, FRAME, IRON, ROCK, FRESH = range(100, 100 + len(SLOTS))   # past the library's own numbers
 _TILE.update({MASONRY: 2.5, DRESSED: 1.5, ANCIENT: 2.0, WORN: 2.0, CRACKED: 2.0, CUT: 2.0, DARK: 1.0, STONE: 2.0})
 SOLID = "Solid"
 NOT_WALKABLE = ("Parapet", "Roof", "Kerbs", "Frame")          # what a bake must not walk on: see Prefabs/World/MountainPass/CLAUDE.md
@@ -41,12 +42,7 @@ NOT_WALKABLE = ("Parapet", "Roof", "Kerbs", "Frame")          # what a bake must
 # --- Sizes the game depends on --------------------------------------------------------------------
 BRIDGE = ((-606.0, 130.0), (-590.0, 86.0), 58.0)              # the Company's bridge: ends (x, z), roadway
 ROADWAY, PARAPET = 2.6, (0.6, 1.0)                            # half the roadway; a parapet's thickness and height
-OLD = ((-664.0, 152.0), (-669.0, 78.0), 60.0)                 # the ancient bridge
-DECK = 1.8                                                    # half its width
-GAP = (37.89, 41.90)                                          # along it: the hole in its deck
-CRACKED_FROM, FAR_TO = 35.40, 44.50                           # the two slabs that give way run from here to the gap
-GALLERY = dict(y=51.0, inner=(-5.0, -3.4), wall=0.6, high=2.4)
-STAIR = dict(n=37, going=0.32, near=0.2, far=73.8, door=(4.4, 69.6))   # near / far: the top nosing of each stair, along the bridge
+OLD = ((-664.0, 152.0), (-669.0, 78.0), 60.0)                 # where the ancient bridge stood: the ruins' arch stands on its line
 GATE_T = 11.0                                                 # the bridge gate, along the road from the bridge's end
 GATE_HALF = 1.8
 PORTAL = (-766.0, 162.6, 64.0)                                # the tunnel mouth's face
@@ -103,7 +99,7 @@ def arcs_floor(arcs, bottoms):
 class Pass:
     def __init__(self):
         self.g, self.rng, self.pieces, self.leaves = Ground(), random.Random(1), {}, []
-        self.gate = {}
+        self.gate, self.old, self.to_blender = {}, way(OLD[:2]), to_blender
 
     # ---- pieces -----------------------------------------------------------------------------------
     def piece(self, name, x, y, z):
@@ -408,7 +404,7 @@ class Pass:
 
     # ================================================================================ 2. the gate past the bridge
     def approach(self):
-        """From the bridge's far end to the gate: paving over the broken rim, the wall along the drop, a low wall on the ledge's side."""
+        """From the bridge's far end to the gate: paving over the broken rim, the wall along the drop, a low wall at the rim."""
         _, B, Y = BRIDGE
         fr, road = self.bridge, Frame(B[0], B[1], (0.6, -0.8))
         self.road = road
@@ -449,13 +445,9 @@ class Pass:
         self.solid_under(road, a_out - 0.05, a_in + 0.02, us, under(a_out), lambda t: ry(t) + 1.02)
         for a, b in zip(us, us[1:]):
             self.box("Parapet", road, a_out - 0.07, a_in + 0.07, ry((a + b) / 2) + 0.84, ry((a + b) / 2) + 1.02, a + 0.01, b - 0.01, DRESSED, skip=())
-        # on the ledge's side: from the bridge's parapet down along the path's open edge
-        p0 = fr.w(ROADWAY + 0.3, 48.9)
-        e = (-12 / 15.62, -10 / 15.62)
-        edge = lambda s, off: (-588 + e[0] * s - e[1] * -off, 80 + e[1] * s + -e[0] * off)
-        self.ledge_edge = [p0, edge(3.6, 1.75), edge(6.4, 1.6), edge(9.6, 1.5)]
-        self.drywall(self.ledge_edge[:2], 1.05, 0.55, mat=DRESSED, base=Y - 0.1, length=(1.1, 1.6), rows=3, bury=2.6)      # over the broken rim: level, and deep
-        self.drywall(self.ledge_edge[1:], 0.95, 0.55, mat=DRESSED, length=(0.8, 1.5), bury=0.9)
+        # the broken rim beside the bridge's parapet: a short low wall, level, and deep
+        p0, e = fr.w(ROADWAY + 0.3, 48.9), (-12 / 15.62, -10 / 15.62)
+        self.drywall([p0, (-588 + e[0] * 3.6 + e[1] * 1.75, 80 + e[1] * 3.6 - e[0] * 1.75)], 1.05, 0.55, mat=DRESSED, base=Y - 0.1, length=(1.1, 1.6), rows=3, bury=2.6)
 
     def bridge_gate(self):
         road, ry = self.road, self.road_y
@@ -634,264 +626,7 @@ class Pass:
                     self.box("Rocks", fr, -w, w, y - 0.1, y + n_, c0 - 0.12, c1 + 0.12, STONE, skip=(), jitter=0.07, tilt=rng.uniform(-0.04, 0.04), turn=rng.uniform(-0.1, 0.1))
                     y += n_
 
-    # ================================================================================ 4. the ancient bridge
-    def old_bridge(self):
-        A, B, Y = OLD
-        fr = way((A, B))
-        self.old = fr
-        G, S = GALLERY, STAIR
-        gi, wall, gy = G["inner"], G["wall"], G["y"]
-        g_out, g_slot = gi[0] - wall, gi[1] + wall            # the gallery's two outer faces: over the drop, towards the deck
-        self.g_out, self.g_slot = g_out, g_slot
-        yd = Y + 0.04                                         # the deck's top
-        self.deck_y = yd
-        under = lambda a, d=1.0: (lambda c: self.g.at(*fr.w(a, c)) - d)
-        main = [(15.0, 51.3, 7.0), (40.0, 44.3, 14.0), (65.0, 51.3, 7.0)]
-        rib = [(17.0, 45.2, 5.0), (40.0, 36.2, 14.0), (63.0, 45.2, 5.0)]
-        PIERS, PIER_TOP = ((22.0, 26.0), (54.0, 58.0)), 50.0
-        ends = (-1.0, 77.4)
-
-        # ---- the body under the deck, and the piers both share
-        self.piece("OldBridge", *(lambda p: (p[0], Y, p[1]))(fr.w(0, 15.0)))
-        sides = [arcs_floor([(m, s, r + 0.45) for m, s, r in main], [(ends[0], 8.0, under(a)), (*PIERS[0], PIER_TOP - 0.3), (*PIERS[1], PIER_TOP - 0.3), (72.0, ends[1], under(a))]) for a in (-DECK, DECK)]
-        br = [8, 15, 22, 26, 54, 58, 65, 72]
-        for (c0, c1) in ((ends[0], CRACKED_FROM), (FAR_TO, ends[1])):
-            courses = self.rows(36.0, Y - 0.5, 1.0, 1.4)
-            self.ashlar("Body", self.side(fr, DECK, 1), c0, c1, courses, WORN, bottom=sides[1], breaks=br, worn=CRACKED)
-            self.ashlar("Body", self.side(fr, -DECK, -1), max(c0, 8.0) if c0 < 9 else c0, min(c1, 72.0), courses, WORN, bottom=sides[0], breaks=br, worn=CRACKED)
-        for (m, s, r), (n, t) in zip(main, ((17, 0.85), (29, 1.15), (17, 0.85))):
-            if r < 10:
-                self.ring("Body", fr, m, s, r, t, -DECK, DECK, n, ANCIENT, across=2, proud=0.06)
-            else:                                             # its crown has fallen: a half on each side
-                for th0, th1 in ((0.0, math.degrees(math.acos((FAR_TO - m) / r))), (math.degrees(math.acos((CRACKED_FROM - m) / r)), 180.0)):
-                    self.ring("Body", fr, m, s, r, t, -DECK, DECK, 12, ANCIENT, th0, th1, across=2, proud=0.06)
-        for c, sign in ((CRACKED_FROM, 1), (FAR_TO, -1)):     # the broken ends, with stones still hanging out of them
-            self.ashlar("Body", self.end(fr, c, sign), -DECK, DECK, [57.45, 58.3, 59.5], CRACKED, size=(0.9, 1.5), jitter=0.1, depth=0.2)
-            for a, w, y0, y1, d in ((-1.3, 0.5, 58.3, 58.95, 0.55), (0.2, 0.6, 58.75, 59.4, 0.8), (1.25, 0.45, 57.9, 58.6, 0.4)):
-                self.box("Body", fr, a - w, a + w, y0, y1, *sorted((c - sign * 0.5, c + sign * d)), CRACKED, skip=(), jitter=0.08, turn=0.06 * sign)
-        fine = lambda c0, c1, arcs: sorted({c0, c1, *[round(m + r * math.sin(math.radians(d)), 4) for m, s, r in arcs for d in range(-90, 91, 15) if c0 < m + r * math.sin(math.radians(d)) < c1]})
-        inner = arcs_floor(main, [(ends[0], 8.0, under(0, 6)), (*PIERS[0], PIER_TOP - 0.3), (*PIERS[1], PIER_TOP - 0.3), (72.0, ends[1], under(0, 6))])
-        for c0, c1 in ((ends[0], CRACKED_FROM), (FAR_TO, ends[1])):
-            self.solid_under(fr, -DECK, DECK, fine(c0, c1, main), inner, Y - 0.45)
-        for c0, c1 in PIERS:                                  # one pier under both, wide enough for deck and gallery
-            a0, a1 = g_out, DECK
-            y0 = self.low(fr, a0 - 1.5, a1 + 1.5, c0 - 1.5, c1 + 1.5) - 1.5
-            self.pier("Piers", fr, a0, a1, c0, c1, y0, PIER_TOP, WORN, batter=0.03, row=(1.3, 1.9), size=(2.0, 3.6), worn=CRACKED)
-            self.ashlar("Piers", self.flat(fr, PIER_TOP, 1), c0, c1, [g_slot, -DECK], WORN)
-            for y in (PIER_TOP - 7.5, PIER_TOP - 22):         # two proud courses
-                if y > y0 + 6:
-                    b = (PIER_TOP - y) * 0.03 + 0.16
-                    self.box("Piers", fr, a0 - b, a1 + b, y, y + 0.7, c0 - b, c1 + b, ANCIENT, skip=())
-        for c, sign, lo in ((8.0, 1, 46.0), (72.0, -1, 45.0)):    # the banks' faces under the first and the last arch
-            self.ashlar("Body", self.end(fr, c, sign), g_slot, DECK, self.rows(lo, Y - 0.5, 1.0, 1.4), WORN, bottom=lambda a, c=c: self.g.at(*fr.w(a, c)) - 1.0,
-                        top=lambda a: Y - 0.5 if a < -DECK else 51.6, breaks=(-DECK,), worn=CRACKED)
-        # both ends are filled across to the stair, so nobody drops into a slot beside the deck
-        for c0, c1 in ((ends[0], 8.0), (72.0, ends[1])):
-            self.solid_under(fr, g_slot - 0.02, -DECK + 0.01, [c0, (c0 + c1) / 2, c1], under(-2.3, 6), Y - 0.45)
-        # the deck
-        rng = self.rng
-        for c0, c1 in ((-0.8, CRACKED_FROM), (FAR_TO, 77.2)):
-            for lane in ((-DECK - 0.08, -0.1), (-0.1, DECK + 0.08)):
-                c = c0
-                while c < c1 - 0.01:
-                    n = min(rng.uniform(1.3, 2.3), c1 - c)
-                    n = c1 - c if c1 - c - n < 0.8 else n
-                    self.box("Deck", fr, lane[0] + 0.012, lane[1] - 0.012, Y - 0.5, yd + rng.uniform(-0.014, 0.012), c + 0.012, c + n - 0.012, CRACKED if rng.random() < 0.3 else ANCIENT, skip=() if n > 9 else ("y-",))
-                    c += n
-            self.solid(fr, -DECK - 0.08, DECK + 0.08, Y - 0.5, yd, c0, c1)
-        for c0, c1 in ((-0.8, 8.0), (72.0, 77.2)):
-            n = max(2, int((c1 - c0) / 1.8))
-            for k in range(n):
-                self.box("Deck", fr, g_slot, -DECK - 0.09, Y - 0.5, yd + rng.uniform(-0.014, 0.01), c0 + (c1 - c0) * k / n + 0.01, c0 + (c1 - c0) * (k + 1) / n - 0.01, WORN)
-            self.solid(fr, g_slot, -DECK, Y - 0.5, yd, c0, c1)
-        for c, d in ((-0.8, -1.9), (77.2, 78.5)):             # the last slab at each end sinks into the ground
-            q = [(-DECK, c), (DECK, c), (DECK, d), (-DECK, d)]
-            pts = [self._up(fr, a, yd if k == c else Y - 0.06, k) for a, k in q]
-            self.poly("Deck", pts, [(a / 2, k / 2) for a, k in q], WORN, (0, 1, 0))
-            c0, c1 = sorted((c, d))
-            self.solid(fr, -DECK, DECK, Y - 0.6, (Y - 0.06, yd) if d < c else (yd, Y - 0.06), c0, c1)
-        # low broken kerbs: nothing that would stop a fall
-        for s in (1, -1):
-            c = 0.6
-            while c < 76:
-                n = rng.uniform(0.8, 1.9)
-                near = CRACKED_FROM - 1.0 < c + n and c < FAR_TO + 1.0
-                if not near and rng.random() < 0.62 and not (s < 0 and (c < 8.5 or c > 70)):
-                    h = rng.uniform(0.16, 0.34)
-                    a = sorted((s * (DECK - 0.22), s * (DECK + 0.1)))
-                    self.box("Kerbs", fr, *a, yd - 0.02, yd + h, c, c + n, WORN, jitter=0.03, turn=rng.uniform(-0.05, 0.05))
-                    self.solid(fr, *a, yd - 0.1, yd + h, c, c + n)
-                c += n + rng.uniform(0.02, 0.5)
-
-        self.slab("CrackedSlab", fr, CRACKED_FROM, GAP[0], 1)
-        self.slab("FarSlab", fr, FAR_TO, GAP[1], -1)
-        self.gallery(fr, rib, PIERS, PIER_TOP, under, fine)
-
-    def slab(self, name, fr, c0, c1, sign):
-        """The last slab before the gap: `c1` is its edge over the drop. It has broken into five, a corner is gone; it falls as one piece."""
-        Y, yd = OLD[2], self.deck_y
-        x, z = fr.w(0, (c0 + c1) / 2)
-        self.piece(name, x, yd, z)
-        W, L = DECK + 0.05, abs(c1 - c0)
-        # plan of the fragments: right (a), along from the sound deck (d)
-        P = {"a": (-W, 0), "b": (-0.5, 0), "c": (W, 0), "d": (-W, 1.25), "e": (-0.15, 1.05), "f": (W, 0.8), "g": (0.55, 1.75), "h": (-W, L), "i": (-0.35, L), "j": (0.85, L), "k": (W, 1.75)}
-        cells = ("abed", "bcfe", "deih", "egji", "efkg")
-        low = Y - 0.5
-        for n, cell in enumerate(cells):
-            mid = [sum(P[k][i] for k in cell) / len(cell) for i in (0, 1)]
-            tip = (self.rng.uniform(-0.007, 0.007), self.rng.uniform(-0.007, 0.007), self.rng.uniform(-0.012, 0.004))
-            drop = lambda p: yd + tip[2] + tip[0] * (p[0] - mid[0]) + tip[1] * (p[1] - mid[1])
-            pts = [(mid[0] + (P[k][0] - mid[0]) * 0.965, mid[1] + (P[k][1] - mid[1]) * 0.965) for k in cell]
-            up = lambda p, y: self._up(fr, p[0], y, c0 + sign * p[1])
-            off = (n * 0.37, n * 0.61)
-            for y, look in ((None, (0, 1, 0)), (low, (0, -1, 0))):
-                self.poly("Slab", [up(p, drop(p) if y is None else y) for p in pts], [(p[0] / 2 + off[0], p[1] / 2 + off[1]) for p in pts], CRACKED, look)
-            for p, q in zip(pts, pts[1:] + pts[:1]):
-                m = ((p[0] + q[0]) / 2 - mid[0], (p[1] + q[1]) / 2 - mid[1])
-                o = up((mid[0] + m[0] * 2, mid[1] + m[1] * 2), 0), up(mid, 0)
-                d = math.hypot(q[0] - p[0], q[1] - p[1])
-                self.poly("Slab", [up(p, drop(p)), up(q, drop(q)), up(q, low), up(p, low)], [(0, 0), (d / 2, 0), (d / 2, 0.25), (0, 0.25)], CRACKED, [o[0][k] - o[1][k] for k in range(3)])
-        for cell in ("abih", "bcki", "ikji"):                 # one body: the outline with its missing corner
-            q = [P[k] for k in cell]
-            order = (q[0], q[1], q[3], q[2])
-            self.shexa([self._up(fr, order[(i & 1) + 2 * ((i >> 2) & 1)][0], yd if (i >> 1) & 1 else low, c0 + sign * order[(i & 1) + 2 * ((i >> 2) & 1)][1]) for i in range(8)])
-
-    def gallery(self, fr, rib, PIERS, PIER_TOP, under, fine):
-        """The passage beside and under the deck, over arches of its own: a stair down behind the camp's end, a stair up at the ruins'."""
-        G, S, Y = GALLERY, STAIR, OLD[2]
-        gi, gy, high = G["inner"], G["y"], G["high"]
-        out, slot, yd = self.g_out, self.g_slot, self.deck_y
-        mid = (gi[0] + gi[1]) / 2
-        rise = (yd - gy) / S["n"]
-        k = rise / S["going"]
-        foot = (S["near"] + (S["n"] - 1) * S["going"], S["far"] - (S["n"] - 1) * S["going"])
-        self.stair_k, self.stair_foot = k, foot
-        nose = lambda c: max(gy, yd - max(c - S["near"], 0) * k, yd - max(S["far"] - c, 0) * k)     # the line over the steps' edges
-        head = lambda c: nose(c) + high + (0.08 if nose(c) > gy + 0.01 else 0)
-        ends, doors = (-3.6, 77.4), S["door"]
-        low_kerb = yd + 0.55
-        ceil_flat = gy + high
-        top = lambda c: low_kerb if c < doors[0] or c > doors[1] else head(c) + 0.5
-        inside_top = lambda c: low_kerb if c < doors[0] or c > doors[1] else head(c) + 0.2
-        breaks = [S["near"], doors[0], foot[0], 12, 17, 22, 26, 40, 54, 58, 63, 68, foot[1], doors[1], S["far"]]
-        self.piece("OldBridge_Gallery", *(lambda p: (p[0], gy, p[1]))(fr.w(mid, 40.0)))
-        slits = [(c - 0.17, c + 0.17, gy + 1.05, gy + 2.05) for c in (14.5, 18.5, 24.0, 29.0, 33.5, 38.0, 42.5, 47.0, 51.5, 56.0, 60.5)]
-        must = (gy + 1.05, gy + 2.05, gy)
-        floors = {}
-        for a in (out, slot):
-            floors[a] = arcs_floor([(m, s, r + 0.4) for m, s, r in rib], [(ends[0], 12.0, under(a)), (*PIERS[0], PIER_TOP - 0.3), (*PIERS[1], PIER_TOP - 0.3), (68.0, ends[1], under(a))])
-        courses = self.rows(34.0, 64.0, 1.0, 1.4, must=must)
-        self.ashlar("Body", self.side(fr, out, -1), *ends, courses, WORN, bottom=floors[out], top=top, breaks=breaks, holes=slits, worn=CRACKED)
-        self.ashlar("Body", self.side(fr, slot, 1), 8.0, 72.0, courses, WORN, bottom=floors[slot], top=top, breaks=breaks, worn=CRACKED)
-        for (m, s, r), n in zip(rib, (13, 27, 13)):
-            self.ring("Body", fr, m, s, r, 0.8, out, slot, n, ANCIENT, across=2, proud=0.06)
-        for c, sign in ((12.0, 1), (68.0, -1)):
-            self.ashlar("Body", self.end(fr, c, sign), out, slot, self.rows(36.0, 45.4, 1.0, 1.4), WORN, bottom=lambda a, c=c: self.g.at(*fr.w(a, c)) - 1.0)
-        self.ashlar("Body", self.end(fr, ends[0], -1), out, slot, self.rows(52.0, yd - 0.02, 1.0, 1.4), WORN, bottom=lambda a: self.g.at(*fr.w(a, ends[0])) - 1.0)
-        self.ashlar("Body", self.end(fr, ends[1], 1), out, slot, self.rows(56.0, yd - 0.02, 1.0, 1.4), WORN, bottom=lambda a: self.g.at(*fr.w(a, ends[1])) - 1.0)
-        # inside: walls, floor, ceiling
-        inner = self.rows(gy - 0.02, 64.0, 0.9, 1.2, must=must)
-        floor = lambda c: nose(c) - rise - 0.25 if nose(c) > gy + 0.01 else gy - 0.02
-        near_far = (S["near"] - 0.01, S["far"] + 0.01)
-        self.ashlar("Inside", self.side(fr, gi[0], 1), *near_far, inner, WORN, bottom=floor, top=inside_top, breaks=breaks, holes=slits, size=(1.4, 2.4), worn=CRACKED, jitter=0.015)
-        self.ashlar("Inside", self.side(fr, gi[1], -1), *near_far, inner, WORN, bottom=floor, top=inside_top, breaks=breaks, size=(1.4, 2.4), worn=CRACKED, jitter=0.015)
-        for s0, s1, y0, y1 in slits:                          # the slits' own sides
-            for at, q in ((self.end(fr, s0, 1), ((out, y0), (gi[0], y0), (gi[0], y1), (out, y1))), (self.end(fr, s1, -1), ((out, y0), (gi[0], y0), (gi[0], y1), (out, y1)))):
-                self.poly("Inside", [at(u, v, 0) for u, v in q], [(u / 2, v / 2) for u, v in q], WORN, self.out(at, 0, 0))
-            for y, sign in ((y0, 1), (y1, -1)):
-                at = self.flat(fr, y, sign)
-                q = ((s0, out), (s1, out), (s1, gi[0]), (s0, gi[0]))
-                self.poly("Inside", [at(u, v, 0) for u, v in q], [(u / 2, v / 2) for u, v in q], WORN, (0, sign, 0))
-        self.ashlar("Floor", self.flat(fr, gy, 1), foot[0], foot[1], [gi[0], gi[1]], ANCIENT, size=(1.2, 2.2), jitter=0.006, groove=0.03, depth=0.04, worn=CRACKED)
-        for n in range(S["n"]):                               # steps: a tread and the riser down to the next
-            y = yd - n * rise
-            for c, sign in ((S["near"] + n * S["going"], 1), (S["far"] - n * S["going"], -1)):
-                if n:
-                    q = [(c - sign * S["going"], gi[0]), (c - sign * S["going"], gi[1]), (c, gi[1]), (c, gi[0])]
-                    self.poly("Floor", [self.flat(fr, y, 1)(u, v, 0) for u, v in q], [(u / 2 + n * 0.3, v / 2) for u, v in q], ANCIENT, (0, 1, 0))
-                at = self.end(fr, c, sign)
-                q = [(gi[0], y - rise), (gi[1], y - rise), (gi[1], y), (gi[0], y)]
-                self.poly("Floor", [at(u, v, 0) for u, v in q], [(u / 2 + n * 0.17, v / 2) for u, v in q], WORN, self.out(at, 0, 0))
-        cs = [doors[0], 7.0, 9.5, foot[0], 15, 18, 21, 24, 27, 30, 33, 36, 39, 42, 45, 48, 51, 54, 57, 60, foot[1], 64.6, 67.0, doors[1]]
-        self.plain("Inside", self.flat(fr, head, -1), cs, gi[0], gi[1], WORN, 2.0)
-        for c, sign in ((doors[0], -1), (doors[1], 1)):       # the doorway: one stone over it, the wall's end each side
-            h = head(c)
-            self.box("Body", fr, out - 0.05, slot + 0.05, h, h + 0.55, *sorted((c + sign * 0.2, c - sign * 0.1)), ANCIENT, skip=())
-            for a0, a1 in ((out, gi[0]), (gi[1], slot)):
-                self.ashlar("Body", self.end(fr, c, sign), a0, a1, [low_kerb - 0.02, h], WORN, size=(0.8, 1.0))
-        # the roof: steep stones, and a crest nobody walks along
-        def ridge(c):
-            return top(c) + (1.65 if nose(c) > gy + 0.01 else 2.3)
-        rs = [doors[0], 6.3, 8.2, 10.1, foot[0]] + [foot[0] + (foot[1] - foot[0]) * i / 23 for i in range(1, 23)] + [foot[1], 64.1, 66.0, 67.8, doors[1]]
-        for i, (c0, c1) in enumerate(zip(rs, rs[1:])):
-            e, d = 0.004, self.rng.uniform(-0.05, 0.05)
-            y0, y1 = (f + d for f in (top(c0 + e), top(c1 - e)))
-            r0, r1 = (f + d for f in (ridge(c0 + e), ridge(c1 - e)))
-            off = self.rng.random(), self.rng.random()
-            for s, a in ((-1, out - 0.12), (1, slot + 0.12)):
-                q = [(a, y0 - 0.12, c0), (a, y1 - 0.12, c1), (mid, r1, c1), (mid, r0, c0)]
-                self.poly("Roof", [self._up(fr, *p) for p in q], [(p[2] / 2 + off[0], abs(p[0] - mid) * 1.15 + off[1]) for p in q], CRACKED if i % 5 == 2 else WORN, [fr.ax[0] * s, 0.6, fr.ax[1] * s])
-                b = a - s * 0.3
-                self.poly("Roof", [self._up(fr, *p) for p in ((a, y0 - 0.12, c0), (a, y1 - 0.12, c1), (b, y1 - 0.12, c1), (b, y0 - 0.12, c0))], [(0, 0), (1, 0), (1, .2), (0, .2)], WORN, (0, -1, 0))
-            for c, y, r, sign in ((c0, y0, r0, -1), (c1, y1, r1, 1)):
-                q = [(out - 0.12, y - 0.12), (slot + 0.12, y - 0.12), (mid, r)]
-                at = self.end(fr, c, sign)
-                self.poly("Roof", [at(*p, 0) for p in q], [(p[0] / 2, p[1] / 2) for p in q], WORN, self.out(at, 0, 0))
-            m = (slot - out) / 2 + 0.1
-            for s in (-1, 1):                                 # two wedges, one each side of the ridge
-                q = [(mid, y0 - 0.05, c0), (mid + s * m, y0 - 0.05, c0), (mid, r0, c0), (mid + s * 0.02, r0, c0), (mid, y1 - 0.05, c1), (mid + s * m, y1 - 0.05, c1), (mid, r1, c1), (mid + s * 0.02, r1, c1)]
-                self.shexa([self._up(fr, *p) for p in q])
-            if i % 4 == 1:                                    # a fin across the ridge
-                c, h = (c0 + c1) / 2, (r0 + r1) / 2
-                self.box("Roof", fr, mid - 0.95, mid + 0.95, (y0 + y1) / 2 - 0.1, h + 1.15, c - 0.17, c + 0.17, WORN, jitter=0.02, tilt=self.rng.uniform(-0.03, 0.03))
-                self.solid(fr, mid - 0.93, mid + 0.93, (y0 + y1) / 2 - 0.1, h + 1.13, c - 0.17, c + 0.17)
-        # the body
-        solid_low = arcs_floor(rib, [(ends[0], 12.0, under(mid, 6)), (*PIERS[0], PIER_TOP - 0.3), (*PIERS[1], PIER_TOP - 0.3), (68.0, ends[1], under(mid, 6))])
-        ramp = lambda c: max(gy, min(yd, nose(c) - 0.08))
-        top_c = S["near"] - 0.08 / k, S["far"] + 0.08 / k
-        foot_c = S["near"] + (yd - gy - 0.08) / k, S["far"] - (yd - gy - 0.08) / k
-        cuts = sorted({*fine(*ends, rib), *top_c, *foot_c, 4.4, 8.0, 65.0, 69.6})
-        self.solid_under(fr, gi[0] - 0.02, gi[1] + 0.02, cuts, solid_low, ramp)
-        for a0, a1 in ((out, gi[0]), (gi[1], slot)):
-            cuts2 = sorted({*fine(*ends, rib), doors[0], doors[1], *foot})
-            if a0 == gi[1]:                                   # the kerb on the deck's side starts at the stair: from there back one walks in
-                cuts2 = sorted({c for c in cuts2 if S["near"] - 0.9 < c < S["far"] + 0.9} | {S["near"] - 0.9, S["far"] + 0.9})
-            self.solid_under(fr, a0, a1, cuts2, solid_low, top)
-        self.solid(fr, gi[1], slot, 52.0, yd, ends[0], S["near"] - 0.9)
-        self.solid(fr, gi[1], slot, 56.0, yd, S["far"] + 0.9, ends[1])
-        lid = [doors[0], 7.0, 9.5, foot[0], foot[1], 65.0, 67.0, doors[1]]
-        for a, b in zip(lid, lid[1:]):
-            self.solid(fr, gi[0], gi[1], (head(a), head(b)), (head(a) + 0.5, head(b) + 0.5), a, b)
-        # the landings: paving, and what hems them in
-        for c0, c1, back in ((ends[0], S["near"], S["near"] - 0.9), (S["far"], ends[1], S["far"] + 0.9)):
-            for a0, a1, b0, b1 in ((gi[0], gi[1], c0, c1), (gi[1], slot, *sorted((back, c0 if c0 == ends[0] else c1)))):
-                self.ashlar("Floor", self.flat(fr, yd, 1), b0, b1, [a0, a1], ANCIENT, size=(1.0, 1.7), jitter=0.008, groove=0.03, depth=0.04)
-        n = 24
-        kerb = [ends[0] + 0.02 + (doors[0] - ends[0] - 0.4) * i / 5 for i in range(6)], [doors[1] + 0.4 + (ends[1] - doors[1] - 0.4) * i / 5 for i in range(6)]
-        for run in kerb:                                      # cap stones on the walls round the open stairs
-            for a, b in zip(run, run[1:]):
-                self.box("Kerbs", fr, out - 0.05, gi[0] + 0.05, low_kerb - 0.12, low_kerb + self.rng.uniform(0.0, 0.12), a + 0.01, b - 0.01, WORN, jitter=0.02)
-                if S["near"] - 0.95 < (a + b) / 2 < S["far"] + 0.95:
-                    self.box("Kerbs", fr, gi[1] - 0.05, slot + 0.05, low_kerb - 0.12, low_kerb + self.rng.uniform(0.0, 0.12), a + 0.01, b - 0.01, WORN, jitter=0.02)
-        for c0, c1 in ((S["near"] - 0.9, doors[0]), (doors[1], S["far"] + 0.9)):
-            self.plain("Inside", self.side(fr, slot, 1), [c0, c1], yd - 0.05, low_kerb - 0.1, WORN, 2.0)
-        for c0, c1 in ((S["near"] - 0.9, S["near"]), (S["far"], S["far"] + 0.9)):
-            self.plain("Inside", self.side(fr, gi[1], -1), [c0, c1], yd - 0.05, low_kerb - 0.1, WORN, 2.0)
-        for c, sign in ((S["near"] - 0.9, -1), (S["far"] + 0.9, 1)):
-            self.plain("Inside", self.end(fr, c, sign), [gi[1], slot], yd - 0.05, low_kerb - 0.1, WORN, 2.0)
-        for c0, c1 in ((ends[0], S["near"]), (S["far"], ends[1])):
-            self.plain("Inside", self.side(fr, gi[0], 1), [c0, c1], yd - 0.05, low_kerb - 0.1, WORN, 2.0)
-        self.box("Kerbs", fr, out, slot - 0.9, yd - 0.05, yd + 0.42, ends[0], ends[0] + 0.45, WORN, jitter=0.04)
-        self.solid(fr, out, slot - 0.9, yd - 0.05, yd + 0.42, ends[0], ends[0] + 0.45)
-
-        # ---- the fallen block that hides the stair from the camp
-        x, z = fr.w(-2.75, -1.75)
-        self.piece("FallenBlock", x, yd, z)
-        self.box("Block", fr, -3.65, -1.95, yd - 0.12, yd + 1.25, -2.15, -0.75, CRACKED, skip=(), jitter=0.05, tilt=0.09, turn=0.16)
-        self.box("Block", fr, -2.5, -1.9, yd - 0.1, yd + 0.35, -2.75, -2.2, WORN, skip=(), jitter=0.12, turn=0.5)
-        self.solid(fr, -3.62, -1.98, yd - 0.12, yd + 1.24, -2.12, -0.78)
-
-    # ================================================================================ 5. the ruins
+    # ================================================================================ 4. the ruins
     def blocks(self, part, fr, a0, a1, c0, c1, y0, top, mat, row=(0.75, 1.05), size=(1.3, 2.3), along=2, holes=(), worn=None, jitter=0.012):
         """A wall of whole blocks: `along` 0 runs across the frame, 2 forward. `top` (function of the way along) breaks it off by steps."""
         rng = self.rng
@@ -1007,7 +742,7 @@ class Pass:
         if h > 4.5:
             self.box("Stone", fr, x - 0.66, x + 0.66, y, y + 0.4, z - 0.6, z + 0.6, ANCIENT, skip=(), turn=rng.uniform(-0.06, 0.06))
 
-    # ================================================================================ 6. the road's walls and the corner
+    # ================================================================================ 5. the road's walls and the corner
     def walls(self):
         road = [((-590, 86), (-575, 66)), ((-545, 48), (-500, 34)), ((-380, 26), (-342, 26))]
 
@@ -1064,24 +799,17 @@ class Pass:
         self.approach()
         self.bridge_gate()
         self.portal()
-        self.old_bridge()
+        _R["build"](self, ROCK, FRESH)
         self.ruins()
         self.walls()
 
     def ways(self):
         """What the check walks: (x, z, about how high) along each way."""
-        f, r, o, p = self.bridge, self.road, self.old, self.portal_frame
-        S, y, gy = STAIR, self.deck_y, GALLERY["y"]
-        m = (GALLERY["inner"][0] + GALLERY["inner"][1]) / 2
+        f, r, p = self.bridge, self.road, self.portal_frame
         P = lambda fr, a, h, c: [round(v, 3) for v in self._up(fr, a, h, c)]
-        ledge = [[-589.4, 57.8, 78.9], [-600, 58, 70], [-615, 58.4, 65], [-645, 59.4, 59], [-658, 60, 60], [-664, 60, 60], [-670, 60, 60], [-673, 60, 58.5], [-673, 60, 53], [-673, 60, 48.5]]
         return {
             "stoneBridge": [P(f, 0, 58.1, -8), P(f, 0, 58, 47.5), P(r, 0, 57.9, 3), P(r, 0, 57.6, GATE_T), P(r, 0, 57.2, 22)],
-            "ledge": [P(f, 0, 58, 40), P(f, 0, 58, 47), P(r, 1.0, 57.9, 5.0)] + ledge,
-            "oldBridgeNear": [P(o, 0, 60, -8), P(o, 0, y, GAP[0] - 0.45)],
-            "oldBridgeFar": [P(o, 0, y, GAP[1] + 0.45), P(o, 0, 60, 79), P(o, 0, 60, 83.8), [-673, 60, 68.4], [-673, 60, 60], [-673, 60, 48.5]],
-            "gallery": [P(o, 0, 60, -8), P(o, -1.4, 60, -3.0), P(o, -4.3, y, -2.62), P(o, -4.45, y, -0.6), P(o, m, y, S["near"]), P(o, m, gy, self.stair_foot[0] + 0.2), P(o, m, gy, self.stair_foot[1] - 0.2),
-                        P(o, m, y, S["far"]), P(o, m, 60, 77.0), P(o, -1.2, 60, 78.8), P(o, 0, 60, 83.8), [-673, 60, 68.4], [-673, 60, 60]],
+            **{k: [[round(v, 3) for v in q] for q in line] for k, line in _R["ways"]().items()},
             "vistaRock": [[-331, 48.8, 34.9], [-326.7, 48.9, 35.0], [-324.6, 49.5, 35.0], [-322.4, 49.5, 35.0]],
             "portalInside": [P(p, 0, 64, -5), P(p, 0, 64, 0), P(p, 0, 64, 7.4)],
         }
@@ -1121,6 +849,8 @@ def main():
         used = sorted(set(mesh.mats))
         mesh.mats = [used.index(k) for k in mesh.mats]        # an object carries only the slots it uses
         o = mesh.to_object(name, [mats[k] for k in used], col)
+        if any(k + MASONRY in (ROCK, FRESH) for k in used):
+            o.data.set_sharp_from_angle(angle=math.radians(38))
         objects.append(o)
         if name.endswith("_" + SOLID):
             solid += mesh.triangles()

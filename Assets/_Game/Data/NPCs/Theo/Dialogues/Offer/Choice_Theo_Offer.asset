@@ -34,7 +34,7 @@ MonoBehaviour:
     hideGoodsLabel: 0
     signal: {fileID: 0}
     factionActs: []
-  - text: Is the bridge safe?
+  - text: Is the way over there safe?
     requiredMemory: {fileID: 0}
     nextNode: {fileID: 11400000, guid: d59f52a850e2f1d4c80cf0a9bc703bf0, type: 2}
     closesDialogue: 0
@@ -64,7 +64,7 @@ MonoBehaviour:
     hideGoodsLabel: 0
     signal: {fileID: 0}
     factionActs: []
-  - text: Don't go. The bridge is closed.
+  - text: Don't go. The sergeant said the ledge is loose.
     requiredMemory: {fileID: 0}
     nextNode: {fileID: 11400000, guid: c5f3e7195a9f9464f875da97725a8c0e, type: 2}
     closesDialogue: 0

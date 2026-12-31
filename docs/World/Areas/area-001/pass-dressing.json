@@ -1,5 +1,5 @@
 {
- "_about": "Tools/World/Place Pass Dressing (PassDresser) stands these pieces in the hand-owned root PassDressing/<site>/<name>. A run only adds what is missing; delete a site's object to lay it again from here. The ruins are the user's: nothing here. kind: prop (default; at = x, z of its middle; sink = share of its height under the ground, lift = metres over it, tilt = degrees about x and z, lean = follows the slope, solid = collides and is Not Walkable), heap (count pieces round at, within radius of a line of length metres along yaw), row (points, step, gap = share left out, courses), ring, group (parts that move as one: prop, pole, rope, sheet; corners and ends are world x, y, z). A generated stone is left out where it would reach a way or somebody's spot, unless road is true, and on ground steeper than 42 degrees, unless steep is true.",
+ "_about": "Tools/World/Place Pass Dressing (PassDresser) stands these pieces in the hand-owned root PassDressing/<site>/<name>. A run only adds what is missing; delete a site's object to lay it again from here. The ruins are the user's: nothing here. kind: prop (default; at = x, z of its middle; sink = share of its height under the ground, lift = metres over it, base = the height of its underside instead of both, tilt = degrees about x and z, lean = follows the slope, solid = collides and is Not Walkable), heap (count pieces round at, within radius of a line of length metres along yaw), row (points, step, gap = share left out, courses), ring, group (parts that move as one: prop, pole, rope, sheet; corners and ends are world x, y, z). A generated stone is left out where it would reach a way or somebody's spot, unless road is true, and on ground steeper than 42 degrees, unless steep is true.",
  "sites": [
   {
    "name": "NightCamp",
@@ -49,7 +49,7 @@
     { "name": "Windbreak", "kind": "row", "at": [-683.2, 181.5], "points": [ [-687.3, 181.7], [-683.2, 181.5] ], "step": 0.55, "scale": [0.36, 0.52], "kits": ["SM_Small_Rock_A", "SM_Small_Rock_D", "SM_Small_Rock_E"], "seed": 3, "courses": 3, "course": 0.24, "off": 0.1, "solid": true, "sink": 0.12 },
     { "name": "Edge_West", "kind": "row", "at": [-668.4, 160.6], "points": [ [-687, 160.7], [-668.4, 160.6] ], "step": 0.95, "scale": [0.35, 0.6], "kits": ["SM_Small_Rock_A", "SM_Small_Rock_D", "SM_Small_Rock_E"], "seed": 4, "gap": 0.2, "off": 0.15, "solid": true },
     { "name": "Edge_East", "kind": "row", "at": [-643.5, 160.8], "points": [ [-660.4, 160.6], [-643.5, 160.8] ], "step": 0.95, "scale": [0.35, 0.6], "kits": ["SM_Small_Rock_A", "SM_Small_Rock_D", "SM_Small_Rock_E"], "seed": 5, "gap": 0.25, "off": 0.15, "solid": true },
-    { "name": "Edge_Road", "kind": "row", "at": [-690, 168.4], "points": [ [-703, 168.4], [-690, 168.4] ], "step": 1.1, "scale": [0.35, 0.6], "kits": ["SM_Small_Rock_A", "SM_Small_Rock_D", "SM_Small_Rock_E"], "seed": 6, "gap": 0.25, "off": 0.1, "solid": true },
+    { "name": "Edge_Road", "kind": "row", "at": [-690, 168.4], "points": [ [-697, 168.4], [-690, 168.4] ], "step": 1.1, "scale": [0.35, 0.6], "kits": ["SM_Small_Rock_A", "SM_Small_Rock_D", "SM_Small_Rock_E"], "seed": 6, "gap": 0.25, "off": 0.1, "solid": true },
     { "name": "Boulder_1", "kit": "SM_Large_Rock_D", "at": [-665.2, 188.9], "yaw": 30, "scale": 0.55, "sink": 0.3, "solid": true, "lean": false },
     { "name": "Boulder_2", "kit": "SM_Rock_Large_A", "at": [-647.6, 189.3], "yaw": 75, "scale": 0.38, "sink": 0.35, "solid": true, "lean": false },
     { "name": "Boulder_3", "kit": "SM_Large_Rock_D", "at": [-642.2, 174.6], "yaw": 200, "scale": 0.5, "sink": 0.3, "solid": true, "lean": false },
@@ -206,6 +206,20 @@
     { "name": "Upper", "kind": "row", "at": [-439.8, 31.0], "points": [ [-573.4, 68.6], [-543.8, 50.8], [-499.4, 37.0], [-439.8, 31.0], [-379.9, 29.0], [-342.0, 29.1] ], "step": 2.2, "scale": [0.35, 0.7], "kits": ["SM_Small_Rock_A", "SM_Small_Rock_D", "SM_Small_Rock_E"], "seed": 71, "gap": 0.45, "off": 0.2, "solid": true },
     { "name": "Middle", "kind": "row", "at": [-429.8, 57.5], "points": [ [-341.8, 51.0], [-379.8, 54.0], [-429.8, 57.5], [-449.8, 59.0], [-473.9, 60.0] ], "step": 2.2, "scale": [0.35, 0.7], "kits": ["SM_Small_Rock_A", "SM_Small_Rock_D", "SM_Small_Rock_E"], "seed": 72, "gap": 0.45, "off": 0.2, "solid": true },
     { "name": "Lower", "kind": "row", "at": [-380.2, 89.0], "points": [ [-474.4, 81.0], [-440.3, 85.0], [-380.2, 89.0], [-300.1, 93.0], [-262.1, 94.0] ], "step": 2.4, "scale": [0.35, 0.7], "kits": ["SM_Small_Rock_A", "SM_Small_Rock_D", "SM_Small_Rock_E"], "seed": 73, "gap": 0.5, "off": 0.2, "solid": true }
+   ]
+  },
+  { "name": "HiddenWay", "at": [-709, 156],
+   "pieces": [
+    {"name": "Rock_Screen", "kit": "SM_Large_Rock_D", "at": [-704.6, 168.9], "yaw": 80, "scale": 0.62, "base": 60.9, "solid": true, "road": true},
+    {"name": "Rock_Corner", "kit": "SM_RockCliff_02", "at": [-697.2, 165.0], "yaw": 25, "scale": 1.05, "base": 58.4, "solid": true, "road": true},
+    {"name": "Rock_Corner_2", "kit": "SM_Large_Rock_D", "at": [-692.6, 165.4], "yaw": 140, "scale": 0.85, "base": 58.6, "solid": true, "road": true},
+    {"name": "Rock_West_1", "kit": "SM_RockCliff_02", "at": [-712.7, 166.7], "yaw": 84, "scale": 1.35, "base": 58.1, "solid": true, "road": true},
+    {"name": "Rock_West_2", "kit": "SM_Large_Rock_D", "at": [-714.6, 162.3], "yaw": 60, "scale": 1.15, "base": 57.8, "solid": true, "road": true},
+    {"name": "Rock_West_3", "kit": "SM_Large_Rock_D", "at": [-714.0, 154.6], "yaw": 100, "scale": 0.9, "base": 56.8, "solid": true, "road": true},
+    {"name": "Rock_East_1", "kit": "SM_Large_Rock_D", "at": [-700.9, 160.6], "yaw": 205, "scale": 1.2, "base": 57.4, "solid": true, "road": true},
+    {"name": "Rock_East_2", "kit": "SM_Large_Rock_D", "at": [-703.6, 154.4], "yaw": 100, "scale": 0.8, "base": 57.0, "solid": true, "road": true},
+    { "name": "Trodden", "kind": "row", "at": [-709, 156], "points": [[-702.5, 166], [-709, 159.5], [-709, 141]], "step": 8, "scale": [1.2, 2.4], "kits": ["Clutter_Stone_0", "Clutter_Stone_1", "Clutter_Stone_2", "Clutter_Stone_3", "Clutter_Stone_4", "Clutter_Stone_5"], "seed": 81, "gap": 0, "off": 0.8, "sink": 0.5, "steep": true, "road": true },
+    { "name": "Ferns", "kind": "row", "at": [-711.6, 156], "points": [[-707, 164.8], [-711.4, 159], [-711.4, 148]], "step": 14, "scale": [0.9, 1.2], "kits": ["SM_EagleFern_M_01"], "seed": 84, "gap": 0, "off": 0.3, "sink": 0.05, "steep": true }
    ]
   }
  ]

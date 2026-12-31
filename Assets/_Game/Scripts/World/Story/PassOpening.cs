@@ -11,7 +11,7 @@ namespace Game.World
 {
     /// <summary>
     /// The opening of the game on the mountain pass (spec-area-1-design-mountain-pass): dusk, the convoy's night camp, a free evening
-    /// (the sergeant's rules, a stew, a friendly fist fight, a chest nobody watches), a worker who wants to cross the old bridge and dies there
+    /// (the sergeant's rules, a stew, a friendly fist fight, a chest nobody watches), a worker who wants to reach the ruins over a broken ledge and dies there
     /// whatever the player answers, the night, the roll call and the walk down to the camp's gate, where <c>ArrivalSequence</c> takes over
     /// (it waits for <see cref="IsOver"/>). The brains stay the only movers, except for the worker's jump and fall. The evening and the
     /// morning can be saved: the stage is read again from the facts, the cast goes back to its places.
@@ -35,7 +35,7 @@ namespace Game.World
 
         [Header("Cast")]
         [SerializeField] private EntityBrain _sergeant;
-        [Tooltip("The worker who dies at the old bridge.")]
+        [Tooltip("The worker who dies at the broken ledge.")]
         [SerializeField] private EntityBrain _worker;
         [Tooltip("The friendly fist fighter.")]
         [SerializeField] private EntityBrain _fighter;
@@ -55,10 +55,13 @@ namespace Game.World
         [Tooltip("The camp's arrival gate (ArrivalSequence's PlayerStart).")]
         [SerializeField] private Transform _gateSpot;
 
-        [Header("The old bridge")]
-        [Tooltip("The worker's way to the bridge; the last one is the edge he jumps from.")]
+        [Header("The broken ledge")]
+        [Tooltip("The worker's way over the rock bridge; the last one is the edge he jumps from.")]
         [SerializeField] private List<Transform> _workerWay = new List<Transform>();
+        [Tooltip("On the loose rock.")]
         [SerializeField] private Transform _jumpTo;
+        [Tooltip("His way down: the first ground straight under the loose rock, then the points he tumbles over. Empty = straight down.")]
+        [SerializeField] private List<Transform> _fallWay = new List<Transform>();
         [Tooltip("Where he lies: on the gorge's bed.")]
         [SerializeField] private Transform _fallEnd;
         [SerializeField] private BreakingSlab _slab;
@@ -298,7 +301,7 @@ namespace Game.World
                         _worker.SetRoutineTarget(_workerWay[++_wayIndex], null, false);
                         return;
                     }
-                    Say(_worker, _config.beforeJumpBarks);
+                    if (_slab == null || !_slab.IsBroken) Say(_worker, _config.beforeJumpBarks);
                     _stepSince = Time.time;
                     _workerStep = WorkerStep.OnTheEdge;
                     return;
@@ -331,16 +334,20 @@ namespace Game.World
             }
             body.position = to;
             if (driver != null) driver.SetFalling(false);
-            if (_slab == null || !_slab.IsBroken) yield return new WaitForSeconds(_config.slabHolds);
+            bool stands = _slab == null || !_slab.IsBroken;     // the player may have brought it down before him
+            if (stands) yield return new WaitForSeconds(_config.slabHolds);
 
             Set(_config.fallenFact);
             if (_config.sawFallFact != null && Flat(_player.Transform.position, to) < 40f) Set(_config.sawFallFact);
             if (_slab != null) _slab.Break();
-            Say(_worker, _config.fallBarks);
+            if (stands) Say(_worker, _config.fallBarks);
             if (driver != null) driver.SetFalling(true);
-            for (float t = 0f; body.position.y > _fallEnd.position.y; t += Time.deltaTime)
+            var down = new List<Vector3> { to };
+            foreach (Transform point in _fallWay) if (point != null) down.Add(point.position);
+            down.Add(down.Count > 1 ? _fallEnd.position : new Vector3(to.x, _fallEnd.position.y, to.z));
+            for (float t = 0f; PassOpeningRules.FallAlong(down, t, out Vector3 at); t += Time.deltaTime)
             {
-                body.position = to + Vector3.down * PassOpeningRules.Fallen(t);
+                body.position = at;
                 yield return null;
             }
             if (driver != null) driver.SetFalling(false);

@@ -25,8 +25,9 @@
 - **The plan of the pass is agreed** (map: `../Areas/area-001/mountain-pass-plan.png`, spec: `spec-area-1-design-mountain-pass.md`, approved, nothing built).
   In the convoy's order: a tunnel whose gate shuts behind the last wagon, the night camp, one stone bridge built by the Company on far older footings,
   the corner with the view, a hairpin above the landslide, the valley, the camp's gate. 1,136 m, about 6 min at a walk.
-- The ruins stand across the gorge, at the end of an old broken bridge. Three ways there: the broken deck, where the slab gives way; a gallery inside
-  that bridge, to be found from the night camp; the stone bridge past the sentry, then a ledge.
+- The ruins stand across the gorge. **One way there and back** (the user, 2026-12-31): a way in hidden behind rocks by the road, a natural rock arch over the
+  gorge, then a ledge the storm broke, crossed by jumping from stone to stone. It replaces the old broken bridge, its gallery and the ledge from the stone
+  bridge (`spec-area-1-rock-bridge.md`).
 
 **The evening**
 
@@ -48,9 +49,9 @@
 - What varies: what the player saw, what they took, and what they tell the sergeant.
 - **The sergeant doesn't care.** It is the first sign that workers are expendable.
 - **If the player comes, he falls.** He jumps first, over the drop, the stone gives way, and he falls into the gorge.
-- **The goblins are left for the player.** The player can turn back, or find another way to the loot, which two or three goblins guard. They can be
+- **The goblins are left for the player.** The player can turn back, or jump the gap the rock has left and go on to the loot, which two or three goblins guard. They can be
   avoided or fought.
-- **His body can be found after the introduction,** in every case: at the foot of the old bridge, reached on foot from the valley, over the landslide and
+- **His body can be found after the introduction,** in every case: below the broken ledge, reached on foot from the valley, over the landslide and
   up the bed of the gorge. He carries some basic loot and maybe a note with a touching story about him. Nobody sends the player there.
 - To keep it fair: the stone shows cracks before he jumps, and a player who jumps at the same place runs the same risk.
 

@@ -155,6 +155,7 @@ namespace Game.Editor.World
                     Vector3 tilt = e["tilt"] is JArray t ? new Vector3((float)t[0], 0f, (float)t[1]) : Vector3.zero;
                     bool solid = (bool?)e["solid"] ?? false;
                     Transform made = Stand(parent, name, (string)e["kit"], p, (float?)e["yaw"] ?? 0f, scale, tilt, (float?)e["sink"] ?? 0f, (float?)e["lift"] ?? 0f, solid, (bool?)e["lean"] ?? false);
+                    if (made != null && e["base"] != null) made.position += Vector3.up * ((float)e["base"] - Bounds(made).min.y);
                     if (made == null || !solid) return;
                     Bounds b = Bounds(made);
                     if (_people.Any(q => b.SqrDistance(new Vector3(q.x, Mathf.Clamp(0f, b.min.y, b.max.y), q.y)) < 0.3f * 0.3f)) _warnings.Add($"{parent.name}/{name} stands on somebody's spot");

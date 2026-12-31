@@ -12,7 +12,7 @@
 | **Name** | Theo |
 | **Profession** | New worker, bound for the quarry |
 | **Faction / Affiliation** | None |
-| **Location** | The night camp, then the old bridge. **He dies there in every case** |
+| **Location** | The night camp, then the broken ledge behind the rock bridge. **He dies there in every case** |
 | **Age** | Late 20s to 30s |
 
 ## Personality
@@ -37,7 +37,7 @@
 
 ## Background
 
-He asks the player to come along to the ruins across the broken bridge. He jumps first and the slab gives way. If the player refuses, he goes alone at night and misses roll call. His body lies by the stream at the bottom of the gorge and can be found later: a little gold, a carved figure, and a letter his aunt Berthe wrote for Lise (`Document_TheosLetter`).
+He asks the player to come along to the ruins across the rock bridge. The ledge behind it is broken: he jumps first, onto a loose rock, and falls with it. If the player refuses, he goes alone at night and misses roll call. His body lies by the stream at the bottom of the gorge and can be found later: a little gold, a carved figure, and a letter his aunt Berthe wrote for Lise (`Document_TheosLetter`).
 
 ## Dialogue Writing Rules (NPC-specific)
 

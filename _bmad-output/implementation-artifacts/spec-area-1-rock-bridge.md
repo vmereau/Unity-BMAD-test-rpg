@@ -2,7 +2,7 @@
 title: 'Area 1 rock bridge and ledge: concept pack, then the hidden way to the ruins'
 type: 'feature'
 created: '2026-12-31'
-status: 'in-progress'
+status: 'done'
 baseline_commit: '323e006d'
 context:
   - '{project-root}/_bmad-output/implementation-artifacts/spec-area-1-design-mountain-pass.md'
@@ -75,16 +75,16 @@ context:
 - [x] `Assets/_Game/Art/Artworks/Starting area/Rock bridge/refs/` -- seven captures R1–R7 (1920 × 1080) with massing shapes made in Play, nothing saved -- inputs for the artworks
 - [x] `Assets/_Game/Art/Environment/Pass/ROCK_BRIDGE_CONCEPTS.md` -- place, questions, how to generate, colour table, template, views, build brief, empty verdict log
 - [x] `PASS_CONCEPTS.md`, `Art/Environment/CLAUDE.md` -- pointers to the doc
-- [ ] **Pause:** artworks and the user's verdicts, build plan and list of pieces
+- [x] **Pause:** artworks and the user's verdicts, build plan and list of pieces
 
 **Execution, phase 2 (build, after the user's go-ahead and the backup commit):**
-- [ ] `pass.json`, `layout.json`, `spatial.json`, `pass_plan.py` -- the way in, the removed path, the new marks -- ground
-- [ ] `build_mountain_pass.py`, `check_mountain_pass.py`, `view_mountain_pass.py` -- arch, ledge, loose rock; old bridge out; jumps checked both ways
-- [ ] `MountainPassBuilder.cs`, `pass-dressing.json` -- prefab, rocks of the cleft, moved edge stones
-- [ ] `PassOpening.cs`, `PassOpeningRules.cs`, `PassOpeningPlacer.cs` + tests -- fall along the slope, new points and trigger
-- [ ] `PassCast.cs`, Theo's and Hartmann's `CLAUDE.md`, `introduction.md` -- texts
-- [ ] Scene run in the documented order, rebake, tests, captures by day and night, **pause**, play test
-- [ ] Docs: prefab `CLAUDE.md`, `Scripts/World/Story/CLAUDE.md`, concepts doc *As built*, spatial doc, pass spec's log
+- [x] `pass.json`, `layout.json`, `spatial.json`, `pass_plan.py` -- the way in, the removed path, the new marks -- ground
+- [x] `build_mountain_pass.py`, `check_mountain_pass.py`, `view_mountain_pass.py` -- arch, ledge, loose rock; old bridge out; jumps checked both ways
+- [x] `MountainPassBuilder.cs`, `pass-dressing.json` -- prefab, rocks of the cleft, moved edge stones
+- [x] `PassOpening.cs`, `PassOpeningRules.cs`, `PassOpeningPlacer.cs` + tests -- fall along the slope, new points and trigger
+- [x] `PassCast.cs`, Theo's and Hartmann's `CLAUDE.md`, `introduction.md` -- texts
+- [x] Scene run in the documented order, rebake, tests, captures by day and night, **pause**, play test
+- [x] Docs: prefab `CLAUDE.md`, `Scripts/World/Story/CLAUDE.md`, concepts doc *As built*, spatial doc, pass spec's log
 
 **Acceptance Criteria:**
 - Given the road from the passage to the camp, when the player walks it, then the way in is not seen as a path but can be found on foot, and the arch is seen from the camp.
@@ -102,6 +102,9 @@ context:
 - 2026-12-31, overlap settled (the user's decision, relayed by the night camp session): the arch is built first, the camp after it. The old bridge's camp end, hidden stair and `FallenBlock` go with this spec; the night camp changes no ground west of x −700; its lookout stays at (−694.5, 180.5) with a tall rock on its west side hiding the start of the way in. Tell that session when this spec is `done`.
 - 2026-12-31, artworks: R2 to R7 generated once each, 120 credits (180 in all); the loose rock's marker colour taken out of R1 and the captures first. R7 invents a path along the cliff to the ruins: never built. Readings and proposed answers in the concepts doc; user's verdict awaited.
 - 2026-12-31, the user kept R2 to R7 with Claude's notes. Build plan written in the concepts doc (*Build plan*): way in as raised terrain, ledge 1.5 m further out so that every missed jump is deadly, two hollows beside the way in to close, two new materials, about 33,000 triangles. The pass itself is already saved in `ed61bf38`. Waits for the user's go-ahead.
+- 2026-12-31, build: the user said yes to the plan and to a commit of the concept files (`94c8389d`). First build made and captured. Differences from the plan and the artworks in the concepts doc, *As built*. The rock behind the ledge was made three times: a mound, then a spur of the cliff, both looked like buildings from the camp; now a low ragged rib. Checked: every walk, jump and fall with the player's body, in Play Theo's walk and fall, the player's jumps both ways and a missed one. Waits for the user's verdict.
+- 2026-12-31, the user's verdict: improve the look, then commit. Rib remade as broken slabs; pass rock materials paler; the way in's black kit rocks (`SM_Rock_06` has a black colour texture) replaced; lighter daytime shade near the arch, ledge and way in: `HazeArea._sky`, read by `DayNightController` (new, a lighting change limited to `Haze_Ledge`; it also reaches the west edge of the night camp). Rebaked, then checked again: the four model checks, Theo's walk and fall, six jumps both ways and a deadly miss in Play. Files not named in a task line: `HazeArea.cs`, `DayNightController.cs`, `Area1PassWater.cs`, `pass_rocks.py`, `BreakingSlab.cs`, `PassOpeningSO.cs`, `PassDresser.cs`, `Pass/Materials/`.
+- 2026-12-31, review (one independent reader): the loose rock is no longer solid while it falls (riding it down could be survived; now 45 to 60 damage from six places on it); Theo's landing point and the trigger follow a rock moved by hand; he skips his two lines about the rock when the player broke it first; two stale texts. Kept as it is: a rock broken by the player before Theo's fall is whole again after a load; the lighter shade reaches the road at the way in and the sergeant's side of the night camp.
 
 ## Verification
 

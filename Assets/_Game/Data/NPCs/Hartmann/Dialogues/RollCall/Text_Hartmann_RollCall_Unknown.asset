@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Hartmann_RollCall_Unknown
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: My guard does. He looked over the edge at the old bridge as soon as it was light, and Theo is lying at the bottom, next to the stream.
+  text: My guard does. He looked over the edge at the rock bridge as soon as it was light, and Theo is lying at the bottom, next to the stream.
   nextNode: {fileID: 11400000, guid: ac4794c39129b414b9032ce2bb50fd3c, type: 2}
   _voiced: 0
   _delivery: 0

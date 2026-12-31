@@ -11,7 +11,7 @@ namespace Game.Editor.World
 {
     /// <summary>
     /// The structures of the mountain pass west of the valley (spec-area-1-design-mountain-pass): the Company's stone bridge and its gate,
-    /// the passage mouth, the ancient broken bridge with the gallery inside it, the ruins and the road's dry stone walls. The prefab is built
+    /// the passage mouth, the natural rock arch and the broken ledge that lead to the ruins, the ruins and the road's dry stone walls. The prefab is built
     /// from the Blender model (<c>Art/Environment/Pass/models</c>), and the place command stands it as the scene root <c>MountainPass</c> and
     /// opens the terrain at the passage mouth. The root and its pieces are unturned, the root at the world's origin. Contract:
     /// <c>Prefabs/World/MountainPass/CLAUDE.md</c>.
@@ -24,19 +24,21 @@ namespace Game.Editor.World
         private const string MODEL_PATH = MODEL_FOLDER + "MountainPass.fbx";
         public const string PARTS_PATH = MODEL_FOLDER + "MountainPass.json";
         private const string SCRIPT = "build_mountain_pass.py";
-        private const string FORT = "Assets/_Game/Art/Environment/Fort/Materials/", CAVE = "Assets/_Game/Art/Environment/Cave/Materials/", CAMP = "Assets/_Game/Art/Environment/Camp/Materials/";
+        private const string FORT = "Assets/_Game/Art/Environment/Fort/Materials/", CAVE = "Assets/_Game/Art/Environment/Cave/Materials/", CAMP = "Assets/_Game/Art/Environment/Camp/Materials/",
+                             PASS = "Assets/_Game/Art/Environment/Pass/Materials/";
         internal const string ROOT = "MountainPass", PIECES = "Pieces";
         /// <summary>The part of a piece that is only met, never seen: closed boxes and ramps, one mesh collider.</summary>
         private const string SOLID = "Solid";
         public const int VERSION = 1;
 
-        /// <summary>The model's slots and the materials they wear. All of them exist already; none is made here.</summary>
+        /// <summary>The model's slots and the materials they wear. The two rocks are the pass's own; the others belong to the fort, the cave and the camp.</summary>
         private static readonly (string slot, string material)[] SlotMaterials =
         {
             ("Ps_Masonry", FORT + "M_Fort_Masonry.mat"), ("Ps_Dressed", FORT + "M_Fort_Dressed.mat"), ("Ps_Ancient", FORT + "M_Fort_Ancient.mat"),
             ("Ps_Worn", FORT + "M_Fort_AncientWorn.mat"), ("Ps_Cracked", FORT + "M_Fort_DungeonStone.mat"), ("Ps_Cut", CAVE + "M_Cave_CutStone.mat"),
             ("Ps_Dark", FORT + "M_Fort_Dark.mat"), ("Ps_Rubble", CAMP + "M_Camp_Rubble.mat"), ("Ps_Wood", CAMP + "M_Camp_HutShell.mat"),
             ("Ps_Frame", CAMP + "M_Camp_HutShellDark.mat"), ("Ps_Iron", CAMP + "M_Camp_Iron.mat"),
+            ("Ps_Rock", PASS + "M_Pass_Rock.mat"), ("Ps_RockFresh", PASS + "M_Pass_RockFresh.mat"),
         };
 
         // ------------------------------------------------------------------------------------ parts file
@@ -93,7 +95,7 @@ namespace Game.Editor.World
         /// <summary>
         /// Rebuilds the prefab from the model and its parts file. Anything missing or malformed stops before saving, so the prefab (and the
         /// scene instance that follows it) is left as it was. A rebuild renumbers the prefab: run what points into it again after
-        /// (<c>PassOpeningPlacer</c>: gates and falling slab).
+        /// (<c>PassOpeningPlacer</c>: gates and loose rock).
         /// </summary>
         internal static GameObject Build()
         {

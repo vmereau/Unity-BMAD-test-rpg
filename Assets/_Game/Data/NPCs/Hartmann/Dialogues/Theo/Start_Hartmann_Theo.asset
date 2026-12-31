@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac92814fd7f780849a2ffc435cc5ae4b, type: 3}
   m_Name: Start_Hartmann_Theo
   m_EditorClassIdentifier: Game::Game.Dialogue.StartDialogueNode
-  text: Theo wants to cross the old bridge tonight.
+  text: Theo wants to cross the rock bridge tonight.
   nextNode: {fileID: 11400000, guid: 3d86c232f9030cb408d444fdd7e3421b, type: 2}
   _voiced: 0
   _delivery: 0

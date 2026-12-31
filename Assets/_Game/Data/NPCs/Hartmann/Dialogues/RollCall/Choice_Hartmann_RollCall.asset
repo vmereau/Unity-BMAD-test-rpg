@@ -19,7 +19,7 @@ MonoBehaviour:
   _mood: 0
   _id: ef47f594c7726034680bcd663518b36a
   choices:
-  - text: He fell from the old bridge. I was there.
+  - text: He fell from the broken ledge. I was there.
     requiredMemory: {fileID: 11400000, guid: 28be3deb66ad80842b400e8655d922ab, type: 2}
     nextNode: {fileID: 11400000, guid: ec04782428eb3244984bcb446f611e00, type: 2}
     closesDialogue: 0
@@ -34,7 +34,7 @@ MonoBehaviour:
     hideGoodsLabel: 0
     signal: {fileID: 0}
     factionActs: []
-  - text: He wanted to cross the old bridge.
+  - text: He wanted to cross the rock bridge.
     requiredMemory: {fileID: 11400000, guid: 2ce15976bdfc5a1479fbb1045357fadb, type: 2}
     nextNode: {fileID: 11400000, guid: 901dce779c45d7240bf5f7db1d50ea04, type: 2}
     closesDialogue: 0

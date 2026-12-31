@@ -37,7 +37,7 @@
 
 ## Background
 
-He brings convoys over the pass. He told everybody in the morning that the old bridge is closed. When Theo dies he doesn't fetch him and doesn't write to his family: that's the clerk's work.
+He brings convoys over the pass. He told everybody in the morning to stay off the rock bridge: the storm broke the ledge behind it. When Theo dies he doesn't fetch him and doesn't write to his family: that's the clerk's work.
 
 ## Dialogue Writing Rules (NPC-specific)
 

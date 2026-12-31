@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Barks_Theo_BeforeJump
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
   _entries:
-  - id: 1
-    text: You see the cracks? They look worse than they are. I'll jump first.
+  - id: 2
+    text: Do you see that rock? It's cracked, but it looks worse than it is. I'll jump first.
     delivery: 0
-  _nextId: 2
+  _nextId: 3

@@ -137,17 +137,17 @@ namespace Game.Editor.NPCs
             w.Topic("Theo");
             TextDialogueNode sleep = w.Say("Sleep", "Now I know. Go and sleep.");
             TextDialogueNode stop = w.Say("Stop", "I have two guards, one for each gate, and I'm not pulling either of them out to watch a grown man. If he breaks his leg, he loses his pay. That's his business.");
-            ChoiceDialogueNode does = w.Ask(null, "Does he? I told all of you this morning that the old bridge is closed. The stones are cracked and the middle is gone.");
+            ChoiceDialogueNode does = w.Ask(null, "Does he? I told all of you this morning to stay off the rock bridge. The storm has broken the ledge on the other side, and what's left of it is loose.");
             Answers(does, Answer("Then stop him.", stop), Answer("I thought you should know.", sleep));
-            w.Memory("Theo", w.Start("Theo wants to cross the old bridge tonight.", does, told), new Fact[] { asked }, new Fact[] { told, o.fallenFact });
+            w.Memory("Theo", w.Start("Theo wants to cross the rock bridge tonight.", does, told), new Fact[] { asked }, new Fact[] { told, o.fallenFact });
 
             DialogueFact said = Talk(SERGEANT, "SaidHeFell");
             w.Topic("Fallen");
             TextDialogueNode nobody = w.Say("Nobody", "How? There's no path down to that stream from here. And I'm not losing a second man in the dark because the first one didn't listen.");
-            ChoiceDialogueNode dead = w.Ask(null, "Then he's dead. It's sixty metres down to the water. I told him that bridge was closed, and he went anyway.");
+            ChoiceDialogueNode dead = w.Ask(null, "Then he's dead. It's sixty metres down to the water. I told him to stay off that ledge, and he went anyway.");
             Answers(dead, Answer("Somebody has to go down to him.", nobody), Answer("You don't care at all, do you?", w.Say("Care", "I care about bringing the others to the camp. Go and " +
                 "sleep. We leave at first light, with or without him.")));
-            w.Memory("Fallen", w.Start("Theo fell from the old bridge.", dead, said), new Fact[] { o.sawFallFact }, new Fact[] { said, o.morningFact });
+            w.Memory("Fallen", w.Start("Theo fell from the broken ledge.", dead, said), new Fact[] { o.sawFallFact }, new Fact[] { said, o.morningFact });
 
             // Roll call.
             w.Topic("RollCall");
@@ -161,12 +161,12 @@ namespace Game.Editor.NPCs
             ChoiceOption hisGirl = Answer("He had a daughter.", clerk);
             hisGirl.requiredMemory = girl;
             Answers(after, Answer("Aren't you going to fetch him?", fetch), hisGirl, Answer("Let's go.", null));
-            TextDialogueNode sawIt = w.Say("Saw", "So the bridge really did give way under him. I said it was closed, and I said why.", after);
+            TextDialogueNode sawIt = w.Say("Saw", "So the ledge really did give way under him. I told him not to go there, and I told him why.", after);
             TextDialogueNode wanted = w.Say("Wanted", "I know. My guard looked over the edge as soon as it was light. He's lying at the bottom, next to the stream.", after);
-            TextDialogueNode warned = w.Say("Warned", "You did tell me, and I had already told him that the bridge was closed. I don't owe him more than that.", after);
-            TextDialogueNode unknown = w.Say("Unknown", "My guard does. He looked over the edge at the old bridge as soon as it was light, and Theo is lying at the bottom, next to the stream.", after);
+            TextDialogueNode warned = w.Say("Warned", "You did tell me, and I had already told him to stay off that ledge. I don't owe him more than that.", after);
+            TextDialogueNode unknown = w.Say("Unknown", "My guard does. He looked over the edge at the rock bridge as soon as it was light, and Theo is lying at the bottom, next to the stream.", after);
             ChoiceDialogueNode count = w.Ask(null, "Four. There were five of you last night. Theo's bedroll is empty. Does anybody know where he is?");
-            ChoiceOption a = Answer("He fell from the old bridge. I was there.", sawIt), b = Answer("He wanted to cross the old bridge.", wanted), c = Answer("I told you last night what he was going to do.", warned);
+            ChoiceOption a = Answer("He fell from the broken ledge. I was there.", sawIt), b = Answer("He wanted to cross the rock bridge.", wanted), c = Answer("I told you last night what he was going to do.", warned);
             a.requiredMemory = saw;
             b.requiredMemory = knew;
             c.requiredMemory = toldHim;
@@ -226,18 +226,18 @@ namespace Game.Editor.NPCs
             {
                 w.Topic(topic);
                 ChoiceDialogueNode ask = w.Ask(null, line);
-                TextDialogueNode safe = w.Say("Safe", "The middle of the bridge is missing, but it's only one jump. The stones on both sides are a bit cracked, and they've been like that for hundreds of years. I'll go first, then you'll see that it holds.", ask);
+                TextDialogueNode safe = w.Say("Safe", "The rock bridge has stood there for ever. It's the ledge behind it that's broken: the storm took a piece out of it, so we have to jump from rock to rock. I'll go first, then you'll see that it holds.", ask);
                 TextDialogueNode lise = w.Say("Lise", "Lise is six. Before I left, she asked me what there is up here, and I told her about the old houses where nobody lives. She wants a piece of one, to put next to her bed. " +
                     "I can't send her any money before spring, but I can send her that.", ask);
                 TextDialogueNode yes = w.Say("Yes", "Thank you! Come on, then. We'll go around behind the bedrolls, so the sergeant doesn't see us.");
                 TextDialogueNode no = w.Say("No", "I know what he said. But we leave in the morning, and I won't come up here again. I'll go alone, when everybody is asleep. Please don't tell him.");
-                Answers(ask, Answer("I'll come with you.", yes, come), Answer("Is the bridge safe?", safe), Answer("Why do you want to go there?", lise, daughter),
-                    Answer("Don't go. The bridge is closed.", no, refused), Answer("Not now.", null));
+                Answers(ask, Answer("I'll come with you.", yes, come), Answer("Is the way over there safe?", safe), Answer("Why do you want to go there?", lise, daughter),
+                    Answer("Don't go. The sergeant said the ledge is loose.", no, refused), Answer("Not now.", null));
                 return w.Start(label, ask);
             }
             Offer("Offer", "What is it?", "Can I ask you something? I'm Theo. Do you see the ruins on the other side? They're from the old people, and nobody ever goes there. I want to have a look before we leave. " +
                 "Will you come with me? I don't like going alone.");
-            w.Memory("Bridge", Offer("Bridge", "About the old bridge.", "I'm still going over to the ruins tonight. Will you come with me?"), new Fact[] { asked }, new Fact[] { come, o.fallenFact });
+            w.Memory("Bridge", Offer("Bridge", "About the ruins.", "I'm still going over to the ruins tonight. Will you come with me?"), new Fact[] { asked }, new Fact[] { come, o.fallenFact });
             w.Topic("Evening");
             w.Memory("Evening", w.Start("Is this your first time up here?", w.Say(null, "Yes. I had never seen a mountain before this week. I've been looking at those ruins since we stopped. " +
                 "I'm Theo, by the way. I'll be at the quarry, I think, if they need me there.")), new Fact[0], new Fact[] { asked });
@@ -262,8 +262,8 @@ namespace Game.Editor.NPCs
             o.rollCallBarks = Barks(SERGEANT, "RollCall", shout, "Roll call! Everybody to the wagon!", "Get up! I'm counting!");
             o.keepUpBarks = Barks(SERGEANT, "KeepUp", shout, "Keep up! We're waiting for you!", "Stay with us! The road is narrow!");
             o.farewellBarks = Barks(SERGEANT, "Farewell", plain, "This is the camp gate. The guards will take over from here. I'm going back up to help with the wagon.");
-            o.followMeBarks = Barks(WORKER, "FollowMe", plain, "This way. The old bridge is right over there.");
-            o.beforeJumpBarks = Barks(WORKER, "BeforeJump", plain, "You see the cracks? They look worse than they are. I'll jump first.");
+            o.followMeBarks = Barks(WORKER, "FollowMe", plain, "This way, behind the rocks. There's a rock bridge down there.");
+            o.beforeJumpBarks = Barks(WORKER, "BeforeJump", plain, "Do you see that rock? It's cracked, but it looks worse than it is. I'll jump first.");
             o.fallBarks = Barks(WORKER, "Fall", shout, "It's moving! No!");
             o.beats = new[]
             {

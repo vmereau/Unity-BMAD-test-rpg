@@ -182,6 +182,7 @@ For `/world:build-site`, in this order: night camp; old bridge and ruins (after 
 - 2026-12-30: six sites dressed from six concept paintings (120 Tripo credits): `pass-dressing.json`, `PassDresser`, `PASS_CONCEPTS.md`. Cliffs got relief (`relief` in `pass.json`)
   and a terrain shader of their own (`Game/CliffTerrain`: no smeared rock on steep ground); `Area1PassTerrain` writes the valley's strip of the pass too, or a gap opened between the
   two terrains. New `HazeArea` (`Scripts/Core/Time`): thinner fog at the vista, thicker in the gorge. No new way out over the rocks; opening replayed after the bake.
+- 2026-12-31: the old broken bridge, its gap, its gallery and the hidden stair to the ruins are replaced at the user's request by a natural rock arch and a storm-broken ledge, the only way to the ruins (`spec-area-1-rock-bridge`). The acceptance lines above that name the old bridge no longer apply: the other spec's do.
 
 ## Verification
 

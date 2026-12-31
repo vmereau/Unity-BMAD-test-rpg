@@ -94,7 +94,7 @@ Seven names already follow the rules and stay, and the doctor keeps his given na
 | Convoy sergeant (mountain pass) | *new* | **Hartmann** | Hartmann | German |
 | Convoy carter | *new* | **Lorenz** | Lorenz | German |
 | Convoy worker who offers a fist fight | *new* | **Viktor** | Viktor | German |
-| Convoy worker who falls from the old bridge | *new* | **Theo** (daughter **Lise**, aunt **Berthe**) | Theo | German |
+| Convoy worker who falls from the broken ledge | *new* | **Theo** (daughter **Lise**, aunt **Berthe**) | Theo | German |
 
 ### The place
 

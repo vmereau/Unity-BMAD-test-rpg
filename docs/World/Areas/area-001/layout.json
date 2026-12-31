@@ -4199,36 +4199,6 @@
       ]
     },
     {
-      "id": "pass-ledge",
-      "kind": "road",
-      "name": "Ledge path to the ruins",
-      "width": 1.8,
-      "art": [],
-      "note": "Drawn from pass.json, which rules: move it there. spec-area-1-design-mountain-pass.",
-      "points": [
-        [
-          -588,
-          80
-        ],
-        [
-          -600,
-          70
-        ],
-        [
-          -615,
-          65
-        ],
-        [
-          -645,
-          59
-        ],
-        [
-          -658,
-          60
-        ]
-      ]
-    },
-    {
       "id": "pass-mouth",
       "kind": "point",
       "name": "Passage mouth",
@@ -4277,8 +4247,8 @@
       "id": "pass-fallen-worker",
       "kind": "point",
       "name": "Where the worker lies",
-      "x": -667,
-      "z": 112,
+      "x": -680.5,
+      "z": 105.2,
       "art": [],
       "note": "Drawn from pass.json, which rules: move it there. spec-area-1-design-mountain-pass."
     }

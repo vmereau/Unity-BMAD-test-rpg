@@ -1,6 +1,7 @@
 """Checks the exported mountain pass:  blender -b --factory-startup -P check_mountain_pass.py
 Reads ../MountainPass.fbx + .json (what Unity reads) and the planned ground; walks a body over the `Solid` meshes and the ground with its
-holes open. Prints PASS / FAIL lines and exits 1 when one fails. Writes nothing."""
+holes open. Prints PASS / FAIL lines and exits 1 when one fails. Writes nothing.
+After `--`, name parts to run only those (they can run at the same time): walks gates ledge ruins"""
 import json
 import math
 import os
@@ -19,6 +20,7 @@ with open(os.path.join(os.path.dirname(HERE), "MountainPass.json")) as f:
     PARTS = json.load(f)
 DOWN, UP = Vector((0, -1, 0)), Vector((0, 1, 0))
 FAILED = []
+PARTS_RUN = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else ["walks", "gates", "ledge", "ruins"]
 
 
 def say(ok, name, detail=""):
@@ -196,7 +198,7 @@ def flood(world, start, region, jump=1.25, leap=4.6, drop=6.0, s=0.25, stop=None
                     a, b = round((x + dx * d) / s), round((z + dz * d) / s)
                     if any((a, b, round(y / 0.6) + e) in seen for e in range(-3, 3)):
                         continue
-                    n = land(a, b, y, 0.9, 4.0)
+                    n = land(a, b, y, 0.9, max(4.0, drop))
                     if n is None:
                         continue
                     if all(world.fits(x + dx * d * t, y + (n - y) * t + 4 * 1.1 * t * (1 - t), z + dz * d * t, 0.05) for t in [k * 0.3 / d for k in range(1, int(d / 0.3) + 1)]):
@@ -204,29 +206,53 @@ def flood(world, start, region, jump=1.25, leap=4.6, drop=6.0, s=0.25, stop=None
     return None, seen
 
 
+def fall(world, x, z, y=59.4):
+    """How far a body falls straight down here before it touches anything."""
+    top = y
+    while y > -10 and world.fits(x, y, z, 0.03):
+        y -= 0.2
+    return top + 0.6 - y
+
+
 def main():
     m = load()
     solids = {k: v for k, v in m.items() if k.endswith("_Solid")}
-    west, corner = ground(-800, -540, 30, 200), ground(-360, -300, 5, 70)
+    west = ground(-800, -540, 30, 200)
     w = PARTS["ways"]
     all_open = World(list(solids.values()) + [west] + leaves("open"))
+    if "walks" in PARTS_RUN:
+        walks(m, solids, west, w, all_open)
+    if "gates" in PARTS_RUN:
+        gates(solids, west, w)
+    if "ledge" in PARTS_RUN:
+        ledge(solids, west)
+    if "ruins" in PARTS_RUN:
+        ruins(solids, west, w)
+    print("%d failed" % len(FAILED) if FAILED else "all passed")
+
+
+def walks(m, solids, west, w, all_open):
+    corner = ground(-360, -300, 5, 70)
     print("triangles: %d drawn, %d in the colliders" % (PARTS["total"], PARTS["solidTriangles"]))
     say(PARTS["total"] <= 60000, "at most 60,000 triangles")
-
+    rocks = sum(v for k, v in PARTS["triangles"].items() if k.endswith("_Rock"))
+    say(rocks <= 20000, "the arch and the ledge: at most 20,000 triangles", str(rocks))
     for name, way in w.items():
         if name != "vistaRock":
             walk(all_open, name, way)
     walk(World(list(solids.values()) + [corner]), "vistaRock", w["vistaRock"])
-    for d in (-1.0, 1.0):
-        walk(all_open, "ruins lane from the bridge, %+.0f m aside" % d, w["oldBridgeFar"][1:-1], d)
-        walk(all_open, "ruins lane from the ledge, %+.0f m aside" % d, w["ledge"][7:10], d)
+    for d in (-0.75, 0.75):
+        walk(all_open, "over the arch, %+.2f m aside" % d, w["wayIn"][2:-3], d)
+        walk(all_open, "ruins lane, %+.2f m aside" % d, w["ruinsSide"][-3:-1], d)
 
     # the decks meet the ground: the surface along each end, every 2 cm, on what is drawn and on what is stood on
     seen = World([v for k, v in m.items() if not k.endswith("_Solid") and "Leaf" not in k] + [west])
-    f, o, r = (B["way"](B["BRIDGE"][:2]), B["way"](B["OLD"][:2]), B["Frame"](*B["BRIDGE"][1], (0.6, -0.8)))
-    joins = {"stone bridge, north end": (f, -7, 3, (-2.0, 0, 2.0), 58), "stone bridge, south end": (f, 43, 48.4, (-2.0, 0, 2.0), 58), "road to the gate": (r, 2.5, 16, (-1.4, 0, 1.4), 57.6),
-             "old bridge, camp end": (o, -5, 3, (-1.4, 0, 1.4), 60), "old bridge, ruins end": (o, 74, 82, (-1.4, 0, 1.4), 60)}
-    for name, (fr, c0, c1, across, level) in joins.items():
+    f, r = B["way"](B["BRIDGE"][:2]), B["Frame"](*B["BRIDGE"][1], (0.6, -0.8))
+    rim = B["way"](((-709, 146), (-709, 130)))
+    joins = {"stone bridge, north end": (f, -7, 3, (-2.0, 0, 2.0), 58, 0.05), "stone bridge, south end": (f, 43, 48.4, (-2.0, 0, 2.0), 58, 0.05), "road to the gate": (r, 2.5, 16, (-1.4, 0, 1.4), 57.6, 0.05),
+             "way in to the arch": (rim, 0, 8, (-0.8, 0, 0.8), 57, 0.2), "arch to the ledge": (B["way"](((-709, 90), (-709, 84))), 0, 5, (-0.6, 0, 0.6), 60, 0.2),
+             "ledge to the ruins' shelf": (B["way"](((-681.5, 79.0), (-681.5, 73))), 0, 6, (-0.6, 0, 0.6), 60, 0.2)}
+    for name, (fr, c0, c1, across, level, most) in joins.items():
         worst = {}
         for label, world in (("stood on", all_open), ("drawn", seen)):
             worst[label] = (0, 0, 0)
@@ -241,46 +267,69 @@ def main():
                     if last is not None and abs(y - last) > worst[label][0]:
                         worst[label] = (abs(y - last), a, c)
                     last, c = y, c + 0.02
-        say(all(v[0] <= 0.05 for v in worst.values()), "join: " + name, "; ".join("%s: biggest step %.3f m at a %.1f, c %.2f" % (k, *v) for k, v in worst.items()))
+        say(all(v[0] <= most for v in worst.values()), "join: " + name, "; ".join("%s: biggest step %.3f m at a %.1f, c %.2f" % (k, *v) for k, v in worst.items()))
     worst = (0, None)
-    for name in ("stoneBridge", "oldBridgeNear", "oldBridgeFar", "gallery"):
+    for name in ("stoneBridge", "wayIn", "ruinsSide"):
         for x, y, z in along(w[name], 0.21):
             a, b = all_open.surface(x, y + 1.4, z, 3), seen.surface(x, y + 1.4, z, 3)
             if a[0] is not None and b[0] is not None and abs(a[0].y - b[0].y) > worst[0]:
                 worst = abs(a[0].y - b[0].y), (round(x, 1), round(a[0].y, 2), round(z, 1))
     say(worst[0] < 0.26, "what is stood on is what is drawn (a step's height at most)", "%.2f m at %s" % worst)
 
-    # a fall through the gap reaches the gorge
-    low, bad = B["way"](B["OLD"][:2]), []
-    for i in range(9):
-        for k in range(9):
-            x, z = low.w(-1.8 + 3.6 * i / 8, B["GAP"][0] + 0.1 + (B["GAP"][1] - B["GAP"][0] - 0.2) * k / 8)
-            hit = all_open.surface(x, 59.4, z, 90)
-            if hit[0] is None or hit[0].y > 15:
-                bad.append((round(x, 1), round(z, 1)))
-    say(not bad, "the gap is open down to the gorge", str(bad[:3]) if bad else "ground at y %.1f" % all_open.surface(*[(lambda p: v)(0) for v in (low.w(0, 39.9)[0], 59.4, low.w(0, 39.9)[1])], 90)[0].y)
 
-    # no way round a shut gate, and a way through an open one (the player's own size)
+def gates(solids, west, w):
+    """No way round a shut gate, and a way through an open one (the player's own size)."""
+    r = B["Frame"](*B["BRIDGE"][1], (0.6, -0.8))
     base = list(solids.values()) + [west]
     gate = lambda pose, which=None: World(base + leaves(pose, which), 0.3, 1.7)
     beyond = lambda x, y, z: (x - r.o[0]) * 0.6 - (z - r.o[1]) * 0.8 > B["GATE_T"] + 2 and x > -588 and z < 76 and y > 50
     inside = lambda x, y, z: x < B["PORTAL"][0] - 2.2 and abs(z - B["PORTAL"][1]) < 2.2 and y < 66
-    tests = (("BridgeGate", w["ledge"][1], (-625, -555, 40, 135), beyond), ("PassPortal", (-755, 64, 160), (-790, -735, 135, 190), inside))
+    tests = (("BridgeGate", w["stoneBridge"][1], (-625, -555, 40, 135), beyond), ("PassPortal", (-755, 64, 160), (-790, -735, 135, 190), inside))
     for name, start, region, goal in tests:
         got = flood(gate("closed", name), start, region, stop=goal)
         say(got is not None and got[0] is None, name + " shut: no way round", "start does not fit" if got is None else "reached, last places first: %s" % (got[0],) if got[0] else "%d places reached" % len(got[1]))
         got = flood(gate("open"), start, region, stop=goal)
         say(got is not None and got[0] is not None, name + " open: a way through")
-    # once the far slab has fallen, only the gallery leads across
-    rest = [v for k, v in solids.items() if not k.startswith("FarSlab")] + [west]
-    across = lambda x, y, z: z < 74 and y > 58
-    region, start = (-690, -640, 62, 172), (-663, 60, 160)
-    got = flood(World(rest, 0.3, 1.7), start, region, stop=across)
-    say(got is not None and got[0] is not None, "far slab gone: the gallery leads to the ruins")
-    x, z = low.w(-4.2, 40)
-    got = flood(World(rest + [box((x, 52.2, z), (2.2, 2.6, 0.5), low.yaw)], 0.3, 1.7), start, region, stop=across)
-    say(got is not None and got[0] is None, "far slab gone and the gallery walled up: no other way", "" if got[0] is None else "reached, last places first: %s" % (got[0],))
-    print("%d failed" % len(FAILED) if FAILED else "all passed")
+
+
+def ledge(solids, west):
+    """The jumps, both ways, with the loose rock and without it, and what a missed one costs."""
+    whole = list(solids.values()) + [west]
+    fallen = [v for k, v in solids.items() if not k.startswith("LooseRock")] + [west]
+    region, near, far = (-706, -674, 70, 92), (-701, 60, 85.9), (-682.4, 60, 85.0)
+    east, back = (lambda x, y, z: x > -683 and y > 59), (lambda x, y, z: x < -699.5 and y > 59)
+    for label, bodies in (("the loose rock in place", whole), ("the loose rock gone", fallen)):
+        for way, start, goal in (("to the ruins", near, east), ("back", far, back)):
+            got = flood(World(bodies, 0.3, 1.7), start, region, leap=5.0, drop=3.0, stop=goal)
+            say(got is not None and got[0] is not None, "jumps, %s: %s" % (label, way), "start does not fit" if got is None else "")
+            got = flood(World(bodies, 0.3, 1.7), start, region, leap=0, drop=3.0, stop=goal)
+            say(got is not None and got[0] is None, "no way %s without a jump, %s" % (way, label), "" if got is None or got[0] is None else str(got[0][:6]))
+    world, R = World(fallen, 0.3, 1.7), B["_R"]
+    edges = [(R["NEAR_END"], R["STONES"][0][0]), (R["STONES"][0][1], R["STONES"][1][0]), (R["STONES"][1][1], R["FAR_END"])]
+    print("      gaps: " + ", ".join("%.1f m" % (b - a) for a, b in edges))
+    for n, (a, b) in enumerate(edges):
+        drops = {(round(x, 1), z): fall(world, x, z) for x in [a + 0.55 + (b - a - 1.1) * k / 4 for k in range(5)] for z in (84.7, 85.4, 86.1, 86.9)}
+        low = min(drops, key=drops.get)
+        say(drops[low] >= 21, "gap %d: a missed jump falls 21 m or more" % (n + 1), "from %.0f m at %s to %.0f m" % (drops[low], low, max(drops.values())))
+    drops = {(x, z): fall(world, x, z) for x in range(-703, -681, 2) for z in (88.5,)}
+    low = min(drops, key=drops.get)
+    say(drops[low] >= 21, "over the ledge's edge: 21 m or more", "least %.0f m at %s" % (drops[low], low))
+    drops = {(z, s * out): fall(world, -709 - B["_R"]["ARCH"]["bow"] * math.sin(math.pi * (141 - z) / 56) + s * out, z, 56.4 + (141 - z) * .045) for z in range(134, 89, -4) for s in (-1, 1) for out in (2.6, 3.4)}
+    # under 2.5 m it is still the arch: a bed standing out at its top
+    print("      over the arch's sides, z: fall " + ", ".join("%d%+.1f: %.0f" % (z, s, d) for (z, s), d in drops.items()))
+    say(all(d >= 21 or d < 2.5 for (z, s), d in drops.items() if z <= 122), "over the arch's sides past its foot (z 122): 21 m or more")
+
+
+def ruins(solids, west, w):
+    """Nothing else leads to the ruins: with the stones and the loose rock away nobody gets there, or out."""
+    rest = [v for k, v in solids.items() if not k.startswith(("LooseRock", "LedgeStone"))] + [west]
+    world = World(rest + leaves("open"), 0.3, 1.7)
+    region, there = (-745, -560, 38, 186), (lambda x, y, z: -688 < x < -660 and 46 < z < 76 and y > 58.5)
+    for name, start in (("the way in", (-709, 58.7, 150)), ("the stone bridge's far end", w["stoneBridge"][3])):
+        got = flood(world, start, region, leap=5.5, drop=20.0, s=0.5, stop=there)
+        say(got is not None and got[0] is None, "without the stones: no way to the ruins from " + name, "start does not fit" if got is None else "%d places reached" % len(got[1]) if got[0] is None else "reached, last places first: %s" % (got[0],))
+    got = flood(world, (-673, 60, 58), region, leap=5.5, drop=20.0, s=0.5, stop=lambda x, y, z: y > 55 and (x < -699 or z > 92))
+    say(got is not None and got[0] is None, "without the stones: no way out of the ruins but falling", "" if got is None or got[0] is None else "reached, last places first: %s" % (got[0],))
 
 
 main()

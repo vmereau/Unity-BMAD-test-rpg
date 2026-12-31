@@ -9,7 +9,7 @@
     "keep": [[[-764, 162.6], [-780, 162.6], 4], [[-323.4, 33], [-323.4, 37], 4]]
   },
  "ways": [
-  {"_about": "points: x, z, y; the height runs straight between them. half: half width of the level bed. open: the side (seen along the line) with the drop, level with the way at most; the other side rises as a wall. cut: how steep that wall is, fill: how steep the bank below is (height over run). ledge: it starts on a shelf, and digs nothing behind its first point."},
+  {"_about": "points: x, z, y; the height runs straight between them. half: half width of the level bed. open: the side (seen along the line) with the drop, level with the way at most; the other side rises as a wall. cut: how steep that wall is, fill: how steep the bank below is (height over run). ledge: it starts on a shelf, and digs nothing behind its first point. The way in to the rock arch has a gentle bank (fill 0.5): a steep one leaves a pit on each side that nobody climbs out of."},
   {"id": "pass-road-west", "name": "Pass road: passage to bridge", "half": 2.5, "open": "right", "cut": 1.9, "fill": 1.8,
    "points": [[-762, 160, 64], [-735, 164, 62.9], [-705, 172, 61.6], [-665, 172, 60], [-635, 162, 59], [-614, 146, 58.3], [-606, 130, 58]]},
   {"id": "pass-road-upper", "name": "Pass road: bridge to corner", "half": 2.5, "open": "left", "cut": 1.9, "fill": 1.6,
@@ -18,10 +18,10 @@
    "points": [[-342, 48, 48], [-380, 51, 43.4], [-430, 54.5, 37.3], [-450, 56, 34.8], [-474, 57, 32], [-478, 57.8, 31.81], [-481.4, 60.1, 31.62], [-483.7, 63.5, 31.44], [-484.5, 67.5, 31.25], [-483.7, 71.5, 31.06], [-481.4, 74.9, 30.88], [-478, 77.2, 30.69], [-474, 78, 30.5]]},
   {"id": "pass-road-lower", "name": "Pass road: hairpin to valley", "half": 2.5, "open": "left", "cut": 1.9, "fill": 1.6,
    "points": [[-474, 78, 30.5], [-440, 82, 26.3], [-380, 86, 19], [-300, 90, 9.2], [-262, 91, 4.5], [-244, 90.5, 2.3]]},
-  {"id": "pass-ledge", "name": "Ledge path to the ruins", "half": 0.9, "open": "right", "cut": 2.2, "fill": 2.2,
-   "points": [[-588, 80, 57.8], [-600, 70, 58], [-615, 65, 58.4], [-645, 59, 59.4], [-658, 60, 60]]},
-  {"id": "pass-old-bridge-end", "ledge": true, "name": "Old bridge, camp end", "half": 2.5, "open": "both", "cut": 1.9, "fill": 1.8,
-   "points": [[-663, 164, 60], [-664, 153, 60]]}
+  {"id": "pass-way-in", "ledge": true, "name": "Hidden way in", "half": 1.25, "open": "both", "cut": 2.2, "fill": 1.8,
+   "points": [[-701.5, 167, 61.3], [-709, 159.5, 60.2], [-709, 156, 59.65]]},
+  {"id": "pass-way-in-rim", "ledge": true, "name": "Hidden way in, down to the rock arch", "half": 1.25, "open": "both", "cut": 2.2, "fill": 0.5,
+   "points": [[-709, 156, 59.65], [-709, 139, 57]]}
  ],
  "shelves": [
   {"_about": "Level places: centre x and z, width, depth, y."},
@@ -38,14 +38,16 @@
   "line": [[-474, 180], [-473, 140], [-470, 96]], "heights": [20, 11, 13], "crest": 8, "steep": 1.7,
   "scar": {"x": -474, "z": 170, "half": 27, "y": 14, "steep": 2.1},
   "way": {"half": 1.2, "points": [[-441, 106, 1.2], [-452, 110, 4], [-464, 121, 9.5], [-476, 124, 10], [-488, 121, 3.5], [-500, 126, -4.6], [-512, 125, -5], [-526, 122, -5]]}},
- "water": {"_about": "East of the slide: the river as today, held back, deep enough to swim. West: a thin stream over the bed, too shallow to swim. from: where the swimmable volume has to end. haze: boxes where the distance fog is thinner or thicker (HazeArea: factor, ease in metres); mist: slow banks over the bed (count, grain = sizes in metres, alpha).", "level": -2, "from": -474, "stream": 0.3, "width": 9,
-  "haze": [{"name": "Vista", "at": [-345, 60, 34], "size": [60, 40, 40], "factor": 0.45, "ease": 60}, {"name": "Gorge", "at": [-600, 2, 111], "size": [220, 14, 30], "factor": 1.7, "ease": 25}],
+ "water": {"_about": "East of the slide: the river as today, held back, deep enough to swim. West: a thin stream over the bed, too shallow to swim. from: where the swimmable volume has to end. haze: boxes where the distance fog is thinner or thicker (HazeArea: factor, ease in metres; sky: brighter daytime shade, for the ledge's wall that never sees the sun); mist: slow banks over the bed (count, grain = sizes in metres, alpha).", "level": -2, "from": -474, "stream": 0.3, "width": 9,
+  "haze": [{"name": "Vista", "at": [-345, 60, 34], "size": [60, 40, 40], "factor": 0.45, "ease": 60}, {"name": "Gorge", "at": [-600, 2, 111], "size": [220, 14, 30], "factor": 1.7, "ease": 25},
+    {"name": "Ledge", "at": [-706, 62, 124], "size": [48, 20, 102], "factor": 1, "ease": 18, "sky": 1.5}],
   "mist": {"at": [-625, 1.5, 111], "size": [130, 5, 12], "count": 26, "grain": [11, 19], "alpha": 0.16},
   "line": [[-697, 105], [-684, 109], [-667, 110], [-648, 111], [-630, 109], [-612, 108], [-598, 107], [-578, 110], [-560, 112], [-545, 116], [-530, 121], [-514, 125], [-500, 128]]},
  "marks": [
   {"id": "pass-stone-bridge", "name": "Stone bridge", "points": [[-606, 130], [-590, 86]], "width": 5.2, "y": 58},
-  {"id": "pass-old-bridge", "name": "Old broken bridge", "points": [[-664, 152], [-669, 78]], "width": 3.6, "y": 60, "gap": [[-666.6, 114.2], [-666.9, 110.2]], "gallery": 51},
-  {"id": "pass-fallen-worker", "name": "Where the worker lies", "x": -667, "z": 112, "y": -5},
+  {"id": "pass-rock-arch", "name": "Rock arch", "points": [[-709, 139], [-709, 79]], "width": 5, "y": 57},
+  {"id": "pass-broken-ledge", "name": "Broken ledge", "points": [[-709, 79], [-683, 79]], "width": 10, "y": 60, "gap": [[-696, 84.5], [-690.2, 84.5], [-685.2, 84.5]]},
+  {"id": "pass-fallen-worker", "name": "Where the worker lies", "x": -680.5, "z": 105.2, "y": -5.0},
   {"id": "pass-vista-rock", "name": "The corner's rock", "x": -324, "z": 35, "y": 53}
  ],
  "trees": {"_about": "What no tree may stand on or in. ways and shelves: metres past their edge. moved: a tree goes where the ground moves by more than this. view: from V8, the fan of bearings (degrees counter-clockwise from east) and its far end.", "ways": 3, "shelves": 3, "moved": 0.5, "view": {"from": [-330, 37], "eye": 50.6, "bearings": [-14.1, 6.8], "to": 290, "aim": 2}}

@@ -298,9 +298,9 @@ def check_road():
                 if area > 1e-6:
                     bend = min(bend, np.hypot(*(B - A)) * np.hypot(*(D - B)) * np.hypot(*(D - A)) / (4 * area))
         print(f"  {w['id']:17s} {run.sum():4.0f} m, steepest {most:4.1f} %, tightest bend {bend:4.0f} m, bed off its height by {off:.2f} m, edges by {tilt:.2f} m")
-    m = next(m for m in P["marks"] if m["id"] == "pass-old-bridge")
-    for x, z in m["gap"] + [[-667, 112]]:
-        print(f"  fall from the gap at ({x}, {z}): {m['y'] - float(at(x, z)):.0f} m")
+    m = next(m for m in P["marks"] if m["id"] == "pass-broken-ledge")
+    for x, z in m["gap"]:
+        print(f"  fall from the ledge's gap at ({x}, {z}): {m['y'] - float(at(x, z)):.0f} m")
     seam = np.abs(NEW[:, EDGE] - np.concatenate([np.zeros((a.RES, EDGE)), TODAY], 1)[:, EDGE])
     print(f"  shared edge x = -500: the valley's own column moves at z {ZS[seam > .05].min():.0f} to {ZS[seam > .05].max():.0f}, by {seam.max():.0f} m at most (both terrains get the same column)")
     move = NEW[:, EDGE:] - TODAY

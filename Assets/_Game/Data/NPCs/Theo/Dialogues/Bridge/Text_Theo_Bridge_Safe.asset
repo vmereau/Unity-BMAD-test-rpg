@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Theo_Bridge_Safe
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: The middle of the bridge is missing, but it's only one jump. The stones on both sides are a bit cracked, and they've been like that for hundreds of years. I'll go first, then you'll see that it holds.
+  text: 'The rock bridge has stood there for ever. It''s the ledge behind it that''s broken: the storm took a piece out of it, so we have to jump from rock to rock. I''ll go first, then you''ll see that it holds.'
   nextNode: {fileID: 11400000, guid: ac2bcbc51fdf69b47b8f5ca1d912bd5c, type: 2}
   _voiced: 0
   _delivery: 0

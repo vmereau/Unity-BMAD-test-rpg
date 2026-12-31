@@ -2,8 +2,8 @@
 
 > Read when touching the look of a site on the mountain pass (night camp, stone bridge, first corner, landslide, passage mouth,
 > gorge bed). Spec: `spec-area-1-design-mountain-pass`. Rules it follows: `Art/ART_DIRECTION.md`, `../Camp/CLAUDE.md`.
-> **The ruins are not here: the user designs them himself.** The old broken bridge shares their style and is left as it is.
-> A natural rock arch and a broken ledge are to replace that bridge: `ROCK_BRIDGE_CONCEPTS.md` (concept pack, not built).
+> **The ruins are not here: the user designs them himself.** The old broken bridge that led to them is gone.
+> A natural rock arch and a broken ledge replace that bridge: `ROCK_BRIDGE_CONCEPTS.md` (built 2026-12-31).
 
 ## The places
 

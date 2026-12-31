@@ -50,4 +50,5 @@ from `DayNightConfig` (`fogEnabled`, `day/nightFogColor`, `day/nightFogDensity`;
 Lighting fog (on, Exponential)**: build-time stripping keeps only the fog variants the build's scenes use, and every
 scene saves fog off — turn Core's off and fog vanishes in builds while the editor still shows it. **Local haze**
 (spec-area-1-design-mountain-pass): `HazeArea` boxes (scale = size) multiply the density while the camera is in or near one
-(`FactorAt`, eased through `DayNightMath.HazeFactor`). Placeholder until the volumetric fog spike.
+(`FactorAt`, eased through `DayNightMath.HazeFactor`), and their `_sky` the daytime
+ambient (`SkyAt`: the pass's ledge, a wall that never sees the sun; 1 = no change, nothing at night). Placeholder until the volumetric fog spike.

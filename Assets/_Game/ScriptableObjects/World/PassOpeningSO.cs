@@ -45,7 +45,7 @@ namespace Game.World
         public WorldFact knownFact;
         [Tooltip("Read: the player had his stew.")]
         public DialogueFact ateFact;
-        [Tooltip("Read: the player goes to the old bridge with the worker.")]
+        [Tooltip("Read: the player goes to the ruins with the worker.")]
         public DialogueFact comeFact;
         [Tooltip("Read: the player asked to be woken at the camp's gate.")]
         public DialogueFact skipFact;
@@ -59,7 +59,7 @@ namespace Game.World
         [Header("Lines")]
         public BarkSetSO comeInBarks;
         public BarkSetSO followMeBarks;
-        [Tooltip("The worker, on the last whole slab.")]
+        [Tooltip("The worker, on the last whole rock.")]
         public BarkSetSO beforeJumpBarks;
         public BarkSetSO fallBarks;
         public BarkSetSO rollCallBarks;
@@ -82,14 +82,14 @@ namespace Game.World
         [Min(1f)] public float gateShutDistance = 14f;
         [Min(0f)] public float offerPatience = 150f;
 
-        [Header("The old bridge")]
+        [Header("The broken ledge")]
         [Tooltip("The worker goes on while the player is within this distance.")]
         [Min(1f)] public float followDistance = 9f;
         [Min(0.2f)] public float jumpSeconds = 0.75f;
         [Min(0f)] public float jumpHeight = 1.1f;
         [Tooltip("Seconds between his last line and the jump.")]
         [Min(0f)] public float jumpPause = 3.5f;
-        [Tooltip("Seconds he stands on the far slab before it gives way.")]
+        [Tooltip("Seconds he stands on the loose rock before it gives way.")]
         [Min(0f)] public float slabHolds = 0.7f;
 
         [Header("Morning")]

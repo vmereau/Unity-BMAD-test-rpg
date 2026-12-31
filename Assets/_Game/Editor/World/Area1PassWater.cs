@@ -101,6 +101,7 @@ namespace Game.Editor.World
             var so = new SerializedObject(area);
             so.FindProperty("_factor").floatValue = (float)h["factor"];
             so.FindProperty("_ease").floatValue = (float)h["ease"];
+            so.FindProperty("_sky").floatValue = (float?)h["sky"] ?? 1f;
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 
