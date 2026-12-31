@@ -42,6 +42,8 @@ namespace Game.Animations
         /// Resting state. Default: no clips (humanoids).
         /// </summary>
         public virtual bool SetResting(bool resting, bool instant) => false;
+        /// <summary>Straight into the run at <paramref name="speed"/>, from rest or warning alike: an animal that bolts has no time to get up first.</summary>
+        public virtual void Bolt(float speed) => DriveSpeed(speed);
         /// <summary>
         /// Loops the Base activity state <paramref name="stateHash"/> (work, sit — spec-npc-activities-seats); 0 = none (back to
         /// locomotion). Call every frame while it holds. False when the state is missing. Default: no clips (monsters).

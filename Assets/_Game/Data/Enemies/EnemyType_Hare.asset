@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0642b44ce47cb5f488f22608b96ea366, type: 3}
+  m_Name: EnemyType_Hare
+  m_EditorClassIdentifier: Game::Game.AI.EnemyTypeSO
+  entityName: Mountain Hare
+  _faction: {fileID: 0}
+  _aidGroup: {fileID: 0}
+  _level: 1
+  _defense:
+    slash: 0
+    blunt: 0
+    pierce: 0
+  _baseHealth: 8
+  _attackDamage: 0
+  _detectionRange: 0
+  _disengageRange: 0
+  _warningRange: 0
+  _warningEngageTime: 3
+  _closeWarningTime: 1
+  _warningTurnSpeed: 540
+  _warningCue: {fileID: 0}
+  _viewAngle: 110
+  _eyeHeight: 0.35
+  _proximityRadius: 0
+  _walkHearingRadius: 0
+  _runHearingRadius: 0
+  _awarenessFillTime: 0.3
+  _loseSightTime: 2
+  _searchDuration: 6
+  _engageStoppingDistance: 1.15
+  _baseSpeed: 0.85
+  _engageSpeed: 7.5
+  _xpOnKill: 0
+  _waypointArrivalThreshold: 0.5
+  _patrolWaitTime: 1.5
+  _attackRange: 1.32
+  _attackCooldown: 1.5
+  _comboHitsMin: 1
+  _comboHitsMax: 1
+  _attackCue: {fileID: 0}
+  _maxStance: 100
+  _staggerThreshold: 0.5
+  _stanceRegenDelay: 2
+  _stanceRegenRate: 20
+  _attackStanceResistance: 0
+  _perfectBlockStanceDamage: 80
+  _staggerDuration: 0.6
+  _knockdownDuration: 1.5
+  _attackStanceDamage: 10
+  _attackCanKnockDown: 0
+  _animatorOverride: {fileID: 22100000, guid: f37da77c7e8eaa14bacab95505de9b3e, type: 2}
+  _combatStyle: {fileID: 0}
+  _idleWanderRadius: 0

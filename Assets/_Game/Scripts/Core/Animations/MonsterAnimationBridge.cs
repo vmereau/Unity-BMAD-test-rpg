@@ -20,6 +20,9 @@ namespace Game.Animations
         private static readonly int DeathStateHash = Animator.StringToHash("Base Layer.Death");
         private static readonly int DeadStateHash = Animator.StringToHash("Base Layer.Dead");
 
+        private static readonly int RunStateHash = Animator.StringToHash("Base Layer.Run");
+        private const float BOLT_BLEND = 0.08f;
+
         [SerializeField] private Animator _animator;
 
         private void Awake()
@@ -33,6 +36,12 @@ namespace Game.Animations
         {
             if (_animator == null) return;
             _animator.SetFloat(SpeedHash, speed);
+        }
+
+        /// <summary>Cuts whatever plays short and runs. The caller sets the speed first, or the run state is left again at once.</summary>
+        public void Bolt()
+        {
+            if (_animator != null && _animator.HasState(0, RunStateHash)) _animator.CrossFadeInFixedTime(RunStateHash, BOLT_BLEND, 0);
         }
 
         public void TriggerAttack() => _animator?.SetTrigger(AttackHash);

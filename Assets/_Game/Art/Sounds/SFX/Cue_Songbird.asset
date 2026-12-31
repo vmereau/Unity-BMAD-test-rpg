@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30e9628c85695b843a105032e7abd939, type: 3}
+  m_Name: Cue_Songbird
+  m_EditorClassIdentifier: Game::Game.Audio.SoundCueSO
+  clips:
+  - {fileID: 8300000, guid: f3c415263cf5b2045942e54564eb3971, type: 3}
+  - {fileID: 8300000, guid: 809f00e0a1c68d44a8bbc2512146c65c, type: 3}
+  - {fileID: 8300000, guid: a38f6d5fa0120064ca81de0a5c77c243, type: 3}
+  - {fileID: 8300000, guid: b6945d877fad7a5439a2b6ebbe5f3d60, type: 3}
+  volume: 0.28
+  volumeJitter: 0.1
+  pitchMin: 0.94
+  pitchMax: 1.08
+  spatialBlend: 1
+  minDistance: 6
+  maxDistance: 60
+  cooldown: 0.05

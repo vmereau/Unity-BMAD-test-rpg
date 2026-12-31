@@ -413,7 +413,7 @@ def animate(ob, arm, shape):
             print('LYING', {k: round(float(co[part == k, 2].min()), 2) for k in ('trunk', 'neck', 'head', 'legs', 'tail')})
         print('CLIP', name, n, 'muzzle at the middle: height', round(ev.data.vertices[i].co.z, 2), 'reach', round(-ev.data.vertices[i].co.y, 2))
     for chain in LEGS.values():
-        for b in (chain[3], chain[4]):
+        for b in chain[3:]:
             for c in list(arm.pose.bones[b].constraints): arm.pose.bones[b].constraints.remove(c)
     for e, _ in p.targets.values(): bpy.data.objects.remove(e)
     arm.animation_data.action = None

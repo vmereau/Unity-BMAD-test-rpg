@@ -60,6 +60,16 @@ namespace Game.Animations
             _bridge.SetMoveSpeed(_smoothedAnimSpeed);
         }
 
+        public override void Bolt(float speed)
+        {
+            if (_bridge == null) return;
+            _smoothedAnimSpeed = speed;
+            _bridge.SetMoveSpeed(speed);
+            _bridge.SetWarning(false);
+            _bridge.SetResting(false, false);
+            _bridge.Bolt();
+        }
+
         public override void TriggerAttack() => _bridge?.TriggerAttack();
         public override void TriggerGetHit() => _bridge?.TriggerGetHit();
         public override bool HitCutsWindUp => true;
