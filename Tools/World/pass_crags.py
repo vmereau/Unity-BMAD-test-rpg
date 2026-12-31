@@ -1,6 +1,7 @@
 """Where the mountains' crags and boulders stand: python Tools/World/pass_crags.py   (`map OUT.png` draws them too)
 Reads the planned ground (pass_plan.py), the rocks' sizes (Crags.json) and the `crags` block of mountains.json; writes pass-crags.json, which
-Tools/World/Place Area 1 Crags (Area1Crags) stands. Seeded: the same ground gives the same file. Four sets: `road`, along the pass's ways, close enough to
+Tools/World/Place Area 1 Crags (Area1Crags) stands. Seeded: the same ground gives the same file. Last come the
+`footholds` and the `brink`, laid by hand in the data. Four sets: `road`, along the pass's ways, close enough to
 touch; `foot`, small ones between them, right beside the ways; `gorge`, in the ravine's walls and on its bed; `high`, large ones on the faces seen from afar, in the pass and round the camp valley.
 """
 import json
@@ -232,6 +233,33 @@ def steps(rng, name, k, mask, out, taken):
     print(name, "river steps:", count)
 
 
+def brink(rng, out):
+    """Boulders along an edge that would else be a ruler-straight line of bare earth over a drop."""
+    for n, (x, z, s) in enumerate(RULE["brink"]):
+        rock = ("Boulder_D", "Boulder_B", "Boulder_D", "Boulder_C")[n % 4]
+        s *= 1.15 if rock == "Boulder_D" else .62
+        out.append({"rock": rock, "set": "road", "position": [x, round(float(p.at(x, z)) - .3 * SIZES[rock]["max"][1] * s, 2), z],
+                    "rotation": quaternion(rng.uniform(-3.1, 3.1), rng.uniform(-.15, .15), rng.uniform(-.15, .15)), "scale": [round(s * rng.uniform(.9, 1.15), 3) for _ in range(3)], "solid": True})
+        if on_way(out[-1]):
+            print("brink", n, "stands on a way")
+    print("brink:", len(RULE["brink"]))
+
+
+def footholds(out):
+    """The blocks somebody climbs out of a hollow by: the flat part of Boulder_C's top (FLAT, in its own frame) on each point."""
+    for n, (x, y, z) in enumerate(RULE["footholds"]):
+        s, q = .85, cell(x, z)
+        yaw = math.atan2(-float(BX[q]), -float(BZ[q])) + 2.2        # the high end of the block is then in the bank
+        a, h, b = (v * s for v in FLAT)
+        c, t = math.cos(yaw), math.sin(yaw)
+        out.append({"rock": "Boulder_C", "set": "road", "position": [round(x - a * c - b * t, 2), round(y - h, 2), round(z + a * t - b * c, 2)],
+                    "rotation": quaternion(yaw, 0, 0), "scale": [s, s, s], "solid": True})
+        if on_way(out[-1]):
+            print("foothold", n, "stands on a way")
+    print("footholds:", len(RULE["footholds"]))
+
+
+FLAT = (-.89, 1.24, .36)
 GROUPS = {name: p.noise(X, Z + H, k["patch"], 80 + n) for n, (name, k) in enumerate(RULE["faces"].items())}
 
 
@@ -258,6 +286,8 @@ def plan():
     rng, out, taken = random.Random(RULE["seed"]), [], Taken()
     for lay, name, k, mask in masks():
         lay(rng, name, k, mask, out, taken)
+    footholds(out)
+    brink(rng, out)
     return out
 
 

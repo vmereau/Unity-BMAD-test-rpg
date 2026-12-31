@@ -301,6 +301,11 @@ namespace Game.Editor.World
                 GameLog.Error(TAG, $"{editsProblem}; nothing changed.");
                 return;
             }
+            if (!Area1Mountains.CanAddLaid(HEIGHT_RES, out string crestsProblem))
+            {
+                GameLog.Error(TAG, $"{crestsProblem}; nothing changed.");
+                return;
+            }
             // Everything the camp ground's paint needs, checked now: once the heights are written it is too late to refuse.
             if (!CampGroundPainter.TryValidateForTerrainRun(terrain, out string groundInputProblem))
             {
@@ -416,6 +421,12 @@ namespace Game.Editor.World
                 return;
             }
 
+            if (!Area1Mountains.CanAddLaid(HEIGHT_RES, out problem))
+            {
+                GameLog.Error(TAG, $"{problem}; nothing changed.");
+                return;
+            }
+
             float[,] normalized = terrain.terrainData.GetHeights(0, 0, HEIGHT_RES, HEIGHT_RES);
             var live = new float[HEIGHT_RES, HEIGHT_RES];
             for (int z = 0; z < HEIGHT_RES; z++)
@@ -443,6 +454,7 @@ namespace Game.Editor.World
             if (!TryLoadLayout(out Layout layout, out string problem) || !TryLoadUnderlay(layout, out problem)) { GameLog.Error(TAG, $"Dry run: {problem}."); return; }
             if (!Area1TerrainSculpt.TryLoad(out Area1TerrainSculpt sculpt)) { GameLog.Error(TAG, $"Dry run: {Area1TerrainSculpt.FILE} is missing or broken."); return; }
             if (layout.ForestLeftOut || layout.ValleyLeftOut || layout.HollowLeftOut) { GameLog.Error(TAG, "Dry run: part of the data can't be read (see the warning above); nothing written."); return; }
+            if (!Area1Mountains.CanAddLaid(HEIGHT_RES, out problem)) { GameLog.Error(TAG, $"Dry run: {problem}."); return; }
             float[,] all = SculptHeights(layout, source, out _, out _, out float[,] before, out float[,] after);
             foreach ((float[,] heights, string file) in new[] { (before, DRY_RUN_BEFORE), (after, DRY_RUN_AFTER), (all, DRY_RUN_HOLLOWS) })
             {

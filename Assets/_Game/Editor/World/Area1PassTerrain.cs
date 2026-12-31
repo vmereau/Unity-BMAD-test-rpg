@@ -41,6 +41,9 @@ namespace Game.Editor.World
             TerrainData from = valley.terrainData;
             if (from.heightmapResolution != pass.Resolution || !Mathf.Approximately(from.size.x, SIZE)) { GameLog.Error(TAG, "The two terrains would not match; nothing changed."); return; }
 
+            string[] lacking = Lacking(from);
+            if (lacking.Length > 0) { GameLog.Error(TAG, $"Missing plants: {string.Join(", ", lacking)} (run Build Area 1 Mountain Plants, or a terrain run for the valley's own); nothing changed."); return; }
+
             var data = AssetDatabase.LoadAssetAtPath<TerrainData>(ASSET);
             if (data == null)
             {
@@ -237,11 +240,18 @@ namespace Game.Editor.World
             };
         }
 
+        // What Plant needs, asked before any height is written: halfway through is too late to refuse.
+        private static string[] Lacking(TerrainData from) =>
+            Firs.Concat(Stones).Where(n => !from.treePrototypes.Any(p => p.prefab != null && p.prefab.name == n))
+                .Concat(from.detailPrototypes.Any(d => d.prototype != null && d.prototype.name == "Under_Straw") ? Array.Empty<string>() : new[] { "Under_Straw" })
+                .Concat(MountainPlantBuilder.Larches.Concat(MountainPlantBuilder.Clumps).Select(n => MountainPlantBuilder.PLANTS + n).Concat(Dead.Select(n => Area1WoodPlanter.TREES + n))
+                    .Where(path => AssetDatabase.LoadAssetAtPath<GameObject>(path + ".prefab") == null)).ToArray();
+
         private static void Plant(Area1PassGround pass, TerrainData data, TerrainData from)
         {
             string[] names = Firs.Concat(Stones).ToArray();
             data.SetTreeInstances(Array.Empty<TreeInstance>(), false);
-            data.treePrototypes = names.Select(n => from.treePrototypes.First(p => p.prefab.name == n))
+            data.treePrototypes = names.Select(n => from.treePrototypes.First(p => p.prefab != null && p.prefab.name == n))
                 .Concat(MountainPlantBuilder.Larches.Select(n => MountainPlantBuilder.PLANTS + n).Concat(Dead.Select(n => Area1WoodPlanter.TREES + n))
                     .Select(path => new TreePrototype { prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path + ".prefab") })).ToArray();
             Func<Vector2, bool> underRock = Crags();

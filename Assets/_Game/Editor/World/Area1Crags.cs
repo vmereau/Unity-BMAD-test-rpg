@@ -83,7 +83,17 @@ namespace Game.Editor.World
             EditorSceneManager.MoveGameObjectToScene(root, valley.gameObject.scene);
             var sets = new Dictionary<string, Transform>();
             int blocked = UnityEngine.AI.NavMesh.GetAreaFromName("Not Walkable"), n = 0;
-            foreach (JToken r in rocks)
+            try
+            {
+                foreach (JToken r in rocks) Lay(r);
+            }
+            catch (System.Exception e)
+            {
+                Object.DestroyImmediate(root);
+                GameLog.Error(TAG, $"Rock {n} of {PLAN}: {e.Message}; nothing changed.");
+                return;
+            }
+            void Lay(JToken r)
             {
                 string set = (string)r["set"];
                 if (!sets.TryGetValue(set, out Transform parent))

@@ -11,9 +11,9 @@ namespace Game.Editor.World
 {
     /// <summary>
     /// The structures of the mountain pass west of the valley (spec-area-1-design-mountain-pass): the Company's stone bridge and its gate,
-    /// the passage mouth, the natural rock arch and the broken ledge that lead to the ruins, the ruins and the road's dry stone walls. The prefab is built
+    /// the natural rock arch and the broken ledge that lead to the ruins, the ruins and the road's dry stone walls. The prefab is built
     /// from the Blender model (<c>Art/Environment/Pass/models</c>), and the place command stands it as the scene root <c>MountainPass</c> and
-    /// opens the terrain at the passage mouth. The root and its pieces are unturned, the root at the world's origin. Contract:
+    /// opens the terrain where the parts file lists <c>holes</c> (none today). The root and its pieces are unturned, the root at the world's origin. Contract:
     /// <c>Prefabs/World/MountainPass/CLAUDE.md</c>.
     /// </summary>
     public static class MountainPassBuilder
@@ -216,8 +216,8 @@ namespace Game.Editor.World
         // ------------------------------------------------------------------------------------ terrain holes
 
         /// <summary>
-        /// Opens the passage mouth's hole in a holes array a terrain run is about to write for <c>Terrain_MountainPass</c>. False, with
-        /// nothing changed, when the parts file is missing or malformed: the tunnel is then under solid ground until the place command runs.
+        /// Opens the parts file's holes (none today) in a holes array a terrain run is about to write for <c>Terrain_MountainPass</c>. False, with
+        /// nothing changed, when the parts file is missing or malformed: the ground then stays solid until the place command runs.
         /// </summary>
         public static bool CutHoles(bool[,] holes, Vector2 terrainMin, float size)
         {
@@ -225,7 +225,7 @@ namespace Game.Editor.World
             JObject parts = GuardPostBuilder.ReadParts(PARTS_PATH);
             if (!TryRead(parts, out string problem))
             {
-                GameLog.Error(TAG, $"{PARTS_PATH}: {problem} (run {SCRIPT}); the passage mouth's hole is not cut.");
+                GameLog.Error(TAG, $"{PARTS_PATH}: {problem} (run {SCRIPT}); the pass's holes are not cut.");
                 return false;
             }
             FortKeepBuilder.Open(holes, terrainMin, size, (JArray)parts["holes"]);
@@ -239,7 +239,7 @@ namespace Game.Editor.World
 
         /// <summary>
         /// Stands the prefab as the scene root <see cref="ROOT"/> beside the pass's terrain when it is not there yet, and opens the terrain
-        /// at the passage mouth, on every run (a run of <c>Build Mountain Pass Ground</c> fills it again). Never saves, never bakes.
+        /// where the parts file lists holes, on every run (a run of <c>Build Mountain Pass Ground</c> fills it again). Never saves, never bakes.
         /// </summary>
         internal static bool Place()
         {

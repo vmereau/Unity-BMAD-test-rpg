@@ -93,7 +93,7 @@ namespace Game.AI
             if (_dead) return;
             float dt = Time.deltaTime;
             FactionMember player = TargetRegistry.Player;
-            if (IsFar(player, dt)) return;
+            if (IsFar(player, dt)) { _animationDriver.DriveSpeed(0f); return; }   // every frame: the driver eases it out
             Watch(player);
             _phaseLeft -= dt;
             switch (_phase)
@@ -119,9 +119,10 @@ namespace Game.AI
             _farLeft -= dt;
             if (_farLeft > 0f) return _far;
             _farLeft = FAR_CHECK;
-            bool far = player == null || (player.Transform.position - transform.position).sqrMagnitude > _config.sleepDistance * _config.sleepDistance;
-            if (far && !_far && _phase == SkittishPhase.Fleeing) Enter(SkittishPhase.Standing, instant: false);
-            if (far && !_far) _animationDriver.DriveSpeed(_speed = 0f);
+            // A flight is run to its end, however far off: an arrow can reach a hare that was asleep.
+            bool far = _phase != SkittishPhase.Fleeing &&
+                (player == null || (player.Transform.position - transform.position).sqrMagnitude > _config.sleepDistance * _config.sleepDistance);
+            if (far) _speed = 0f;
             return _far = far;
         }
 
@@ -165,6 +166,7 @@ namespace Game.AI
         private void Bolt(FactionMember player)
         {
             _phase = SkittishPhase.Fleeing;
+            _far = false;
             _fledFor = 0f;
             _speed = Mathf.Max(_speed, _config.runSpeed * 0.5f);
             _headingYaw = PickHeading(Away(player), 0f);

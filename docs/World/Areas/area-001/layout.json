@@ -3997,7 +3997,7 @@
     {
       "id": "pass-road-west",
       "kind": "road",
-      "name": "Pass road: passage to bridge",
+      "name": "Pass road: north bend to bridge",
       "width": 5.0,
       "art": [],
       "note": "Drawn from pass.json, which rules: move it there. spec-area-1-design-mountain-pass.",
@@ -4201,7 +4201,7 @@
     {
       "id": "pass-mouth",
       "kind": "point",
-      "name": "Passage mouth",
+      "name": "Pass road, west foot of the bend",
       "x": -762,
       "z": 160,
       "art": [],

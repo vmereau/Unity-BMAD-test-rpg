@@ -25,7 +25,7 @@ namespace Game.Audio
             if (now - _checkedAt > CHECK_SECONDS || _checkedAt < 0f)
             {
                 _checkedAt = now;
-                if (_listener == null) _listener = Object.FindAnyObjectByType<AudioListener>();
+                if (_listener == null || !_listener.isActiveAndEnabled) _listener = Object.FindAnyObjectByType<AudioListener>();
                 if (_listener != null) _cover = Cover(_listener.transform.position);
             }
             position = _listener != null ? _listener.transform.position : Vector3.zero;

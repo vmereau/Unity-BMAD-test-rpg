@@ -51,7 +51,19 @@ namespace Game.Editor.World
             catch (Exception e) when (e is IOException || e is InvalidDataException) { return false; }
         }
 
-        /// <summary>Adds the crests that stand in the terrain to a terrain run's heights (metres). Without a laid file there are none.</summary>
+        /// <summary>False when the file of the crests that stand in the terrain is lost or broken: a terrain run would then build the walls without them, and a
+        /// sculpt capture would store them as hand edits. A project without any crest file has none, and that is fine.</summary>
+        internal static bool CanAddLaid(int resolution, out string problem)
+        {
+            problem = null;
+            bool there = File.Exists(Area1TerrainSculpt.PathOf(LAID));
+            if (!there && !File.Exists(Area1TerrainSculpt.PathOf(CRESTS))) return true;
+            if (there && TryRead(LAID, out short[,] steps) && steps.GetLength(0) == resolution) return true;
+            problem = $"{LAID} (the mountain crests that stand in the terrain) is missing or can't be read: restore it from git";
+            return false;
+        }
+
+        /// <summary>Adds the crests that stand in the terrain to a terrain run's heights (metres). Without a laid file there are none (<see cref="CanAddLaid"/>).</summary>
         internal static void AddLaid(float[,] heights)
         {
             if (!File.Exists(Area1TerrainSculpt.PathOf(LAID))) return;
@@ -73,7 +85,9 @@ namespace Game.Editor.World
             if (laid && old.GetLength(0) != n) { GameLog.Error(TAG, $"{LAID} is not for this terrain; nothing changed."); return; }
             if (!Area1PassGround.TryLoad(out Area1PassGround pass, out string problem)) { GameLog.Error(TAG, $"{problem}; nothing changed."); return; }
 
-            float[,] heights = data.GetHeights(0, 0, n, n);
+            float[,] heights = data.GetHeights(0, 0, n, n), heightsBefore = (float[,])heights.Clone();
+            float[,,] paintBefore = data.GetAlphamaps(0, 0, data.alphamapResolution, data.alphamapResolution);
+            TreeInstance[] treesBefore = data.treeInstances;
             bool captured = Area1TerrainSculpt.TryLoad(out Area1TerrainSculpt sculpt) && Area1TerrainBuilder.HeightHash(heights) == sculpt.BuiltHash;
             int moved = 0;
             for (int z = 0; z < n; z++)
@@ -84,13 +98,25 @@ namespace Game.Editor.World
                     heights[z, x] = (Mathf.RoundToInt(heights[z, x] * STEPS) + change) / (float)STEPS;
                     moved++;
                 }
-            data.SetHeights(0, 0, heights);
-            File.Copy(Area1TerrainSculpt.PathOf(CRESTS), Area1TerrainSculpt.PathOf(LAID), true);
-
-            float Crest(Vector2 p) => (laid ? Mathf.Max(Metres(fresh, p), Metres(old, p)) : Metres(fresh, p));
-            bool Mine(Vector2 p) => !pass.InValley(p);
-            Paint(data, heights, p => Mine(p) ? Math.Ramp(Crest(p), MOVED, MOVED + 1.5f) : 0f);
-            int firs = Plant(data, heights, p => Mine(p) && Crest(p) > MOVED);
+            // Paint and trees are made anew only where the ground moves now: hand work on the rest of the walls stays, and a second run changes nothing.
+            var raise = new short[n, n];
+            for (int z = 0; z < n; z++) for (int x = 0; x < n; x++) raise[z, x] = (short)(fresh[z, x] - (laid ? old[z, x] : 0));
+            int firs;
+            try
+            {
+                data.SetHeights(0, 0, heights);
+                firs = moved == 0 ? 0 : Dress(data, heights, pass, raise);
+                // Last: the file must say what stands in the terrain, or the next run adds the same metres twice.
+                File.Copy(Area1TerrainSculpt.PathOf(CRESTS), Area1TerrainSculpt.PathOf(LAID), true);
+            }
+            catch (Exception e)
+            {
+                data.SetHeights(0, 0, heightsBefore);
+                data.SetAlphamaps(0, 0, paintBefore);
+                data.SetTreeInstances(treesBefore, false);
+                GameLog.Error(TAG, $"{e.Message}; the terrain was put back as it was.");
+                return;
+            }
 
             if (captured)
             {
@@ -102,6 +128,31 @@ namespace Game.Editor.World
             EditorSceneManager.MarkSceneDirty(valley.gameObject.scene);
             AssetDatabase.SaveAssets();
             GameLog.Info(TAG, $"Done. {moved} samples moved, {firs} firs on the walls, {data.treeInstanceCount} trees in all{(captured ? "" : "; the terrain already held heights nobody captured")}.");
+        }
+
+        /// <summary>Paints and plants the whole of the crests again: a terrain run lays their heights, but the valley's own paint and trees over them.</summary>
+        [MenuItem("Tools/World/Dress Area 1 Mountain Crests")]
+        public static void DressAll()
+        {
+            Terrain valley = Area1Terrain.Valley;
+            if (EditorApplication.isPlayingOrWillChangePlaymode || valley == null) { GameLog.Error(TAG, "Need edit mode and StartingTown open; nothing changed."); return; }
+            TerrainData data = valley.terrainData;
+            int n = data.heightmapResolution;
+            if (!TryRead(LAID, out short[,] laid) || laid.GetLength(0) != n) { GameLog.Error(TAG, $"{LAID} can't be read; nothing changed."); return; }
+            if (!Area1PassGround.TryLoad(out Area1PassGround pass, out string problem)) { GameLog.Error(TAG, $"{problem}; nothing changed."); return; }
+            if (!EditorUtility.DisplayDialog("Dress the mountain crests", "Paint and trees on the raised walls are made anew. Anything painted or planted there by hand is lost.", "Dress", "Cancel")) return;
+            int firs = Dress(data, data.GetHeights(0, 0, n, n), pass, laid);
+            valley.Flush();
+            EditorUtility.SetDirty(data);
+            EditorSceneManager.MarkSceneDirty(valley.gameObject.scene);
+            AssetDatabase.SaveAssets();
+            GameLog.Info(TAG, $"Crests dressed: {firs} firs on the walls, {data.treeInstanceCount} trees in all.");
+        }
+
+        private static int Dress(TerrainData data, float[,] heights, Area1PassGround pass, short[,] raised)
+        {
+            Paint(data, heights, p => pass.InValley(p) ? 0f : Math.Ramp(Metres(raised, p), MOVED, MOVED + 1.5f));
+            return Plant(data, heights, p => !pass.InValley(p) && Metres(raised, p) > MOVED);
         }
 
         private static float Metres(short[,] steps, Vector2 p)
@@ -212,7 +263,7 @@ namespace Game.Editor.World
             mesh.RecalculateBounds();
             if (made) AssetDatabase.CreateAsset(mesh, PEAK_MESH); else EditorUtility.SetDirty(mesh);
 
-            GameObject root = GameObject.Find("/" + PEAK_ROOT);
+            GameObject root = valley.gameObject.scene.GetRootGameObjects().FirstOrDefault(o => o.name == PEAK_ROOT);   // switched off too
             if (root == null)
             {
                 root = new GameObject(PEAK_ROOT, typeof(MeshFilter), typeof(MeshRenderer), typeof(Unity.AI.Navigation.NavMeshModifier));
