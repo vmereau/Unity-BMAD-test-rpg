@@ -23,6 +23,7 @@ namespace Game.Editor.World
         public const string FILE = "docs/World/Areas/area-001/pass-dressing.json";
         public const string ROCKS = "docs/World/Areas/area-001/pass-camp-rocks.json";     // written by Tools/World/pass_camp_rocks.py
         private const string MATERIALS = "Assets/_Game/Art/Environment/Pass/Materials/";
+        private const string KIT_STONE = "M_RockMossy_02";
         private const string SLABS = "Assets/_Game/Art/Environment/Pass/models/slabs/PassSlabs.fbx";     // the kit's rocks with fewer triangles
         private const string TREES = "Assets/_Game/Art/Environment/Wilds/Trees/", CLUTTER = "Assets/_Game/Art/Environment/Camp/Clutter/";
         private const float PERSON = 0.75f;     // metres kept free round every spot, seat and bed approach of the opening
@@ -253,10 +254,21 @@ namespace Game.Editor.World
             var bake = t.gameObject.AddComponent<NavMeshModifier>();
             if (solid) { bake.overrideArea = true; bake.area = UnityEngine.AI.NavMesh.GetAreaFromName("Not Walkable"); }
             else bake.ignoreFromBuild = true;
+            Boulder(t);
             if (b.size.y < LOW) foreach (MeshRenderer r in t.GetComponentsInChildren<MeshRenderer>(true)) r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             foreach (Transform part in t.GetComponentsInChildren<Transform>(true)) GameObjectUtility.SetStaticEditorFlags(part.gameObject, StaticEditorFlags.BatchingStatic | StaticEditorFlags.ReflectionProbeStatic);
             _added++;
             return t;
+        }
+
+        // The kit's rocks take the mountains' own stone (Game/NordicRock): the arch, the cliffs and the boulders are one rock.
+        private static void Boulder(Transform t)
+        {
+            var stone = AssetDatabase.LoadAssetAtPath<Material>($"{MATERIALS}M_Pass_Boulder.mat");
+            if (stone == null) return;
+            foreach (MeshRenderer r in t.GetComponentsInChildren<MeshRenderer>(true))
+                if (r.sharedMaterials.Any(m => m != null && m.name == KIT_STONE))
+                    r.sharedMaterials = r.sharedMaterials.Select(m => m != null && m.name == KIT_STONE ? stone : m).ToArray();
         }
 
         // A stone half a metre wide needs none of the kit's finest meshes: its first levels of detail go, the coarser ones move up.

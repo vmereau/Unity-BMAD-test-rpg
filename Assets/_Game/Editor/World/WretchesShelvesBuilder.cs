@@ -43,7 +43,7 @@ namespace Game.Editor.World
         // The game's own bed: nothing a player can use is modelled into the site.
         internal const string FLOOR_BED = "Bed_FloorPallet";
         private const string FLOOR_BED_PATH = "Assets/_Game/Prefabs/World/Beds/Bed_FloorPallet.prefab";
-        private const string ROCK_LAYER = "TL_RockyCliff";
+        private const string ROCK_LAYER = "TL_Camp_Rock";
         internal const string PIECES = "Pieces";
         internal const string GOODS = "Goods";
         internal const string BURROW = "Burrow";

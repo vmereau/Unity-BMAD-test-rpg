@@ -1,17 +1,18 @@
 {
  "_about": "The mountain pass west of the valley: its ground, road and sites (spec-area-1-design-mountain-pass). Tools/World/pass_plan.py --export turns it into pass-ground.bin, which the terrain tools read (Area1PassGround). Metres, world x/z and y. Checked by Tools/World/pass_plan.py. Its shapes go on last, over the valley's terrain as it stands and over the new one, so valley.json does not change.",
  "terrain": {"_about": "The second terrain: the valley's size, height range and sample spacing, so the shared edge x = -500 matches sample for sample.", "origin": [-1500, -30, -500], "size": 1000, "height": 600, "resolution": 1025},
- "reach": {"_about": "The box where the shapes work. blend: metres over which the valley's edge turns into mountain, west of x = -500.", "x": [-830, -232], "z": [-60, 290], "blend": 90},
- "mountain": {"_about": "Ground nothing else shapes, west of the valley.", "height": 128, "noise": [[95, 16, 201], [34, 7, 202], [12, 2.2, 203]]},
+ "reach": {"_about": "The box where the shapes work. blend: metres over which the valley's edge turns into mountain, west of x = -500.", "x": [-1010, -232], "z": [-60, 470], "blend": 90},
   "relief": {
     "_about": "Buttresses and gullies in the walls. clear: metres past a way, a shelf or the river's bed where nothing moves; ease: metres until it is at full strength. crest: metres a sample may stand over its four neighbours. noise: spacing, metres aside, seed. keep: built things besides the bridges (from, to, half width) with still rock 3 m round them.",
     "clear": 2, "ease": 9, "crest": 0.7, "noise": [[9, 4.2, 401], [3.4, 1.3, 402]],
-    "keep": [[[-764, 162.6], [-780, 162.6], 4], [[-323.4, 33], [-323.4, 37], 4]]
+    "keep": [[[-323.4, 33], [-323.4, 37], 4]]
   },
  "ways": [
   {"_about": "points: x, z, y; the height runs straight between them. half: half width of the level bed. open: the side (seen along the line) with the drop, level with the way at most; the other side rises as a wall. cut: how steep that wall is, fill: how steep the bank below is (height over run). ledge: it starts on a shelf, and digs nothing behind its first point. The way in to the rock arch has a gentle bank (fill 0.5): a steep one leaves a pit on each side that nobody climbs out of."},
   {"id": "pass-road-west", "name": "Pass road: passage to bridge", "half": 2.5, "open": "right", "cut": 1.9, "fill": 1.8,
    "points": [[-762, 160, 64], [-735, 164, 62.9], [-705, 172, 61.6], [-665, 172, 60], [-635, 162, 59], [-614, 146, 58.3], [-606, 130, 58]]},
+  {"id": "pass-road-north", "name": "Pass road: up the mountain, round the bend", "half": 2.5, "open": "left", "cut": 1.9, "fill": 1.8,
+   "points": [[-762, 160, 64], [-792, 154, 66.5], [-822, 151, 69.5], [-848, 153, 72.5], [-868, 161, 75], [-882, 175, 77.5], [-889, 193, 80], [-891, 215, 82.8], [-889, 245, 86.5], [-884, 280, 91], [-882, 320, 96], [-888, 360, 101], [-900, 400, 106], [-912, 440, 111]]},
   {"id": "pass-road-upper", "name": "Pass road: bridge to corner", "half": 2.5, "open": "left", "cut": 1.9, "fill": 1.6,
    "points": [[-590, 86, 58], [-575, 66, 57.2], [-545, 48, 56.1], [-500, 34, 54.5], [-440, 28, 52.5], [-380, 26, 50.4], [-342, 26, 49.2], [-337.8, 26.8, 49.05], [-334.2, 29.2, 48.9], [-331.8, 32.8, 48.75], [-331, 37, 48.6], [-331.8, 41.2, 48.45], [-334.2, 44.8, 48.3], [-337.8, 47.2, 48.15], [-342, 48, 48]]},
   {"id": "pass-road-middle", "name": "Pass road: corner to hairpin", "half": 2.5, "open": "right", "cut": 1.9, "fill": 1.6,
@@ -25,7 +26,6 @@
  ],
  "shelves": [
   {"_about": "Level places: centre x and z, width, depth, y."},
-  {"id": "pass-mouth", "name": "Passage mouth", "rect": [-760, 160, 14, 12], "y": 64, "cut": 2.6},
   {"id": "pass-night-camp", "name": "Night camp", "rect": [-665, 174, 46, 28], "y": 60, "cut": 1.9},
   {"id": "pass-ruins", "name": "Ruins across the gorge", "rect": [-673, 60, 34, 32], "y": 60, "cut": 2.0},
   {"id": "pass-corner", "name": "The corner", "rect": [-331, 34, 12, 14], "y": 48.9, "cut": 1.9}
@@ -43,19 +43,18 @@
   "worn": [[[-668, 180.5], [-672, 186], [-675, 191.5]], [[-686, 187.5], [-675, 191.5], [-663, 194]], [[-686, 187.5], [-690.6, 184.4], [-694.5, 180.5]], [[-668, 180.5], [-650, 183.5], [-642, 186]], [[-668, 180.5], [-672, 170]], [[-668, 180.5], [-658, 170]]],
   "firs": [[-683.9, 198.3], [-681.2, 196.1], [-674.4, 203.9], [-675.0, 201.3], [-678.8, 202.5], [-664.5, 204.9], [-663.9, 208.0], [-659.6, 207.4], [-654.7, 204.5], [-655.8, 206.3], [-651.3, 202.7], [-630.4, 186.5], [-677.2, 212.0], [-680.6, 212.3], [-677.4, 215.0], [-630.7, 208.1], [-635.3, 210.8], [-628.4, 196.1]]
  },
- "gorge": {"_about": "points: x, z, bed y, half width of the bed, half width at the rim, how hollow the sides are (1: straight; more: flat below, steep above). rim: height of the walls. closed: the fallen rock that ends the walk, x, z, height, half length across, radius.",
-  "points": [[-500, 134, -5, 9, 66, 2.6], [-532, 121, -5, 8, 62, 2.0], [-560, 112, -5, 7, 45, 1.3], [-598, 108, -5, 6, 21, 1.0], [-630, 110, -5, 6.5, 29, 1.0], [-667, 112, -5, 7, 36, 1.0], [-705, 106, -5, 6, 34, 1.0], [-760, 84, -5, 6, 34, 1.0], [-815, 92, -5, 6, 34, 1.0]],
-  "rim": 60, "enter": 30,
-  "closed": {"line": [[-708, 146], [-704, 106], [-712, 66]], "height": 26, "crest": 5, "steep": 2.0}},
+ "gorge": {"_about": "points: x, z, bed y, half width of the bed, half width at the rim, how hollow the sides are (1: straight; more: flat below, steep above). rim: height of the walls, but never less than 'least' over the bed. West of the rock arch the ravine climbs in two falls and turns north beside the road.",
+  "points": [[-500, 134, -5, 9, 66, 2.6], [-532, 121, -5, 8, 62, 2.0], [-560, 112, -5, 7, 45, 1.3], [-598, 108, -5, 6, 21, 1.0], [-630, 110, -5, 6.5, 29, 1.0], [-667, 112, -5, 7, 36, 1.0], [-705, 106, -5, 6, 34, 1.0], [-760, 84, -3.5, 6, 34, 1.0], [-788, 82, 0, 7.5, 34, 1.0], [-797, 83, 1, 7, 32, 1.0], [-803, 84, 21, 5, 28, 1.0], [-830, 90, 26, 5, 30, 1.0], [-858, 99, 31, 6, 31, 1.0], [-864, 102, 46, 4.5, 28, 1.0], [-888, 116, 51, 4.5, 28, 1.0], [-908, 138, 56, 4.5, 28, 1.0], [-920, 166, 61, 4.5, 27, 1.0], [-926, 200, 66, 4.5, 26, 1.0], [-927, 245, 72, 4.5, 26, 1.0], [-922, 290, 79, 4.5, 26, 1.0], [-921, 340, 86, 4.5, 26, 1.0], [-934, 400, 95, 4.5, 26, 1.0], [-950, 450, 102, 4.5, 26, 1.0]],
+  "rim": 60, "least": 26, "enter": 30},
  "slide": {"_about": "The landslide: a mound across the river and its south bank, under a fresh scar in the north cliff. way: the one line over it, for a man on foot.",
   "line": [[-474, 180], [-473, 140], [-470, 96]], "heights": [20, 11, 13], "crest": 8, "steep": 1.7,
   "scar": {"x": -474, "z": 170, "half": 27, "y": 14, "steep": 2.1},
   "way": {"half": 1.2, "points": [[-441, 106, 1.2], [-452, 110, 4], [-464, 121, 9.5], [-476, 124, 10], [-488, 121, 3.5], [-500, 126, -4.6], [-512, 125, -5], [-526, 122, -5]]}},
  "water": {"_about": "East of the slide: the river as today, held back, deep enough to swim. West: a thin stream over the bed, too shallow to swim. from: where the swimmable volume has to end. haze: boxes where the distance fog is thinner or thicker (HazeArea: factor, ease in metres; sky: brighter daytime shade, for the ledge's wall that never sees the sun); mist: slow banks over the bed (count, grain = sizes in metres, alpha).", "level": -2, "from": -474, "stream": 0.3, "width": 9,
-  "haze": [{"name": "Vista", "at": [-345, 60, 34], "size": [60, 40, 40], "factor": 0.45, "ease": 60}, {"name": "Gorge", "at": [-600, 2, 111], "size": [220, 14, 30], "factor": 1.7, "ease": 25},
-    {"name": "Ledge", "at": [-706, 62, 124], "size": [48, 20, 102], "factor": 1, "ease": 18, "sky": 1.5}],
+  "haze": [{"name": "Pass", "at": [-700, 90, 230], "size": [440, 160, 420], "factor": 0.9, "ease": 60, "sky": 1.35}, {"name": "Vista", "at": [-345, 60, 34], "size": [60, 40, 40], "factor": 0.45, "ease": 60}, {"name": "Gorge", "at": [-600, 2, 111], "size": [220, 14, 30], "factor": 1.7, "ease": 25, "sky": 1.4},
+    {"name": "Ledge", "at": [-706, 62, 124], "size": [48, 20, 102], "factor": 1, "ease": 18, "sky": 1.15}],
   "mist": {"at": [-625, 1.5, 111], "size": [130, 5, 12], "count": 26, "grain": [11, 19], "alpha": 0.16},
-  "line": [[-697, 105], [-684, 109], [-667, 110], [-648, 111], [-630, 109], [-612, 108], [-598, 107], [-578, 110], [-560, 112], [-545, 116], [-530, 121], [-514, 125], [-500, 128]]},
+  "line": [[-950, 450], [-934, 400], [-921, 340], [-922, 290], [-927, 245], [-926, 200], [-920, 166], [-908, 138], [-888, 116], [-864, 102], [-858, 99], [-830, 90], [-803, 84], [-797, 83], [-788, 82], [-760, 84], [-705, 106], [-697, 105.5], [-684, 109], [-667, 110], [-648, 111], [-630, 109], [-612, 108], [-598, 107], [-578, 110], [-560, 112], [-545, 116], [-530, 121], [-514, 125], [-500, 128]]},
  "marks": [
   {"id": "pass-stone-bridge", "name": "Stone bridge", "points": [[-606, 130], [-590, 86]], "width": 5.2, "y": 58},
   {"id": "pass-rock-arch", "name": "Rock arch", "points": [[-709, 139], [-709, 79]], "width": 5, "y": 57},

@@ -1,7 +1,7 @@
 {
  "version": 1,
- "total": 33302,
- "solidTriangles": 24770,
+ "total": 30193,
+ "solidTriangles": 24458,
  "triangles": {
   "StoneBridge_Floor": 22,
   "StoneBridge_Masonry": 162,
@@ -15,13 +15,6 @@
   "BridgeGate_Frame": 56,
   "BridgeGate_Masonry": 70,
   "BridgeGate_Floor": 10,
-  "PassPortal_Dressed": 1681,
-  "PassPortal_Masonry": 24,
-  "PassPortal_Tunnel": 118,
-  "PassPortal_Floor": 10,
-  "PassPortal_Dark": 4,
-  "PassPortal_Rocks": 622,
-  "PassPortal_Parapet": 290,
   "RockArch_Rock": 6400,
   "LedgeFace_Rock": 5200,
   "LedgeNear_Rock": 2300,
@@ -44,9 +37,7 @@
   "VistaRock_Rock": 118,
   "StoneSeat_Seat": 32,
   "BridgeGate_Leaf_L": 180,
-  "BridgeGate_Leaf_R": 180,
-  "PassPortal_Leaf_L": 180,
-  "PassPortal_Leaf_R": 180
+  "BridgeGate_Leaf_R": 180
  },
  "slots": [
   "Ps_Masonry",
@@ -63,15 +54,7 @@
   "Ps_Rock",
   "Ps_RockFresh"
  ],
- "holes": [
-  [
-   -769.53125,
-   160.15625,
-   -766.6015625,
-   165.0390625,
-   63.4
-  ]
- ],
+ "holes": [],
  "leaves": [
   {
    "piece": "BridgeGate",
@@ -133,70 +116,6 @@
     "euler": [
      0.0,
      143.13,
-     0.0
-    ]
-   }
-  },
-  {
-   "piece": "PassPortal",
-   "name": "Leaf_L",
-   "object": "PassPortal_Leaf_L",
-   "hinge": [
-    -766.62,
-    64.08,
-    160.63
-   ],
-   "closedYaw": 0.0,
-   "openYaw": -90.0,
-   "start": "closed",
-   "width": 1.95,
-   "height": 3.3,
-   "collider": {
-    "centre": [
-     0.065,
-     1.65,
-     0.975
-    ],
-    "size": [
-     1.95,
-     3.3,
-     0.16
-    ],
-    "euler": [
-     0.0,
-     -90.0,
-     0.0
-    ]
-   }
-  },
-  {
-   "piece": "PassPortal",
-   "name": "Leaf_R",
-   "object": "PassPortal_Leaf_R",
-   "hinge": [
-    -766.62,
-    64.08,
-    164.57
-   ],
-   "closedYaw": 0.0,
-   "openYaw": 90.0,
-   "start": "closed",
-   "width": 1.95,
-   "height": 3.3,
-   "collider": {
-    "centre": [
-     0.065,
-     1.65,
-     -0.975
-    ],
-    "size": [
-     1.95,
-     3.3,
-     0.16
-    ],
-    "euler": [
-     0.0,
-     -90.0,
      0.0
     ]
    }
@@ -326,63 +245,6 @@
      "object": "BridgeGate_Floor",
      "part": "Floor",
      "nav": "walk"
-    }
-   ]
-  },
-  {
-   "name": "PassPortal",
-   "position": [
-    -766.0,
-    64.0,
-    162.6
-   ],
-   "yaw": 0.0,
-   "walk": [],
-   "colliders": [],
-   "notWalkable": [],
-   "lanterns": [],
-   "lights": [],
-   "goods": [],
-   "meshes": [
-    {
-     "object": "PassPortal_Dressed",
-     "part": "Dressed",
-     "nav": "walk"
-    },
-    {
-     "object": "PassPortal_Masonry",
-     "part": "Masonry",
-     "nav": "walk"
-    },
-    {
-     "object": "PassPortal_Tunnel",
-     "part": "Tunnel",
-     "nav": "walk"
-    },
-    {
-     "object": "PassPortal_Solid",
-     "part": "Solid",
-     "nav": "walk"
-    },
-    {
-     "object": "PassPortal_Floor",
-     "part": "Floor",
-     "nav": "walk"
-    },
-    {
-     "object": "PassPortal_Dark",
-     "part": "Dark",
-     "nav": "walk"
-    },
-    {
-     "object": "PassPortal_Rocks",
-     "part": "Rocks",
-     "nav": "walk"
-    },
-    {
-     "object": "PassPortal_Parapet",
-     "part": "Parapet",
-     "nav": "notWalkable"
     }
    ]
   },
@@ -1044,23 +906,6 @@
     49.5,
     35.0
    ]
-  ],
-  "portalInside": [
-   [
-    -761.0,
-    64,
-    162.6
-   ],
-   [
-    -766.0,
-    64,
-    162.6
-   ],
-   [
-    -773.4,
-    64,
-    162.6
-   ]
   ]
  },
  "gates": {
@@ -1076,19 +921,6 @@
     -0.8
    ],
    "clear": 3.6
-  },
-  "PassPortal": {
-   "centre": [
-    -766.0,
-    64.0,
-    162.6
-   ],
-   "forward": [
-    -1.0,
-    0.0,
-    0.0
-   ],
-   "clear": 4.0
   }
  }
 }

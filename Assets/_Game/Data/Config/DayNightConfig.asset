@@ -18,7 +18,7 @@ MonoBehaviour:
   sunriseAzimuth: 90
   sunMaxElevation: 60
   minLightElevation: 5
-  sunIntensity: 1.5
+  sunIntensity: 2.1
   sunColor:
     serializedVersion: 2
     key0: {r: 1, g: 0.6, b: 0.35, a: 1}
@@ -52,8 +52,8 @@ MonoBehaviour:
   moonIntensity: 0.15
   moonColor: {r: 0.55, g: 0.65, b: 1, a: 1}
   moonMaxElevation: 50
-  daySkyAmbient: {r: 0.4, g: 0.4, b: 0.45, a: 1}
-  dayEquatorAmbient: {r: 0.3, g: 0.3, b: 0.3, a: 1}
+  daySkyAmbient: {r: 0.46, g: 0.5, b: 0.58, a: 1}
+  dayEquatorAmbient: {r: 0.34, g: 0.35, b: 0.37, a: 1}
   dayGroundAmbient: {r: 0.12, g: 0.11, b: 0.1, a: 1}
   nightSkyAmbient: {r: 0.06, g: 0.07, b: 0.12, a: 1}
   nightEquatorAmbient: {r: 0.04, g: 0.045, b: 0.07, a: 1}
@@ -63,7 +63,7 @@ MonoBehaviour:
   dayReflectionIntensity: 1
   nightReflectionIntensity: 0.15
   fogEnabled: 1
-  dayFogColor: {r: 0.48, g: 0.52, b: 0.55, a: 1}
+  dayFogColor: {r: 0.53, g: 0.61, b: 0.7, a: 1}
   nightFogColor: {r: 0.03, g: 0.035, b: 0.05, a: 1}
-  dayFogDensity: 0.003
+  dayFogDensity: 0.0012
   nightFogDensity: 0.006

@@ -6,11 +6,14 @@
 
     python Tools/World/pass_plan.py --export         writes pass-ground.bin, which Tools/World/Build Mountain Pass Ground reads in Unity
 
+The mountains round it (crests of the valley's walls, high ground of the pass, far peaks): mountains.json through mountains.py.
 Shapes: docs/World/Areas/area-001/pass.json, over the valley's ground as it was before the pass (pass-base.bin) and a second terrain west of it. The grid here holds
 both: x -1500 to 500, z -500 to 500, one shared column at x = -500.
 Limits: bridges, walls, rocks and water are not in the ground, so a bridge counts as a gap; a step under 1 m is not seen, so
 what a jump can climb is proved in Unity with the player's body.
 """
+import gzip
+import hashlib
 import json
 import os
 import struct
@@ -19,6 +22,7 @@ import sys
 import numpy as np
 
 import area_views as a
+import mountains as mt
 
 FILE = a.ROOT + "/docs/World/Areas/area-001/pass.json"
 P = json.load(open(FILE, encoding="utf-8"))
@@ -97,16 +101,14 @@ def shape(H, X, Z):
     """The pass over ground H. Order: gorge, slide, then what is walked on."""
     g, s = P["gorge"], P["slide"]
     rough = noise(X, Z, 9, 211)
-    # The gorge and the rock that closes it.
+    # The gorge.
     d, v, _ = along(X, Z, g["points"])
     bed, half, rim, hollow = np.moveaxis(v, -1, 0)
     t = np.maximum(d + 1.2 * rough * ss((d - half) / 6) - half, 0) / (rim - half)
-    walls = bed + (g["rim"] - bed) * np.where(t < 1, t ** hollow, 1 + (t - 1) * 4.5)
+    lip = np.maximum(g["rim"], bed + g["least"])        # up the ravine the walls climb with the bed
+    walls = bed + (lip - bed) * np.where(t < 1, t ** hollow, 1 + (t - 1) * 4.5)
     enter = ss((-500 - X) / g["enter"])
     H = H + (np.minimum(H, walls) - H) * enter
-    c = g["closed"]
-    d = along(X, Z, [p + [0] for p in c["line"]])[0]
-    H = np.maximum(H, c["height"] + 2 * rough - np.maximum(d - c["crest"], 0) * c["steep"])
     # The slide: scar first, then the mound.
     k = s["scar"]
     scar = k["y"] + np.maximum(Z - k["z"], 0) * k["steep"] + np.maximum(np.abs(X - k["x"]) - k["half"], 0) * 2.4 + 1.5 * rough
@@ -248,6 +250,8 @@ def relief_on(G, i, j, X, Z, today):
     most = np.maximum(out, 0) * .5 / np.maximum(np.hypot(*move), 1e-6)
     move = [m * np.minimum(most, 1) for m in move]
     new = at(np.clip(X + move[0], -1499, 499), np.clip(Z + move[1], -499, 499), G)
+    # Benches and broken blocks in the high faces, away from what is walked on.
+    new = mt.strata(new, X, Z, .45 * ss((out - 7) / 12) * np.where(X < -500, 1, ss(np.abs(H - today) / 3)))
     # A crest thinner than the grid stands as a row of needles: worn down to its neighbours, along with any lone spike.
     worn = (out > .5) & (share > 0) | (out > .5) & (X < -500)
     for _ in range(12):
@@ -257,21 +261,45 @@ def relief_on(G, i, j, X, Z, today):
     return new
 
 
+def off_pass(X, Z):
+    """Metres past the nearest way, shelf or river bed."""
+    d, v, _ = along(X, Z, P["gorge"]["points"])
+    out = np.minimum(d - v[..., 1] - 14, np.min([along(X, Z, w["points"])[0] - w["half"] for w in WAYS] + [rect(X, Z, q["rect"]) for q in SHELVES], 0))
+    return np.maximum(out, 0)
+
+
+def walked(H):
+    """Everywhere in the valley a body gets to on foot from the camp, sliding and falling included."""
+    ok = np.degrees(np.arctan(np.hypot(*np.gradient(H, C)))) < 47
+    seen, n = np.zeros(H.shape, bool), 0
+    i, j = int(round(500 / C)), int(round(500 / C))
+    seen[i - 4:i + 5, j - 4:j + 5] = True
+    while seen.sum() != n:
+        n = seen.sum()
+        for ax in (0, 1):
+            for r in (1, -1):
+                S, K = (np.moveaxis(q, ax, 0)[::r] for q in (seen, ok))
+                for q in range(1, S.shape[0]):
+                    S[q] |= S[q - 1] & K[q]
+    return seen
+
+
 def build(valley):
-    """The two terrains as one grid (z, x): the valley's own ground east of x = -500, the pass's shapes over both."""
-    n, m = a.RES, P["mountain"]
+    """The two terrains as one grid (z, x): the valley's own ground with its new walls east of x = -500, the pass's shapes over both."""
+    n, r = a.RES, P["reach"]
     xs, zs = -1500 + np.arange(2 * n - 1) * C, -500 + np.arange(n) * C
     X, Z = np.meshgrid(xs, zs)
-    hill = m["height"] + sum(h * noise(X[:, :EDGE], Z[:, :EDGE], w, q) for w, h, q in m["noise"])
-    blend = ss((-500 - X[:, :EDGE]) / P["reach"]["blend"])
-    H = np.concatenate([valley[:, :1] * (1 - blend) + hill * blend, valley], 1).astype(float)
-    r = P["reach"]
+    seen = walked(valley)
+    crest = mt.crests(valley.astype(float), X[:, EDGE:], Z[:, EDGE:], seen, mt.spread(seen, C, sum(mt.M["valley"]["clear"]) + 2))
+    hill = mt.strips(lambda x, z: mt.west(x, z, off_pass(x, z)), X[:, :EDGE], Z[:, :EDGE])
+    blend = ss((-500 - X[:, :EDGE]) / r["blend"])
+    H = np.concatenate([crest[:, :1] * (1 - blend) + hill * blend, crest], 1).astype(float)
     i = slice(*np.searchsorted(zs, r["z"]))
     j = slice(*np.searchsorted(xs, r["x"]))
     x, z = X[i, j], Z[i, j]
     fade = ss(np.minimum(np.minimum(x - r["x"][0], r["x"][1] - x), np.minimum(z - r["z"][0], r["z"][1] - z)) / 12)
     before = H[i, j].copy()
-    H[i, j] += (shape(H[i, j], x, z) - H[i, j]) * fade
+    H[i, j] += (mt.strips(shape, H[i, j], x, z) - H[i, j]) * fade
     if "relief" in P:
         rough = relief_on(H, i, j, x, z, before)
         H[i, j] += (rough - H[i, j]) * fade
@@ -282,12 +310,19 @@ def build(valley):
 
 BASE = a.ROOT + "/docs/World/Areas/area-001/pass-base.bin"
 GROUND = a.ROOT + "/docs/World/Areas/area-001/pass-ground.bin"
+CRESTS = a.ROOT + "/docs/World/Areas/area-001/mountain-crests.bin.gz"          # what the valley's walls gain
+LAID = a.ROOT + "/docs/World/Areas/area-001/mountain-crests-laid.bin.gz"       # the same file, as Unity last put it in the terrain
+PEAKS = a.ROOT + "/docs/World/Areas/area-001/far-peaks.bin.gz"                 # the ring of far peaks
+STEP = a.HEIGHT / 32766                                                       # one step of a terrain's heights
 VJ, VI = [int(round((v + 500) / C)) for v in (-500, -231)], [int(round((v + 500) / C)) for v in (-61, 291)]
 
 
 def valley_before():
-    """The valley's heights with its ground west of x -231 as it was before the pass was built there: the shapes start from it."""
+    """The valley's heights without what this script adds to them: the crests laid by Tools/World/Raise Area 1 Mountain Crests are taken
+    off again (whole steps, so nothing is lost), and west of x -231 the ground is as it was before the pass was built there."""
     H = a._H.astype(float).copy()
+    if os.path.exists(LAID):
+        H -= np.frombuffer(gzip.open(LAID).read()[8:], "<i2").reshape(H.shape) * STEP
     box = np.s_[VI[0]:VI[1], VJ[0]:VJ[1]]
     if not os.path.exists(BASE):
         H[box].astype("<f4").tofile(BASE)
@@ -302,13 +337,38 @@ def export():
     with open(GROUND, "wb") as f:
         f.write(struct.pack("<6i", 0x53534150, a.RES, VJ[0], VI[0], box.shape[1], box.shape[0]))
         f.write(q(NEW[:, :EDGE + 1]) + q(box))
-    print("wrote", GROUND)
+    add = np.round((NEW[:, EDGE:] - TODAY) / STEP).astype("<i2")
+    add[VI[0]:VI[1], VJ[0]:VJ[1]] = 0                       # the pass gives its own box whole
+    with open(CRESTS, "wb") as f, gzip.GzipFile("", "wb", 9, f, 0) as z:      # no name or time inside: the same ground gives the same bytes
+        z.write(struct.pack("<2i", 0x54534352, a.RES) + add.tobytes())
+    peaks = mt.ring(lambda x, z: at(x, z))
+    with open(PEAKS, "wb") as f, gzip.GzipFile("", "wb", 9, f, 0) as z:
+        z.write(struct.pack("<3i", 0x4B414550, *peaks.shape[:2]) + peaks.astype("<f4").tobytes())
+    print("wrote", GROUND, CRESTS, PEAKS)
 
 
 a.load()
 TODAY = valley_before()
 TREES = a._TREES.copy()
-NEW, XS, ZS = build(TODAY)
+XS, ZS = -1500 + np.arange(2 * a.RES - 1) * C, -500 + np.arange(a.RES) * C
+
+
+def built():
+    """build(TODAY), kept in Temp/ until the data, the scripts or the valley's ground change."""
+    key = hashlib.sha1(TODAY.astype("<f4").tobytes())
+    for path in (FILE, mt.FILE, __file__, mt.__file__):
+        key.update(open(path, "rb").read())
+    kept = a.ROOT + f"/Temp/pass-plan-{key.hexdigest()[:16]}.npy"
+    if os.path.exists(kept):
+        return np.load(kept)
+    H = build(TODAY)[0]
+    os.makedirs(os.path.dirname(kept), exist_ok=True)
+    np.save(kept + f".{os.getpid()}.npy", H)
+    os.replace(kept + f".{os.getpid()}.npy", kept)
+    return H
+
+
+NEW = built()
 
 
 # ---- trees ----------------------------------------------------------------------------------------------------------------
@@ -395,8 +455,8 @@ def check_road():
 
 # ---- walking --------------------------------------------------------------------------------------------------------------
 
-J = slice(*np.searchsorted(XS, [-900, -150]))
-I = slice(*np.searchsorted(ZS, [-150, 380]))
+J = slice(*np.searchsorted(XS, [-1010, -150]))
+I = slice(*np.searchsorted(ZS, [-150, 470]))
 
 
 def flood(H, start, block=None, fall=False):
@@ -427,7 +487,7 @@ def inside(seen, x, z):
 
 
 FIRST_STEP = 74             # the camp's first rock step is walked on, nothing above it
-SPOTS = {"passage mouth": (-758, 160), "night camp": (-665, 174), "sleeping shelf": (-675, 192), "lookout": (-694.5, 180.5), "first step": (-650, 204.5), "bridge, camp end": (-607, 132), "bridge, far end": (-589, 85), "ruins": (-673, 60),
+SPOTS = {"road up, before the bend": (-820, 151), "road up, past the bend": (-890, 225), "night camp": (-665, 174), "sleeping shelf": (-675, 192), "lookout": (-694.5, 180.5), "first step": (-650, 204.5), "bridge, camp end": (-607, 132), "bridge, far end": (-589, 85), "ruins": (-673, 60),
          "corner": (-332, 34), "hairpin": (-487, 67), "arrival road": (-255, 92), "worker's spot": (-660, 112), "slide, top of the way": (-470, 122)}
 
 

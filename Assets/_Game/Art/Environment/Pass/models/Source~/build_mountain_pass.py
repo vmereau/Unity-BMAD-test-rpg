@@ -1,4 +1,4 @@
-"""Area 1, the mountain pass: its bridges, gates, tunnel mouth, ruins and dry stone walls, built piece by piece.
+"""Area 1, the mountain pass: its bridges, gate, ruins and dry stone walls, built piece by piece.
 
 Run in Blender (5.x):  blender -b --factory-startup -P build_mountain_pass.py
 Reads   docs/World/Areas/area-001/pass-ground.bin (Tools/World/pass_plan.py --export): the heights Unity's own terrain tool writes.
@@ -45,10 +45,8 @@ ROADWAY, PARAPET = 2.6, (0.6, 1.0)                            # half the roadway
 OLD = ((-664.0, 152.0), (-669.0, 78.0), 60.0)                 # where the ancient bridge stood: the ruins' arch stands on its line
 GATE_T = 11.0                                                 # the bridge gate, along the road from the bridge's end
 GATE_HALF = 1.8
-PORTAL = (-766.0, 162.6, 64.0)                                # the tunnel mouth's face
-PORTAL_HALF, TUNNEL_HALF, TUNNEL_LONG = 2.0, 2.3, 11.0
 CELL = 1000.0 / 1024
-HOLES = [(-1500 + 748 * CELL, -500 + 676 * CELL, -1500 + 751 * CELL, -500 + 681 * CELL, 63.4)]   # x, z from, x, z to; what a bake sinks it to
+HOLES = []                                                    # none since the passage mouth went: x, z from, x, z to; what a bake sinks it to
 DEN = (-676.5, -669.5, 45.6, 51.6)                            # inside: x, x, z, z
 DEN_DOOR = (-673.9, -672.1)
 Y_RUIN = 60.0
@@ -522,111 +520,6 @@ class Pass:
         self.leaves.append(leaf)
         self.now, self.o = keep, tuple(keep["position"])
 
-    # ================================================================================ 3. the passage mouth
-    def portal(self):
-        X, Z, Y = PORTAL
-        fr = Frame(X, Z, (-1.0, 0.0))                         # c runs into the rock, a to the north
-        self.portal_frame = fr
-        self.piece("PassPortal", X, Y, Z)
-        H, W, T, y = PORTAL_HALF, TUNNEL_HALF, TUNNEL_LONG, Y + 0.03
-        f0, f1, top, head = -0.5, 1.0, Y + 7.9, Y + 3.45
-        a0, a1 = -4.4, 4.2
-        # the face: dressed stone, an opening for the gate, a blind arch over it
-        ring = lambda u: Y + 4.3 + math.sqrt(max(2.55 ** 2 - u * u, 0)) if abs(u) < 2.55 else 1e9
-        base = Y - 1.0
-        courses = self.rows(base, top, 0.5, 0.8, must=(head, Y + 4.05))
-        face = self.end(fr, f0, -1)
-        holes = [(-H, H, base, head), (-2.9, 2.9, head, Y + 4.05)]
-        low_at = lambda u: self.g.at(*fr.w(u, f0)) - 1.0
-        keep = lambda u: min(ring(u), top)
-        # outside the blind arch, then the wall set back inside it
-        self.ashlar("Dressed", face, a0, -2.55, courses, DRESSED, holes=holes, bottom=low_at, size=(0.8, 1.5), groove=0.03, depth=0.05, jitter=0.02, tile=1.5)
-        self.ashlar("Dressed", face, 2.55, a1, courses, DRESSED, holes=holes, bottom=low_at, size=(0.8, 1.5), groove=0.03, depth=0.05, jitter=0.02, tile=1.5)
-        self.ashlar("Dressed", face, -2.55, 2.55, courses, DRESSED, holes=holes, bottom=lambda u: ring(u) if ring(u) < 1e8 else top, breaks=(0,), size=(0.8, 1.5), groove=0.03, depth=0.05, jitter=0.02, tile=1.5)
-        for s in (1, -1):
-            self.ashlar("Dressed", face, *sorted((s * H, s * 2.55)), courses, DRESSED, holes=[h for h in holes if h[2] > base], top=lambda u: head, size=(0.8, 1.5), groove=0.03, depth=0.05, jitter=0.02, tile=1.5)
-        self.plain("Masonry", self.end(fr, f0 + 0.3, -1), [-2.55 + 5.1 * k / 12 for k in range(13)], Y + 4.0, keep, MASONRY)
-        self.ring("Dressed", fr_side(fr), 0.0, Y + 4.3, 2.3, 0.5, f0 - 0.1, f0 + 0.4, 15, DRESSED, across=1, proud=0.04)
-        self.box("Dressed", fr, -2.9, 2.9, head, Y + 4.05, f0 - 0.12, f1, DRESSED, skip=())                    # one great lintel
-        self.box("Dressed", fr, a0 - 0.15, a1 + 0.15, top, top + 0.3, f0 - 0.2, f1 + 0.1, DRESSED, skip=())
-        for s in (1, -1):                                     # the jambs
-            self.ashlar("Dressed", self.side(fr, s * H, -s), f0, f1, self.rows(Y - 0.2, head, 0.5, 0.8), DRESSED, size=(0.7, 1.0), groove=0.025, depth=0.04, jitter=0.012, tile=1.5)
-            self.plain("Tunnel", self.end(fr, f1, 1), sorted((s * H, s * W)), Y - 0.2, Y + 2.7, MASONRY)
-            self.solid(fr, *sorted((s * H, s * (a1 if s > 0 else -a0))), base, top + 0.3, f0, f1)
-            self.box("Dressed", fr, *sorted((s * (H + 0.05), s * (H + 0.75))), Y - 0.6, Y + 0.55, f0 - 0.45, f0 + 0.05, DRESSED)     # guard stones for the carts' hubs
-            self.solid(fr, *sorted((s * (H + 0.05), s * (H + 0.75))), Y - 0.6, Y + 0.55, f0 - 0.45, f0)
-        self.solid(fr, -H, H, head, top + 0.3, f0, f1)
-        for a, s in ((a0, -1), (a1, 1)):
-            self.ashlar("Dressed", self.side(fr, a, s), f0, f1, courses, DRESSED, size=(0.7, 1.0), groove=0.03, depth=0.05, jitter=0.02, tile=1.5)
-        # the tunnel
-        vault = lambda u: Y + 2.7 + math.sqrt(max(W * W - u * u, 0))
-        cs = [f1 + (T - f1) * k / 4 for k in range(5)]
-        for s in (1, -1):
-            self.plain("Tunnel", self.side(fr, s * W, -s), cs, Y - 0.2, Y + 2.7, MASONRY)
-            self.solid(fr, *sorted((s * W, s * (W + 0.7))), Y - 0.3, Y + 5.6, f1, T)
-        n = 10
-        for k in range(n):
-            t0, t1 = math.pi * k / n, math.pi * (k + 1) / n
-            p, q = (W * math.cos(t0), Y + 2.7 + W * math.sin(t0)), (W * math.cos(t1), Y + 2.7 + W * math.sin(t1))
-            for a, b in zip(cs, cs[1:]):
-                pts = [self._up(fr, p[0], p[1], a), self._up(fr, p[0], p[1], b), self._up(fr, q[0], q[1], b), self._up(fr, q[0], q[1], a)]
-                out = (-(p[0] + q[0]) / 2 * fr.ax[0], -math.sin((t0 + t1) / 2) * W, -(p[0] + q[0]) / 2 * fr.ax[1])
-                self.poly("Tunnel", pts, [(a / 2.5, t0 * W / 2.5), (b / 2.5, t0 * W / 2.5), (b / 2.5, t1 * W / 2.5), (a / 2.5, t1 * W / 2.5)], MASONRY, out)
-        self.plain("Tunnel", self.end(fr, f1, 1), [-W + 2 * W * k / 10 for k in range(11)], head, vault, MASONRY)
-        self.solid(fr, -W, W, Y + 5.02, Y + 5.6, f1, T)
-        for a, b in ((-0.75, 0.2), (0.2, 6.0), (6.0, T)):     # paving; its first strip dives under the shelf
-            at = self.flat(fr, lambda u, a=a: y if a > 0 else y - 0.09 * (0.2 - u) / 0.95, 1)
-            self.plain("Floor", at, [a, b], -H if a < f1 else -W, H if a < f1 else W, MASONRY, 2.2)
-        self.plain("Floor", self.flat(fr, y, 1), [f1, 6.0], -W, -H, MASONRY, 2.2)
-        self.plain("Floor", self.flat(fr, y, 1), [f1, 6.0], H, W, MASONRY, 2.2)
-        self.solid(fr, -W - 0.3, W + 0.3, y - 0.5, y, 0.2, T)
-        self.solid(fr, -H, H, y - 0.5, (y - 0.09, y), -0.75, 0.2)
-        # the end: a fall of rock against the dark
-        self.plain("Dark", self.end(fr, T, -1), [-W, 0, W], Y - 0.2, Y + 5.1, DARK)
-        rng = self.rng
-        for row in range(6):
-            h, n, shift = 0.62 * row, 4 if row % 2 else 5, rng.uniform(-0.15, 0.15)
-            for k in range(n):
-                a, s = (-W + 2 * W * (k + 0.5) / n) * 0.97 + shift, rng.uniform(1.0, 1.35)
-                c = T - 2.45 + h * 0.42 + rng.uniform(-0.15, 0.15)
-                self.box("Rocks", fr, max(a - s * 0.6, -W - 0.2), min(a + s * 0.6, W + 0.2), Y + h - 0.25, Y + h + 0.62 * rng.uniform(0.9, 1.25), c - 0.35, c + 1.2, STONE, skip=("c+",), jitter=0.13,
-                         tilt=rng.uniform(-0.16, 0.16), turn=rng.uniform(-0.25, 0.25))
-        self.solid(fr, -W, W, Y - 0.2, Y + 5.1, T - 1.5, T)
-        self.solid(fr, -W, W, Y - 0.2, (Y + 0.6, Y + 3.0), T - 2.7, T - 1.5)
-        # over the tunnel where the hillside is still too low, and the wings into the rock
-        self.box("Rocks", fr, a0, a1, Y + 5.2, top - 0.1, f1, 4.8, STONE, jitter=0.03, skip=("y-", "c-"))
-        self.solid(fr, a0, a1, Y + 5.2, top - 0.1, f1, 4.8)
-        self.box("Rocks", fr, a0, -W - 0.05, Y - 3.0, Y + 5.4, f1 - 0.05, 4.6, STONE, jitter=0.02, skip=("y-", "c-"))
-        self.solid(fr, a0, -W - 0.05, Y - 3.0, Y + 5.4, f1 - 0.05, 4.6)
-        # north: into the hill; south: along the shelf's west edge, which falls away outside, then a wall over the drop
-        self.rockwall([(X + 0.1, Z + a1 - 0.4), (X + 0.3, Z + a1 + 1.6), (X + 0.6, Z + a1 + 3.6)], [7.0, 6.4, 8.0], 1.7)
-        self.rockwall([(X - 0.95, Z + a0 - 0.3), (X - 1.1, Z + a0 - 1.8), (X - 1.1, Z + a0 - 3.4), (X - 0.9, Z + a0 - 5.2)], [6.0, 4.6, 3.3, 2.2], 1.8)
-        self.drywall([(X - 0.5, 154.1), (X + 5.0, 154.0), (X + 12.0, 154.0)], 0.9, 0.6, mat=STONE)
-        for s, name in ((-1, "Leaf_L"), (1, "Leaf_R")):
-            self.leaf("PassPortal", name, fr, s * (H - 0.03), 0.62, Y + 0.08, -s, H - 0.05, 3.3, "closed")
-
-    def rockwall(self, points, heights, thick):
-        """Rough rock along points (x, z): stacked, leaning blocks over a solid that stays inside them. Heights over the ground."""
-        rng = self.rng
-        for (p, q), (h0, h1) in zip(zip(points, points[1:]), zip(heights, heights[1:])):
-            fr = way((p, q))
-            L = math.hypot(q[0] - p[0], q[1] - p[1])
-            lo = self.low(fr, -thick / 2, thick / 2, -0.2, L + 0.2) - 1.0
-            g0, g1 = max(self.g.at(*p), lo + 1), max(self.g.at(*q), lo + 1)
-            self.solid(fr, -thick / 2, thick / 2, lo, (g0 + h0, g1 + h1), -0.35, L + 0.35)
-            n = max(1, int(round(L / 1.5)))
-            for k in range(n):
-                c0, c1 = -0.4 + (L + 0.8) * k / n, -0.4 + (L + 0.8) * (k + 1) / n
-                e = (c0 + c1) / 2 / L
-                y, stop = lo, g0 + (g1 - g0) * e + h0 + (h1 - h0) * e
-                while y < stop - 0.1:
-                    n_ = rng.uniform(1.1, 1.9)
-                    n_ = stop - y if stop - y - n_ < 0.7 else n_
-                    w = thick / 2 * rng.uniform(1.03, 1.25)
-                    self.box("Rocks", fr, -w, w, y - 0.1, y + n_, c0 - 0.12, c1 + 0.12, STONE, skip=(), jitter=0.07, tilt=rng.uniform(-0.04, 0.04), turn=rng.uniform(-0.1, 0.1))
-                    y += n_
-
-    # ================================================================================ 4. the ruins
     def blocks(self, part, fr, a0, a1, c0, c1, y0, top, mat, row=(0.75, 1.05), size=(1.3, 2.3), along=2, holes=(), worn=None, jitter=0.012):
         """A wall of whole blocks: `along` 0 runs across the frame, 2 forward. `top` (function of the way along) breaks it off by steps."""
         rng = self.rng
@@ -798,20 +691,18 @@ class Pass:
         self.stone_bridge()
         self.approach()
         self.bridge_gate()
-        self.portal()
         _R["build"](self, ROCK, FRESH)
         self.ruins()
         self.walls()
 
     def ways(self):
         """What the check walks: (x, z, about how high) along each way."""
-        f, r, p = self.bridge, self.road, self.portal_frame
+        f, r = self.bridge, self.road
         P = lambda fr, a, h, c: [round(v, 3) for v in self._up(fr, a, h, c)]
         return {
             "stoneBridge": [P(f, 0, 58.1, -8), P(f, 0, 58, 47.5), P(r, 0, 57.9, 3), P(r, 0, 57.6, GATE_T), P(r, 0, 57.2, 22)],
             **{k: [[round(v, 3) for v in q] for q in line] for k, line in _R["ways"]().items()},
             "vistaRock": [[-331, 48.8, 34.9], [-326.7, 48.9, 35.0], [-324.6, 49.5, 35.0], [-322.4, 49.5, 35.0]],
-            "portalInside": [P(p, 0, 64, -5), P(p, 0, 64, 0), P(p, 0, 64, 7.4)],
         }
 
 
@@ -872,8 +763,7 @@ def main():
     road = p.road
     parts = {"version": 1, "total": sum(triangles.values()), "solidTriangles": solid, "triangles": triangles, "slots": [s for s, _ in SLOTS],
              "holes": [list(h) for h in HOLES], "leaves": leaves, "pieces": list(p.pieces.values()), "ways": p.ways(),
-             "gates": {"BridgeGate": {"centre": [round(v, 3) for v in p._up(road, 0, p.road_y(GATE_T), GATE_T)], "forward": [0.6, 0.0, -0.8], "clear": 2 * GATE_HALF},
-                       "PassPortal": {"centre": list(PORTAL[:1]) + [PORTAL[2], PORTAL[1]], "forward": [-1.0, 0.0, 0.0], "clear": 2 * PORTAL_HALF}}}
+             "gates": {"BridgeGate": {"centre": [round(v, 3) for v in p._up(road, 0, p.road_y(GATE_T), GATE_T)], "forward": [0.6, 0.0, -0.8], "clear": 2 * GATE_HALF}}}
     with open(os.path.join(out, NAME + ".json"), "w") as f:
         json.dump(parts, f, indent=1)
     for o in objects:

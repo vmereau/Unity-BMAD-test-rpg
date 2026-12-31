@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.IO;
+using Newtonsoft.Json.Linq;
 using Game.Core;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -21,10 +23,14 @@ namespace Game.Editor.World
         public const string ASSET = "Assets/_Game/Art/Terrain/MountainPassTerrain.asset";
         private const float SIZE = 1000f, HEIGHT = 600f, MIN_Y = -30f, WEST = -1500f, SOUTH = -500f;
         private const int ALPHA_RES = 1024, DETAIL_RES = 1024, DETAIL_PATCH = 32;
-        private const int SEED = 9041, MAX_TREES = 2600;
+        private const int SEED = 9041, MAX_TREES = 3400;
         private const float TREE_CELL = 6f, TREE_STEEPEST = 40f, TREE_REACH = 260f;    // trees stand this close to a way: further off no eye gets
         private static readonly string[] Firs = { "Wood_Fir_L_01", "Wood_Fir_L_02", "Wood_Fir_M_01", "Wood_Fir_S_01" };
         private static readonly string[] Stones = { "Wood_Boulder_A", "Wood_Boulder_B" };
+        // The mountains' own (MountainPlantBuilder), then dead trunks: prototypes after the firs and the stones.
+        private static readonly string[] Dead = { "Wood_Dead_M_01", "Wood_Dead_M_02", "Wood_Dead_XL_01" };
+        private const int LARCH = 6, DEAD = 9;
+        private const float NEAR_CELL = 4.5f, NEAR_REACH = 48f, NEAR_STEEPEST = 47f;     // young trees on the ledges beside the ways
 
         [MenuItem("Tools/World/Build Mountain Pass Ground")]
         public static void Build()
@@ -141,14 +147,14 @@ namespace Game.Editor.World
         internal static void Weigh(Area1PassGround pass, Vector2 p, float height, float slope, Action<int, float> blend, bool own)
         {
             float patch = Fbm(p, 14f, 0f), fine = Fbm(p, 5f, 60f);
-            float rock = Math.Ramp(slope, 34f, 45f);
+            float rock = own ? Math.Ramp(slope, 34f, 45f) : Math.Ramp(slope, 32f, 40f);
             if (!own)
             {
                 blend(Area1TerrainBuilder.TRODDEN_LAYER, 0.35f + 0.5f * patch);
                 blend(Area1TerrainBuilder.STONY_LAYER, Math.Ramp(fine + slope * 0.008f, 0.62f, 0.9f) * 0.8f);
             }
             blend(Area1TerrainBuilder.ROCK_LAYER, Mathf.Max(rock, own ? 0f : Math.Ramp(height + patch * 25f, 95f, 135f) * 0.8f));
-            if (slope < 62f) blend(Area1TerrainBuilder.STONY_LAYER, rock * Math.Ramp(fine, 0.5f, 0.68f) * 0.6f);
+            if (slope < (own ? 48f : 41f)) blend(Area1TerrainBuilder.STONY_LAYER, rock * Math.Ramp(fine, 0.5f, 0.68f) * 0.6f);     // scree, not gravel on a wall
 
             float gorge = pass.GorgeDistance(p);
             if (gorge < 22f && height < 3f)
@@ -177,6 +183,8 @@ namespace Game.Editor.World
             float way = pass.WayDistance(p), road = pass.RoadDistance(p);
             if (way < 1.5f) blend(Area1TerrainBuilder.TRODDEN_LAYER, 1f - Math.Ramp(way + (fine - 0.5f), 0f, 1.2f));
             if (road < 2.5f) blend(Area1TerrainBuilder.ROAD_LAYER, 1f - Math.Ramp(road + (fine - 0.5f) * 1.5f, 0f, 1.8f));
+            // Nothing lies on a face beside the road but its own stone.
+            if (!own) blend(Area1TerrainBuilder.ROCK_LAYER, Math.Ramp(slope, 37f, 44f));
 
             // The camp's stream goes over everything, the road too: wet banks, a stony bed.
             float stream = hollow < 30f ? pass.Camp.StreamDistance(p) : float.PositiveInfinity;
@@ -203,32 +211,80 @@ namespace Game.Editor.World
 
         // ---- trees and grass ---------------------------------------------------------------------------------------------------
 
+        // Whether a place lies inside one of the crags or boulders of pass-crags.json. Without the file, none does.
+        private static Func<Vector2, bool> Crags()
+        {
+            const float CELL = 8f;
+            string path = Area1TerrainSculpt.PathOf(Area1Crags.PLAN);
+            var near = new Dictionary<(int, int), List<Vector3>>();
+            if (!File.Exists(path)) return _ => false;
+            foreach (JToken rock in JObject.Parse(File.ReadAllText(path))["rocks"])
+            {
+                if ((string)rock["set"] == "high") continue;
+                bool boulder = ((string)rock["rock"]).StartsWith("Boulder");
+                var at = new Vector3((float)rock["position"][0], (float)rock["position"][2], (boulder ? 1.5f : 2.6f) * (float)rock["scale"][0]);
+                (int, int) key = (Mathf.FloorToInt(at.x / CELL), Mathf.FloorToInt(at.y / CELL));
+                if (!near.TryGetValue(key, out List<Vector3> list)) near[key] = list = new List<Vector3>();
+                list.Add(at);
+            }
+            return p =>
+            {
+                int x = Mathf.FloorToInt(p.x / CELL), z = Mathf.FloorToInt(p.y / CELL);
+                for (int i = x - 1; i <= x + 1; i++)
+                    for (int j = z - 1; j <= z + 1; j++)
+                        if (near.TryGetValue((i, j), out List<Vector3> list) && list.Any(c => (new Vector2(c.x, c.y) - p).sqrMagnitude < c.z * c.z)) return true;
+                return false;
+            };
+        }
+
         private static void Plant(Area1PassGround pass, TerrainData data, TerrainData from)
         {
             string[] names = Firs.Concat(Stones).ToArray();
             data.SetTreeInstances(Array.Empty<TreeInstance>(), false);
-            data.treePrototypes = names.Select(n => from.treePrototypes.First(p => p.prefab.name == n)).ToArray();
+            data.treePrototypes = names.Select(n => from.treePrototypes.First(p => p.prefab.name == n))
+                .Concat(MountainPlantBuilder.Larches.Select(n => MountainPlantBuilder.PLANTS + n).Concat(Dead.Select(n => Area1WoodPlanter.TREES + n))
+                    .Select(path => new TreePrototype { prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path + ".prefab") })).ToArray();
+            Func<Vector2, bool> underRock = Crags();
 
             var random = new System.Random(SEED);
             float Roll() => (float)random.NextDouble();
             var trees = new List<TreeInstance>();
-            for (float cz = -150f; cz < 330f; cz += TREE_CELL)
-                for (float cx = -1000f; cx < -502f; cx += TREE_CELL)
+            for (float cz = -150f; cz < 470f; cz += TREE_CELL)
+                for (float cx = -1060f; cx < -502f; cx += TREE_CELL)
                 {
                     // Every draw first, so that a refused cell doesn't shift the next one's.
                     var p = new Vector2(Mathf.Min(cx + Roll() * TREE_CELL, -502f), cz + Roll() * TREE_CELL);
                     float roll = Roll(), kind = Roll(), size = 0.75f + Roll() * 0.45f, spin = Roll() * Mathf.PI * 2f;
                     float height = Height(pass.West, p), slope = Slope(pass.West, p), way = pass.WayDistance(p);
-                    if (way > TREE_REACH || slope > TREE_STEEPEST || height > 175f || pass.TreeFree(p, height, 0f)) continue;
+                    if (way > TREE_REACH || slope > TREE_STEEPEST || height > 158f || pass.TreeFree(p, height, 0f) || underRock(p)) continue;
                     if (height < 12f && pass.GorgeDistance(p) < 24f) continue;   // the stream's bed stays open
                     float clump = Fbm(p, 38f, 20f);
                     if (roll > (clump > 0.52f ? 0.8f : 0.2f)) continue;
                     bool stone = kind > 0.9f || slope > 34f && kind > 0.6f;
                     int index = stone ? Firs.Length + (kind > 0.95f ? 1 : 0) : way < 10f ? 2 + (kind > 0.45f ? 1 : 0) : kind < 0.35f ? 0 : kind < 0.65f ? 1 : kind < 0.8f ? 2 : 3;
+                    // Larches stand together, and more of them higher up; here and there a dead trunk.
+                    if (!stone && Fbm(p, 55f, 90f) + (height - 60f) * 0.001f > 0.55f && kind * 7f % 1f < 0.75f) index = way < 10f || kind > 0.55f ? LARCH + 1 : LARCH;
+                    else if (!stone && roll < 0.035f) index = DEAD + (int)(kind * 3f) % 3;
                     trees.Add(new TreeInstance
                     {
                         position = new Vector3((p.x - WEST) / SIZE, 0f, (p.y - SOUTH) / SIZE), prototypeIndex = index, heightScale = size, widthScale = size,
                         rotation = spin, color = Color.white, lightmapColor = Color.white,
+                    });
+                }
+            // Beside the ways: young firs and larches in the cracks and on the ledges, small ones on the steepest ground.
+            for (float cz = -60f; cz < 470f; cz += NEAR_CELL)
+                for (float cx = -960f; cx < -502f; cx += NEAR_CELL)
+                {
+                    var p = new Vector2(Mathf.Min(cx + Roll() * NEAR_CELL, -502f), cz + Roll() * NEAR_CELL);
+                    float roll = Roll(), kind = Roll(), size = Roll(), spin = Roll() * Mathf.PI * 2f, way = pass.WayDistance(p);
+                    if (way < 1.5f || way > NEAR_REACH || roll > (Fbm(p, 17f, 130f) > 0.5f ? 0.42f : 0.10f)) continue;
+                    float height = Height(pass.West, p), slope = Slope(pass.West, p);
+                    if (slope > NEAR_STEEPEST || height < 10f || pass.TreeFree(p, height, 0f) || underRock(p)) continue;
+                    size = Mathf.Lerp(0.35f, slope > 38f ? 0.8f : 1.25f, size);
+                    trees.Add(new TreeInstance
+                    {
+                        position = new Vector3((p.x - WEST) / SIZE, 0f, (p.y - SOUTH) / SIZE), prototypeIndex = kind < 0.62f ? 3 : kind < 0.72f && way > 5f ? 2 : kind < 0.96f ? LARCH + 2 : DEAD + 1,
+                        heightScale = size, widthScale = size * Mathf.Lerp(0.85f, 1.15f, kind), rotation = spin, color = Color.white, lightmapColor = Color.white,
                     });
                 }
             // The firs on the camp's rock steps stand where pass.json puts them.
@@ -247,7 +303,10 @@ namespace Game.Editor.World
 
             data.SetDetailResolution(DETAIL_RES, DETAIL_PATCH);
             data.SetDetailScatterMode(from.detailScatterMode);
-            data.detailPrototypes = from.detailPrototypes;
+            // The valley's details, then the mountains' heather and dwarf shrub, set up as its straw is.
+            DetailPrototype like = from.detailPrototypes.First(d => d.prototype != null && d.prototype.name == "Under_Straw");
+            data.detailPrototypes = from.detailPrototypes.Concat(MountainPlantBuilder.Clumps.Select(n => new DetailPrototype(like)
+                { prototype = AssetDatabase.LoadAssetAtPath<GameObject>($"{MountainPlantBuilder.PLANTS}{n}.prefab"), minWidth = 0.7f, maxWidth = 1.25f, minHeight = 0.7f, maxHeight = 1.2f })).ToArray();
             float step = SIZE / DETAIL_RES;
             // Fallen needles lie under a tree and nowhere else: on open ground each patch reads as a disc.
             var underTree = new bool[DETAIL_RES, DETAIL_RES];
@@ -259,25 +318,27 @@ namespace Game.Editor.World
                     for (int x = Mathf.Max(tx - 2, 0); x <= Mathf.Min(tx + 2, DETAIL_RES - 1); x++)
                         underTree[z, x] = true;
             }
-            string[] cover = from.detailPrototypes.Select(d => d.prototype != null ? d.prototype.name : "").ToArray();
+            string[] cover = data.detailPrototypes.Select(d => d.prototype != null ? d.prototype.name : "").ToArray();
             for (int layer = 0; layer < cover.Length; layer++)
             {
-                float most = cover[layer] switch { "GrassStraw" => 1f, "Under_Straw" => 0.6f, "Under_FernBrown" => 0.18f, "Under_Needles" => 0.5f, "SM_WildGrass_03Foliage" => 0.35f, _ => 0f };
+                float most = cover[layer] switch { "GrassStraw" => 1f, "Under_Straw" => 0.6f, "Under_FernBrown" => 0.18f, "Under_Needles" => 0.5f, "SM_WildGrass_03Foliage" => 0.35f, "Under_Moss" => 0.4f, "Mountain_Heather" => 0.75f, "Mountain_Shrub" => 0.4f, _ => 0f };
                 if (most <= 0f) continue;
                 var map = new int[DETAIL_RES, DETAIL_RES];
                 int full = from.detailScatterMode == DetailScatterMode.CoverageMode ? 160 : 3;
-                for (int z = 340; z < 860; z++)
-                    for (int x = 520; x < DETAIL_RES; x++)
+                for (int z = 340; z < 992; z++)
+                    for (int x = 430; x < DETAIL_RES; x++)
                     {
                         Vector2 p = At(x + 0.5f, z + 0.5f, step);
                         float height = Height(pass.West, p);
-                        if (height < 2f || height > 110f || pass.WayDistance(p) < 0.6f || Slope(pass.West, p) > 36f) continue;
+                        if (height < 2f || height > 128f || pass.WayDistance(p) < 0.6f || Slope(pass.West, p) > (cover[layer].StartsWith("Mountain_") ? 43f : 36f) || underRock(p)) continue;
                         if (cover[layer] == "Under_Needles" && (!underTree[z, x] || pass.ShelfDistance(p, out _) < 3f || pass.Camp.Past(p) < 40f && pass.Camp.Share(p) > 0f)) continue;
                         float past = pass.Camp.Past(p);
                         if (past < 30f && (pass.Camp.StreamDistance(p) < 1.4f || pass.Camp.WornDistance(p) < 1f || past < 0f && pass.Camp.PastBench(p) < 0.5f)) continue;
                         // The camp's middle is trodden bare; grass keeps to its edges and the slope before the beds.
                         float room = past < 0f ? Mathf.Max(Math.Ramp(past, -3.5f, -1f), pass.Camp.PastBench(p) < 4.5f ? 0.45f : p.y < 169f || p.x > -646f ? 1f : 0.15f) : 1f;
-                        float share = Math.Ramp(Fbm(p, 9f, layer * 17f), 0.48f, 0.72f) * most * room;
+                        // Thicker along the ways, where soil gathers and the eye is close.
+                        float verge = 0.13f * (1f - Math.Ramp(pass.WayDistance(p), 3f, 9f));
+                        float share = Math.Ramp(Fbm(p, 9f, layer * 17f) + verge, 0.48f, 0.72f) * most * room;
                         map[z, x] = Mathf.RoundToInt(share * full);
                     }
                 data.SetDetailLayer(0, 0, layer, map);

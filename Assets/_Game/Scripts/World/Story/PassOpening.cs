@@ -67,7 +67,6 @@ namespace Game.World
         [SerializeField] private BreakingSlab _slab;
 
         [Header("Gates")]
-        [SerializeField] private SwingGate _passageGate;
         [SerializeField] private SwingGate _bridgeGate;
 
         [Header("Dev")]
@@ -145,7 +144,6 @@ namespace Game.World
             else if (start == PassStart.Over && !Is(_config.doneFact)) Set(_config.doneFact);
             if (_slab != null) _slab.SetBroken(Is(_config.fallenFact) || IsDead(_worker) || start == PassStart.Over);
             _workerStep = IsDead(_worker) ? WorkerStep.Gone : WorkerStep.InCamp;
-            SetGate(_passageGate, start == PassStart.NewGame, true);
             SetGate(_bridgeGate, start != PassStart.NewGame && start != PassStart.Evening, true);
             switch (start)
             {
@@ -233,8 +231,6 @@ namespace Game.World
 
         private void TickEvening()
         {
-            if (_passageGate != null && _passageGate.IsOpen && Flat(_player.Transform.position, _passageGate.transform.position) > _config.gateShutDistance)
-                _passageGate.Set(false, false);
             if (Is(_config.skipFact) && CursorManager.IsLocked && BeginSkip()) return;
 
             GameClock clock = GameClock.Active;

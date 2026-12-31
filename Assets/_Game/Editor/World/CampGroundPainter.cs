@@ -22,7 +22,7 @@ namespace Game.Editor.World
         public const string DATA_FILE = "docs/World/Areas/area-001/camp-ground.json";
         private const string TERRAIN_ASSET = "Assets/_Game/Art/Terrain/StartingTownTerrain.asset";
         private const string LAYER_FOLDER = "Assets/_Game/Art/TerrainLayers/";
-        private const string ROCK_LAYER = "Assets/Hivemind/CastleOfEternalMists/HDRP(Default)/Art/Terrain/TL_RockyCliff.terrainlayer";
+        private const string ROCK_LAYER = "Assets/_Game/Art/TerrainLayers/TL_Camp_Rock.terrainlayer";
 
         /// <summary>The terrain's layers, in <see cref="CampGroundRules"/> order.</summary>
         public static readonly string[] LayerPaths =

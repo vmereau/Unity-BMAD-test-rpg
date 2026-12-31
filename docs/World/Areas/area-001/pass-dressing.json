@@ -101,23 +101,6 @@
    ]
   },
   {
-   "name": "PassageMouth",
-   "at": [-760, 160],
-   "pieces": [
-    { "name": "WheelStone_1", "kit": "SM_Small_Rock_D", "at": [-764.6, 158.9], "yaw": 20, "scale": [0.42, 0.95, 0.42], "sink": 0.25, "solid": true },
-    { "name": "WheelStone_2", "kit": "SM_Small_Rock_D", "at": [-764.6, 166.2], "yaw": 120, "scale": [0.42, 0.9, 0.42], "sink": 0.25, "solid": true },
-    { "name": "Rubble_South", "kind": "heap", "at": [-763.8, 156.6], "radius": 1.4, "count": 12, "kits": ["SM_Small_Rock_A", "SM_Small_Rock_D", "SM_Small_Rock_E"], "scale": [0.3, 0.75], "seed": 21, "solid": true },
-    { "name": "Rubble_North", "kind": "heap", "at": [-762.8, 165.6], "radius": 0.7, "count": 9, "kits": ["SM_Small_Rock_A", "SM_Small_Rock_D", "SM_Small_Rock_E"], "scale": [0.3, 0.7], "seed": 22, "length": 3, "yaw": 90, "solid": true },
-    { "name": "Boulder", "kit": "SM_Large_Rock_D", "at": [-752.6, 167.4], "yaw": 140, "scale": 0.6, "sink": 0.3, "solid": true, "lean": false },
-    { "name": "Outcrop", "kit": "SM_RockCliff_02", "at": [-746, 168.8], "yaw": 80, "scale": 0.6, "sink": 0.3, "solid": true, "lean": false },
-    { "name": "Scree", "kind": "heap", "at": [-748, 165.6], "radius": 0.6, "count": 14, "kits": ["SM_Small_Rock_A", "SM_Small_Rock_D", "SM_Small_Rock_E"], "scale": [0.25, 0.7], "seed": 23, "length": 20, "yaw": 90, "solid": true },
-    { "name": "Pebbles", "kind": "heap", "at": [-757, 161], "radius": 4.5, "count": 44, "kits": ["Clutter_Stone_0", "Clutter_Stone_1", "Clutter_Stone_2", "Clutter_Stone_3", "Clutter_Stone_4", "Clutter_Stone_5"], "scale": [0.4, 0.9], "seed": 24, "length": 8, "yaw": 90, "road": true },
-    { "name": "CartWheel", "kit": "SM_CartWheel_01", "at": [-757.2, 165.5], "yaw": 10, "scale": 1.35, "tilt": [68, 0] },
-    { "name": "Ferns", "kind": "heap", "at": [-757, 165.4], "radius": 0.5, "count": 8, "kits": ["SM_EagleFern_M_01"], "scale": [0.6, 1], "seed": 25, "length": 12, "yaw": 90, "sink": 0.08 },
-    { "name": "Ferns_South", "kind": "heap", "at": [-760, 155.6], "radius": 0.6, "count": 6, "kits": ["SM_EagleFern_M_01"], "scale": [0.6, 1], "seed": 26, "length": 10, "yaw": 90, "sink": 0.08 }
-   ]
-  },
-  {
    "name": "StoneBridge",
    "at": [-606, 134],
    "pieces": [

@@ -78,8 +78,6 @@ namespace Game.World
 
         [Header("Evening")]
         [Min(1f)] public float welcomeDistance = 5f;
-        [Tooltip("The passage's gate is shut behind the player once he is this far from it.")]
-        [Min(1f)] public float gateShutDistance = 14f;
         [Min(0f)] public float offerPatience = 150f;
 
         [Header("The broken ledge")]

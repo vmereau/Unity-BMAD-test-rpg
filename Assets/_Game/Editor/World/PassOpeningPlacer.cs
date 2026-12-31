@@ -45,7 +45,7 @@ namespace Game.Editor.World
 
         private static readonly (float x, float y, float z)[] Lanterns =
         {
-            (-762.5f, 64f, 166.4f), (-690f, 60.9f, 176.5f), (-668.6f, 61.6f, 191.5f), (-692.9f, 65f, 180.1f), (-655.5f, 60f, 176f), (-612.5f, 58.2f, 149.5f), (-585.8f, 57.8f, 74.4f), (-334f, 48.9f, 24f),
+            (-690f, 60.9f, 176.5f), (-668.6f, 61.6f, 191.5f), (-692.9f, 65f, 180.1f), (-655.5f, 60f, 176f), (-612.5f, 58.2f, 149.5f), (-585.8f, 57.8f, 74.4f), (-334f, 48.9f, 24f),
         };
 
         // The road down: the ways of pass.json and the arrival road, camp to gate.
@@ -384,7 +384,6 @@ namespace Game.Editor.World
                 List(so, "_fallWay", fall);
                 so.FindProperty("_fallEnd").objectReferenceValue = end;
                 so.FindProperty("_slab").objectReferenceValue = slab;
-                so.FindProperty("_passageGate").objectReferenceValue = Gate(pass, "PassPortal", warnings);
                 so.FindProperty("_bridgeGate").objectReferenceValue = Gate(pass, "BridgeGate", warnings);
             });
             arrivalData.FindProperty("_opening").objectReferenceValue = opening;

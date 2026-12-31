@@ -52,7 +52,8 @@ def slab(rng, x, y, z, gx, gz, scale, proud):
     right, (hx, hy, hz) = np.cross(up, along), (KIT[kit][i] * size[i] / 2 for i in range(3))
     rim = [right * math.cos(a) * hx * .85 - up * hy * .55 + along * math.sin(a) * hz * .85 for a in np.arange(0, 2 * math.pi, math.pi / 6)]
     deeper = next((d for d in np.arange(0, DEEPEST, PUSH) if all(q[1] < float(p.at(q[0], q[2])) for q in (at - up * d + r for r in rim))), None)
-    if deeper is None:
+    sunk = at - up * (deeper or 0)
+    if deeper is None or not .3 < float(p.at(sunk[0], sunk[2])) - sunk[1] < 4.9:      # on a sheer face a centre a metre in is lost under it
         return None
     return {"kit": kit, "position": [round(float(v), 2) for v in at - up * deeper], "rotation": quaternion(right, up, along), "scale": size}
 

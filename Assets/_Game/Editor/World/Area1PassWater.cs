@@ -11,13 +11,14 @@ namespace Game.Editor.World
 {
     /// <summary>
     /// The water on both sides of the landslide (spec-area-1-design-mountain-pass): the river, deep enough to swim, ends at the slide,
-    /// and west of it only a thin stream runs over the gorge's bed (no water volume: the player wades). Run it again after the
+    /// and west of it a mountain river comes down the ravine in two falls and runs thin over the gorge's bed (no water volume: the player wades). Run it again after the
     /// fort dungeon's place command, which cuts the river's boxes and surfaces anew, and after a change of the gorge.
     /// </summary>
     public static class Area1PassWater
     {
         private const string TAG = "[Area1PassWater]", ROOT = "MountainPassWater", VOLUME = "Environment/Water_Volume";
         private const string WATER = "Assets/_Game/Art/Environment/Wilds/Materials/M_Stream_Water.mat";
+        private const string TORRENT = "Assets/_Game/Art/Environment/Pass/Materials/M_Pass_Torrent.mat";
         private const string BED = "Assets/_Game/Art/Environment/Wilds/Materials/M_Stream_Bed.mat";
         private const string MIST = "Assets/_Game/Art/Environment/Wilds/Materials/M_Wilds_ClampSmoke.mat";
 
@@ -60,27 +61,33 @@ namespace Game.Editor.World
             Undo.RegisterCreatedObjectUndo(root, "Pass water");
             Vector2[] line = ((JArray)water["line"]).Select(p => new Vector2((float)p[0], (float)p[1])).ToArray();
             float depth = (float)water["stream"];
+            Profile(line, Ground, depth, 1.5f, out Vector2[] run, out float[] bed, out float[] top);
             var stream = new Area1WildsRules.Stream
             {
-                Id = "pass-stream", Line = line, Width = (float)water["width"], Bank = 2f,
-                Bed = line.Select(p => Ground(p)).ToArray(), Depth = line.Select(_ => depth).ToArray(),
+                Id = "pass-stream", Line = run, Width = (float)water["width"], Bank = 2f, Bed = bed, Depth = top.Select((y, i) => y - bed[i]).ToArray(),
             };
             var flow = AssetDatabase.LoadAssetAtPath<Material>(WATER);
             var pebbles = AssetDatabase.LoadAssetAtPath<Material>(BED);
-            // Down the cliff it is a narrow fall, not a sheet as wide as the stream: it spreads over the pool at its foot.
+            // Down a rock step it falls narrow, not in a sheet as wide as the river, and spreads over the pool at its foot.
             List<StreamWaterMesh.Section> sections = StreamWaterMesh.Sections(stream, 0f, stream.Length, stream.WaterReach, Ground, true, true);
-            float foot = Vector2.Distance(line[0], line[1]);
+            float[] falls = sections.Select(s => Mathf.InverseLerp(0.5f, 1f, s.White)).ToArray();
             for (int i = 0; i < sections.Count; i++)
             {
                 StreamWaterMesh.Section s = sections[i];
-                float wide = Mathf.Lerp(0.3f, 1f, Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(foot * 0.6f, foot + 6f, s.Along))), sway = 0.12f * Mathf.Sin(s.Along * 1.7f);
-                (s.Left, s.Right) = (s.Left * wide * (1f + sway), s.Right * wide * (1f - sway));
+                float narrow = Enumerable.Range(Mathf.Max(0, i - 2), 5).Where(k => k < falls.Length).Average(k => falls[k]);
+                float half = Mathf.Lerp(stream.WaterReach, FALL_HALF * 2.6f, narrow), sway = 0.14f * Mathf.Sin(s.Along * 0.9f);
+                (s.Left, s.Right) = (Mathf.Min(s.Left, half * (1f + sway)), Mathf.Min(s.Right, half * (1f - sway)));
+                // A torrent: runs of broken water between calmer pools, with no ledge of its own.
+                float rapid = Mathf.InverseLerp(0.38f, 0.66f, Mathf.PerlinNoise(s.Along / 15f, 7.3f)) * (0.75f + 0.25f * Mathf.PerlinNoise(s.Along / 3.1f, 2.7f));
+                (s.White, s.Froth) = (Mathf.Max(s.White, 0.24f * rapid), Mathf.Max(s.Froth, rapid));
                 sections[i] = s;
             }
             Mesh ribbon = StreamWaterMesh.Build(sections, "PassStreamWater");
-            Mesh stones = StreamWaterMesh.BuildBed(stream, foot, stream.Length, stream.BedReach, Ground, "PassStreamBed");
+            Mesh stones = StreamWaterMesh.BuildBed(stream, 0f, stream.Length, stream.BedReach, Ground, "PassStreamBed");
             if (flow == null || pebbles == null || ribbon == null || stones == null) { GameLog.Error(TAG, "no stream: material or mesh missing"); return; }
-            Area1Wilds.MeshPiece("Water", root.transform, ribbon, flow);
+            // The gorge's walls rise right out of the water: pebbles there are drawn as long streaks, so they end where the bank steepens.
+            stones.colors = stones.colors.Zip(stones.normals, (c, n) => new Color(c.r, c.g, c.b, c.a * Mathf.InverseLerp(0.62f, 0.82f, n.y))).ToArray();
+            Area1Wilds.MeshPiece("Water", root.transform, ribbon, Torrent(flow));
             Area1Wilds.MeshPiece("Bed", root.transform, stones, pebbles);
             if (Area1PassGround.TryLoad(out Area1PassGround read, out string problem)) CampStream(root.transform, read.Camp, Ground, flow, pebbles);
             else GameLog.Error(TAG, $"{problem}; no stream in the camp");
@@ -90,6 +97,25 @@ namespace Game.Editor.World
             GameLog.Info(TAG, $"Done: {cut} river pieces cut at x {(float)water["from"]:F0}, stream {stream.Length:F0} m long.");
 
             float Ground(Vector2 p) => Area1BlockoutBuilder.Ground(p.x < -500f ? pass : valley, p);
+        }
+
+        // The gorge's own water, made once from the stream's: cold melt water, more foam round every stone. A hand tune survives.
+        private static Material Torrent(Material stream)
+        {
+            var made = AssetDatabase.LoadAssetAtPath<Material>(TORRENT);
+            if (made != null) return made;
+            made = new Material(stream);
+            made.SetColor("_ShallowColor", new Color(0.33f, 0.42f, 0.40f));
+            made.SetColor("_DeepColor", new Color(0.13f, 0.24f, 0.25f));
+            made.SetFloat("_FoamWidth", 0.11f);
+            made.SetFloat("_FlowSpeed", 1.9f);
+            made.SetFloat("_WhiteSpeed", 3.2f);
+            made.SetFloat("_FrothStrength", 0.7f);
+            made.SetFloat("_RippleStrength", 0.24f);
+            made.SetFloat("_RippleStretch", 3.2f);
+            made.SetFloat("_WhiteCover", 0.62f);
+            AssetDatabase.CreateAsset(made, TORRENT);
+            return made;
         }
 
         private const float FALL_HALF = 0.6f;     // metres either side of a fall's line
@@ -133,12 +159,16 @@ namespace Game.Editor.World
         /// <summary>The camp stream's line in short steps, the ground under it and the water's surface.</summary>
         internal static void StreamProfile(Area1PassGround.Hollow camp, System.Func<Vector2, float> ground, out Vector2[] points, out float[] bed, out float[] top)
         {
-            const float STEP = 0.8f, FALL = 0.7f;
+            Profile(camp.Stream.Take(camp.Stream.Length - 1).Concat(camp.StreamDown).ToArray(), ground, camp.StreamDepth, 0.8f, out points, out bed, out top);
+        }
+
+        private static void Profile(Vector2[] raw, System.Func<Vector2, float> ground, float depth, float step, out Vector2[] points, out float[] bed, out float[] top)
+        {
+            const float FALL = 0.7f;
             var line = new List<Vector2>();
-            Vector2[] raw = camp.Stream.Take(camp.Stream.Length - 1).Concat(camp.StreamDown).ToArray();
             for (int i = 1; i < raw.Length; i++)
             {
-                int n = Mathf.Max(1, Mathf.RoundToInt((raw[i] - raw[i - 1]).magnitude / STEP));
+                int n = Mathf.Max(1, Mathf.RoundToInt((raw[i] - raw[i - 1]).magnitude / step));
                 for (int k = 0; k < n; k++) line.Add(Vector2.Lerp(raw[i - 1], raw[i], k / (float)n));
             }
             line.Add(raw[raw.Length - 1]);
@@ -150,7 +180,7 @@ namespace Game.Editor.World
                 Vector2 way = (line[Mathf.Min(i + 1, line.Count - 1)] - line[Mathf.Max(i - 1, 0)]).normalized, side = new Vector2(-way.y, way.x) * FALL_HALF;
                 bed[i] = ground(line[i]);
                 bool falls = ground(line[i] - way * 0.5f) - ground(line[i] + way * 0.5f) > FALL;
-                top[i] = (falls ? Mathf.Max(bed[i], ground(line[i] + side), ground(line[i] - side)) : bed[i]) + camp.StreamDepth;
+                top[i] = (falls ? Mathf.Max(bed[i], ground(line[i] + side), ground(line[i] - side)) : bed[i]) + depth;
             }
             for (int i = line.Count - 2; i >= 0; i--) top[i] = Mathf.Max(top[i], top[i + 1]);
         }
@@ -202,6 +232,7 @@ namespace Game.Editor.World
             system.colorOverLifetime.Fade(0.3f, 0.7f);
             var drawn = holder.GetComponent<ParticleSystemRenderer>();
             (drawn.sharedMaterial, drawn.sortMode, drawn.maxParticleSize) = (material, ParticleSystemSortMode.Distance, 2f);
+            drawn.sortingOrder = 1;     // over every water surface, whichever piece of it is nearer
             drawn.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             holder.AddComponent<Unity.AI.Navigation.NavMeshModifier>().ignoreFromBuild = true;
         }

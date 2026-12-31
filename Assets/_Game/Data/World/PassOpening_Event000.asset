@@ -44,23 +44,23 @@ MonoBehaviour:
   keepUpBarks: {fileID: 11400000, guid: 2b8352f298a6bc04d8eb0376e2008213, type: 2}
   farewellBarks: {fileID: 11400000, guid: 3059454de3f315f4d94824c76313a2bb, type: 2}
   beats:
-  - point: 4
+  - point: 1
     speaker: 0
     barks: {fileID: 11400000, guid: f285233f68d01b141ae975fb76aea768, type: 2}
     hold: 0
-  - point: 17
+  - point: 19
     speaker: 0
     barks: {fileID: 11400000, guid: 2bfa58274d0e280488220267372c0e60, type: 2}
     hold: 9
-  - point: 17
+  - point: 19
     speaker: 1
     barks: {fileID: 11400000, guid: 16114c993ddd5894783cc37d7b249c5a, type: 2}
     hold: 0
-  - point: 24
+  - point: 28
     speaker: 0
     barks: {fileID: 11400000, guid: 947da9f96511a484d944514e14435a25, type: 2}
     hold: 8
-  - point: 31
+  - point: 45
     speaker: 0
     barks: {fileID: 11400000, guid: 9775565d1ce22d049b34e84904136879, type: 2}
     hold: 0
@@ -71,7 +71,6 @@ MonoBehaviour:
   rollCallHour: 7
   gateHour: 8
   welcomeDistance: 5
-  gateShutDistance: 14
   offerPatience: 150
   followDistance: 9
   jumpSeconds: 0.75

@@ -283,8 +283,7 @@ def gates(solids, west, w):
     base = list(solids.values()) + [west]
     gate = lambda pose, which=None: World(base + leaves(pose, which), 0.3, 1.7)
     beyond = lambda x, y, z: (x - r.o[0]) * 0.6 - (z - r.o[1]) * 0.8 > B["GATE_T"] + 2 and x > -588 and z < 76 and y > 50
-    inside = lambda x, y, z: x < B["PORTAL"][0] - 2.2 and abs(z - B["PORTAL"][1]) < 2.2 and y < 66
-    tests = (("BridgeGate", w["stoneBridge"][1], (-625, -555, 40, 135), beyond), ("PassPortal", (-755, 64, 160), (-790, -735, 135, 190), inside))
+    tests = (("BridgeGate", w["stoneBridge"][1], (-625, -555, 40, 135), beyond),)
     for name, start, region, goal in tests:
         got = flood(gate("closed", name), start, region, stop=goal)
         say(got is not None and got[0] is None, name + " shut: no way round", "start does not fit" if got is None else "reached, last places first: %s" % (got[0],) if got[0] else "%d places reached" % len(got[1]))

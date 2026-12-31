@@ -402,6 +402,14 @@ void ComputeMasks(out half4 masks[4], half4 hasMask, float4 uvSplat01, float4 uv
 #define CLIFF_EAST -232.0        // the pass's shapes end here (pass.json, reach)
 #define CLIFF_TERRAIN_SIZE 1000.0
 
+#include "NordicStone.hlsl"
+
+// 1 on the mountains, 0 in the low valley.
+half CliffMountain(float3 positionWS)
+{
+    return saturate(max((CLIFF_EAST - positionWS.x) * 0.1, (positionWS.y - 10.0) * 0.1));
+}
+
 half3 CliffGroundNormal(Varyings IN)
 {
     #if defined(ENABLE_TERRAIN_PERPIXEL_NORMAL)
@@ -415,31 +423,11 @@ half3 CliffGroundNormal(Varyings IN)
 // How much of each view a spot takes: x from the east or west, y from above, z from the north or south.
 half3 CliffShares(half3 normalWS, float3 positionWS)
 {
-    half steep = smoothstep(0.86h, 0.70h, normalWS.y) * saturate((CLIFF_EAST - positionWS.x) * 0.1);
+    half steep = smoothstep(0.86h, 0.70h, normalWS.y) * CliffMountain(positionWS);
     half2 side = pow(abs(normalWS.xz), 6.0h);
     side *= steep / max(side.x + side.y, 1e-4h);
     side = side < 0.02h ? 0.0h : side;
     return half3(side.x, 1.0h - side.x - side.y, side.y);
-}
-
-float CliffHash(float3 p) { p = frac(p * 0.1031); p += dot(p, p.zyx + 31.32); return frac((p.x + p.y) * p.z); }
-
-// Smooth noise, 0 to 1.
-half CliffNoise(float3 p)
-{
-    float3 i = floor(p), f = p - i;
-    f = f * f * (3.0 - 2.0 * f);
-    float4 low = float4(CliffHash(i), CliffHash(i + float3(1, 0, 0)), CliffHash(i + float3(0, 1, 0)), CliffHash(i + float3(1, 1, 0)));
-    float4 high = float4(CliffHash(i + float3(0, 0, 1)), CliffHash(i + float3(1, 0, 1)), CliffHash(i + float3(0, 1, 1)), CliffHash(i + 1.0));
-    float4 a = lerp(low, high, f.z);
-    float2 b = lerp(a.xz, a.yw, f.x);
-    return lerp(b.x, b.y, f.y);
-}
-
-// Broad darker and lighter faces, and streaks where water runs down: they hide that one texture covers a whole mountain.
-half CliffTone(float3 p)
-{
-    return (0.68h + 0.6h * CliffNoise(p / 19.0)) * (0.8h + 0.36h * CliffNoise(p * float3(0.4, 0.035, 0.4) + 7.0));
 }
 
 // One side view of the four layers, laid over the view from above. size: how many times larger than life its texture is. along: the world axis its texture runs along.
@@ -461,6 +449,7 @@ void CliffView(half share, float size, float2 at, float2 atDx, float2 atDy, half
     diffuse += sideDiffuse * share;
     defaultSmoothness += sideSmoothness * share;
     // The bumps point along the wall and up it: into the ground's own frame, as InitializeInputData will read them.
+    nrm.xy *= size > 1.0 ? 1.9h : 1.25h;
     half3 bumped = normalize(normalWS + along * nrm.x + half3(0.0h, 1.0h, 0.0h) * nrm.y);
     half3 tangentWS = cross(GetObjectToWorldMatrix()._13_23_33, normalWS);
     normalTS += half3(dot(bumped, -tangentWS), dot(bumped, cross(normalWS, tangentWS)), dot(bumped, normalWS)) * share;
@@ -521,26 +510,49 @@ void SplatmapFragment(
     half4 defaultSmoothness;
     half4 cliffControl = splatControl;
     SplatmapMix(IN.uvMainAndLM, IN.uvSplat01, IN.uvSplat23, splatControl, weight, mixedDiffuse, defaultSmoothness, normalTS);
+    float cliffAway = distance(IN.positionWS, _WorldSpaceCameraPos);
     [branch] if (cliff.y < 1.0h)
     {
         [unroll] for (int i = 0; i < 4; i++) masks[i] *= cliff.y;
         mixedDiffuse *= cliff.y;
         defaultSmoothness *= cliff.y;
         normalTS *= cliff.y;
-        half cliffFar = smoothstep(45.0, 110.0, distance(IN.positionWS, _WorldSpaceCameraPos));
+// Three sizes of the same stone, two at a time: near, broad breaks under the fine ones; far off, larger still, or the tile shows.
+        float cliffFine = cliffAway < 140.0 ? 1.0 : 3.7, cliffCoarse = cliffAway < 140.0 ? 3.7 : 13.0;
+        half cliffFar = cliffAway < 140.0 ? lerp(0.30h * smoothstep(3.0, 14.0, cliffAway), 1.0h, smoothstep(40.0, 130.0, cliffAway)) : smoothstep(170.0, 380.0, cliffAway) * 0.6h;
         [branch] if (cliff.x > 0.0h)
         {
-            [branch] if (cliffFar < 1.0h) CliffView(cliff.x * (1.0h - cliffFar), 1.0, IN.positionWS.zy, cliffDx.zy, cliffDy.zy, half3(0.0h, 0.0h, 1.0h), cliffNormal, hasMask, cliffControl, masks, mixedDiffuse, defaultSmoothness, normalTS);
-            [branch] if (cliffFar > 0.0h) CliffView(cliff.x * cliffFar, 3.7, IN.positionWS.zy, cliffDx.zy, cliffDy.zy, half3(0.0h, 0.0h, 1.0h), cliffNormal, hasMask, cliffControl, masks, mixedDiffuse, defaultSmoothness, normalTS);
+            [branch] if (cliffFar < 1.0h) CliffView(cliff.x * (1.0h - cliffFar), cliffFine, IN.positionWS.zy, cliffDx.zy, cliffDy.zy, half3(0.0h, 0.0h, 1.0h), cliffNormal, hasMask, cliffControl, masks, mixedDiffuse, defaultSmoothness, normalTS);
+            [branch] if (cliffFar > 0.0h) CliffView(cliff.x * cliffFar, cliffCoarse, IN.positionWS.zy, cliffDx.zy, cliffDy.zy, half3(0.0h, 0.0h, 1.0h), cliffNormal, hasMask, cliffControl, masks, mixedDiffuse, defaultSmoothness, normalTS);
         }
         [branch] if (cliff.z > 0.0h)
         {
-            [branch] if (cliffFar < 1.0h) CliffView(cliff.z * (1.0h - cliffFar), 1.0, IN.positionWS.xy, cliffDx.xy, cliffDy.xy, half3(1.0h, 0.0h, 0.0h), cliffNormal, hasMask, cliffControl, masks, mixedDiffuse, defaultSmoothness, normalTS);
-            [branch] if (cliffFar > 0.0h) CliffView(cliff.z * cliffFar, 3.7, IN.positionWS.xy, cliffDx.xy, cliffDy.xy, half3(1.0h, 0.0h, 0.0h), cliffNormal, hasMask, cliffControl, masks, mixedDiffuse, defaultSmoothness, normalTS);
+            [branch] if (cliffFar < 1.0h) CliffView(cliff.z * (1.0h - cliffFar), cliffFine, IN.positionWS.xy, cliffDx.xy, cliffDy.xy, half3(1.0h, 0.0h, 0.0h), cliffNormal, hasMask, cliffControl, masks, mixedDiffuse, defaultSmoothness, normalTS);
+            [branch] if (cliffFar > 0.0h) CliffView(cliff.z * cliffFar, cliffCoarse, IN.positionWS.xy, cliffDx.xy, cliffDy.xy, half3(1.0h, 0.0h, 0.0h), cliffNormal, hasMask, cliffControl, masks, mixedDiffuse, defaultSmoothness, normalTS);
         }
         normalTS = normalize(normalTS + half3(0.0h, 0.0h, 1e-3h));
-        half3 cliffGrey = Luminance(mixedDiffuse.rgb) * half3(1.03h, 1.0h, 0.93h);     // limestone, as the kit rocks at its foot
-        mixedDiffuse.rgb = lerp(lerp(mixedDiffuse.rgb, cliffGrey, 0.5h) * CliffTone(IN.positionWS), mixedDiffuse.rgb, cliff.y);
+    }
+    half cliffMountain = CliffMountain(IN.positionWS);
+    [branch] if (cliffMountain > 0.0h)
+    {
+        half cliffDetail = saturate(Luminance(mixedDiffuse.rgb) * 4.5h);
+        half cliffStone = 1.0h - cliff.y;
+        half3 cliffColour = lerp(mixedDiffuse.rgb, Luminance(mixedDiffuse.rgb) * half3(1.0h, 1.0h, 0.99h), 0.6h * cliffStone);
+        #ifdef TERRAIN_SPLAT_ADDPASS
+            cliffStone = max(cliffStone, splatControl.r);        // the Rock layer (CampGroundRules' order) is stone on the flat too
+        #endif
+        // Deep cracks near, a plain face far off: past a few hundred metres the texture is a pattern, not stone.
+        half cliffPlain = smoothstep(90.0, 420.0, cliffAway);
+        cliffColour *= lerp(1.0h, StoneTint(IN.positionWS, cliffNormal) * lerp(0.50h + 1.10h * cliffDetail, 1.0h, cliffPlain), cliffStone);
+        normalTS = normalize(lerp(normalTS, half3(0.0h, 0.0h, 1.0h), 0.65h * cliffPlain * cliffStone * cliffMountain));
+        half3 cliffTangent = cross(GetObjectToWorldMatrix()._13_23_33, cliffNormal);
+        half3 cliffBumped = normalize(-cliffTangent * normalTS.x + cross(cliffNormal, cliffTangent) * normalTS.y + cliffNormal * max(normalTS.z, 0.2h));
+        cliffColour = lerp(cliffColour, MOSS_LOOK * (0.6h + 0.9h * cliffDetail), 0.8h * cliffStone * StoneMoss(IN.positionWS, cliffBumped, cliffDetail));
+        // Far off, snow follows the ground's shape, not the texture's: its repeats would show as scales.
+        half cliffSnow = StoneSnow(IN.positionWS, normalize(lerp(cliffBumped, cliffNormal, 0.9h * cliffPlain)), lerp(cliffDetail, 0.5h, cliffPlain));
+        cliffColour = lerp(cliffColour, SNOW_LOOK, cliffSnow);
+        mixedDiffuse.rgb = lerp(mixedDiffuse.rgb, cliffColour, cliffMountain);
+        normalTS = normalize(lerp(normalTS, half3(0.0h, 0.0h, 1.0h), 0.55h * cliffSnow * cliffMountain));
     }
     half3 albedo = mixedDiffuse.rgb;
 

@@ -528,6 +528,8 @@ namespace Game.Editor.World
                 for (int z = 0; z < HEIGHT_RES; z++)
                     for (int x = 0; x < HEIGHT_RES; x++)
                         heights[z, x] = hollow.Height(World(x, z), heights[z, x]);
+            // The mountains' crests on the valley's walls, as Raise Area 1 Mountain Crests last laid them.
+            Area1Mountains.AddLaid(heights);
             // The mountain pass reaches into the valley's west end: its ground replaces what is there, and its road is a road.
             layout.Pass.Apply(heights);
             for (int z = 0; z < HEIGHT_RES; z++)
