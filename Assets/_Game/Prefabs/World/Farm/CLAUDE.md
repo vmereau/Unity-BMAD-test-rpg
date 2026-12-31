@@ -19,6 +19,7 @@ The four prefabs are **generated**: never edit them by hand. Their scene instanc
 | 3 | `Tools/World/Place Farm` | the instances that are missing (in place of their graybox), then the hand-owned objects below |
 | 4 | Rebake the NavMesh, save, then the ground: paint → scatter → save → decals → save | |
 
+- **Step 2 rewrites all four prefabs** with new file ids for most objects, also the ones whose model didn't change: restore those with git if nothing in them changed.
 - `farm_lib.py` holds what the four share (thatch, wattle, sheaves, crops) and loads the garrison's script as its library. The cut-out
   textures come from `make_farm_textures.py`.
 - `Tools/World/Build Area 1 Sites` seats them as `Farm/Barn`, `Yard`, `House`, `Fields`, each only while its plots of
@@ -32,7 +33,7 @@ The four prefabs are **generated**: never edit them by hand. Their scene instanc
 
 | Prefab | Pieces | Triangles |
 |--------|--------|-----------|
-| `TitheBarn` | `TitheBarn` (with its inside and cart doors), `SheafCart`, `DoorSacks`, `RainCask`, `BackLogs`, `FieldTally`, `ScytheRack`, `WaterBarrel` | 39,650 |
+| `TitheBarn` | `TitheBarn` (with its inside, cart doors, loading door and hoists), `SheafCart`, `DoorSacks`, `RainCask`, `BackLogs`, `FieldTally`, `ScytheRack`, `WaterBarrel` | 43,394 |
 | `FarmYard` | `ThreshingShed`, `OxMill`, `Well`, `OxByre`, `OxPaddock`, `PaddockTrough`, `PaddockHay`, `Rick_0`–`2`, `HayShed`, `HayBarrow`, `DungHeap`, `MuckBarrow`, `Hurdles` | 34,081 |
 | `ManagersHouse` | `ManagersHouse` (its furniture under `Camp/Farm/Interior`), `HouseBench`, `FirewoodStack`, `RainCask`, `ChoppingBlock`, four `Garden_Fence_*`, seven `Bed_*`, `CompostBox`, `GardenTools` | 25,596 |
 | `FarmFields` | per field: four `_Fence_*`, `_Standing_*`, `_Stubble`, `_Stook_*`, `_Sheaves`; `Haycock_0`–`11`, `Windrows` | 46,586 |
@@ -40,6 +41,8 @@ The four prefabs are **generated**: never edit them by hand. Their scene instanc
 - **Cart doors** (`ClockDoors`): open 06:00–20:00. They wait while the player or a conscious NPC is in the doorway or in a leaf's
   way, found **by position** (an NPC's solid colliders are its ragdoll's, on no layer of their own). A sleep skip or a load sets
   them at once. Shut, they carve the doorway out of the NavMesh. Without a clock they stay open.
+- **Loading door** in the east gable (`LoadingDoor`, a second `ClockDoors`, same hours), level with the loft, under a fixed hoist; a second hoist hangs over the
+  loft's edge. The player can drop out of it by day. `FarmPrefabTests` keeps the sill and the hanging load more than a jump over the straw below.
 - **Barn guard's spot** (1, −89.6) lies just outside the leaves' sweep: 5 cm of room. Move it only outwards.
 - **Back hatch** (`Camp/Farm/Door_BarnHatch`, `Lockable._isBarred`): no key, skill or pick opens it, only `Latch_BarnHatch` inside;
   it stays unbarred, saved.
@@ -73,5 +76,6 @@ Own props go under `Camp/Farm`.
 
 - **The barn's roof can be reached** by a running jump from the lip of the fort's ramp, over its rail. Nothing opens up there.
 - An NPC still inside the barn at 20:00 (a chase) is shut in until 06:00, or until the player lifts the bar. No routine goes in.
+- The loading door's south leaf swings through the hoist's rope for a moment at 06:00 and 20:00; open and shut it stands clear.
 - From the fort's tower the standing crops show as rows of cards.
 - The loft has no NavMesh way up for NPCs but its ladder's link.

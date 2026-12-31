@@ -179,6 +179,8 @@ World x, z in metres; the plot is flat at y 0.62. Sizes are the captures'.
 | Cart doors | x −1..3, z −88 | 4 × 3.6 m; leaves fold flat over x −3.1..−1.1 and 3.1..5.1 |
 | Back hatch | x −2.5..−1.4, z −80 | 1.1 × 2.1 m, shut and barred from inside |
 | Loft | x 3.6..8.6 | Deck 2.6 m over the floor, ladder on its west edge |
+| Loading door (2026-12-31) | x 9, z −85.15..−83.75 | 1.4 × 1.65 m, level with the loft; two leaves, open and shut with the cart doors |
+| Hoists (2026-12-31) | Arm over the loading door; arm over the loft's edge at z −86.2 | A pulley, a rope and six sheaves in a sling each |
 | Grain side | x −6.6..−1.5 | Bins at the back and end wall, counting table by the front wall |
 | Props | Foot 1 m out from the wall | x −6.6, −4, 6, 8.6 front; −5.5, 0.5, 3.5, 7.5 back |
 | Tally post | (−14, −82) | Board, scythe rack to its south, barrel to its north, lantern |
@@ -222,7 +224,7 @@ Captures: `Artworks/Starting area/Camp/Farm/built/`, taken in Play at 11:00 and 
 
 | Site | Pieces | Triangles |
 |------|--------|-----------|
-| Tithe barn | 8 | 39,650 |
+| Tithe barn | 8 | 43,394 |
 | Working yard | 15 | 34,081 |
 | Manager's house and garden | 18 | 25,596 |
 | Fields | 63 | 46,586 |
@@ -231,6 +233,8 @@ Captures: `Artworks/Starting area/Camp/Farm/built/`, taken in Play at 11:00 and 
 - **Barn:** the roof can be reached by a running jump from the lip of the fort's ramp (over its rail), against the brief.
   Nothing up there opens into the barn. Closing it needs a barrier taller than a jump along some 15 m of the ramp, which would
   hide the staged view of the farm.
+- **Loft (2026-12-31, playtest note 20):** a loading door and a hoist in the east gable, a second hoist inside. They lift sheaves in a rope sling, not pressed
+  bales. Nothing on them moves. The player can step out of the door by day and drop 2.7 m, unhurt; nobody climbs in by it.
 - **Hatch:** its latch reads "Lift the bar", and the bar disappears once lifted.
 - **Mill:** the ox is in the paddock, not in the yoke: nobody grinds at harvest, and the box animal hid the mill.
 - **Yard:** no light at night, on purpose (Tellier and Vogel do their business "where the lamps aren't"). Only the tally post, the

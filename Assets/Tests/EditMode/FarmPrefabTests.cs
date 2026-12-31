@@ -214,14 +214,35 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void TheLoadingDoor_OpensOnTheLoft_OutOfReachFromTheGround()
+        {
+            const float JUMP = 1.4f;   // the player's best standing jump, with room to spare
+            float[] door = _facts[FarmBuilder.Barn].Anchor("doorLoad");   // x, x, y, y, z, z
+            Transform barn = Piece(FarmBuilder.Barn, "TitheBarn");
+            var centre = new Vector3((door[0] + door[1]) * 0.5f, (door[2] + door[3]) * 0.5f, (door[4] + door[5]) * 0.5f);
+            AssertClear(barn.TransformPoint(centre), new Vector3(0.5f, (door[3] - door[2]) * 0.5f - 0.05f, (door[5] - door[4]) * 0.5f - 0.05f), barn.rotation, "the loading door");
+            float loft = barn.GetComponentsInChildren<BoxCollider>().First(c => c.name == "Loft_Walk").bounds.max.y;
+            float sill = barn.TransformPoint(centre).y - centre.y + door[2];
+            Assert.That(sill - loft, Is.InRange(-0.02f, 0.1f), "level with the loft");
+            float Top(string box) => barn.GetComponentsInChildren<BoxCollider>().First(c => c.name == box).bounds.max.y;
+            Assert.Greater(sill - Top("HoistSheaves"), JUMP, "from the straw to the sill");
+            Assert.Greater(Top("HoistLoad") - Top("HoistSheaves"), JUMP, "from the straw onto the hanging load");
+        }
+
+        [Test]
         public void TheCartDoors_FollowTheClock_AndStandOpenAsBuilt()
         {
             var doors = _instances[FarmBuilder.Barn].GetComponentsInChildren<ClockDoors>(true);
-            Assert.AreEqual(1, doors.Length);
-            var data = new SerializedObject(doors[0]);
+            CollectionAssert.AreEquivalent(new[] { "CartDoors", "LoadingDoor" }, doors.Select(d => d.name));
+            foreach (ClockDoors pair in doors) AssertOnTheClock(pair);
+        }
+
+        private static void AssertOnTheClock(ClockDoors pair)
+        {
+            var data = new SerializedObject(pair);
             Assert.AreEqual(2, data.FindProperty("_leaves").arraySize);
             for (int i = 0; i < 2; i++) Assert.IsNotNull(data.FindProperty("_leaves").GetArrayElementAtIndex(i).FindPropertyRelative("hinge").objectReferenceValue, "hinge " + i);
-            JToken door = Parts(FarmBuilder.Barn)["doors"][0];
+            JToken door = Parts(FarmBuilder.Barn)["doors"].Single(d => (string)d["name"] == pair.name);
             Assert.AreEqual(6f, data.FindProperty("_openHour").floatValue);
             Assert.AreEqual(20f, data.FindProperty("_shutHour").floatValue);
             for (int i = 0; i < 2; i++)

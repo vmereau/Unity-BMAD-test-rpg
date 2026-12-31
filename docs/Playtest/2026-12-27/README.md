@@ -1,10 +1,11 @@
 # Playtest 2026-12-27
 
-One sitting on 2026-12-27, 17:45–18:09, in StartingTown: 19 recorded notes, 7 min 53 s of audio.
+Two sittings on 2026-12-27, 17:45–18:09 and 22:36, in StartingTown: 20 recorded notes, 8 min 2 s of audio.
 
 - Notes 1–10: the camp's districts, the arrival gate and the square, on a walk through the new ground, huts and signs.
 - Notes 11–15 and 18: dialogues of Hobb, Fabien, Esteban and Nando, and a compass.
 - Notes 16, 17 and 19: the giant rats, and the wooden club against bare fists.
+- Note 20 (22:36): the tithe barn.
 
 Notes 6 and 8 share the square, notes 2 and 6 share the kettle mark, and notes 17 and 19 are both about the wooden club.
 
@@ -29,3 +30,4 @@ Notes 6 and 8 share the square, notes 2 and 6 share the kettle mark, and notes 1
 | [17](017-fists-stronger-than-starter-club.md) | improvement | combat | Untrained fists do more damage than the wooden club | done |
 | [18](018-nando-day-and-evening-lines.md) | improvement | dialogue | Nando says he is waiting for a fight while he works on the quay | done |
 | [19](019-wooden-club-old-attack-animations.md) | improvement | combat | The wooden club uses the old attack animations, without a step forward | done |
+| [20](020-barn-hoist-for-hay-bales.md) | improvement | world | The tithe barn needs a pulley outside and inside to lift bales to the loft | done |

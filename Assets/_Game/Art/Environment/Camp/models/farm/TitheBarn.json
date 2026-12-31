@@ -11,27 +11,30 @@
   ]
  },
  "triangles": {
-  "TitheBarn_Walls": 2240,
-  "TitheBarn_Frame": 1512,
+  "TitheBarn_Walls": 2296,
+  "TitheBarn_Frame": 1704,
   "TitheBarn_Stone": 1936,
-  "TitheBarn_Iron": 120,
-  "TitheBarn_Furniture": 1616,
+  "TitheBarn_Iron": 280,
+  "TitheBarn_Furniture": 1628,
   "TitheBarn_Props": 218,
-  "TitheBarn_Roof": 9882,
+  "TitheBarn_Roof": 9936,
   "TitheBarn_Floor": 1064,
   "TitheBarn_LeafW": 240,
-  "TitheBarn_LeafE": 240,
+  "TitheBarn_LeafE": 228,
   "TitheBarn_BarShut": 36,
   "TitheBarn_BarOpen": 12,
   "TitheBarn_Grain": 256,
   "TitheBarn_Sacks": 887,
-  "TitheBarn_Litter": 8,
-  "TitheBarn_Sheaves": 12746,
-  "TitheBarn_Deck": 768,
+  "TitheBarn_Litter": 10,
+  "TitheBarn_Sheaves": 13166,
+  "TitheBarn_Deck": 756,
   "TitheBarn_Ladder": 284,
   "TitheBarn_Hay": 140,
-  "TitheBarn_Crop": 30,
+  "TitheBarn_Crop": 132,
   "TitheBarn_Straw": 96,
+  "TitheBarn_LoadS": 96,
+  "TitheBarn_LoadN": 96,
+  "TitheBarn_Hang": 2568,
   "SheafCart_Props": 804,
   "SheafCart_Sheaves": 2184,
   "SheafCart_Litter": 2,
@@ -40,14 +43,14 @@
   "BackLogs_Logs": 180,
   "FieldTally_Frame": 144,
   "FieldTally_Iron": 144,
-  "FieldTally_Roof": 416,
+  "FieldTally_Roof": 426,
   "FieldTally_Cloth": 20,
   "ScytheRack_Frame": 208,
   "ScytheRack_Iron": 108,
   "ScytheRack_Props": 386,
   "WaterBarrel_Props": 216
  },
- "total": 39650,
+ "total": 43394,
  "pieces": [
   {
    "name": "TitheBarn",
@@ -547,16 +550,70 @@
      ]
     },
     {
-     "name": "Wall_E_End",
+     "name": "Wall_E_0",
      "centre": [
       7.94,
       2.05,
-      0.0
+      -2.575
      ],
      "size": [
       0.18,
       4.9,
-      8.0
+      2.85
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Wall_E_Under0",
+     "centre": [
+      7.94,
+      1.11,
+      -0.45
+     ],
+     "size": [
+      0.18,
+      3.02,
+      1.4
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Wall_E_Over0",
+     "centre": [
+      7.94,
+      4.385,
+      -0.45
+     ],
+     "size": [
+      0.18,
+      0.23,
+      1.4
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Wall_E_End",
+     "centre": [
+      7.94,
+      2.05,
+      2.125
+     ],
+     "size": [
+      0.18,
+      4.9,
+      3.75
      ],
      "euler": [
       0.0,
@@ -1055,12 +1112,30 @@
      "centre": [
       2.55,
       3.11,
-      -2.31
+      -3.275
      ],
      "size": [
       0.1,
       1.02,
-      3.08
+      1.15
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "LoftRail_-16",
+     "centre": [
+      2.55,
+      3.11,
+      -1.235
+     ],
+     "size": [
+      0.1,
+      1.02,
+      0.93
      ],
      "euler": [
       0.0,
@@ -1151,6 +1226,42 @@
       0.65,
       0.95,
       2.5
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "HoistLoad",
+     "centre": [
+      9.28,
+      2.055,
+      -0.45
+     ],
+     "size": [
+      0.9,
+      0.85,
+      1.04
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "HoistSheaves",
+     "centre": [
+      9.28,
+      0.137,
+      -0.45
+     ],
+     "size": [
+      1.24,
+      0.6,
+      1.2
      ],
      "euler": [
       0.0,
@@ -1537,6 +1648,24 @@
       0.0,
       0.0
      ]
+    },
+    {
+     "name": "HoistSheaves",
+     "centre": [
+      9.28,
+      0.137,
+      -0.45
+     ],
+     "size": [
+      1.34,
+      1.8,
+      1.3
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
     }
    ],
    "lanterns": [],
@@ -1661,6 +1790,21 @@
     {
      "object": "TitheBarn_Straw",
      "part": "Straw",
+     "nav": "ignore"
+    },
+    {
+     "object": "TitheBarn_LoadS",
+     "part": "LoadS",
+     "nav": "ignore"
+    },
+    {
+     "object": "TitheBarn_LoadN",
+     "part": "LoadN",
+     "nav": "ignore"
+    },
+    {
+     "object": "TitheBarn_Hang",
+     "part": "Hang",
      "nav": "ignore"
     }
    ]
@@ -2204,6 +2348,14 @@
   }
  ],
  "anchors": {
+  "doorLoad": [
+   7.9,
+   8.0,
+   2.62,
+   4.27,
+   -1.15,
+   0.25
+  ],
   "doorCart": [
    -2.0,
    2.0,
@@ -2356,6 +2508,79 @@
      4.4,
      2.6,
      0.5
+    ]
+   }
+  },
+  {
+   "name": "LoadingDoor",
+   "piece": "TitheBarn",
+   "leaves": [
+    {
+     "mesh": "LoadS",
+     "hinge": [
+      8.09,
+      0.0,
+      -1.15
+     ],
+     "openYaw": 178.0,
+     "centre": [
+      8.06,
+      3.445,
+      -0.7999999999999999
+     ],
+     "size": [
+      0.09,
+      1.6499999999999995,
+      0.7
+     ]
+    },
+    {
+     "mesh": "LoadN",
+     "hinge": [
+      8.09,
+      0.0,
+      0.25
+     ],
+     "openYaw": -178.0,
+     "centre": [
+      8.06,
+      3.445,
+      -0.09999999999999998
+     ],
+     "size": [
+      0.09,
+      1.6499999999999995,
+      0.7
+     ]
+    }
+   ],
+   "openHour": 6.0,
+   "shutHour": 20.0,
+   "swingSeconds": 2.5,
+   "shownShut": [],
+   "shownOpen": [],
+   "clear": {
+    "centre": [
+     8.0,
+     3.42,
+     -0.44999999999999996
+    ],
+    "size": [
+     0.7,
+     1.6,
+     1.4
+    ]
+   },
+   "obstacle": {
+    "centre": [
+     7.95,
+     3.42,
+     -0.44999999999999996
+    ],
+    "size": [
+     0.4,
+     1.6,
+     1.4
     ]
    }
   }

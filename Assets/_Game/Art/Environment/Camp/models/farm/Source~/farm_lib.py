@@ -38,7 +38,7 @@ Room = _DRESSING["Room"]
 SiteDressing, IN = _DRESSING["bind"](first=28, centre=(0.0, 0.0), lib=_GARRISON)
 
 NOT_WALKABLE = ("Roof", "Thatch", "Props", "Furniture", "Logs", "Sheaves", "Hay", "Grain", "Wattle", "Hedge", "Sacks")
-IGNORED = ("Iron", "Rope", "Straw", "Cloth", "Under", "Marks", "Hang", "LeafW", "LeafE", "BarShut", "BarOpen", "Crop", "Litter", "Fringe")   # the rest is baked as it is
+IGNORED = ("Iron", "Rope", "Straw", "Cloth", "Under", "Marks", "Hang", "LeafW", "LeafE", "LoadS", "LoadN", "BarShut", "BarOpen", "Crop", "Litter", "Fringe")   # the rest is baked as it is
 
 
 def slots():
