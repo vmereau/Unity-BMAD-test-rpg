@@ -359,6 +359,26 @@ corridors, the cave's rooms in world metres). `Area1WildsRules` reads both (pure
 - Check a passage with `Physics.OverlapCapsule` (radius 0.3, 0.3–1.4 m over the floor) along its line before baking:
   it names the blocker at once.
 
+### Mountain pass
+
+The ground west of x −500 (`Terrain_MountainPass`) has one source, `docs/World/Areas/area-001/pass.json`, and none of the camp ground tools reach it. After a change there, in this order:
+
+1. `python Tools/World/pass_plan.py --export`: works out the heights, writes `pass-ground.bin`. `--only road`, `--only walk` and `--only views` check without writing.
+2. `python Tools/World/pass_camp_rocks.py` if the night camp's walls changed: slab poses, `pass-camp-rocks.json`. Then delete the `Rock_*` groups under `PassDressing/NightCamp`, or the old ones stay.
+3. `Build Mountain Pass Ground` (heights, paint, firs, grass; about 40 s, and an MCP call reports a lost connection while it goes on: wait for `[Area1PassTerrain] Done` in `Logs/Editor.log`).
+4. `Place Mountain Pass` (its terrain hole) → `Place Mountain Pass Water` → `Place Pass Camp` → `Place Pass Dressing`.
+5. Bake `Terrain_StartingArea` alone → `Place Pass Opening` → save. Tests: `PassHollowTests`, `PassOpeningRulesTests`.
+
+- **A shape laid in a window must fade out at every side of it.** The night camp's hollow (`hollow`) once faded in the west only: at the east end the mountain stood 18 m high in a dead-straight cliff,
+  which no walk, view or road check noticed. `west` / `ease` and `east` / `eastEase` now rule ground and paint alike (`Hollow.Share`); `PassHollowTests.Ends_JoinTheMountain_WithoutAStep` guards it.
+- **A stream's line must run downhill all the way.** The surface fills every dip up to its outflow, which is right for a pool, but over a rib on an open slope the water hangs in the air.
+- **Check a climb with the player's own movement, not with ground samples.** A search over points every 0.5 m found nothing above y 74, while the player got to y 112 over one rock and a few small flat
+  triangles of a steep wall. A plain `CharacterController` is wrong the other way: it jumps off any slope, the player slides. In Play, by reflection on `PlayerController`: `ApplyGravity(dt)` and
+  `MoveBody(velocity, dt)`, a jump (`_verticalVelocity` = `jumpForce`, `_slope.NotifyJump()`) wherever he is grounded and not `_slope.IsSliding`, twelve headings from every new spot until none is left.
+  Slices of 20 s: a call that blocks Unity for 45 s loses the MCP connection.
+- The camp's stream takes its pebbles from the pool to the last point on the floor, both read from the data: points can be added.
+- `PassDressing` and `PassCamp`: who owns what is in `Art/Environment/Pass/PASS_CONCEPTS.md` and `NIGHT_CAMP_CONCEPTS.md`.
+
 ### NavMesh bake
 
 Bake with `NavMeshAssetManager.StartBakingSurfaces`, on `Terrain_StartingArea` only: `NavMeshSurface.BuildNavMesh()`

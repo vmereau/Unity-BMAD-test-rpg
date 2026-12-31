@@ -4,7 +4,7 @@
 > (`spec-area-1-design-mountain-pass`): the Company's stone bridge and its gate, the passage mouth, the rock arch
 > and the storm-broken ledge to the ruins, the ruins, the road's dry stone walls. Loose rocks, props and cloth round them are not in the prefab: `Place Pass Dressing`,
 > hand-owned root `PassDressing` (`Art/Environment/Pass/PASS_CONCEPTS.md`). The ruins are left plain: the user designs them.
-> The ground: `Tools/World/pass_plan.py`, `docs/World/Areas/area-001/pass.json`. Camp, spots, gates in motion, falling rock: `PassOpeningPlacer`.
+> The ground: `Tools/World/pass_plan.py`, `docs/World/Areas/area-001/pass.json` (run order: `Editor/World/CLAUDE.md` → Mountain pass; the night camp's hollow: `NIGHT_CAMP_CONCEPTS.md`). Camp, spots, gates in motion, falling rock: `PassOpeningPlacer`.
 
 ## Pipeline
 

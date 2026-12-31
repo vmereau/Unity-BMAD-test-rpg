@@ -82,12 +82,77 @@ namespace Game.Editor.World
             if (flow == null || pebbles == null || ribbon == null || stones == null) { GameLog.Error(TAG, "no stream: material or mesh missing"); return; }
             Area1Wilds.MeshPiece("Water", root.transform, ribbon, flow);
             Area1Wilds.MeshPiece("Bed", root.transform, stones, pebbles);
+            if (Area1PassGround.TryLoad(out Area1PassGround read, out string problem)) CampStream(root.transform, read.Camp, Ground, flow, pebbles);
+            else GameLog.Error(TAG, $"{problem}; no stream in the camp");
             foreach (JObject h in water["haze"]?.OfType<JObject>() ?? Enumerable.Empty<JObject>()) Haze(root.transform, h);
             if (water["mist"] is JObject mist) Mist(root.transform, mist);
             EditorSceneManager.MarkSceneDirty(root.scene);
             GameLog.Info(TAG, $"Done: {cut} river pieces cut at x {(float)water["from"]:F0}, stream {stream.Length:F0} m long.");
 
             float Ground(Vector2 p) => Area1BlockoutBuilder.Ground(p.x < -500f ? pass : valley, p);
+        }
+
+        private const float FALL_HALF = 0.6f;     // metres either side of a fall's line
+
+        /// <summary>
+        /// The night camp's stream: down the two rock steps, a pool, over the road, down the gorge's wall. Its surface comes from the
+        /// ground: a basin fills to the height of its outflow, and a fall runs narrow over the highest rock across it.
+        /// </summary>
+        private static void CampStream(Transform root, Area1PassGround.Hollow camp, System.Func<Vector2, float> ground, Material flow, Material pebbles)
+        {
+            StreamProfile(camp, ground, out Vector2[] line, out float[] bed, out float[] top);
+            var stream = new Area1WildsRules.Stream
+            {
+                Id = "pass-camp-stream", Line = line, Width = camp.StreamWidth, Bank = 1.2f, Bed = bed, Depth = top.Select((y, i) => y - bed[i]).ToArray(),
+            };
+            List<StreamWaterMesh.Section> sections = StreamWaterMesh.Sections(stream, 0f, stream.Length, 2.6f, ground, true, true);
+            for (int i = 0; i < sections.Count; i++)
+            {
+                StreamWaterMesh.Section s = sections[i];
+                float half = Mathf.Lerp(2.6f, FALL_HALF * (1f + 0.2f * Mathf.Sin(s.Along * 1.7f)), Mathf.InverseLerp(0.35f, 0.9f, s.White));
+                (s.Left, s.Right) = (Mathf.Min(s.Left, half), Mathf.Min(s.Right, half));
+                sections[i] = s;
+            }
+            // Pebbles from the pool to the lip of the drop; the falls run over bare rock.
+            int pool = 0;
+            for (int i = 1; i < line.Length; i++) if ((line[i] - camp.Pool).sqrMagnitude < (line[pool] - camp.Pool).sqrMagnitude) pool = i;
+            int lip = System.Array.FindLastIndex(line, p => camp.Past(p) < 0f);
+            Mesh ribbon = StreamWaterMesh.Build(sections, "PassCampWater"), stones = StreamWaterMesh.BuildBed(stream, Along(pool), Along(lip), 2.8f, ground, "PassCampBed");
+            if (ribbon == null || stones == null) { GameLog.Error(TAG, "no mesh for the camp's stream; left out"); return; }
+            Area1Wilds.MeshPiece("CampWater", root, ribbon, flow);
+            Area1Wilds.MeshPiece("CampBed", root, stones, pebbles);
+
+            float Along(int point)
+            {
+                float walked = 0f;
+                for (int i = 1; i <= point; i++) walked += (line[i] - line[i - 1]).magnitude;
+                return walked;
+            }
+        }
+
+        /// <summary>The camp stream's line in short steps, the ground under it and the water's surface.</summary>
+        internal static void StreamProfile(Area1PassGround.Hollow camp, System.Func<Vector2, float> ground, out Vector2[] points, out float[] bed, out float[] top)
+        {
+            const float STEP = 0.8f, FALL = 0.7f;
+            var line = new List<Vector2>();
+            Vector2[] raw = camp.Stream.Take(camp.Stream.Length - 1).Concat(camp.StreamDown).ToArray();
+            for (int i = 1; i < raw.Length; i++)
+            {
+                int n = Mathf.Max(1, Mathf.RoundToInt((raw[i] - raw[i - 1]).magnitude / STEP));
+                for (int k = 0; k < n; k++) line.Add(Vector2.Lerp(raw[i - 1], raw[i], k / (float)n));
+            }
+            line.Add(raw[raw.Length - 1]);
+            points = line.ToArray();
+            bed = new float[line.Count];
+            top = new float[line.Count];
+            for (int i = 0; i < line.Count; i++)
+            {
+                Vector2 way = (line[Mathf.Min(i + 1, line.Count - 1)] - line[Mathf.Max(i - 1, 0)]).normalized, side = new Vector2(-way.y, way.x) * FALL_HALF;
+                bed[i] = ground(line[i]);
+                bool falls = ground(line[i] - way * 0.5f) - ground(line[i] + way * 0.5f) > FALL;
+                top[i] = (falls ? Mathf.Max(bed[i], ground(line[i] + side), ground(line[i] - side)) : bed[i]) + camp.StreamDepth;
+            }
+            for (int i = line.Count - 2; i >= 0; i--) top[i] = Mathf.Max(top[i], top[i + 1]);
         }
 
         private static Vector3 Point(JToken t) => new Vector3((float)t[0], (float)t[1], (float)t[2]);

@@ -78,7 +78,7 @@ Camp/
 └── models/<piece name>/     — FBX + model prefab; `Source~/` holds the .blend (Unity ignores `~` folders)
 ```
 
-Custom pieces so far: `worker bed`, `door flap`, `floor bed` (+ `FloorBed_Model.prefab`), `cloth bundle`
+Custom pieces so far: `worker bed`, `door flap`, `floor bed` (+ `FloorBed_Model.prefab`; `FloorBed_Light` for beds in numbers, prefab `Bed_FloorPallet_Light`), `cloth bundle`
 (+ `ClothBundle.prefab`, a separate prop, not part of the bed), `roof pole` (`RoofPole.fbx` 3.7 m along X,
 `RoofLashing.fbx` coil round X with the rope end down −Y), `wooden spade`, `district signs` (landmark poles and their tops, washing, trade signs:
 `Editor/World/CLAUDE.md` → Camp marks), `drying shirt` (hangs from its origin

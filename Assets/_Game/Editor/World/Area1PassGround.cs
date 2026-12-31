@@ -30,6 +30,41 @@ namespace Game.Editor.World
             public bool Road => Id.StartsWith("pass-road", StringComparison.Ordinal);
         }
 
+        /// <summary>The night camp's hollow: its lines as pass.json gives them (the planner rounds the outlines).</summary>
+        public sealed class Hollow
+        {
+            public const string SHELF = "pass-night-camp";      // the shelf it replaces
+            public Vector2[] Outline, Bench, Stream, StreamDown, Scramble, LookoutPath, Firs;
+            public Vector2[][] Worn;
+            public Vector2 Lookout, Pool;
+            public float LookoutRadius, LookoutHalf, ScrambleHalf, StreamWidth, StreamDepth, West, WestEase, East, EastEase;
+            /// <summary>How much of the hollow's shape and paint holds here: it joins the old mountain at both ends.</summary>
+            public float Share(Vector2 p) => Math.Ramp(p.x, West, West + WestEase) * (1f - Math.Ramp(p.x, East - EastEase, East));
+            /// <summary>Metres past the floor's edge, negative inside.</summary>
+            public float Past(Vector2 p) => Signed(p, Outline);
+            /// <summary>Metres past the sleeping shelf's level top, negative on it.</summary>
+            public float PastBench(Vector2 p) => Signed(p, Bench);
+            public float StreamDistance(Vector2 p) => Math.PolylineDistance(p, Stream, out _);
+            /// <summary>Metres past what is walked on over the floor: the lookout, its path, the scramble.</summary>
+            public float ClimbDistance(Vector2 p) => Mathf.Min((p - Lookout).magnitude - LookoutRadius, Math.PolylineDistance(p, LookoutPath, out _) - LookoutHalf,
+                Math.PolylineDistance(p, Scramble, out _) - ScrambleHalf);
+            public float WornDistance(Vector2 p) => Worn.Min(line => Math.PolylineDistance(p, line, out _));
+
+            private static float Signed(Vector2 p, Vector2[] outline)
+            {
+                bool inside = false;
+                float best = float.PositiveInfinity;
+                for (int i = 0, j = outline.Length - 1; i < outline.Length; j = i++)
+                {
+                    Vector2 a = outline[i], b = outline[j], ab = b - a;
+                    if (a.y > p.y != b.y > p.y && p.x < (b.x - a.x) * (p.y - a.y) / (b.y - a.y) + a.x) inside = !inside;
+                    best = Mathf.Min(best, (p - a - ab * Mathf.Clamp01(Vector2.Dot(p - a, ab) / ab.sqrMagnitude)).magnitude);
+                }
+                return inside ? -best : best;
+            }
+        }
+
+        public Hollow Camp { get; private set; }
         public int Resolution { get; private set; }
         /// <summary>The western terrain's heights in metres, rows along z.</summary>
         public float[,] West { get; private set; }
@@ -93,6 +128,17 @@ namespace Game.Editor.World
             foreach (JToken way in data["ways"]) if (way["id"] != null) _ways.Add(new Way((string)way["id"], Points(way["points"]), (float)way["half"]));
             foreach (JToken shelf in data["shelves"])
                 if (shelf["id"] != null) _shelves.Add(((string)shelf["id"], new Vector2((float)shelf["rect"][0], (float)shelf["rect"][1]), new Vector2((float)shelf["rect"][2], (float)shelf["rect"][3])));
+            JToken hollow = data["hollow"] ?? throw new FormatException("pass.json has no 'hollow'"), stream = hollow["stream"];
+            Camp = new Hollow
+            {
+                Outline = Points(hollow["outline"]), Bench = Points(hollow["shelf"]["outline"]), Stream = Points(stream["points"]), StreamDown = Points(stream["gorge"]),
+                Scramble = Points(hollow["scramble"]["points"]), LookoutPath = Points(hollow["lookout"]["path"]), Firs = Points(hollow["firs"]),
+                Worn = hollow["worn"].Select(Points).ToArray(), Lookout = new Vector2((float)hollow["lookout"]["at"][0], (float)hollow["lookout"]["at"][1]),
+                LookoutRadius = (float)hollow["lookout"]["radius"], LookoutHalf = (float)hollow["lookout"]["half"], ScrambleHalf = (float)hollow["scramble"]["half"],
+                StreamWidth = (float)stream["width"], StreamDepth = (float)stream["depth"],
+                Pool = new Vector2((float)stream["pool"][0], (float)stream["pool"][1]),
+                West = (float)hollow["west"], WestEase = (float)hollow["ease"], East = (float)hollow["east"], EastEase = (float)hollow["eastEase"],
+            };
             _gorge = Points(data["gorge"]["points"]);
             _slide = Points(data["slide"]["line"]);
             _slideWay = Points(data["slide"]["way"]["points"]);
@@ -132,12 +178,14 @@ namespace Game.Editor.World
             return best;
         }
 
+        /// <summary>Metres past the nearest level place; negative only inside the night camp's hollow.</summary>
         public float ShelfDistance(Vector2 p, out string id)
         {
-            float best = float.PositiveInfinity;
-            id = null;
+            float best = Camp.Past(p);
+            id = Hollow.SHELF;
             foreach ((string shelf, Vector2 center, Vector2 size) in _shelves)
             {
+                if (shelf == Hollow.SHELF) continue;
                 float d = Math.RectDistance(p, center, size);
                 if (d >= best) continue;
                 (best, id) = (d, shelf);
@@ -151,7 +199,8 @@ namespace Game.Editor.World
         /// <summary>True where no tree may stand: on the ways and shelves, on the slide, and in the corner's view of the camp.</summary>
         public bool TreeFree(Vector2 p, float ground, float tall = VIEW_TREE)
         {
-            if (p.x < -200f && (WayDistance(p) < _wayClear || ShelfDistance(p, out _) < _shelfClear || SlideDistance(p) < 26f)) return true;
+            if (p.x < -200f && (WayDistance(p) < _wayClear || ShelfDistance(p, out _) < _shelfClear || SlideDistance(p) < 26f
+                                || Camp.StreamDistance(p) < 2.4f || Camp.ClimbDistance(p) < 1.5f)) return true;
             Vector2 to = p - _eye;
             float far = to.magnitude, bearing = Mathf.Atan2(to.y, to.x) * Mathf.Rad2Deg;
             return far > 8f && far < _viewTo && bearing > _bearings.x && bearing < _bearings.y && ground + tall > _eyeY + (_viewAim - _eyeY) * far / 332f;

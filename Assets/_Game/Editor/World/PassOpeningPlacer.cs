@@ -36,16 +36,16 @@ namespace Game.Editor.World
 
         private static readonly Vector3 Fire = new Vector3(-668f, 60f, 180.5f);
 
-        // Bedrolls along the foot of the cliff: who sleeps where. The player's has nobody.
-        private static readonly (string who, float x, float z, float yaw)[] Bedrolls =
+        // Bedrolls along the sleeping shelf, turned with its curve: who sleeps where. The player's has nobody.
+        internal static readonly (string who, float x, float z, float yaw)[] Bedrolls =
         {
-            (PassCast.MAN_1, -684f, 185.6f, 88f), (PassCast.MAN_2, -681f, 186f, 93f), (PassCast.FIGHTER, -678f, 185.7f, 86f), (null, -674.8f, 186f, 91f),
-            (PassCast.WORKER, -671.8f, 185.8f, 95f), (PassCast.CARTER, -659.5f, 186.2f, 90f), (PassCast.SERGEANT, -656.3f, 186f, 87f),
+            (PassCast.MAN_1, -684.2f, 187.5f, 54f), (PassCast.MAN_2, -681.4f, 189.4f, 61f), (PassCast.FIGHTER, -678.3f, 190.8f, 64f), (null, -675.1f, 191.9f, 74f),
+            (PassCast.WORKER, -671.9f, 192.8f, 73f), (PassCast.CARTER, -665.9f, 193.8f, 84f), (PassCast.SERGEANT, -662.7f, 194f, 88f),
         };
 
         private static readonly (float x, float y, float z)[] Lanterns =
         {
-            (-762.5f, 64f, 166.4f), (-690f, 60.9f, 176.5f), (-669f, 60f, 184.6f), (-655.5f, 60f, 176f), (-612.5f, 58.2f, 149.5f), (-585.8f, 57.8f, 74.4f), (-334f, 48.9f, 24f),
+            (-762.5f, 64f, 166.4f), (-690f, 60.9f, 176.5f), (-668.6f, 61.6f, 191.5f), (-692.9f, 65f, 180.1f), (-655.5f, 60f, 176f), (-612.5f, 58.2f, 149.5f), (-585.8f, 57.8f, 74.4f), (-334f, 48.9f, 24f),
         };
 
         // The road down: the ways of pass.json and the arrival road, camp to gate.
@@ -74,7 +74,8 @@ namespace Game.Editor.World
             var dayNight = AssetDatabase.LoadAssetAtPath<DayNightConfigSO>(DAY_NIGHT);
             GameObject wagon = GameObject.Find("CompanyYard/Pieces/ConvoyWagon");
             var ox = AssetDatabase.LoadAssetAtPath<GameObject>(OX);
-            if (dayNight == null || wagon == null || ox == null || Area1Terrain.Pass == null) { GameLog.Error(TAG, "needs the pass's terrain, the Company yard's wagon, the ox and the day's config"); return; }
+            var roll = AssetDatabase.LoadAssetAtPath<GameObject>(BEDS + "Bed_FloorPallet_Light.prefab");
+            if (dayNight == null || wagon == null || ox == null || roll == null || Area1Terrain.Pass == null) { GameLog.Error(TAG, "needs the pass's terrain, the Company yard's wagon, the ox, the light bedroll and the day's config"); return; }
 
             GameObject old = GameObject.Find(CAMP);
             if (old != null) Undo.DestroyObjectImmediate(old);
@@ -91,7 +92,7 @@ namespace Game.Editor.World
             light.type = LightType.Point;
             light.shadows = LightShadows.Soft;
             SiteLights.UseSiteShadowTier(light);
-            FireEffectBuilder.NightFireLight(fire, 9f, 14f);
+            FireEffectBuilder.NightFireLight(fire, 16f, 20f);
             // It burns for as long as the convoy is here, not from nightfall: they arrive in daylight.
             Object.DestroyImmediate(light.GetComponent<ClockNightLight>());
             light.enabled = true;
@@ -112,7 +113,7 @@ namespace Game.Editor.World
             Transform beds = Holder(camp, "Bedrolls", Fire);
             foreach ((string who, float x, float z, float yaw) in Bedrolls)
             {
-                var bed = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(BEDS + "Bed_FloorPallet.prefab"), beds);
+                var bed = (GameObject)PrefabUtility.InstantiatePrefab(roll, beds);
                 bed.name = "Bedroll_" + (who ?? "Free");
                 bed.transform.SetPositionAndRotation(new Vector3(x, 60f, z), Quaternion.Euler(0f, yaw, 0f));
                 Settle(bed.transform);
@@ -164,7 +165,7 @@ namespace Game.Editor.World
                 ownedFactPath: $"{CampCast.NPCS}/{PassCast.CARTER}/Facts/KilledFact_LorenzBox.asset", nameTag: "Wooden box");
             ContainerPlacer.Place(stores.transform, "RuinsChest", "Container_Strongbox", new Vector3(-674.6f, 60.05f, 46.6f), 20f,
                 new[] { ("Item_Gold", 35), ("Item_Health_Potion", 1), ("Item_Lockpick", 3) }, nameTag: "Old chest");
-            Trample(Bedrolls.Select(b => (new Vector2(b.x, b.z), 1.6f)).Append((new Vector2(Fire.x, Fire.z), 9f)).Append((new Vector2(-667f, 165f), 4f)).Append((new Vector2(-650f, 181f), 4.5f)).Append((new Vector2(-676f, 176f), 3f)).Concat(Bedrolls.Select(b => (new Vector2(b.x, 182.6f), 2.6f))).ToArray());
+            Trample(Bedrolls.Select(b => (new Vector2(b.x, b.z), 1.6f)).Append((new Vector2(Fire.x, Fire.z), 9f)).Append((new Vector2(-667f, 165f), 4f)).Append((new Vector2(-650f, 181f), 4.5f)).Append((new Vector2(-676f, 176f), 3f)).ToArray());
             EditorSceneManager.MarkSceneDirty(camp.gameObject.scene);
             GameLog.Info(TAG, "Camp placed. Bake the NavMesh, then run Place Pass Opening.");
         }

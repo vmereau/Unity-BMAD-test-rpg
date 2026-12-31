@@ -398,6 +398,18 @@
         "Wood camp",
         "Ruins arch and tower"
       ]
+    },
+    {
+      "id": "O14",
+      "name": "Night camp lookout",
+      "x": -694.5,
+      "z": 180.5,
+      "y": 66.7,
+      "status": "planned",
+      "reveals": [
+        "Ruins across the gorge",
+        "Stone bridge"
+      ]
     }
   ],
   "targets": [

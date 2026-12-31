@@ -4,6 +4,7 @@
 > gorge bed). Spec: `spec-area-1-design-mountain-pass`. Rules it follows: `Art/ART_DIRECTION.md`, `../Camp/CLAUDE.md`.
 > **The ruins are not here: the user designs them himself.** The old broken bridge that led to them is gone.
 > A natural rock arch and a broken ledge replace that bridge: `ROCK_BRIDGE_CONCEPTS.md` (built 2026-12-31).
+> The night camp was rebuilt on 2026-12-31 as a rounded hollow with a stream: `NIGHT_CAMP_CONCEPTS.md` replaces K1 below.
 
 ## The places
 
@@ -18,7 +19,7 @@ verdicts below are Claude's.
 
 | View | Kept? | Carry | Ignore |
 |------|-------|-------|--------|
-| K1 night camp | yes | patched awning against the cliff over the bedrolls, knee-high dry wall, two old ash rings, picket line with hay, barrel, boulders and scree at the cliff's foot, stones along the drop | — |
+| K1 night camp (replaced) | yes | patched awning against the cliff over the bedrolls, knee-high dry wall, two old ash rings, picket line with hay, barrel, boulders and scree at the cliff's foot, stones along the drop | — |
 | B1 stone bridge | yes | rubble and ferns at the near end, spare stones by the gate, mist under the arch | iron fire basket (the gate has its lantern) |
 | G1 gorge bed | yes | boulders, gravel banks, driftwood jammed between them, mist at the far end | pale broken masonry on the right bank: it is the ancients', the user's to design |
 | L1 landslide | yes | half-buried boulders on raw earth, torn-out trees with a root plate across it | the trickle of water above |

@@ -31,6 +31,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f2218bf64a73c4e44b3519fe670111ca, type: 2}
   - {fileID: 11400000, guid: 21a6412c343ee7d4dadeecbc7071afbf, type: 2}
   - {fileID: 11400000, guid: 171a680ff7d58b6469fdf1cc50e32660, type: 2}
+  - {fileID: 11400000, guid: b667c082ee2676349ae1ab9b37ceceae, type: 2}
   - {fileID: 11400000, guid: fc27763a6459a4e4486ad98f9faa803d, type: 2}
   - {fileID: 11400000, guid: e8317678e75b8f14d9d7f07c1d6c2e87, type: 2}
   welcome: {fileID: 11400000, guid: f44f06449b948574e9f650133eb749cf, type: 2}
@@ -43,23 +44,23 @@ MonoBehaviour:
   keepUpBarks: {fileID: 11400000, guid: 2b8352f298a6bc04d8eb0376e2008213, type: 2}
   farewellBarks: {fileID: 11400000, guid: 3059454de3f315f4d94824c76313a2bb, type: 2}
   beats:
-  - point: 1
+  - point: 4
     speaker: 0
     barks: {fileID: 11400000, guid: f285233f68d01b141ae975fb76aea768, type: 2}
     hold: 0
-  - point: 19
+  - point: 17
     speaker: 0
     barks: {fileID: 11400000, guid: 2bfa58274d0e280488220267372c0e60, type: 2}
     hold: 9
-  - point: 19
+  - point: 17
     speaker: 1
     barks: {fileID: 11400000, guid: 16114c993ddd5894783cc37d7b249c5a, type: 2}
     hold: 0
-  - point: 28
+  - point: 24
     speaker: 0
     barks: {fileID: 11400000, guid: 947da9f96511a484d944514e14435a25, type: 2}
     hold: 8
-  - point: 45
+  - point: 31
     speaker: 0
     barks: {fileID: 11400000, guid: 9775565d1ce22d049b34e84904136879, type: 2}
     hold: 0

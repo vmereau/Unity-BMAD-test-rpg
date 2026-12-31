@@ -21,6 +21,9 @@ namespace Game.Editor.World
     {
         private const string TAG = "[PassDresser]", ROOT = "PassDressing";
         public const string FILE = "docs/World/Areas/area-001/pass-dressing.json";
+        public const string ROCKS = "docs/World/Areas/area-001/pass-camp-rocks.json";     // written by Tools/World/pass_camp_rocks.py
+        private const string MATERIALS = "Assets/_Game/Art/Environment/Pass/Materials/";
+        private const string SLABS = "Assets/_Game/Art/Environment/Pass/models/slabs/PassSlabs.fbx";     // the kit's rocks with fewer triangles
         private const string TREES = "Assets/_Game/Art/Environment/Wilds/Trees/", CLUTTER = "Assets/_Game/Art/Environment/Camp/Clutter/";
         private const float PERSON = 0.75f;     // metres kept free round every spot, seat and bed approach of the opening
         private const float LOW = 0.35f;        // lower than this a piece throws no shadow
@@ -36,9 +39,15 @@ namespace Game.Editor.World
             if (EditorApplication.isPlayingOrWillChangePlaymode) { GameLog.Error(TAG, "Stop Play first."); return; }
             if (Area1Terrain.Pass == null || Area1Terrain.Valley == null) { GameLog.Error(TAG, "Needs StartingTown with the pass's terrain; nothing changed."); return; }
             if (!Area1PassGround.TryLoad(out _pass, out string problem)) { GameLog.Error(TAG, $"{problem}; nothing changed."); return; }
-            JObject data;
-            try { data = JObject.Parse(File.ReadAllText(FILE)); }
-            catch (System.Exception e) when (e is IOException || e is Newtonsoft.Json.JsonException) { GameLog.Error(TAG, $"{FILE}: {e.Message}; nothing changed."); return; }
+            JObject data, rocks;
+            string file = FILE;
+            try
+            {
+                data = JObject.Parse(File.ReadAllText(file));
+                rocks = JObject.Parse(File.ReadAllText(file = ROCKS));
+            }
+            catch (System.Exception e) when (e is IOException || e is Newtonsoft.Json.JsonException) { GameLog.Error(TAG, $"{file}: {e.Message}; nothing changed."); return; }
+            if (data["sites"] is not JArray || rocks["pieces"] is not JArray) { GameLog.Error(TAG, $"{FILE} has no 'sites' or {ROCKS} no 'pieces'; nothing changed."); return; }
 
             Scene scene = Area1Terrain.Pass.gameObject.scene;
             _people = People(scene);
@@ -49,7 +58,9 @@ namespace Game.Editor.World
             {
                 var at = (JArray)site["at"];
                 Transform holder = Group(root, (string)site["name"], Ground((float)at[0], (float)at[1]), scene);
-                foreach (JObject entry in site["pieces"].OfType<JObject>())
+                IEnumerable<JToken> pieces = site["pieces"];
+                if ((bool?)site["rocks"] ?? false) pieces = pieces.Concat(rocks["pieces"]);
+                foreach (JObject entry in pieces.OfType<JObject>())
                 {
                     try { Entry(holder, entry); }
                     catch (System.Exception e) { _warnings.Add($"{holder.name}/{(string)entry["name"]}: {e.GetType().Name} {e.Message}"); }
@@ -64,6 +75,7 @@ namespace Game.Editor.World
         private static void Entry(Transform holder, JObject e)
         {
             string name = (string)e["name"], kind = (string)e["kind"] ?? "prop";
+            if (kind == "cliff") { if (Missing(holder, name)) Cliff(holder, name, e); return; }
             if (kind != "group" && kind != "row" && kind != "heap" && kind != "ring") { if (Missing(holder, name)) One(holder, name, kind, e); return; }
             if (!Missing(holder, name)) return;
             var at = (JArray)e["at"];
@@ -87,7 +99,7 @@ namespace Game.Editor.World
                 if (!steep && Normal(p).y < 0.74f) return;
                 if (!road && _pass.WayDistance(p) < size * 0.6f + 0.2f) return;
                 if (_people.Any(q => (q - p).magnitude < PERSON + size * 0.6f)) return;
-                Stand(group, $"{name}_{n++:00}", kit, p, yaw, Vector3.one * size, new Vector3(tilt, 0f, 0f), sink, lift, solid, true);
+                Stand(group, $"{name}_{n++:00}", kit, p, yaw, Vector3.one * size, new Vector3(tilt, 0f, 0f), sink, lift, solid, true, (int?)e["lod"] ?? 0);
             }
 
             if (kind == "row")
@@ -154,7 +166,7 @@ namespace Game.Editor.World
                     Vector3 scale = e["scale"] is JArray s ? new Vector3((float)s[0], (float)s[1], (float)s[2]) : Vector3.one * ((float?)e["scale"] ?? 1f);
                     Vector3 tilt = e["tilt"] is JArray t ? new Vector3((float)t[0], 0f, (float)t[1]) : Vector3.zero;
                     bool solid = (bool?)e["solid"] ?? false;
-                    Transform made = Stand(parent, name, (string)e["kit"], p, (float?)e["yaw"] ?? 0f, scale, tilt, (float?)e["sink"] ?? 0f, (float?)e["lift"] ?? 0f, solid, (bool?)e["lean"] ?? false);
+                    Transform made = Stand(parent, name, (string)e["kit"], p, (float?)e["yaw"] ?? 0f, scale, tilt, (float?)e["sink"] ?? 0f, (float?)e["lift"] ?? 0f, solid, (bool?)e["lean"] ?? false, (int?)e["lod"] ?? 0);
                     if (made != null && e["base"] != null) made.position += Vector3.up * ((float)e["base"] - Bounds(made).min.y);
                     if (made == null || !solid) return;
                     Bounds b = Bounds(made);
@@ -169,14 +181,52 @@ namespace Game.Editor.World
             Vector3 Local(Vector3 world) => world - parent.position;
         }
 
+        // Slabs of rock laid against a wall, each at the pose its generator gave it, in one material of our own. Nobody walks on them.
+        private static void Cliff(Transform holder, string name, JObject e)
+        {
+            var look = AssetDatabase.LoadAssetAtPath<Material>($"{MATERIALS}{(string)e["material"]}.mat");
+            if (look == null) { _warnings.Add($"{holder.name}/{name}: no material {(string)e["material"]}; left out"); return; }
+            Dictionary<string, Mesh> thin = AssetDatabase.LoadAllAssetsAtPath(SLABS).OfType<Mesh>().ToDictionary(m => m.name.Replace("Slab", "SM_Rock"));
+            JObject[] parts = e["parts"].OfType<JObject>().ToArray();
+            if (parts.Length == 0) { _warnings.Add($"{holder.name}/{name}: no slabs; left out"); return; }
+            // Everything is read before the group exists: a half-laid one would count as laid on the next run.
+            Vector3[] at = parts.Select(p => Point(p["position"])).ToArray(), scales = parts.Select(p => Point(p["scale"])).ToArray();
+            Quaternion[] turns = parts.Select(p => p["rotation"]).Select(r => new Quaternion((float)r[0], (float)r[1], (float)r[2], (float)r[3])).ToArray();
+            var kits = new Dictionary<string, GameObject>();
+            foreach (string kit in parts.Select(p => (string)p["kit"]).Distinct())
+            {
+                string path = WorkerHutKitBuilder.KitPath(kit);
+                var asset = path == null ? null : AssetDatabase.LoadAssetAtPath<GameObject>(path);
+                if (asset == null || !thin.ContainsKey(kit)) { _warnings.Add($"{holder.name}/{name}: no prefab {kit}, or no thin mesh for it in {SLABS}; left out"); return; }
+                kits[kit] = asset;
+            }
+            Transform group = Group(holder, name, at.Aggregate(Vector3.zero, (sum, q) => sum + q) / at.Length, holder.gameObject.scene);
+            for (int i = 0; i < parts.Length; i++)
+            {
+                string kit = (string)parts[i]["kit"];
+                Transform t = ((GameObject)PrefabUtility.InstantiatePrefab(kits[kit], group)).transform;
+                t.name = $"Slab_{i:00}";
+                t.SetPositionAndRotation(at[i], turns[i]);
+                t.localScale = scales[i];
+                foreach (MeshRenderer renderer in t.GetComponentsInChildren<MeshRenderer>(true)) renderer.sharedMaterial = look;
+                foreach (MeshFilter filter in t.GetComponentsInChildren<MeshFilter>(true)) filter.sharedMesh = thin[kit];
+                foreach (MeshCollider body in t.GetComponentsInChildren<MeshCollider>(true)) body.sharedMesh = thin[kit];
+                var bake = t.gameObject.AddComponent<NavMeshModifier>();
+                (bake.overrideArea, bake.area) = (true, UnityEngine.AI.NavMesh.GetAreaFromName("Not Walkable"));
+                foreach (Transform part in t.GetComponentsInChildren<Transform>(true)) GameObjectUtility.SetStaticEditorFlags(part.gameObject, StaticEditorFlags.BatchingStatic | StaticEditorFlags.ReflectionProbeStatic);
+            }
+            _added++;
+        }
+
         /// <summary>A kit prefab with the middle of its underside on the ground, sunk by a share of its height.</summary>
-        private static Transform Stand(Transform parent, string name, string kit, Vector2 p, float yaw, Vector3 scale, Vector3 tilt, float sink, float lift, bool solid, bool lean)
+        private static Transform Stand(Transform parent, string name, string kit, Vector2 p, float yaw, Vector3 scale, Vector3 tilt, float sink, float lift, bool solid, bool lean, int lod)
         {
             string path = kit.StartsWith("Wood_") ? $"{TREES}{kit}.prefab" : kit.StartsWith("Clutter_") ? $"{CLUTTER}{kit}.prefab" : WorkerHutKitBuilder.KitPath(kit);
             var asset = path == null ? null : AssetDatabase.LoadAssetAtPath<GameObject>(path);
             if (asset == null) { _warnings.Add($"{parent.name}/{name}: no prefab {kit}"); return null; }
             Transform t = ((GameObject)PrefabUtility.InstantiatePrefab(asset, parent)).transform;
             t.name = name;
+            Coarsen(t, lod);
             Quaternion turn = Quaternion.Euler(0f, yaw, 0f) * Quaternion.Euler(tilt);
             if (lean) turn = Quaternion.RotateTowards(Quaternion.identity, Quaternion.FromToRotation(Vector3.up, Normal(p)), 35f) * turn;
             t.rotation = turn * asset.transform.rotation;
@@ -207,6 +257,18 @@ namespace Game.Editor.World
             foreach (Transform part in t.GetComponentsInChildren<Transform>(true)) GameObjectUtility.SetStaticEditorFlags(part.gameObject, StaticEditorFlags.BatchingStatic | StaticEditorFlags.ReflectionProbeStatic);
             _added++;
             return t;
+        }
+
+        // A stone half a metre wide needs none of the kit's finest meshes: its first levels of detail go, the coarser ones move up.
+        private static void Coarsen(Transform t, int levels)
+        {
+            if (levels <= 0 || !t.TryGetComponent(out LODGroup group)) return;
+            LOD[] all = group.GetLODs();
+            levels = Mathf.Min(levels, all.Length - 1);
+            LOD[] kept = all.Skip(levels).ToArray();
+            foreach (Renderer finest in all.Take(levels).SelectMany(l => l.renderers))
+                if (finest != null && !kept.Any(l => l.renderers.Contains(finest))) finest.enabled = false;
+            group.SetLODs(kept);
         }
 
         private static bool Missing(Transform holder, string name)

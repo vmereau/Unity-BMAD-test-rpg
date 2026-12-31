@@ -169,11 +169,36 @@ namespace Game.Editor.World
             {
                 float worn = 1f - Math.Ramp(shelf + patch * 2f, 0.5f, 3f);
                 blend(id == "pass-ruins" ? Area1TerrainBuilder.STONY_LAYER : Area1TerrainBuilder.TRODDEN_LAYER, worn * (0.45f + 0.5f * patch));
-                if (id == "pass-night-camp") blend(Area1TerrainBuilder.MUD_LAYER, worn * Math.Ramp(fine, 0.45f, 0.65f) * 0.7f);
+                if (id == Area1PassGround.Hollow.SHELF) blend(Area1TerrainBuilder.MUD_LAYER, worn * Math.Ramp(fine, 0.45f, 0.65f) * 0.7f);
             }
+            float hollow = own ? float.PositiveInfinity : pass.Camp.Past(p);
+            float share = hollow < 30f ? pass.Camp.Share(p) : 0f;
+            if (share > 0f) Hollow(pass.Camp, p, hollow, height, slope, patch, fine, (layer, amount) => blend(layer, amount * share));
             float way = pass.WayDistance(p), road = pass.RoadDistance(p);
             if (way < 1.5f) blend(Area1TerrainBuilder.TRODDEN_LAYER, 1f - Math.Ramp(way + (fine - 0.5f), 0f, 1.2f));
             if (road < 2.5f) blend(Area1TerrainBuilder.ROAD_LAYER, 1f - Math.Ramp(road + (fine - 0.5f) * 1.5f, 0f, 1.8f));
+
+            // The camp's stream goes over everything, the road too: wet banks, a stony bed.
+            float stream = hollow < 30f ? pass.Camp.StreamDistance(p) : float.PositiveInfinity;
+            if (stream < 4f)
+            {
+                float run = 1f - Math.Ramp(slope, 34f, 44f);     // a fall runs over bare rock
+                blend(Area1TerrainBuilder.WET_LAYER, (1f - Math.Ramp(stream + (fine - 0.5f) * 1.2f, 1.2f, 2.8f)) * 0.85f * run);
+                blend(Area1TerrainBuilder.STONY_LAYER, (1f - Math.Ramp(stream + (patch - 0.5f), 0.9f, 1.8f)) * run);
+            }
+        }
+
+        // Grass along the foot of the walls and on the rock steps' ledges, bare earth where people walk, stones that came off the walls.
+        private static void Hollow(Area1PassGround.Hollow camp, Vector2 p, float past, float height, float slope, float patch, float fine, Action<int, float> blend)
+        {
+            float bench = camp.PastBench(p), worn = camp.WornDistance(p), climb = camp.ClimbDistance(p);
+            float flat = 1f - Math.Ramp(slope, 28f, 38f);
+            bool front = bench > 0f && bench < 4.5f && past < 0f;     // the soft slope before the beds
+            if (past < 0f) blend(Area1TerrainBuilder.GRASS_LAYER, Mathf.Max(Math.Ramp(past + patch * 2f, -2.4f, -0.6f) * 0.8f, front ? Math.Ramp(fine, 0.42f, 0.62f) * 0.75f : 0f) * flat);
+            else if (height > 64f) blend(Area1TerrainBuilder.GRASS_LAYER, flat * (0.45f + 0.45f * patch));
+            if (past > -2.5f && past < 3f) blend(Area1TerrainBuilder.STONY_LAYER, Math.Ramp(fine, 0.5f, 0.68f) * 0.7f * flat);
+            if (worn < 2f) blend(Area1TerrainBuilder.TRODDEN_LAYER, (1f - Math.Ramp(worn + (fine - 0.5f) * 1.2f, 0.5f, 1.6f)) * 0.95f);
+            if (climb < 0.5f && height < 65.5f) blend(Area1TerrainBuilder.STONY_LAYER, Math.Ramp(fine, 0.4f, 0.6f) * 0.5f);
         }
 
         // ---- trees and grass ---------------------------------------------------------------------------------------------------
@@ -206,6 +231,17 @@ namespace Game.Editor.World
                         rotation = spin, color = Color.white, lightmapColor = Color.white,
                     });
                 }
+            // The firs on the camp's rock steps stand where pass.json puts them.
+            for (int i = 0; i < pass.Camp.Firs.Length; i++)
+            {
+                Vector2 p = pass.Camp.Firs[i];
+                float size = 0.8f + Roll() * 0.4f;
+                trees.Add(new TreeInstance
+                {
+                    position = new Vector3((p.x - WEST) / SIZE, 0f, (p.y - SOUTH) / SIZE), prototypeIndex = i % 3 == 1 ? 3 : 2, heightScale = size, widthScale = size,
+                    rotation = Roll() * Mathf.PI * 2f, color = Color.white, lightmapColor = Color.white,
+                });
+            }
             if (trees.Count > MAX_TREES) GameLog.Error(TAG, $"{trees.Count} trees, over {MAX_TREES}.");
             data.SetTreeInstances(trees.ToArray(), true);
 
@@ -236,8 +272,12 @@ namespace Game.Editor.World
                         Vector2 p = At(x + 0.5f, z + 0.5f, step);
                         float height = Height(pass.West, p);
                         if (height < 2f || height > 110f || pass.WayDistance(p) < 0.6f || Slope(pass.West, p) > 36f) continue;
-                        if (cover[layer] == "Under_Needles" && (!underTree[z, x] || pass.ShelfDistance(p, out _) < 3f)) continue;
-                        float share = Math.Ramp(Fbm(p, 9f, layer * 17f), 0.48f, 0.72f) * most * (pass.ShelfDistance(p, out _) < 0f ? 0.25f : 1f);
+                        if (cover[layer] == "Under_Needles" && (!underTree[z, x] || pass.ShelfDistance(p, out _) < 3f || pass.Camp.Past(p) < 40f && pass.Camp.Share(p) > 0f)) continue;
+                        float past = pass.Camp.Past(p);
+                        if (past < 30f && (pass.Camp.StreamDistance(p) < 1.4f || pass.Camp.WornDistance(p) < 1f || past < 0f && pass.Camp.PastBench(p) < 0.5f)) continue;
+                        // The camp's middle is trodden bare; grass keeps to its edges and the slope before the beds.
+                        float room = past < 0f ? Mathf.Max(Math.Ramp(past, -3.5f, -1f), pass.Camp.PastBench(p) < 4.5f ? 0.45f : p.y < 169f || p.x > -646f ? 1f : 0.15f) : 1f;
+                        float share = Math.Ramp(Fbm(p, 9f, layer * 17f), 0.48f, 0.72f) * most * room;
                         map[z, x] = Mathf.RoundToInt(share * full);
                     }
                 data.SetDetailLayer(0, 0, layer, map);

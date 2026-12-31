@@ -3268,3 +3268,11 @@ Values fitted while the arms were held too close (2026-11-24 to 2026-12-29), lef
 - **No automatic test** of the key-only branch in `DoorSystem` and `ContainerSystem`, nor of `FortDungeonBuilder.Place` (rerun and refusals were tried by hand).
 - **NPC door keys:** 7 of the 8 `DoorNavAreas` slots are used. A ninth key closes its doors to every NPC, with one warning: raise the count before that.
 - **The quarry cleft's `CompanyDoor`** has a door link that never joins the NavMesh (both ends on a slope), so no NPC can cross it. Older than this work; found 2026-12-30.
+
+## Pass night camp (2026-12-31, `spec-area-1-pass-night-camp.md`)
+
+- **No sound of running water** at the camp's falls and stream.
+- **Theo's line does not fit his way:** "We'll go around behind the bedrolls, so the sergeant doesn't see us" (`Text_Theo_Offer_Yes`, `Text_Theo_Bridge_Yes`, `PassCast.cs`), while he walks west along the road.
+- **Awnings are brown** (off-white in the artworks), and at night the shelf is very dark.
+- **Nothing to find on the first step** at the end of the hidden scramble yet: the plan keeps room for something small.
+- **The rest of the pass was only searched for climbs by ground samples**, but for the walls beside the camp in the west, which hold. The method that found the camp's way out is in `Editor/World/CLAUDE.md` → Mountain pass.

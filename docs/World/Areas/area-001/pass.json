@@ -30,6 +30,19 @@
   {"id": "pass-ruins", "name": "Ruins across the gorge", "rect": [-673, 60, 34, 32], "y": 60, "cut": 2.0},
   {"id": "pass-corner", "name": "The corner", "rect": [-331, 34, 12, 14], "y": 48.9, "cut": 1.9}
  ],
+ "hollow": {
+  "_about": "The night camp's ground (spec-area-1-pass-night-camp), laid over the shelf pass-night-camp after everything else. Outlines are smoothed through their points. y: the fire hollow's height. shelf: the sleeping shelf, its front running down softly over front metres. lookout: the bare nose, and the path up to it. steps: the two broken rock steps over the hollow's edge (height of each wall and depth of each ledge in metres, each changing along the curve by share of noise). stream: x, z, bed y; gorge: how its water goes on down the cliff, downhill all the way (a rib across it would hold the water up in the air); pool: x, z, radius, how deep its basin is. scramble: the hidden way to the first step. west: no ground west of this x changes (the rock arch's way in), full strength from ease metres east of it; east, eastEase: the same on the other side. Paint follows both. worn: lines people walk, for the paint. firs: x, z, on the steps.",
+  "y": 60, "west": -700, "ease": 4, "east": -612, "eastEase": 12,
+  "outline": [[-692, 168.5], [-692.5, 177], [-689, 186.5], [-680, 193.5], [-667, 196.5], [-655, 196], [-645.5, 192], [-637.5, 185], [-634.5, 175], [-635, 164.5], [-642, 159.5], [-650, 160], [-660, 157.4], [-671, 158.2], [-679, 162], [-687, 164.6]],
+  "shelf": {"y": 61.6, "front": 4.5, "outline": [[-691, 184], [-689, 187], [-680, 194], [-667, 197], [-660.5, 196.5], [-660, 192.5], [-667, 191], [-677, 188.6], [-683.5, 185], [-687, 182.5]]},
+  "lookout": {"at": [-694.5, 180.5], "y": 65, "radius": 2.3, "half": 1.4, "path": [[-687.2, 186.2, 61.6], [-690.6, 184.4, 63.3], [-694.5, 180.5, 65]]},
+  "steps": {"first": 6.6, "ledge": 4, "second": 10, "top": 4.5},
+  "stream": {"points": [[-652.4, 214.6, 95], [-651, 210, 86], [-649.5, 205.5, 80.5], [-648, 202.5, 78], [-646.5, 199, 69.5], [-645, 196.5, 67.5], [-643.6, 193, 59.7], [-641.5, 186, 59.55], [-640, 177, 59.35], [-639.6, 169, 59.1], [-640.6, 163.5, 58.9], [-641.6, 159, 58.5], [-642.4, 155, 54]],
+   "gorge": [[-641.8, 155], [-640.3, 149], [-640, 142], [-640, 134], [-639.8, 126], [-640.4, 118], [-641.5, 112]], "width": 2.2, "depth": 0.16, "pool": [-643.2, 191.2, 2.3, 0.45]},
+  "scramble": {"half": 1.6, "points": [[-639.2, 183.5, 60], [-637, 186.5, 60.4], [-635.2, 190, 62.2], [-636.5, 195.5, 65.4], [-640, 200.5, 68.6], [-645, 203.8, 70.8], [-650, 205.5, 71.6]]},
+  "worn": [[[-668, 180.5], [-672, 186], [-675, 191.5]], [[-686, 187.5], [-675, 191.5], [-663, 194]], [[-686, 187.5], [-690.6, 184.4], [-694.5, 180.5]], [[-668, 180.5], [-650, 183.5], [-642, 186]], [[-668, 180.5], [-672, 170]], [[-668, 180.5], [-658, 170]]],
+  "firs": [[-683.9, 198.3], [-681.2, 196.1], [-674.4, 203.9], [-675.0, 201.3], [-678.8, 202.5], [-664.5, 204.9], [-663.9, 208.0], [-659.6, 207.4], [-654.7, 204.5], [-655.8, 206.3], [-651.3, 202.7], [-630.4, 186.5], [-677.2, 212.0], [-680.6, 212.3], [-677.4, 215.0], [-630.7, 208.1], [-635.3, 210.8], [-628.4, 196.1]]
+ },
  "gorge": {"_about": "points: x, z, bed y, half width of the bed, half width at the rim, how hollow the sides are (1: straight; more: flat below, steep above). rim: height of the walls. closed: the fallen rock that ends the walk, x, z, height, half length across, radius.",
   "points": [[-500, 134, -5, 9, 66, 2.6], [-532, 121, -5, 8, 62, 2.0], [-560, 112, -5, 7, 45, 1.3], [-598, 108, -5, 6, 21, 1.0], [-630, 110, -5, 6.5, 29, 1.0], [-667, 112, -5, 7, 36, 1.0], [-705, 106, -5, 6, 34, 1.0], [-760, 84, -5, 6, 34, 1.0], [-815, 92, -5, 6, 34, 1.0]],
   "rim": 60, "enter": 30,

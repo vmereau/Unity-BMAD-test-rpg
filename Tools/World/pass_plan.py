@@ -29,6 +29,23 @@ SHELVES = [s for s in P["shelves"] if "id" in s]
 ROAD = [w for w in WAYS if w["id"].startswith("pass-road")]
 
 
+def _need(block, name, keys):
+    for k in keys:
+        if k not in block:
+            sys.exit(f"pass.json: {name} has no '{k}'; nothing written")
+    return block
+
+
+for _name, _keys in (("hollow", ("y", "west", "ease", "east", "eastEase", "outline", "shelf", "lookout", "steps", "stream", "scramble", "worn", "firs")),):
+    CAMP = _need(_need(P, "the file", (_name,))[_name], _name, _keys)
+for _name, _keys in dict(shelf=("y", "front", "outline"), lookout=("at", "y", "radius", "half", "path"), steps=("first", "ledge", "second", "top"),
+                         stream=("points", "gorge", "width", "depth", "pool"), scramble=("half", "points")).items():
+    _need(CAMP[_name], "hollow." + _name, _keys)
+
+
+CAMP_X, CAMP_Z = (-712, -608), (150, 245)      # where the night camp's hollow works
+
+
 def ss(t):
     t = np.clip(t, 0, 1)
     return t * t * (3 - 2 * t)
@@ -134,6 +151,72 @@ def shape(H, X, Z):
     return H * (1 - k) + y * k
 
 
+def closed(pts, n=14):
+    """A closed outline, rounded through its points."""
+    q, r = np.array(pts, float), []
+    for i in range(len(q)):
+        b, c, d, e = q[i - 1], q[i], q[(i + 1) % len(q)], q[(i + 2) % len(q)]
+        r += [.5 * (2 * c + (d - b) * t + (2 * b - 5 * c + 4 * d - e) * t * t + (3 * c - b - 3 * d + e) * t ** 3) for t in np.arange(n) / n]
+    return np.array(r)
+
+
+def past(X, Z, o):
+    """Metres past a closed outline, negative inside."""
+    d = along(X, Z, [(*q, 0) for q in o] + [(*o[0], 0)])[0]
+    x, z, hit = o[:, 0], o[:, 1], np.zeros(np.shape(X), bool)
+    for i in range(len(o)):
+        j = i - 1
+        hit ^= ((z[i] > Z) != (z[j] > Z)) & (X < (x[j] - x[i]) * (Z - z[i]) / (z[j] - z[i] + 1e-12) + x[i])
+    return np.where(hit, -d, d)
+
+
+def hollow(H, X, Z):
+    """The night camp's ground over ground H: the rounded floor, two broken rock steps round it, the sleeping shelf with a soft front, the
+    lookout, the stream's bed and the hidden scramble."""
+    h, s, t, look, top = CAMP, CAMP["shelf"], CAMP["steps"], CAMP["lookout"], CAMP["y"]
+    road, ry, _ = along(X, Z, next(w for w in WAYS if w["id"] == "pass-road-west")["points"])
+    d = past(X, Z, closed(h["outline"]))
+    n1, n2, n3 = noise(X, Z, 11, 71), noise(X, Z, 24, 72), noise(X, Z, 5, 73)
+    e = np.maximum(d + .9 * n1 * ss(d / 3) + .35 * n3 * ss(d / 2), 0)
+    # The steps' height and depth change along the curve; near the west nose they run together.
+    west = ss((-676 - X) / 14)
+    a1 = np.clip(t["first"] + 3 * n2 + 1.2 * n1 - 1.2 * west, 4.2, 11)
+    w1 = np.clip(t["ledge"] + 3.2 * n2 + 2.2 * n1, .4, 9) * (1 - .8 * west)
+    a2 = np.clip(t["second"] + 3.5 * n1 - 2.5 * n2, 5, 15)
+    e1 = a1 / 2.6
+    e2 = e1 + w1
+    e3 = e2 + a2 / 2.4
+    e4 = e3 + np.clip(t["top"] + 4 * n1 - 3 * n2, .3, 10)
+    y = np.where(e < e1, e * 2.6, np.where(e < e2, a1 + (e - e1) * .28, np.where(e < e3, a1 + w1 * .28 + (e - e2) * 2.4,
+                 a1 + w1 * .28 + a2 + np.where(e < e4, (e - e3) * .3, (e4 - e3) * .3 + (e - e4) * 2.1))))
+    G = np.where(((Z > 172) | (X > -634) & (Z > 167)) & (d > 0), np.minimum(H, top + y), H)
+    # Towards the gorge the old straight edge goes; the road and its bank stay.
+    keep = np.clip(np.maximum(np.maximum(ss((d - 2.5) / 5), ss((-686 - X) / 6)), ss((X + 647) / 5)), 0, 1)
+    G = np.where((Z < 170) & (d > 0) & (road > 3.2), np.minimum(G, top + .2 - d * 1.9) * (1 - keep) + G * keep, G)
+    k = ss((road - 2.5) / 2.5)
+    G = np.where(d <= 0, ry[..., 0] * (1 - k) + top * k, G)
+    # The sleeping shelf: level, its front a soft slope that can be walked up anywhere.
+    m = past(X, Z, closed(s["outline"]))
+    G = np.where((d <= 0) & (Z > 176), np.maximum(G, top + (s["y"] - top) * (1 - ss(m / s["front"]))), G)
+    G = np.where(m < 0, s["y"], G)
+    p, v, _ = along(X, Z, look["path"])
+    q = np.maximum(p - look["half"], 0)
+    G = np.minimum(np.maximum(G, v[..., 0] - q * 2.4), np.where(p < 14, v[..., 0] + q * 2.6, 1e9))
+    q = np.maximum(np.hypot(X - look["at"][0], Z - look["at"][1]) - look["radius"], 0)
+    G = np.minimum(np.maximum(G, look["y"] - q * 2.6), look["y"] + q * 2.6)
+    c, v, _ = along(X, Z, h["stream"]["points"])
+    v = v[..., 0]
+    fade = 1 - ss((c - 1.8) / 1.7)              # a hard end here cuts a slot into the wall behind the pool
+    G = np.where(v <= top + .2, G + (np.minimum(G, v + np.maximum(c - .7, 0) * .35) - G) * fade, G) - np.where(v > top + .2, .6 * (1 - ss(c / 1.8)), 0)
+    px, pz, wide, deep = h["stream"]["pool"]
+    G = G - np.where(G < top + 1.5, deep * (1 - ss((np.hypot(X - px, Z - pz) - .6) / (wide - .6))), 0)
+    c, v, _ = along(X, Z, h["scramble"]["points"])
+    q = np.maximum(c - h["scramble"]["half"], 0)
+    G = np.where(c < 14, np.minimum(np.maximum(G, v[..., 0] - q * 2.6), v[..., 0] + q * 2.8), G)
+    # Both ends join the old mountain: without the east one the shape stopped in a straight cliff 18 m high.
+    return H + (G - H) * ss((X - h["west"]) / h["ease"]) * ss((h["east"] - X) / h["eastEase"])
+
+
 def at(x, z, H=None):
     """Bilinear height."""
     H = NEW if H is None else H
@@ -192,6 +275,8 @@ def build(valley):
     if "relief" in P:
         rough = relief_on(H, i, j, x, z, before)
         H[i, j] += (rough - H[i, j]) * fade
+    i, j = slice(*np.searchsorted(zs, CAMP_Z)), slice(*np.searchsorted(xs, CAMP_X))
+    H[i, j] = hollow(H[i, j], X[i, j], Z[i, j])
     return H, xs, zs
 
 
@@ -341,7 +426,8 @@ def inside(seen, x, z):
     return bool(seen[i - 1:i + 2, j - 1:j + 2].any())
 
 
-SPOTS = {"passage mouth": (-758, 160), "night camp": (-665, 174), "bridge, camp end": (-607, 132), "bridge, far end": (-589, 85), "ruins": (-673, 60),
+FIRST_STEP = 74             # the camp's first rock step is walked on, nothing above it
+SPOTS = {"passage mouth": (-758, 160), "night camp": (-665, 174), "sleeping shelf": (-675, 192), "lookout": (-694.5, 180.5), "first step": (-650, 204.5), "bridge, camp end": (-607, 132), "bridge, far end": (-589, 85), "ruins": (-673, 60),
          "corner": (-332, 34), "hairpin": (-487, 67), "arrival road": (-255, 92), "worker's spot": (-660, 112), "slide, top of the way": (-470, 122)}
 
 
@@ -351,7 +437,7 @@ def check_walk():
     for name in ("night camp", "bridge, far end", "arrival road", "worker's spot"):
         f = flood(NEW, [SPOTS[name]])
         print(f"  from {name}: {', '.join(n for n, p in SPOTS.items() if inside(f, *p) and n != name) or 'nothing else'}")
-        high = f & (x < -340) & (NEW[I, J] > 68)
+        high = f & (x < -340) & (NEW[I, J] > np.where((x > CAMP_X[0]) & (x < CAMP_X[1]) & (z > 185), FIRST_STEP, 68))
         rim = f[0].any() or f[-1].any() or f[:, 0].any()
         print(f"      highest ground west of x -340: {NEW[I, J][f & (x < -340)].max():.0f} m{'; LEAVES the pass at ' + str([(int(x[k]), int(z[k])) for k in zip(*np.nonzero(high))][:3]) if high.any() else ''}{'; reaches the edge of the test' if rim and name != 'arrival road' else ''}")
     w = P["slide"]["way"]
@@ -359,7 +445,7 @@ def check_walk():
     f = flood(NEW, [SPOTS["arrival road"]], block=(d < 2.6) & (x < -462) & (x > -484))
     print(f"  the slide with its way blocked: the worker's spot is {'STILL REACHED' if inside(f, *SPOTS["worker's spot"]) else 'cut off'}")
     f = flood(NEW, [SPOTS["night camp"], SPOTS["bridge, far end"]], fall=True)
-    high = f & (x < -340) & (NEW[I, J] > 68)
+    high = f & (x < -340) & (NEW[I, J] > np.where((x > CAMP_X[0]) & (x < CAMP_X[1]) & (z > 185), FIRST_STEP, 68))
     print(f"  letting the player fall anywhere: {'LEAVES the pass' if high.any() else 'never above the pass'}")
 
 
@@ -399,7 +485,7 @@ def check_views():
     after = run()
     use(trees=TREES)
     uncut = run()
-    new = ("V8", "O13", "S24", "S25", "S26", "S27", "S28")
+    new = ("V8", "O13", "O14", "S24", "S25", "S26", "S27", "S28")
     print("== Views: the pass, planned ground; [ ] what it is with no tree felled")
     for k, (ok, why) in after.items():
         if k.split(" ")[0] in new:

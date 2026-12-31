@@ -102,7 +102,7 @@ namespace Game.Editor.World
 
         // The last three are painted only by CampGroundPainter (same order as CampGroundRules); this tool leaves them at 0.
         private enum Layer { Grass, Mud, Road, Cobble, Rock, Trodden, WetMud, Stony, Count }
-        internal const int MUD_LAYER = (int)Layer.Mud, ROAD_LAYER = (int)Layer.Road, ROCK_LAYER = (int)Layer.Rock, TRODDEN_LAYER = (int)Layer.Trodden, WET_LAYER = (int)Layer.WetMud, STONY_LAYER = (int)Layer.Stony;   // for tools that paint the live terrain
+        internal const int GRASS_LAYER = (int)Layer.Grass, MUD_LAYER = (int)Layer.Mud, ROAD_LAYER = (int)Layer.Road, ROCK_LAYER = (int)Layer.Rock, TRODDEN_LAYER = (int)Layer.Trodden, WET_LAYER = (int)Layer.WetMud, STONY_LAYER = (int)Layer.Stony;   // for tools that paint the live terrain
 
         private readonly struct Shape
         {
