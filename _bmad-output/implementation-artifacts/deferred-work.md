@@ -3271,8 +3271,14 @@ Values fitted while the arms were held too close (2026-11-24 to 2026-12-29), lef
 
 ## Pass night camp (2026-12-31, `spec-area-1-pass-night-camp.md`)
 
-- **No sound of running water** at the camp's falls and stream.
+- ~~**No sound of running water** at the camp's falls and stream.~~ Added 2026-12-31 (`MountainLife`, `Brook_NightCamp`).
 - **Theo's line does not fit his way:** "We'll go around behind the bedrolls, so the sergeant doesn't see us" (`Text_Theo_Offer_Yes`, `Text_Theo_Bridge_Yes`, `PassCast.cs`), while he walks west along the road.
 - **Awnings are brown** (off-white in the artworks), and at night the shelf is very dark.
 - **Nothing to find on the first step** at the end of the hidden scramble yet: the plan keeps room for something small.
 - **The rest of the pass was only searched for climbs by ground samples**, but for the walls beside the camp in the west, which hold. The method that found the camp's way out is in `Editor/World/CLAUDE.md` → Mountain pass.
+
+## Nordic mountains (2026-12-31, `spec-area-1-nordic-mountains.md`)
+
+- **The valley's lower walls still show upright folds** in slanting light. More crags, or a mesh skin like `PalisadeFoot/Banks`, would break them up.
+- **The way back up the road is open**: the user designs what stops the player there.
+- **Not tried by hand:** looting a hare, roasting its meat, the balance of the mountain sounds.

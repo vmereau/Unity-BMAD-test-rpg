@@ -1,9 +1,9 @@
 # PASS_CONCEPTS.md — the mountain pass's sites
 
-> Read when touching the look of a site on the mountain pass (night camp, stone bridge, first corner, landslide, passage mouth,
-> gorge bed). Spec: `spec-area-1-design-mountain-pass`. Rules it follows: `Art/ART_DIRECTION.md`, `../Camp/CLAUDE.md`.
+> Read when touching the look of a site on the mountain pass (night camp, stone bridge, first corner, landslide, gorge bed). Spec: `spec-area-1-design-mountain-pass`. Rules it follows: `Art/ART_DIRECTION.md`, `../Camp/CLAUDE.md`.
 > **The ruins are not here: the user designs them himself.** The old broken bridge that led to them is gone.
 > A natural rock arch and a broken ledge replace that bridge: `ROCK_BRIDGE_CONCEPTS.md` (built 2026-12-31).
+> The mountains themselves (rock, snow, plants, torrent, sky): `NORDIC_MOUNTAINS_CONCEPTS.md`. The passage mouth went with its tunnel on 2026-12-31.
 > The night camp was rebuilt on 2026-12-31 as a rounded hollow with a stream: `NIGHT_CAMP_CONCEPTS.md` replaces K1 below.
 
 ## The places
@@ -24,7 +24,7 @@ verdicts below are Claude's.
 | G1 gorge bed | yes | boulders, gravel banks, driftwood jammed between them, mist at the far end | pale broken masonry on the right bank: it is the ancients', the user's to design |
 | L1 landslide | yes | half-buried boulders on raw earth, torn-out trees with a root plate across it | the trickle of water above |
 | C1 first corner | yes | cairn, crooked post with rag strips, cold fire ring, wind-bent dead pine, rock at the road's inside | rebuilt cliffs and valley in the background |
-| P1 passage mouth | yes | fallen rubble at the portal's feet, wheel-guard stones, broken cart wheel, ferns | ivy, rubble texture on the retaining wall (the model's own stone stays) |
+| P1 passage mouth (removed) | yes | fallen rubble at the portal's feet, wheel-guard stones, broken cart wheel, ferns | ivy, rubble texture on the retaining wall (the model's own stone stays) |
 
 ## As built
 
@@ -37,7 +37,7 @@ verdicts below are Claude's.
 - A rock stands on the lowest ground under it: on a slope a rock seated by its middle hangs in the air on the downhill side.
 - The pass's own camp (`PassCamp`: fire, wagon, bedrolls, lanterns) stays `PassOpeningPlacer`'s. The awnings hang over its bedrolls:
   move both.
-- **Cliffs:** `Game/CliffTerrain` greys steep ground halfway to limestone, or the green-brown rock layer clashes with the kit rocks.
+- **Kit rocks** here wear the mountains' own stone (`PassDresser` swaps their material): the kit's green-brown clashed with the cliffs.
 - **Water, mist, haze:** the `water` block of `pass.json`, placed by `Tools/World/Place Mountain Pass Water`. The fall is a third of the stream's width
   and spreads at its foot. `HazeArea` thins the fog at the vista (0.45) so the camp is seen, and thickens it in the gorge (1.7).
 

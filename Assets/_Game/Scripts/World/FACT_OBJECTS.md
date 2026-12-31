@@ -215,3 +215,10 @@ The component drives the weight of the building's look volume by the hour (`_nig
 windows. **Each spot is off beyond its own range plus `_margin` from `Camera.main`** (`Nearness`): switching a whole building at once put up to
 15,000 shadow casters in a tavern frame, against 9,000 per light. A capture camera that isn't `Camera.main` sees dark rooms. Pure `Weight` and
 `Nearness` (`InteriorDaylightTests`). The look eases in and out over `_adaptSeconds`, like an eye getting used to the dark; it is one eye for all rooms, so going from one to the next doesn't dip. Placed by `InteriorDaylightBuilder` (`Editor/World/CLAUDE.md` → Interiors).
+
+## BirdFlock
+
+`Wildlife/BirdFlock` (Area 1: `MountainLife/Birds`): birds as scenery, no collider, health or interaction. They circle, land on the children of `_perches` and all go up at
+once when the player comes near (`ScareRange`, like the hare's). No perches: they only circle (an eagle). At night a flock sits on its perches; one without is gone.
+Two prefabs per look, one flying (the script turns its wing bones, so the model must import **skinned**: rig Generic), one perched. Nothing moves past `_drawDistance`.
+Pure `BirdFlightRules` (`MountainLifeTests`).

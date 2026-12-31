@@ -2,7 +2,7 @@
 title: 'Area 1 Nordic mountains: concept pack, then the pass, its ravine and the valley walls rebuilt'
 type: 'feature'
 created: '2026-12-31'
-status: 'in-progress'
+status: 'done'
 baseline_commit: 'edc89e4a'
 context:
   - '{project-root}/_bmad-output/implementation-artifacts/spec-area-1-design-mountain-pass.md'
@@ -52,14 +52,14 @@ broken clouds). Concept art first, then ground, rock, snow, sky, plants, animals
 
 ## Tasks & Acceptance
 
-- [ ] Concept pack: captures, `NORDIC_MOUNTAINS_CONCEPTS.md`, artworks, verdicts
-- [ ] Ground: `pass.json`, `pass_plan.py`, valley crests; tunnel removed from model, scene, opening
-- [ ] Rock, snow, moss (`make_cliff_terrain.py`, a rock shader for meshes), river and falls
-- [ ] Distant peaks, sky, haze
-- [ ] Trees, plants, boulders
-- [ ] Hares, birds, sounds
-- [ ] Captures by day and at 23:00, EditMode tests, opening, sightlines, frame cost against the baseline
-- [ ] Review, docs
+- [x] Concept pack: captures, `NORDIC_MOUNTAINS_CONCEPTS.md`, artworks, verdicts
+- [x] Ground: `pass.json`, `pass_plan.py`, valley crests; tunnel removed from model, scene, opening
+- [x] Rock, snow, moss (`make_cliff_terrain.py`, a rock shader for meshes), river and falls
+- [x] Distant peaks, sky, haze
+- [x] Trees, plants, boulders
+- [x] Hares, birds, sounds
+- [x] Captures by day and at 23:00, EditMode tests, opening, sightlines, frame cost against the baseline
+- [x] Review, docs
 
 **Acceptance Criteria:**
 - Given the stone bridge, when looking west, then arch, cliffs and boulders read as one stone, the road leaves round a bend to the north, and no tunnel is left.
@@ -69,3 +69,15 @@ broken clouds). Concept art first, then ground, rock, snow, sky, plants, animals
 ## Spec Change Log
 
 - 2026-12-31, baselines before any change: pass road, V8 / O13 / O14 views and every `area_views.py` sightline pass. Captures `N1`–`N9 … before.png`.
+- 2026-12-31, stage 1 (`d755ba67`): the landscape. The road and the ravine climb on west and bend north; the tunnel, its lantern and its 15 terrain hole cells are gone.
+- 2026-12-31, stage 2 (`c052895a`): 14 hares (raw and roasted meat), three raven flocks, eagles, wind, water, calls.
+- 2026-12-31, stage 3, found while playing the opening through:
+  - The crags closed the gullies between the road's bends: who fell off the road there was stuck. 21 blocks are now laid as steps (`crags.footholds`). Proved with the player's own movement from 29 starts.
+  - The corner shelf's inside brink was a ruler-straight edge of bare earth: 7 boulders stand along it (`crags.brink`).
+  - The crests had sunk the ground under the cache and cairns on the Tooth by 15 to 30 cm: kept still now (`valley.keep`). No drawn object under `Area1_Blockout` stands on ground that moved since `edc89e4a`; the ruins' shelf moved 0 m.
+- 2026-12-31, review (one fresh reviewer, nine findings, all patched). Terrain run, dry run and sculpt capture refuse without the file of the laid crests. `Raise` puts the terrain back on an
+  error and dresses only ground that moves; `Dress Area 1 Mountain Crests` is new. The pass's ground checks its plants first. Crags and far peaks leave no second root.
+  A sleeping hare no longer runs on the spot, and one hit from afar flees. Ambient sounds follow the listener that is on.
+- **Not fully met:** "no straight flute is left". The valley's lower walls still show upright folds in slanting light: they are heightmap terrain.
+- **Not tried by hand:** the hare's looting window, roasting the meat, and how the sounds are heard (only their values were checked).
+- **Files not named in a task line:** `SkittishAnimal`, `BirdFlock`, `AmbientLoop`, `AmbientCalls`, `AmbientListener` and the `MountainLife` data, `Prefabs/World/Crags/`, `Pass/Plants/`, `ItemCatalog`, `CookingStation_Base` (the recipe), `Core.unity` (the sky).

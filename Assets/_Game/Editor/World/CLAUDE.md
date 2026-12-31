@@ -366,7 +366,7 @@ The ground west of x −500 (`Terrain_MountainPass`) has one source, `docs/World
 1. `python Tools/World/pass_plan.py --export`: works out the heights, writes `pass-ground.bin`. `--only road`, `--only walk` and `--only views` check without writing.
 2. `python Tools/World/pass_camp_rocks.py` if the night camp's walls changed: slab poses, `pass-camp-rocks.json`. Then delete the `Rock_*` groups under `PassDressing/NightCamp`, or the old ones stay.
 3. `Build Mountain Pass Ground` (heights, paint, firs, grass; about 40 s, and an MCP call reports a lost connection while it goes on: wait for `[Area1PassTerrain] Done` in `Logs/Editor.log`).
-4. `Place Mountain Pass` (its terrain hole) → `Place Mountain Pass Water` → `Place Pass Camp` → `Place Pass Dressing`.
+4. `Place Mountain Pass` → `Place Mountain Pass Water` → `Place Pass Camp` → `Place Pass Dressing`.
 5. Bake `Terrain_StartingArea` alone → `Place Pass Opening` → save. Tests: `PassHollowTests`, `PassOpeningRulesTests`.
 
 - **A shape laid in a window must fade out at every side of it.** The night camp's hollow (`hollow`) once faded in the west only: at the east end the mountain stood 18 m high in a dead-straight cliff,
@@ -378,6 +378,31 @@ The ground west of x −500 (`Terrain_MountainPass`) has one source, `docs/World
   Slices of 20 s: a call that blocks Unity for 45 s loses the MCP connection.
 - The camp's stream takes its pebbles from the pool to the last point on the floor, both read from the data: points can be added.
 - `PassDressing` and `PassCamp`: who owns what is in `Art/Environment/Pass/PASS_CONCEPTS.md` and `NIGHT_CAMP_CONCEPTS.md`.
+
+#### Mountains (look: `Art/Environment/Pass/NORDIC_MOUNTAINS_CONCEPTS.md`)
+
+The crests on the valley's walls, the pass's high ground, the far peaks and the crags come from `docs/World/Areas/area-001/mountains.json` (its `_about` lines explain each field), worked out by
+`Tools/World/mountains.py`, which `pass_plan.py --export` calls. `python Tools/World/mountains_view.py OUT.jpg` draws the plan without Unity.
+
+| Command | Class | Writes |
+|---|---|---|
+| `Raise Area 1 Mountain Crests` | `Area1Mountains` | The valley terrain's walls. It takes off exactly what it laid last, so hand sculpts stay, and paints and plants only where the ground moves in this run |
+| `Dress Area 1 Mountain Crests` | `Area1Mountains` | Paint and firs on **all** of the crests, hand work there included (it asks first). After `Build Area 1 Terrain`: that run lays the crests' heights itself (`AddLaid`) but not their look |
+| `Place Area 1 Far Peaks` | `Area1Mountains` | The ring of peaks round both terrains (`Art/Terrain/FarPeaks.asset`). Run it again after any change to the crests or the pass: its inner edge follows them |
+| `Build Area 1 Crag Prefabs` | `Area1Crags` | `Prefabs/World/Crags/` from `Crags.fbx` (`models/crags/Source~/build_crags.py`) |
+| `Place Area 1 Crags` | `Area1Crags` | The **tool-owned** root `MountainCrags`, replaced whole, from `pass-crags.json` (`python Tools/World/pass_crags.py`) |
+| `Build Area 1 Mountain Plants` | `MountainPlantBuilder` | Larches, heather, shrubs (`Pass/Plants/`); the pass ground's run plants them |
+| `Place Area 1 Mountain Life` | `MountainLifePlacer` | What is missing under the **hand-owned** root `MountainLife`: hares, raven flocks, eagles, wind, water and calls |
+
+- **After a change to `mountains.json`:** export → crests → far peaks → `pass_crags.py` → crags → steps 3 to 5 above. Then the way checks of `area_views.py`.
+- **Crags are tested against every way with their volume**, not their footprint: a leaning rock closed the road once while its foot stood clear. `keep` in the `crags` block holds the arch,
+  the ruins, the camp and the bridge free of them.
+- **Rocks beside a road can close a gully into a pit.** Between the road's bends the crags left pits with no way out: a player who fell off the road was stuck. `footholds` (blocks to step out on) and
+  `brink` (boulders along the corner shelf's inside edge) are laid by hand in the data. After a change to the crags there, search the way out with the player's own movement (above).
+- **`mountain-crests-laid.bin.gz` says what stands in the terrain.** Commit it with the terrain, never one without the other. Terrain run, dry run and sculpt capture refuse without it.
+- **A moved river, road or perch:** delete that object under `MountainLife`, run its command again. A hare's place needs `Tools/Save/Validate Save IDs` and its own `KilledFact`; the command makes it.
+- **Rock layer:** the terrains' Rock layer is our own `TL_Camp_Rock` (`CampGroundPainter`), and `Game/CliffTerrain` lays the Nordic cliff and the snow over steep and high ground.
+- **`MountainCapture.Run(folder, suffix, hour, "N1", …)`** takes the named views in Play. The first picture after a shader change can be cyan: take a throwaway one.
 
 ### NavMesh bake
 

@@ -43,6 +43,7 @@
 | `LivingBodyBlocker` | On a small monster's `BodyBlocker` (rat): its solid collider is on only while `EntityHealth` is above zero. Why: `Prefabs/Entities/Monsters/CLAUDE.md`. |
 | `MonsterRest` + `MonsterRestRules` | Opt-in monster rest (wolf): lies at its scene spot while Idle, held get-up when it leaves Idle — see **Monster rest**. Rules pure + tested (`MonsterRestRulesTests`). |
 | `Livestock` + `LivestockRules` + `LivestockConfigSO` | Passive farm animal, in place of `EntityBrain` and the agent: stand / eat / look round / walk near its place; hit, it stays. Moves its own transform (box overlap + ground ray), so it needs no NavMesh. Rules pure + tested. |
+| `SkittishAnimal` + `SkittishRules` + `SkittishConfigSO` | Wild animal that only runs (the hare), in place of `EntityBrain` and the agent: nibbles, hops, sits up when it notices the player, bolts. Notice and flee ranges (`ScareRange`) depend on how he comes: sneaking, still, walking, running. No NavMesh: ground rays and body spheres, so terrain trees, rocks and water stop it. `docs/World/Creatures/MountainHare.md`. |
 | `EntityPresence` (`Game.World`) | Base `IInteractable` for every entity — see **EntityPresence loot** below. |
 | `NPC/` | `NPCPresence`, memory / dialogue graph components, routines, sleep, toll gates, `NpcApproachTalk` (walks up once and opens a topic) — `NPC/CLAUDE.md`. |
 

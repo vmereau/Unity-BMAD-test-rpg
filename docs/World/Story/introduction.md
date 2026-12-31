@@ -27,7 +27,7 @@
 - **The workers' belongings travel with them** on the convoy's wagon (the user, 2026-12-31). At the camp it goes to the docks to be unloaded, and the belongings
   quest starts there, not on the pass.
 - **The plan of the pass is agreed** (map: `../Areas/area-001/mountain-pass-plan.png`, spec: `spec-area-1-design-mountain-pass.md`, approved, nothing built).
-  In the convoy's order: a tunnel whose gate shuts behind the last wagon, the night camp, one stone bridge built by the Company on far older footings,
+  In the convoy's order: a mountain road that comes round a bend out of the snow (the tunnel first planned was dropped by the user, 2026-12-31), the night camp, one stone bridge built by the Company on far older footings,
   the corner with the view, a hairpin above the landslide, the valley, the camp's gate. 1,136 m, about 6 min at a walk.
 - The ruins stand across the gorge. **One way there and back** (the user, 2026-12-31): a way in hidden behind rocks by the road, a natural rock arch over the
   gorge, then a ledge the storm broke, crossed by jumping from stone to stone. It replaces the old broken bridge, its gallery and the ledge from the stone

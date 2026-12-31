@@ -55,6 +55,7 @@ Symmetric on both sides: bridge + driver.
   the 2D blend tree normalizes against `_runSpeed`. If a humanoid type uses
   `EngageSpeed = 6` but the driver's `_runSpeed` stays `4`, the blend tree saturates at 1.0
   before the agent reaches full speed.
+- **`Bolt(speed)`**: a run from a standstill, now. The default is `DriveSpeed`; the monster driver skips its speed smoothing and cross-fades to `Run` in 0.08 s, out of any rest clip.
 - **Combo seam:** `AIAnimationDriver.MaxComboSteps` (default 1) + `TriggerComboStep(int step)`
   (steps 2..Max; step 1 is `TriggerAttack`). `MonsterAnimationDriver` inherits 1 / no-op.
   `HumanoidAIAnimationDriver`: `MaxComboSteps = 4` (step 4 = the cross punch, fists only: `EntityMeleeAttacker` caps an

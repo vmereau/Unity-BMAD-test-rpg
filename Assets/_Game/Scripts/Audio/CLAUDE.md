@@ -22,6 +22,15 @@
 | `AudioOnsetMath` | Pure lead-in trim rule for generated clips (5 ms envelope; event = first window ≥ 25 % of peak, walked back while ≥ 3 %; 10 ms pre-roll; fade-in). Used by the editor tool `Tools/Audio/Trim Clip Onsets` (`Editor/Audio/AudioOnsetTrimmer`, workflow in `Art/Sounds/CLAUDE.md`). `AudioOnsetMathTests`. |
 | `FootstepEmitter` + pure `FootstepStride` | Player root. Distance-based steps from grounded horizontal travel (walk 1.4 m / run 1.9 m, run ≥ 4.5 m/s). `isGrounded` gets a 0.15 s grace (it drops out on slopes / step edges); teleport (> 2 m/frame) or longer airtime resets; < 0.5 m/s only pauses. An optional `IFootstepGate` on the same GO (`PlayerStateManager.SuppressFootsteps`: dead, dodging, attacking, staggered / knocked down, swimming, executing) mutes and resets. |
 
+## Ambience (spec-area-1-nordic-mountains)
+
+Three small components, placed in a scene (Area 1: `MountainLife/Sounds`, by `MountainLifePlacer`), pure parts in `AmbienceRules` (`MountainLifeTests`):
+
+- **`AmbientLoop`**: a looping clip through its own source on the SFX group (`SfxPlayer` plays one-shots only). Either everywhere in its `_region` box, faded over `_fade` metres
+  outside it (wind), or along `_path` (water): the source slides to the nearest point of the line, so one source does a whole river. `_underRoof`: share of it heard under cover.
+- **`AmbientCalls`**: a cue now and then (`_seconds`) from a random direction round the listener, inside its region and `_hours` (from > to passes midnight).
+- **`AmbientListener`**: where the ears are, and whether a roof is over them; one check shared by all.
+
 ## Where sounds are raised
 
 | Sound | Raised by |

@@ -67,6 +67,12 @@ Passive farm animals. `Livestock` (`Scripts/AI`) replaces the brain: **removed**
 - `_roamRadius` is set on the scene instance. The model's script: `Tools/Blender/make_ox.py`; the fbx files are its output, never edited by hand.
 - Loot: ox 4 `Item_RawBeef` + `Item_OxHide`, cow 3 + 1, calf 1 beef.
 
+### Monster_Hare Variant (sheet: `docs/World/Creatures/MountainHare.md`)
+
+Built like the livestock, with `SkittishAnimal` in place of `Livestock`; both it and `EntityHealth` are in `_componentsToDisableOnDeath`. Slots: rest = head down / nibble / head up,
+warning = sitting up. Model and clips: `Tools/Blender/make_hare.py`. `_roamRadius` is set on the scene instance. The death squeal is the config's `deathCue`: `EntityHealth`'s hurt cue
+doesn't play on a killing blow, and one arrow kills it.
+
 **Spider `HitBox` values** (sized to the skinned-mesh bounds, legs included): `BoxCollider`,
 `isTrigger = true`, center `(0, 0.293, -0.064)`, size `(1.73, 0.498, 1.43)`.
 

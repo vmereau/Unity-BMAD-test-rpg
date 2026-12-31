@@ -49,6 +49,7 @@
 | `ClockNightLight` | Fades a light + glow quads by night level from `GameClock.Active` → `FACT_OBJECTS.md` |
 | `BuriedLight` | An always-on lamp under the ground, out while the camera is above its rooms → `FACT_OBJECTS.md` |
 | `InteriorDaylight` | Day spots and look volume of a furnished building, by hour and camera distance → `FACT_OBJECTS.md` |
+| `Wildlife/BirdFlock` / `BirdFlightRules` | Birds that perch, scatter and circle; scenery only → `FACT_OBJECTS.md` |
 | `SiteShadowBudget` | Shadows only for the nearest lamps, up to what the shadow atlas holds; one per region → `FACT_OBJECTS.md` |
 | `WalkUp` / `WalkUpConfigSO` | Plain walk to a ladder, door or seat, and its tuning; moved by `Player/PlayerWalkUp` → `INTERACTION.md` → Doors |
 | `DoorSwing` / `IDoorOpener` | **`DoorSwing` pure.** Which way a leaf turns and where the hand pushes; who walks up to it → `INTERACTION.md` |

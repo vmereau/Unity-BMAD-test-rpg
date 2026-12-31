@@ -112,8 +112,23 @@ tone: dry, close, weighty, no music, no reverb tail unless stated.
 | `OxSnort` | 1 s | a single ox blowing air through its wide wet nostrils, one soft breathy snort, short, close mic, dry, no moo, no reverb, no music |
 | `OxEat` | 3 s | an ox eating dry hay, a tuft pulled loose then three or four slow heavy grinding chews, about three seconds, close mic, dry, quiet, no moo, no reverb, no music |
 | `OxDeath` | 3 s | a dying ox, one long low groaning bellow that weakens into a last breath, then the dull heavy thud of a big animal falling on straw, about three seconds, close mic, dry, no reverb, no music, no other animals |
+| `RavenCall` | 2.5 s | a single raven croaking two or three deep hoarse calls outdoors in the mountains, natural, slight open air distance, no other birds, no wind, no music |
+| `RavenTakeOff` | 2 s | three or four large ravens taking off at once from the ground, sudden burst of heavy wing flaps moving away, no calls, no voices, no music, dry outdoors |
+| `EagleCall` | 3.5 s | golden eagle calling high above a mountain valley, two thin high yelping cries, far away, faint natural echo, no other birds, no music |
+| `Songbird` | 3 s | one small mountain songbird, a short thin twittering phrase then silence, late autumn, sparse, natural field recording at some distance, no other birds, no wind, no music |
+| `OwlHoot` | 4 s | a single owl hooting at night in a mountain forest, slow deep hoots, distant, quiet, no other animals, no wind, no music |
+| `RockTrickle` | 4 s | a few small stones coming loose and trickling down a rocky mountain slope, distant, light clicks and rattle fading out, no voices, no music (`world/SFX_RockFall_N`) |
+| `HareSqueal` | 1 s | a hare squealing once when caught, one short thin high-pitched cry, instant attack, close mic, dry, no reverb, no music, no other animals |
+| `HareBolt` | 1 s | a hare bolting through dry grass, a quick burst of light soft paw thuds and grass rustle moving away, dry, outdoors, no voice, no music |
+| *loop* `SFX_WindPass_Loop` | 30 s | cold steady wind over a high mountain pass, low airy roar with slow soft swells passing over bare rock, wide open nordic mountains, constant, no whistling, no birds, no voices, no music, seamless ambience loop |
+| *loop* `SFX_WindValley_Loop` | 30 s | light breeze in an autumn valley, dry grass and sparse leaves rustling softly, faint far wind, very quiet and calm, no birds, no insects, no voices, no music, seamless ambience loop |
+| *loop* `SFX_Torrent_Loop` | 25 s | mountain torrent rushing between boulders at the bottom of a deep rock gorge, full constant white water roar with splashes, slight stone echo, no birds, no voices, no music, seamless loop |
+| *loop* `SFX_Brook_Loop` | 20 s | small clear mountain brook trickling over pebbles, gentle bubbling, close mic, constant, no birds, no voices, no music, seamless loop |
 | `NpcFinisherTell` | 1 s | a man's single short forceful effort grunt as he swings a heavy blow, deep, from the chest, exertion, not pain, instant attack, very short, close mic, dry, no words, no reverb, no music, no impact |
 | `NpcKickTell` | 1 s | heavy leather boot sole grinding and scraping backwards across gritty dirt, one quick rough scrape lasting a third of a second, ending in a sharp flap of thick cloth, close mic, dry, foley, no footsteps, no voice, no reverb, no music (takes 4–6, in the cue). Takes 1–3 (boot scrape + cloth snap + breath) gave a 0.1 s tick, not a scrape: not in the cue |
+
+Loops (prompt influence 0.5, model `eleven_text_to_sound_v3` with its loop option, `world/`): mono, **Vorbis, Compressed In Memory**, no cue: an `AmbientLoop` plays the clip
+directly (`Scripts/Audio/CLAUDE.md` → Ambience). Never trim their onsets: it would break the loop.
 
 The NPC heavy-blow warnings (`humanoids/combat/`) came with 0.13–0.55 s of silence: their `_Trim` files start on the sound, last at most 0.6 s and are
 levelled by script (gain x0.7–8.3). **Don't run *Trim Clip Onsets* on them**: it would overwrite them with unlevelled ones.
