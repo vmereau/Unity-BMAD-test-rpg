@@ -63,6 +63,10 @@ namespace Game.World
         [Tooltip("Where the tent mate waits for the escort (snapped there when the arrival starts).")]
         [SerializeField] private Transform _tentMateSpot;
 
+        [Header("Before it")]
+        [Tooltip("Optional: the opening on the mountain pass. The arrival waits until it is over.")]
+        [SerializeField] private PassOpening _opening;
+
         [Header("Dev")]
         [Tooltip("Editor / development builds only: SkipAll = fact set, everyone on their routines; SkipToHutEscort = start at part 2.")]
         [SerializeField] private DevStart _devStart;
@@ -191,6 +195,7 @@ namespace Game.World
                 _phase = Phase.Done;
                 return;
             }
+            if (_opening != null && _opening.isActiveAndEnabled && !_opening.IsOver) return;
             DevStart devStart = EffectiveDevStart();
             if (DevSkipAllowed && devStart == DevStart.SkipAll)
             {

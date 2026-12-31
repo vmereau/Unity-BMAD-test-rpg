@@ -1,0 +1,247 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Game.Core;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using Math = Game.Editor.World.Area1TerrainMath;
+
+namespace Game.Editor.World
+{
+    /// <summary>
+    /// The mountain pass's own terrain, west of the valley's (x -1500 to -500): heights from <see cref="Area1PassGround"/>, paint, firs
+    /// on the ledges, thin grass. It copies the valley terrain's look and layers and shares its edge sample for sample. Every run
+    /// replaces all of it: what a hand changes there goes in pass.json. It writes the valley's strip of the pass too,
+    /// the same heights <c>Build Area 1 Terrain</c> gives it (not its paint or trees).
+    /// </summary>
+    public static class Area1PassTerrain
+    {
+        private const string TAG = "[Area1PassTerrain]";
+        public const string ASSET = "Assets/_Game/Art/Terrain/MountainPassTerrain.asset";
+        private const float SIZE = 1000f, HEIGHT = 600f, MIN_Y = -30f, WEST = -1500f, SOUTH = -500f;
+        private const int ALPHA_RES = 1024, DETAIL_RES = 1024, DETAIL_PATCH = 32;
+        private const int SEED = 9041, MAX_TREES = 2600;
+        private const float TREE_CELL = 6f, TREE_STEEPEST = 40f, TREE_REACH = 260f;    // trees stand this close to a way: further off no eye gets
+        private static readonly string[] Firs = { "Wood_Fir_L_01", "Wood_Fir_L_02", "Wood_Fir_M_01", "Wood_Fir_S_01" };
+        private static readonly string[] Stones = { "Wood_Boulder_A", "Wood_Boulder_B" };
+
+        [MenuItem("Tools/World/Build Mountain Pass Ground")]
+        public static void Build()
+        {
+            Terrain valley = Area1Terrain.Valley;
+            if (EditorApplication.isPlaying || valley == null) { GameLog.Error(TAG, "Need edit mode and StartingTown open; nothing changed."); return; }
+            if (!Area1PassGround.TryLoad(out Area1PassGround pass, out string problem)) { GameLog.Error(TAG, $"{problem}; nothing changed."); return; }
+            TerrainData from = valley.terrainData;
+            if (from.heightmapResolution != pass.Resolution || !Mathf.Approximately(from.size.x, SIZE)) { GameLog.Error(TAG, "The two terrains would not match; nothing changed."); return; }
+
+            var data = AssetDatabase.LoadAssetAtPath<TerrainData>(ASSET);
+            if (data == null)
+            {
+                data = new TerrainData { name = "MountainPassTerrain" };
+                AssetDatabase.CreateAsset(data, ASSET);
+            }
+            int res = pass.Resolution;
+            data.heightmapResolution = res;
+            data.alphamapResolution = ALPHA_RES;
+            data.baseMapResolution = from.baseMapResolution;
+            data.size = new Vector3(SIZE, HEIGHT, SIZE);
+            var normalized = new float[res, res];
+            for (int z = 0; z < res; z++) for (int x = 0; x < res; x++) normalized[z, x] = (pass.West[z, x] - MIN_Y) / HEIGHT;
+            data.SetHeights(0, 0, normalized);
+            // The valley's own strip of the pass, as a terrain run writes it: both sides of the shared edge change together.
+            float[,] east = from.GetHeights(0, 0, res, res);
+            for (int z = 0; z < res; z++) for (int x = 0; x < res; x++) east[z, x] = east[z, x] * HEIGHT + MIN_Y;
+            pass.Apply(east);
+            for (int z = 0; z < res; z++) for (int x = 0; x < res; x++) east[z, x] = (east[z, x] - MIN_Y) / HEIGHT;
+            from.SetHeights(0, 0, east);
+            from.SetTreeInstances(from.treeInstances, true);
+            EditorUtility.SetDirty(from);
+            data.terrainLayers = from.terrainLayers;
+            data.SetAlphamaps(0, 0, Paint(pass, from.terrainLayers.Length));
+            Plant(pass, data, from);
+
+            Terrain terrain = Area1Terrain.Pass;
+            if (terrain == null)
+            {
+                GameObject made = Terrain.CreateTerrainGameObject(data);
+                made.name = Area1Terrain.PASS;
+                EditorSceneManager.MoveGameObjectToScene(made, valley.gameObject.scene);
+                made.transform.SetSiblingIndex(valley.transform.GetSiblingIndex() + 1);
+                terrain = made.GetComponent<Terrain>();
+            }
+            EditorUtility.CopySerialized(valley, terrain);
+            terrain.terrainData = data;
+            var collider = terrain.GetComponent<TerrainCollider>();
+            EditorUtility.CopySerialized(valley.GetComponent<TerrainCollider>(), collider);
+            collider.terrainData = data;
+            terrain.gameObject.layer = valley.gameObject.layer;
+            GameObjectUtility.SetStaticEditorFlags(terrain.gameObject, GameObjectUtility.GetStaticEditorFlags(valley.gameObject));
+            terrain.transform.position = new Vector3(WEST, MIN_Y, SOUTH);
+            terrain.Flush();
+            Terrain.SetConnectivityDirty();
+
+            EditorUtility.SetDirty(data);
+            EditorUtility.SetDirty(terrain);
+            EditorSceneManager.MarkSceneDirty(terrain.gameObject.scene);
+            AssetDatabase.SaveAssets();
+            GameLog.Info(TAG, $"Done. {data.treeInstanceCount} trees; largest step at the shared edge {Seam(from, data):F3} m.");
+        }
+
+        /// <summary>The largest difference between the two terrains along x -500.</summary>
+        public static float Seam(TerrainData valley, TerrainData pass)
+        {
+            int n = valley.heightmapResolution;
+            float[,] a = valley.GetHeights(0, 0, 1, n), b = pass.GetHeights(n - 1, 0, 1, n);
+            float most = 0f;
+            for (int z = 0; z < n; z++) most = Mathf.Max(most, Mathf.Abs(a[z, 0] - b[z, 0]) * HEIGHT);
+            return most;
+        }
+
+        private static Vector2 At(float x, float z, float step) => new Vector2(WEST + x * step, SOUTH + z * step);
+
+        private static float Height(float[,] h, Vector2 p)
+        {
+            int n = h.GetLength(0);
+            float fx = Mathf.Clamp((p.x - WEST) / SIZE * (n - 1), 0f, n - 1.001f), fz = Mathf.Clamp((p.y - SOUTH) / SIZE * (n - 1), 0f, n - 1.001f);
+            int x = (int)fx, z = (int)fz;
+            return Mathf.Lerp(Mathf.Lerp(h[z, x], h[z, x + 1], fx - x), Mathf.Lerp(h[z + 1, x], h[z + 1, x + 1], fx - x), fz - z);
+        }
+
+        private static float Slope(float[,] h, Vector2 p) =>
+            Mathf.Atan(new Vector2(Height(h, p + Vector2.right) - Height(h, p + Vector2.left), Height(h, p + Vector2.up) - Height(h, p + Vector2.down)).magnitude * 0.5f) * Mathf.Rad2Deg;
+
+        private static float Fbm(Vector2 p, float size, float shift) =>
+            (Mathf.PerlinNoise(p.x / size + 400f + shift, p.y / size + 400f + shift) * 2f + Mathf.PerlinNoise(p.x / size * 2.3f + 900f + shift, p.y / size * 2.3f + 900f)) / 3f;
+
+        // ---- paint -----------------------------------------------------------------------------------------------------------
+
+        private static float[,,] Paint(Area1PassGround pass, int layers)
+        {
+            var alpha = new float[ALPHA_RES, ALPHA_RES, layers];
+            float step = SIZE / ALPHA_RES;
+            for (int z = 0; z < ALPHA_RES; z++)
+                for (int x = 0; x < ALPHA_RES; x++)
+                {
+                    Vector2 p = At(x + 0.5f, z + 0.5f, step);
+                    var w = new float[layers];
+                    w[0] = 1f;
+                    Weigh(pass, p, Height(pass.West, p), Slope(pass.West, p), (layer, share) => Math.BlendLayer(w, layer, share), false);
+                    float total = w.Sum();
+                    for (int l = 0; l < layers; l++) alpha[z, x, l] = w[l] / total;
+                }
+            return alpha;
+        }
+
+        /// <summary>
+        /// The pass's paint at one spot, over what lies there: rock walls with soil on their ledges, a stony stream bed with wet
+        /// edges, the slide's raw earth, trodden shelves, then the road. In the valley (<paramref name="own"/>) its own paint stays
+        /// between them.
+        /// </summary>
+        internal static void Weigh(Area1PassGround pass, Vector2 p, float height, float slope, Action<int, float> blend, bool own)
+        {
+            float patch = Fbm(p, 14f, 0f), fine = Fbm(p, 5f, 60f);
+            float rock = Math.Ramp(slope, 34f, 45f);
+            if (!own)
+            {
+                blend(Area1TerrainBuilder.TRODDEN_LAYER, 0.35f + 0.5f * patch);
+                blend(Area1TerrainBuilder.STONY_LAYER, Math.Ramp(fine + slope * 0.008f, 0.62f, 0.9f) * 0.8f);
+            }
+            blend(Area1TerrainBuilder.ROCK_LAYER, Mathf.Max(rock, own ? 0f : Math.Ramp(height + patch * 25f, 95f, 135f) * 0.8f));
+            if (slope < 62f) blend(Area1TerrainBuilder.STONY_LAYER, rock * Math.Ramp(fine, 0.5f, 0.68f) * 0.6f);
+
+            float gorge = pass.GorgeDistance(p);
+            if (gorge < 22f && height < 3f)
+            {
+                blend(Area1TerrainBuilder.STONY_LAYER, 1f - Math.Ramp(slope, 40f, 55f));
+                blend(Area1TerrainBuilder.WET_LAYER, (1f - Math.Ramp(gorge, 2f, 7f)) * (0.35f + 0.5f * patch));
+            }
+            float slide = pass.SlideDistance(p);
+            if (slide < 44f && p.x > -540f)
+            {
+                float raw = 1f - Math.Ramp(slide, 26f, 44f);
+                blend(Area1TerrainBuilder.MUD_LAYER, raw * 0.9f);
+                blend(Area1TerrainBuilder.STONY_LAYER, raw * Math.Ramp(fine, 0.42f, 0.6f) * 0.85f);
+            }
+
+            float shelf = pass.ShelfDistance(p, out string id);
+            if (shelf < 3f)
+            {
+                float worn = 1f - Math.Ramp(shelf + patch * 2f, 0.5f, 3f);
+                blend(id == "pass-ruins" ? Area1TerrainBuilder.STONY_LAYER : Area1TerrainBuilder.TRODDEN_LAYER, worn * (0.45f + 0.5f * patch));
+                if (id == "pass-night-camp") blend(Area1TerrainBuilder.MUD_LAYER, worn * Math.Ramp(fine, 0.45f, 0.65f) * 0.7f);
+            }
+            float way = pass.WayDistance(p), road = pass.RoadDistance(p);
+            if (way < 1.5f) blend(Area1TerrainBuilder.TRODDEN_LAYER, 1f - Math.Ramp(way + (fine - 0.5f), 0f, 1.2f));
+            if (road < 2.5f) blend(Area1TerrainBuilder.ROAD_LAYER, 1f - Math.Ramp(road + (fine - 0.5f) * 1.5f, 0f, 1.8f));
+        }
+
+        // ---- trees and grass ---------------------------------------------------------------------------------------------------
+
+        private static void Plant(Area1PassGround pass, TerrainData data, TerrainData from)
+        {
+            string[] names = Firs.Concat(Stones).ToArray();
+            data.SetTreeInstances(Array.Empty<TreeInstance>(), false);
+            data.treePrototypes = names.Select(n => from.treePrototypes.First(p => p.prefab.name == n)).ToArray();
+
+            var random = new System.Random(SEED);
+            float Roll() => (float)random.NextDouble();
+            var trees = new List<TreeInstance>();
+            for (float cz = -150f; cz < 330f; cz += TREE_CELL)
+                for (float cx = -1000f; cx < -502f; cx += TREE_CELL)
+                {
+                    // Every draw first, so that a refused cell doesn't shift the next one's.
+                    var p = new Vector2(Mathf.Min(cx + Roll() * TREE_CELL, -502f), cz + Roll() * TREE_CELL);
+                    float roll = Roll(), kind = Roll(), size = 0.75f + Roll() * 0.45f, spin = Roll() * Mathf.PI * 2f;
+                    float height = Height(pass.West, p), slope = Slope(pass.West, p), way = pass.WayDistance(p);
+                    if (way > TREE_REACH || slope > TREE_STEEPEST || height > 175f || pass.TreeFree(p, height, 0f)) continue;
+                    if (height < 12f && pass.GorgeDistance(p) < 24f) continue;   // the stream's bed stays open
+                    float clump = Fbm(p, 38f, 20f);
+                    if (roll > (clump > 0.52f ? 0.8f : 0.2f)) continue;
+                    bool stone = kind > 0.9f || slope > 34f && kind > 0.6f;
+                    int index = stone ? Firs.Length + (kind > 0.95f ? 1 : 0) : way < 10f ? 2 + (kind > 0.45f ? 1 : 0) : kind < 0.35f ? 0 : kind < 0.65f ? 1 : kind < 0.8f ? 2 : 3;
+                    trees.Add(new TreeInstance
+                    {
+                        position = new Vector3((p.x - WEST) / SIZE, 0f, (p.y - SOUTH) / SIZE), prototypeIndex = index, heightScale = size, widthScale = size,
+                        rotation = spin, color = Color.white, lightmapColor = Color.white,
+                    });
+                }
+            if (trees.Count > MAX_TREES) GameLog.Error(TAG, $"{trees.Count} trees, over {MAX_TREES}.");
+            data.SetTreeInstances(trees.ToArray(), true);
+
+            data.SetDetailResolution(DETAIL_RES, DETAIL_PATCH);
+            data.SetDetailScatterMode(from.detailScatterMode);
+            data.detailPrototypes = from.detailPrototypes;
+            float step = SIZE / DETAIL_RES;
+            // Fallen needles lie under a tree and nowhere else: on open ground each patch reads as a disc.
+            var underTree = new bool[DETAIL_RES, DETAIL_RES];
+            foreach (TreeInstance tree in trees)
+            {
+                if (tree.prototypeIndex >= Firs.Length) continue;
+                int tx = Mathf.FloorToInt(tree.position.x * DETAIL_RES), tz = Mathf.FloorToInt(tree.position.z * DETAIL_RES);
+                for (int z = Mathf.Max(tz - 2, 0); z <= Mathf.Min(tz + 2, DETAIL_RES - 1); z++)
+                    for (int x = Mathf.Max(tx - 2, 0); x <= Mathf.Min(tx + 2, DETAIL_RES - 1); x++)
+                        underTree[z, x] = true;
+            }
+            string[] cover = from.detailPrototypes.Select(d => d.prototype != null ? d.prototype.name : "").ToArray();
+            for (int layer = 0; layer < cover.Length; layer++)
+            {
+                float most = cover[layer] switch { "GrassStraw" => 1f, "Under_Straw" => 0.6f, "Under_FernBrown" => 0.18f, "Under_Needles" => 0.5f, "SM_WildGrass_03Foliage" => 0.35f, _ => 0f };
+                if (most <= 0f) continue;
+                var map = new int[DETAIL_RES, DETAIL_RES];
+                int full = from.detailScatterMode == DetailScatterMode.CoverageMode ? 160 : 3;
+                for (int z = 340; z < 860; z++)
+                    for (int x = 520; x < DETAIL_RES; x++)
+                    {
+                        Vector2 p = At(x + 0.5f, z + 0.5f, step);
+                        float height = Height(pass.West, p);
+                        if (height < 2f || height > 110f || pass.WayDistance(p) < 0.6f || Slope(pass.West, p) > 36f) continue;
+                        if (cover[layer] == "Under_Needles" && (!underTree[z, x] || pass.ShelfDistance(p, out _) < 3f)) continue;
+                        float share = Math.Ramp(Fbm(p, 9f, layer * 17f), 0.48f, 0.72f) * most * (pass.ShelfDistance(p, out _) < 0f ? 0.25f : 1f);
+                        map[z, x] = Mathf.RoundToInt(share * full);
+                    }
+                data.SetDetailLayer(0, 0, layer, map);
+            }
+        }
+    }
+}

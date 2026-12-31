@@ -128,7 +128,7 @@ namespace Game.Editor.NPCs
         private static string Tone(CampCast.Member man) => $"{TONES}/Tone_{man.Tone}.asset";
         private static string Voice(CampCast.Member man) => $"{VOICES}/Voice_{man.Voice}.asset";
 
-        private static void Entity(CampCast.Member man, List<string> report)
+        internal static void Entity(CampCast.Member man, List<string> report)
         {
             var fact = Asset<KilledFact>(FactPath(man), f => f.Init(Guid.NewGuid().ToString()), report);
             var npc = AssetDatabase.LoadAssetAtPath<NPCEntity>(man.AssetPath);
@@ -293,7 +293,7 @@ namespace Game.Editor.NPCs
             if (reference.objectReferenceValue == null) reference.objectReferenceValue = value;
         }
 
-        private static T Asset<T>(string path, Action<T> set, List<string> report) where T : ScriptableObject
+        internal static T Asset<T>(string path, Action<T> set, List<string> report) where T : ScriptableObject
         {
             var asset = AssetDatabase.LoadAssetAtPath<T>(path);
             if (asset != null) return asset;
@@ -310,7 +310,7 @@ namespace Game.Editor.NPCs
             if (AssetDatabase.LoadAssetAtPath<T>(path) == null) missing.Add(path);
         }
 
-        private static void EnsureFolder(string assetPath)
+        internal static void EnsureFolder(string assetPath)
         {
             string folder = Path.GetDirectoryName(assetPath).Replace('\\', '/');
             if (AssetDatabase.IsValidFolder(folder)) return;

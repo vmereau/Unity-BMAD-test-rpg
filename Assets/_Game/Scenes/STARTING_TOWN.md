@@ -116,7 +116,7 @@ Each worker district has one ground shape and one way of building. Shapes: `camp
 Built by Camp Edge (`Editor/World/CLAUDE.md` → Camp Edge for the procedure).
 
 - The ring has four open gaps, plus the warehouse doors as a guarded way through: arrival (−38.4, 36.3, open towers, no
-  blocker: `PassBlocker` is the story lock), wood (−51, 5.6), quarry (55.8, −5.8) and `RampGate` (−6.9, −51). The hill
+  blocker: the road beyond it climbs to the mountain pass, below), wood (−51, 5.6), quarry (55.8, −5.8) and `RampGate` (−6.9, −51). The hill
   closes it on the south (see **Fort hill**). The way to the bridge now passes a fifth opening, the `WildernessGate`
   (see **Lakeside**).
 - Since `spec-area-1-camp-gates` all six are generated prefabs in movable pieces: twin log towers with a gangway at

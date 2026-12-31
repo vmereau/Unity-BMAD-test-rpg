@@ -101,6 +101,12 @@ tone: dry, close, weighty, no music, no reverb tail unless stated.
 | `WolfAttack` | 1 s | large wolf attack, one vicious snapping bark-snarl as it lunges to bite, instant attack, very short, close mic, dry, no reverb, no music, no howl |
 | `RatAttack` | 1 s | giant rat attack, one sharp aggressive squeak as it leaps to bite, high pitched and raspy, instant attack, very short, close mic, dry, no reverb, no music |
 | `SpiderAttack` | 1 s | giant spider attack, one fast burst of hard chitin clicks ending in a sharp dry rasp as it strikes, instant attack, very short, close mic, dry, no reverb, no music |
+| `GoblinWarning` | 2 s | small goblin threat snarl, hoarse nasal growl rising into a spitting hiss through crooked teeth, one burst, creature, close mic, dry, no words, no reverb, no music |
+| `GoblinAttack` | 1 s | small goblin attack cry, one sharp raspy yelping screech as it lunges to strike, instant attack, very short, creature, close mic, dry, no words, no reverb, no music, no weapon sound |
+| `GoblinHurt` | 1 s | small goblin hurt by a blow, one short pained nasal squeal, raspy, instant attack, very short, creature, close mic, dry, no words, no reverb, no music, no impact sound |
+| `StoneBreak` | 3 s | old stone bridge slab giving way, sudden loud crack of masonry, heavy stone blocks grinding and breaking loose, gravel and dust pouring down, then silence, close mic, dry, no voice, no music (`world/`, two takes) |
+| `StoneCrash` | 4 s | heavy stone blocks crashing onto rocks far below in a deep mountain gorge, distant dull boom and rolling echo, a few loose stones rattling after, no voice, no music (`world/`, two takes) |
+| `GateSwing` | 3.5 s | large heavy wooden medieval gate swinging on iron hinges, slow deep creak, then the two leaves shutting with a dull wooden thud and an iron bar dropping, close mic, dry, no voice, no music (`world/`, two takes) |
 | `OxHurt` | 1 s | a single ox hurt by a blow, one short loud pained bellow, deep and hoarse, instant attack, about one second, close mic, dry, no reverb, no music, no impact sound, no other animals — takes too weak: the clips are cut from the first second of the `OxDeath` takes, pitched ×1.12 |
 | `OxMoo` | 2 s | a single calm ox giving one low quiet moo, deep chest, unhurried, about two seconds, dry, no reverb, no music, no birds, no other animals |
 | `OxSnort` | 1 s | a single ox blowing air through its wide wet nostrils, one soft breathy snort, short, close mic, dry, no moo, no reverb, no music |

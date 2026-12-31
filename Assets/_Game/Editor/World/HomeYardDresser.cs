@@ -929,7 +929,7 @@ namespace Game.Editor.World
         /// A bark pole standing on <paramref name="foot"/>, from the roof-pole model: solid for the player (thin capsule)
         /// and, being too thin for the bake to cut, closed to agents by a Not Walkable volume around its foot.
         /// </summary>
-        private static void Pole(Transform parent, Vector3 foot, float height, string name)
+        internal static void Pole(Transform parent, Vector3 foot, float height, string name)
         {
             Transform pole = Model(WorkerHutKitBuilder.ROOF_POLE, parent, foot + Vector3.up * (height * 0.5f), 0f, name);
             if (pole == null) return;
@@ -951,7 +951,7 @@ namespace Game.Editor.World
         }
 
         /// <summary>A generated cloth or rope mesh, saved as an asset, under <paramref name="parent"/> at its origin.</summary>
-        private static void Cloth(Transform parent, string name, Mesh mesh, bool patched)
+        internal static void Cloth(Transform parent, string name, Mesh mesh, bool patched)
         {
             string assetName = mesh.name;
             Mesh saved = CampClothMesh.Save(mesh, assetName);
@@ -1104,7 +1104,7 @@ namespace Game.Editor.World
             return renderer;
         }
 
-        private static Transform Prop(string kitName, Transform parent, Vector3 local, float yaw, float scale, string name, bool solid = false)
+        internal static Transform Prop(string kitName, Transform parent, Vector3 local, float yaw, float scale, string name, bool solid = false)
         {
             Transform prop = WorkerHutKitBuilder.Piece(kitName, parent, local);
             prop.localRotation = Quaternion.Euler(0f, yaw, 0f);

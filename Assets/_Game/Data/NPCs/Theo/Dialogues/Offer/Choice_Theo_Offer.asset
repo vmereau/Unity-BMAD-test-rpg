@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
+  m_Name: Choice_Theo_Offer
+  m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
+  text: Can I ask you something? I'm Theo. Do you see the ruins on the other side? They're from the old people, and nobody ever goes there. I want to have a look before we leave. Will you come with me? I don't like going alone.
+  nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
+  _id: dfc9200c22a803c4a98062a8740b3585
+  choices:
+  - text: I'll come with you.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: 4ebe1d77cf2c33d42b87989b8f8a9f30, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 11400000, guid: c55f502d015cdd743a49970f640c37b8, type: 2}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    requiredCount: 0
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    hideGoodsLabel: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: Is the bridge safe?
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: d59f52a850e2f1d4c80cf0a9bc703bf0, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    requiredCount: 0
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    hideGoodsLabel: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: Why do you want to go there?
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: ba3d7f9d832a597429301e7c543caa32, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 11400000, guid: 21a6412c343ee7d4dadeecbc7071afbf, type: 2}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    requiredCount: 0
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    hideGoodsLabel: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: Don't go. The bridge is closed.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: c5f3e7195a9f9464f875da97725a8c0e, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 11400000, guid: f2218bf64a73c4e44b3519fe670111ca, type: 2}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    requiredCount: 0
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    hideGoodsLabel: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: Not now.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    closesDialogue: 0
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    requiredCount: 0
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    hideGoodsLabel: 0
+    signal: {fileID: 0}
+    factionActs: []

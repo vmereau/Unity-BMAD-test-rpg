@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3fb8773ec682f14cbe904cd3c6f06d8, type: 3}
+  m_Name: Document_TheosLetter
+  m_EditorClassIdentifier: Game::Game.Inventory.DocumentSO
+  _look: 0
+  _hand: 0
+  _heading: 
+  _pages:
+  - 'Papa,
+
+
+    Aunt Berthe is writing this for me because I can''t write yet. I can write my name, and I will do that at the end.
+
+
+    The cat sleeps on your side of the bed now. You said there are old houses in the mountains where nobody lives. Please bring me a piece of one. A small one, so that it fits in your bag. I made a place for it next to my bed.
+
+
+    Aunt Berthe says you are coming home in spring. By then I can read, and I will read to you.'
+  _signature: LISE

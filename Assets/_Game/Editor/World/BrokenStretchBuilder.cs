@@ -67,7 +67,7 @@ namespace Game.Editor.World
         [MenuItem("Tools/World/Sink Area 1 Broken Stretch Ground")]
         public static void SinkGround()
         {
-            Terrain terrain = Terrain.activeTerrain;
+            Terrain terrain = Area1Terrain.Valley;
             GameObject blockout = GameObject.Find(BLOCKOUT_ROOT);
             if (EditorApplication.isPlaying || terrain == null || blockout == null || blockout.scene != terrain.gameObject.scene)
             {

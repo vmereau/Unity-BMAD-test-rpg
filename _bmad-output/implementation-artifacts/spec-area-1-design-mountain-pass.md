@@ -2,7 +2,7 @@
 title: 'Area 1: the mountain pass and its gorge'
 type: 'feature'
 created: '2026-12-30'
-status: 'ready-for-dev'
+status: 'in-progress'
 baseline_commit: 'a70ca1214bafea53d38237b4e6eb822ad79f54e8'
 context:
   - '{project-root}/docs/World/Story/introduction.md'
@@ -124,17 +124,18 @@ slab, gallery, hidden stair), ruins and goblins' room, two wagons, rubble of the
 ## Tasks & Acceptance
 
 **Phase 1, plan (no terrain run, no scene change):**
-- [ ] `docs/World/Areas/area-001/pass.json` (new) -- road, gorge, sites, slide, as data
-- [ ] `spatial.json` -- V8, its sightlines to the camp square, the gate and the fort tower, a landmark for the stone bridge; the target `West pass` moved onto the new road
-- [ ] `layout.json`, `valley.json` -- drafts kept beside the real files until phase 2, because another session's terrain run would build them; planner updated
-- [ ] `area_views.py` and a planner for the pass -- read two terrains and test the drafts
-- [ ] **Pause:** plan, checks, exact list of trees felled
+- [x] `docs/World/Areas/area-001/pass.json` (new) -- road, gorge, sites, slide, as data
+- [x] `spatial.json` -- V8, its sightlines to the camp square, the gate and the fort tower, a landmark for the stone bridge; the target `West pass` moved onto the new road
+- [x] `layout.json`, `valley.json` -- drafts kept beside the real files until phase 2, because another session's terrain run would build them; planner updated
+- [x] `area_views.py` and a planner for the pass -- read two terrains and test the drafts
+- [x] **Pause:** plan, checks, exact list of trees felled
 
 **Phase 2, build:**
-- [ ] Capture the sculpt and paint, then the valley's changes, the pass's terrain tool and its tests
-- [ ] Massing, water on both sides of the slide, local fog; remove `PassBlocker`
+- [x] Capture the sculpt and paint, then the valley's changes, the pass's terrain tool and its tests
+- [x] Massing, water on both sides of the slide; `PassBlocker` removed
+- [x] Local fog in the gorge
 - [ ] Terrain → Camp Edge → Sites → ground tools if touched → rebake (read *A Sites run today loses hand work* first)
-- [ ] Captures by day and at 23:00, walk tests, frame cost; **pause**
+- [ ] Captures by day and at 23:00, walk tests, frame cost (done 2026-12-30); **pause**: the user's verdict
 - [ ] Docs named in `/world:design-area` Step 6
 
 **Acceptance Criteria:**
@@ -170,6 +171,17 @@ For `/world:build-site`, in this order: night camp; old bridge and ruins (after 
   first meant to be impassable, now has a way over it on foot: my choice for how the player gets there.
 
 ## Spec Change Log
+
+- 2026-12-30: the user asked for every phase in a row, without the two pauses, up to a first playable pass from a new game to the camp's gate, and allowed the existing assets and Tripo / ElevenLabs credits. The verdict on plan, ground and massing comes with that review.
+- 2026-12-30: `valley.json` did not need to change. The valley's west end is shaped by the pass's own data (`pass.json` -> `pass-ground.bin`), applied by both terrain runs, so the two sides cannot part.
+- 2026-12-30: the bridges, gates and ruins are modelled at once, instead of massing first (`MountainPass`, plain masonry; no choice of the ancients' style).
+
+- 2026-12-30: the opening is played through once in Play, from a new game to the arrival's first line. Fixed on the way: Theo never came over (he needed to see the player),
+  the roll call was in the dark (now 07:00), the handover hung when the player stood by the sergeant, Theo lay under water, no save before the first talk.
+- 2026-12-30: the user allowed `/world:build-site` for every site of the pass without further approval, except the ruins, which he designs himself.
+- 2026-12-30: six sites dressed from six concept paintings (120 Tripo credits): `pass-dressing.json`, `PassDresser`, `PASS_CONCEPTS.md`. Cliffs got relief (`relief` in `pass.json`)
+  and a terrain shader of their own (`Game/CliffTerrain`: no smeared rock on steep ground); `Area1PassTerrain` writes the valley's strip of the pass too, or a gap opened between the
+  two terrains. New `HazeArea` (`Scripts/Core/Time`): thinner fog at the vista, thicker in the gorge. No new way out over the rocks; opening replayed after the bake.
 
 ## Verification
 

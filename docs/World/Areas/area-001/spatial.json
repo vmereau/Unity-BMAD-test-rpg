@@ -128,6 +128,24 @@
       "y": 20.5,
       "tier": "local",
       "status": "exists"
+    },
+    {
+      "id": "L15",
+      "name": "Stone bridge",
+      "x": -598,
+      "z": 108,
+      "y": 59.5,
+      "tier": "secondary",
+      "status": "planned"
+    },
+    {
+      "id": "L16",
+      "name": "Ruins across the gorge",
+      "x": -673,
+      "z": 60,
+      "y": 66,
+      "tier": "local",
+      "status": "planned"
     }
   ],
   "vistas": [
@@ -249,6 +267,24 @@
         "Charcoal smoke"
       ],
       "note": "A ledge reached by an 11.5 m ladder (massing built 2026-12-26). Seen from the fort tower too, so no light may burn there."
+    },
+    {
+      "id": "V8",
+      "name": "The corner",
+      "x": -330,
+      "z": 37,
+      "eye": 1.7,
+      "status": "planned",
+      "order": "arrival",
+      "clear": 8,
+      "reveals": [
+        "Camp square",
+        "Arrival gate",
+        "Fort tower",
+        "Old watchtower, NW plateau",
+        "East waterfall (river source)"
+      ],
+      "note": "On the pass road, y 49: ground planned in pass.json, so run area_views.py with --pass. Docks and lake need the rock beside it, 4 m higher."
     }
   ],
   "overlooks": [
@@ -347,6 +383,21 @@
       "z": -2.2,
       "eye": 3.6,
       "status": "exists"
+    },
+    {
+      "id": "O13",
+      "name": "The corner's rock",
+      "x": -324,
+      "z": 35,
+      "y": 54.7,
+      "status": "planned",
+      "reveals": [
+        "Docks",
+        "Lake",
+        "Camp square",
+        "Wood camp",
+        "Ruins arch and tower"
+      ]
     }
   ],
   "targets": [
@@ -425,7 +476,7 @@
     {
       "name": "West pass",
       "x": -400,
-      "z": 90,
+      "z": 85,
       "above": 2
     },
     {
@@ -451,6 +502,12 @@
       "x": -296,
       "z": 304,
       "above": 2
+    },
+    {
+      "name": "Landslide",
+      "x": -471,
+      "z": 128,
+      "y": 12
     }
   ],
   "sightlines": [
@@ -711,6 +768,61 @@
       "to": "The Halt's fall",
       "status": "exists",
       "why": "Up the stream: white water in the rock says the way goes on, before the door shows."
+    },
+    {
+      "id": "S24",
+      "from": [
+        -330,
+        37
+      ],
+      "eye": 1.7,
+      "to": "Camp square",
+      "status": "planned",
+      "why": "The first sight of the camp, from the convoy's road. Planned ground: --pass."
+    },
+    {
+      "id": "S25",
+      "from": [
+        -330,
+        37
+      ],
+      "eye": 1.7,
+      "to": "Arrival gate",
+      "status": "planned",
+      "why": "Where the road goes. Planned ground: --pass."
+    },
+    {
+      "id": "S26",
+      "from": [
+        -330,
+        37
+      ],
+      "eye": 1.7,
+      "to": "Fort tower",
+      "status": "planned",
+      "why": "The Company's hold over the camp, in one look. Planned ground: --pass."
+    },
+    {
+      "id": "S27",
+      "from": [
+        -665,
+        164
+      ],
+      "eye": 1.7,
+      "to": "Ruins across the gorge",
+      "status": "planned",
+      "why": "The ruins draw the player and the worker from the night camp. Planned ground: --pass."
+    },
+    {
+      "id": "S28",
+      "from": [
+        -479,
+        80
+      ],
+      "eye": 1.7,
+      "to": "Landslide",
+      "status": "planned",
+      "why": "Why the convoy took the road: the river is blocked. Planned ground: --pass."
     }
   ],
   "hidden": [

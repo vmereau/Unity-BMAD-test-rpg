@@ -102,7 +102,7 @@ namespace Game.Editor.World
 
         // The last three are painted only by CampGroundPainter (same order as CampGroundRules); this tool leaves them at 0.
         private enum Layer { Grass, Mud, Road, Cobble, Rock, Trodden, WetMud, Stony, Count }
-        internal const int MUD_LAYER = (int)Layer.Mud;   // for tools that paint the live terrain
+        internal const int MUD_LAYER = (int)Layer.Mud, ROAD_LAYER = (int)Layer.Road, ROCK_LAYER = (int)Layer.Rock, TRODDEN_LAYER = (int)Layer.Trodden, WET_LAYER = (int)Layer.WetMud, STONY_LAYER = (int)Layer.Stony;   // for tools that paint the live terrain
 
         private readonly struct Shape
         {
@@ -191,6 +191,7 @@ namespace Game.Editor.World
             public Area1ValleyRules Valley;       // never null; a part that can't be read is left out
             public bool ValleyLeftOut;            // ... and then a capture would store its missing shape as a hand edit
             public List<Area1HollowRules> Hollows = new List<Area1HollowRules>();   // hidden plateaus cut into the wall (wilds.json), after the valley
+            public Area1PassGround Pass;          // the mountain pass's ground, last of all: absolute heights west of x -232
             public bool HollowLeftOut;            // one can't be read: a capture would store its missing cut as a hand edit
         }
 
@@ -203,7 +204,7 @@ namespace Game.Editor.World
                 return;
             }
 
-            Terrain terrain = Terrain.activeTerrain;
+            Terrain terrain = Area1Terrain.Valley;
             if (terrain == null || terrain.terrainData == null)
             {
                 GameLog.Error(TAG, "No active terrain.");
@@ -382,7 +383,7 @@ namespace Game.Editor.World
         [MenuItem("Tools/World/Capture Area 1 Terrain Sculpt")]
         public static void CaptureSculpt()
         {
-            Terrain terrain = Terrain.activeTerrain;
+            Terrain terrain = Area1Terrain.Valley;
             TerrainData source = AssetDatabase.LoadAssetAtPath<TerrainData>(SOURCE_ASSET);
             if (EditorApplication.isPlaying || terrain == null || source == null || terrain.terrainData.heightmapResolution != HEIGHT_RES)
             {
@@ -527,6 +528,11 @@ namespace Game.Editor.World
                 for (int z = 0; z < HEIGHT_RES; z++)
                     for (int x = 0; x < HEIGHT_RES; x++)
                         heights[z, x] = hollow.Height(World(x, z), heights[z, x]);
+            // The mountain pass reaches into the valley's west end: its ground replaces what is there, and its road is a road.
+            layout.Pass.Apply(heights);
+            for (int z = 0; z < HEIGHT_RES; z++)
+                for (int x = 0; x < HEIGHT_RES && World(x, 0).x < -200f; x++)
+                    if (layout.Pass.InValley(World(x, z))) roadDistance[z, x] = layout.Pass.RoadDistance(World(x, z));
             return heights;
         }
 
@@ -630,7 +636,7 @@ namespace Game.Editor.World
         /// </summary>
         private static bool TryLoadUnderlay(Layout layout, out string problem)
         {
-            problem = null;
+            if (!Area1PassGround.TryLoad(out layout.Pass, out problem)) return false;
             if (File.Exists(Area1TerrainSculpt.PathOf(Area1TerrainSculpt.BASE_FILE))
                 && !Area1TerrainSculpt.TryLoad(Area1TerrainSculpt.BASE_FILE, out layout.BaseSculpt))
             {
@@ -987,6 +993,8 @@ namespace Game.Editor.World
                         if (floor.stony > 0f) Math.BlendLayer(w, (int)Layer.Stony, floor.stony);
                     }
 
+                    if (p.x < -200f && layout.Pass.InValley(p)) Area1PassTerrain.Weigh(layout.Pass, p, height, slope, (layer, share) => Math.BlendLayer(w, layer, share), true);
+
                     float total = w.Sum();
                     for (int l = 0; l < layers; l++) alpha[z, x, l] = w[l] / total;
                 }
@@ -1097,7 +1105,7 @@ namespace Game.Editor.World
                 if (Vector2.Distance(p, center) < radius) return false;
 
             if (layout.Wilds != null && layout.Wilds.TreeFree(p)) return false;
-            if (layout.Valley.TreeFree(p)) return false;
+            if (layout.Valley.TreeFree(p) || layout.Pass.TreeFree(p, height)) return false;
             foreach (Area1HollowRules hollow in layout.Hollows) if (hollow.TreeFree(p)) return false;
 
             return Vector2.Distance(p, layout.Fire) >= 7f;

@@ -146,7 +146,7 @@ namespace Game.Editor.World
         internal static bool Dig()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode) return Refuse("Leave Play mode first");
-            Terrain terrain = Terrain.activeTerrain;
+            Terrain terrain = Area1Terrain.Valley;
             if (terrain == null || GameObject.Find(PARENT) == null) return Refuse($"Open StartingTown first: no terrain or no {PARENT}");
             TerrainData data = terrain.terrainData;
             int resolution = data.heightmapResolution;
@@ -188,7 +188,7 @@ namespace Game.Editor.World
         /// <summary>The terrain round the pit on a grid in world x, z. Run after the dig and after any sculpting there, then rerun the model script.</summary>
         internal static bool CaptureGround()
         {
-            Terrain terrain = Terrain.activeTerrain;
+            Terrain terrain = Area1Terrain.Valley;
             if (terrain == null || GameObject.Find(PARENT) == null) return Refuse($"Open StartingTown first: no terrain or no {PARENT}");
             if (!IsDug(terrain)) return Refuse("The pit is not dug yet: run Tools/World/Dig Area 1 Fight Pit first");
             int columns = Mathf.RoundToInt((GRID_MAX_X - GRID_MIN_X) / GRID_STEP) + 1;
@@ -463,7 +463,7 @@ namespace Game.Editor.World
             if (!TryRead(GuardPostBuilder.ReadParts(PARTS_PATH), out Facts facts, out string problem)) missing.Add($"{PARTS_PATH}: {problem}");
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PREFAB_PATH);
             GameObject parent = GameObject.Find(PARENT), camp = GameObject.Find(CAMP);
-            Terrain terrain = Terrain.activeTerrain;
+            Terrain terrain = Area1Terrain.Valley;
             if (prefab == null) missing.Add($"{PREFAB_PATH} (run Tools/World/Build Fight Pit Prefab)");
             if (parent == null) missing.Add(PARENT);
             if (camp == null) missing.Add(CAMP);

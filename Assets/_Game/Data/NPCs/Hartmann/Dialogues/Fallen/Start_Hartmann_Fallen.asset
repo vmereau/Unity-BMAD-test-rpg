@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac92814fd7f780849a2ffc435cc5ae4b, type: 3}
+  m_Name: Start_Hartmann_Fallen
+  m_EditorClassIdentifier: Game::Game.Dialogue.StartDialogueNode
+  text: Theo fell from the old bridge.
+  nextNode: {fileID: 11400000, guid: 8b33f782e9f20964b8eb69573209472c, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
+  _id: 262d732994c2ff24c8edbd0badbe722c
+  dialogueFact: {fileID: 11400000, guid: e8317678e75b8f14d9d7f07c1d6c2e87, type: 2}
+  shunnedAccess: 0
+  shunnedQuest: {fileID: 0}

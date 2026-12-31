@@ -1,0 +1,103 @@
+---
+title: 'Area 1 rock bridge and ledge: concept pack, then the hidden way to the ruins'
+type: 'feature'
+created: '2026-12-31'
+status: 'in-progress'
+baseline_commit: '323e006d'
+context:
+  - '{project-root}/_bmad-output/implementation-artifacts/spec-area-1-design-mountain-pass.md'
+  - '{project-root}/Assets/_Game/Prefabs/World/MountainPass/CLAUDE.md'
+  - '{project-root}/Assets/_Game/Art/Environment/Pass/PASS_CONCEPTS.md'
+  - '{project-root}/Assets/_Game/Editor/World/CLAUDE.md'
+  - '{project-root}/Assets/_Game/Scripts/World/Story/CLAUDE.md'
+  - '{project-root}/Assets/_Game/Art/ART_DIRECTION.md'
+  - '{project-root}/.claude/rules/tripo-studio.md'
+---
+
+<frozen-after-approval reason="human-owned intent — do not modify unless human renegotiates">
+
+## Intent
+
+**Problem:** The ruins of the mountain pass are reached by an ancient broken bridge, a gallery inside it and a ledge path. The user wants a more immersive way: a natural rock bridge with a hidden start, then a storm-cracked ledge where Theo falls.
+
+**Approach:** Two phases. First a concept pack: captures of the site with temporary massing shapes, image-to-image prompts and a build brief, then a pause while the artworks are generated (Tripo Studio, Claude in Chrome) and the user judges them. Then the build, from kit rocks and script-built Blender models.
+
+## Boundaries & Constraints
+
+**Always:**
+- Plan (agreed 2026-12-31, world x, z; positions read from the user's circles, good to about 4 m):
+  - **Hidden way in:** off the road at (−708, 167) to the rim at (−709, 139), a cleft 2–2.5 m wide between tall rocks, about 28 m long, 5 m down. Only the start is hidden: the arch stays visible from the night camp.
+  - **Rock arch:** (−709, 139) → (−709, 79), about 60 m, 2.5–4 m wide, uneven, no parapet, y 57 → 60, about 34 m over the fallen rock.
+  - **Broken ledge:** (−709, 79) → the ruins' corner (−690, 74), about 20 m, bending out over the drop.
+  - **Loose rock:** about (−696, 84), cracked, slightly tilted. Theo jumps on it and it falls with him; it falls under the player too. It leaves one gap of about 4 m, then two of 2–2.5 m, jumpable **both ways** before and after the fall.
+  - **Theo** hits the slope and slides to the gorge bed near (−682, 104, y −5), where his body and letter are reached from the valley.
+- **The arch and the ledge are the only way in and out of the ruins** (user, 2026-12-31). This replaces "three approaches" and "two ways in" of the pass spec, and principles 6 and 7 of the spatial doc for this place.
+- Removed: the old bridge, its gallery, slabs, fallen block, camp-end path and lantern; the ledge path from the stone bridge, which becomes steep cliff. The stone bridge, its gate and the ruins stay.
+- A fall anywhere from the arch or the ledge is over 21 m, onto rock.
+- No light on the route. Sightline S27 (camp → ruins) stays clear.
+- Theo's and Hartmann's lines, their NPC docs and `docs/World/Story/introduction.md` are updated to match (allowed by the user 2026-12-31).
+- Ground as data in `pass.json`, dressing in `pass-dressing.json`; sizes and first poses only in the pass's Blender script; built as pieces the user can move by hand.
+- Two pauses: after the concept pack; after the first build is captured by day and at night in Play. Rebake with `StartBakingSurfaces` (check for a `... 1.asset`), save the scene.
+
+**Ask First:** any image or 3D model generation (cost and plan first); any commit, including the one that must save the present pass before the build; the start of phase 2; more than 35,000 new triangles; ground changes other than the way in and the removed path; moving the night camp, the road or the ruins.
+
+**Never:** invisible walls or colliders; the ruins' design (the user's); new loot, NPCs, quests or routines; voice recordings; `generate_image` / OpenRouter; `Camera.Render` in edit mode on the planted terrain.
+
+## I/O & Edge-Case Matrix
+
+| Scenario | Input / State | Expected Output / Behavior | Error Handling |
+|----------|--------------|---------------------------|----------------|
+| Theo leads the player | Offer accepted | He walks the arch, jumps on the loose rock, falls and slides to the bed; the rock is gone | N/A |
+| Theo goes alone | Offer refused or ignored | By the roll call the rock is gone and his body lies on the bed | N/A |
+| Player jumps first | Rock still there | It gives way under them as under Theo | N/A |
+| After the fall | Rock gone, running jumps | Ruins reached and left again; a missed jump kills a 40 HP player | N/A |
+| Game loaded after the fall | Fact set | Rock gone, body in place | N/A |
+| Other ways in | Player's body searched from every place they reach | None: not the old path, the cliffs or the dressing | The check fails and names the way |
+| Prefab or place command rerun | Same inputs, or a rock moved by hand | Same poses, no duplicates; the hand pose is kept | One error naming a missing input, nothing changed |
+
+</frozen-after-approval>
+
+## Code Map
+
+- `Assets/_Game/Art/Environment/Pass/models/Source~/build_mountain_pass.py` -- `OLD`, `old_bridge()`, `slab()`, `gallery()`, `approach()` (its low wall by the ledge), `ways()`: the only source of sizes
+- `.../Source~/check_mountain_pass.py` -- walks, gap, gallery and gate tests to replace; `view_mountain_pass.py` -- views
+- `docs/World/Areas/area-001/pass.json` -- ways `pass-ledge`, `pass-old-bridge-end`; marks `pass-old-bridge`, `pass-fallen-worker`; copies in `layout.json`; `spatial.json` L16, S27
+- `Tools/World/pass_plan.py` -- line 301 needs the mark `pass-old-bridge`
+- `Assets/_Game/Editor/World/MountainPassBuilder.cs`, `PassDresser.cs` -- prefab, dressing
+- `Assets/_Game/Editor/World/PassOpeningPlacer.cs` -- Theo's way, slab trigger, his spot, lanterns (hard-coded points)
+- `Assets/_Game/Scripts/World/Story/PassOpening.cs`, `BreakingSlab.cs` -- the fall is straight down today
+- `Assets/_Game/Editor/NPCs/PassCast.cs` -- lines naming the old bridge; none is recorded
+- `Assets/Tests/EditMode/PassOpeningRulesTests.cs`
+
+## Tasks & Acceptance
+
+**Execution, phase 1 (concept pack):**
+- [ ] `Assets/_Game/Art/Artworks/Starting area/Rock bridge/refs/` -- seven captures R1–R7 (1920 × 1080) with massing shapes made in Play, nothing saved -- inputs for the artworks
+- [ ] `Assets/_Game/Art/Environment/Pass/ROCK_BRIDGE_CONCEPTS.md` -- place, questions, how to generate, colour table, template, views, build brief, empty verdict log
+- [ ] `PASS_CONCEPTS.md`, `Art/Environment/CLAUDE.md` -- pointers to the doc
+- [ ] **Pause:** artworks and the user's verdicts, build plan and list of pieces
+
+**Execution, phase 2 (build, after the user's go-ahead and the backup commit):**
+- [ ] `pass.json`, `layout.json`, `spatial.json`, `pass_plan.py` -- the way in, the removed path, the new marks -- ground
+- [ ] `build_mountain_pass.py`, `check_mountain_pass.py`, `view_mountain_pass.py` -- arch, ledge, loose rock; old bridge out; jumps checked both ways
+- [ ] `MountainPassBuilder.cs`, `pass-dressing.json` -- prefab, rocks of the cleft, moved edge stones
+- [ ] `PassOpening.cs`, `PassOpeningRules.cs`, `PassOpeningPlacer.cs` + tests -- fall along the slope, new points and trigger
+- [ ] `PassCast.cs`, Theo's and Hartmann's `CLAUDE.md`, `introduction.md` -- texts
+- [ ] Scene run in the documented order, rebake, tests, captures by day and night, **pause**, play test
+- [ ] Docs: prefab `CLAUDE.md`, `Scripts/World/Story/CLAUDE.md`, concepts doc *As built*, spatial doc, pass spec's log
+
+**Acceptance Criteria:**
+- Given the road from the passage to the camp, when the player walks it, then the way in is not seen as a path but can be found on foot, and the arch is seen from the camp.
+- Given the real player body, when every way to the ruins is searched, then only the arch and ledge lead there, both ways, before and after the fall.
+- Given the EditMode tests and `check_mountain_pass.py`, when run, then all pass and the console has no new errors.
+
+## Spec Change Log
+
+- 2026-12-31: the user approved the plan in conversation before the spec was written, with the captures and prompts to follow in the same go; phase 1 starts without a second approval. The working tree held the uncommitted pass at the start: phase 1 only adds files.
+
+## Verification
+
+**Commands:**
+- `python Tools/World/area_views.py check` -- expected: every sightline clear
+- `python Tools/World/pass_plan.py` -- expected: no failed check
+- `blender -b --factory-startup -P .../Source~/check_mountain_pass.py` -- expected: PASS

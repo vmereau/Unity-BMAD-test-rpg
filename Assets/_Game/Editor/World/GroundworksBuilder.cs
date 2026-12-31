@@ -169,7 +169,7 @@ namespace Game.Editor.World
                 GameLog.Info(TAG, $"{PARENT}/{ROOT} already stands; left as it is.");
                 return true;
             }
-            if (!CampRelief.IsDug(Terrain.activeTerrain, out string problem)) return Refuse(problem);
+            if (!CampRelief.IsDug(Area1Terrain.Valley, out string problem)) return Refuse(problem);
             Transform root = ((GameObject)PrefabUtility.InstantiatePrefab(prefab, parent.transform)).transform;
             root.name = ROOT;
             root.SetPositionAndRotation(Vector3.zero, Quaternion.identity);

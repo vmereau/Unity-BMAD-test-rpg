@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac92814fd7f780849a2ffc435cc5ae4b, type: 3}
+  m_Name: Start_Lorenz_Load
+  m_EditorClassIdentifier: Game::Game.Dialogue.StartDialogueNode
+  text: What are you carrying?
+  nextNode: {fileID: 11400000, guid: a565573e54e62a640a64e73fe6314b0c, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
+  _id: 38c8e9deccbc8fd4db4585099f4ba3a4
+  dialogueFact: {fileID: 0}
+  shunnedAccess: 0
+  shunnedQuest: {fileID: 0}

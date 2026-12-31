@@ -247,7 +247,7 @@ namespace Game.Editor.World
         /// </summary>
         internal static bool CaptureGround()
         {
-            Terrain terrain = Terrain.activeTerrain;
+            Terrain terrain = Area1Terrain.Valley;
             if (terrain == null || GameObject.Find("/Area1_Blockout/TimberYard") == null)
             {
                 GameLog.Error(TAG, "Open StartingTown first: no terrain or no TimberYard; nothing written.");

@@ -271,7 +271,7 @@ namespace Game.Editor.World
         internal static bool Run(GameObject root, bool applyEdits, out string problem)
         {
             problem = null;
-            Terrain terrain = Terrain.activeTerrain;
+            Terrain terrain = Area1Terrain.Valley;
             Material timber = AssetDatabase.LoadAssetAtPath<Material>(TIMBER);
             Material stone = AssetDatabase.LoadAssetAtPath<Material>(STONE);
             Material crop = AssetDatabase.LoadAssetAtPath<Material>(CROP);

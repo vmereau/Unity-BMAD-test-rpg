@@ -1,7 +1,7 @@
 # CLAUDE.md — Assets/_Game/Scripts/World/Story
 
 > Loaded when Claude accesses files in this folder. Scripted story sequences (`ArrivalSequence`,
-> `ArrivalSequenceRules`). Namespace: `Game.World`. Scene layout of the arrival: `Scenes/STARTING_TOWN.md` → Arrival sequence.
+> `ArrivalSequenceRules`, `PassOpening`, `PassOpeningRules`, and its `BreakingSlab` and `SwingGate`). Namespace: `Game.World`. Scene layout of the arrival: `Scenes/STARTING_TOWN.md` → Arrival sequence.
 
 ---
 
@@ -9,7 +9,7 @@
 
 - **Story sequences drive components directly.** Like `TollGate`, `ArrivalSequence` drives AI / Player / Core
   components directly (story-sequence exception to the event-channel rule: it needs synchronous status polling).
-- `SaveSystem.BlockSaving(this)` while running; nothing saved.
+- `SaveSystem.BlockSaving(this)` while running; nothing saved. `PassOpening` is the exception: it is saved and resumes.
 - Pure decisions go in a `*Rules` static class (`ArrivalSequenceRules`, `ArrivalSequenceRulesTests`).
 
 ---
@@ -47,3 +47,27 @@ fact set, guards / Hobb routines resumed. No hut wiring → warning, the arrival
 - Dev: `_devStart` (None / SkipAll / SkipToHutEscort, Editor / `Debug.isDebugBuild`; an editor play scenario other
   than Open Scenes overrides it — `PlayScenarios.ArrivalOverrideFor`, see `Scenes/CLAUDE.md` → Boot flow) or context menus
   **Dev: Skip Arrival** / **Dev: Skip to Hut Escort**.
+
+---
+
+## PassOpening / PassOpeningRules
+
+event-000 (`spec-area-1-design-mountain-pass`): a new game's evening in the convoy's camp on the mountain pass, the morning's march down and the
+handover to `ArrivalSequence` at the camp gate. Scene root `PassOpening`, data `PassOpeningSO` (`Data/World/PassOpening_Event000`). Texts and
+facts are written by `Editor/NPCs/PassCast`, people and places by `Editor/World/PassOpeningPlacer`: change those, then run their commands.
+
+- **`ArrivalSequence` waits for `PassOpening.IsOver`** (its optional `_opening`) and then starts by itself. This class never sets `Arrival_Done`.
+- **Resumed from facts, not blocked:** `StartAt` reads begun / morning / roll call / done and puts the cast back. The march starts again at the
+  lane point nearest to the player. All `Pass_*` facts but `Pass_Done` are cleared at the end.
+- **Autosaves** at the very start, after the sergeant's welcome and after the roll call (`SaveSystem.RequestAutosave`): the pass has deadly falls.
+- **Evening:** the sergeant's welcome opens by itself within `welcomeDistance`; the offer is ready after a meal, a fight or `offerPatience`, then
+  Theo comes over (`NpcApproachTalk`, `_needsSight` off: he stands with his back to the camp). Spoken to first, he opens the same topic.
+- **Theo dies in every case:** asked along he leads, jumps, `BreakingSlab` gives way; refused or ignored he is found dead at the roll call (`KillWorker`).
+  He goes on when the player is ahead of him (`WorkerGoesOn`), or a player waiting at the bridge would wait for ever.
+- **The slab breaks under the player too.** With it gone nothing crosses the old bridge: the hidden gallery and the foot ledge are the ways left.
+- **The friendly fight** ends at the first one down (`EndBrawl`); one that nobody won doesn't count and can be asked for again.
+- **Morning:** any hour from `wakeHour` starts the roll call; the clock then skips to `rollCallHour` (07:00), because the road lies in the dark before it.
+- **End of the road:** the player within `gateDistance` of the gate spot, or beside the leader once the convoy has arrived.
+- **Skip:** `PlayerPrefs "Opening.PlayedOnce"` gives later games the answer "I know this road": the night passes and he stands at the gate at `gateHour`.
+- **Dev:** every play scenario but Open Scenes and Main Menu skips it, and so does `_devSkip`. Scripts recompiled before Play clear
+  `EditorSceneManager.playModeStartScene`: without Core.unity there is no player.

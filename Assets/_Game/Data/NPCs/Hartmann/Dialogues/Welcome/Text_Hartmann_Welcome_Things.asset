@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
+  m_Name: Text_Hartmann_Welcome_Things
+  m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
+  text: On the baggage cart. It's lighter than this one, so it went ahead this morning, and your things are waiting for you down at the camp. This wagon carries tools and salt, and all of it belongs to the Company. Keep your hands off it.
+  nextNode: {fileID: 11400000, guid: a3e007b80da979f418ec7928271418ab, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
+  _id: 99623f58627f1de44b02dc8b9c627098

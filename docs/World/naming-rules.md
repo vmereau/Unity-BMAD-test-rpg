@@ -91,6 +91,10 @@ Seven names already follow the rules and stay, and the doctor keeps his given na
 | Dead field hand | Joss | **Klaas** | Klaas | Dutch |
 | Name in the old ledger | Dobb | **Denis** | Denis | French |
 | Leader in the wild | Rowan (docs only) | **Sandro** | Sandro | Italian |
+| Convoy sergeant (mountain pass) | *new* | **Hartmann** | Hartmann | German |
+| Convoy carter | *new* | **Lorenz** | Lorenz | German |
+| Convoy worker who offers a fist fight | *new* | **Viktor** | Viktor | German |
+| Convoy worker who falls from the old bridge | *new* | **Theo** (daughter **Lise**, aunt **Berthe**) | Theo | German |
 
 ### The place
 

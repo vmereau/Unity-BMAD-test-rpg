@@ -187,7 +187,7 @@ the exception goes above the everyday block. Sleep blocks can also list `otherBe
 - **`NpcApproachTalk`** (spec-arena-ebb-asks-for-his-fee; same GO as `EntityBrain`, `NPCPresence`, `EntityHealth`,
   `FactionMember`, else error + disabled): the NPC walks up to the player **once** and opens a topic itself. While
   `_condition` is true and `_played` false, the player within `_noticeRadius` (flat, ±3 m height) and seen
-  (`EntityBrain.SeesTheftBy`: the witness vision cone, so the NPC needs a witness profile), the NPC free
+  (`EntityBrain.SeesTheftBy`: the witness vision cone, so the NPC needs a witness profile; `_needsSight` off skips it, for somebody who stands with his back to the player, as Theo on the mountain pass), the NPC free
   (`IsInNonCombatRoutine`, conscious; asleep / fighting = not free), the player in no fight (`EntityBrain.IsAnyFighting`), not hostile and the cursor locked →
   `BeginIntercept` → `Reached` → `RequestForcedTopic` (chain end closes) → `_played` set only if it really opened. Aborted /
   refused, or reached but a menu still open after `_timeout` (the brain's own timeout stops at Reached) → waits until the player leaves the radius. Pure gate `NpcApproachRules` (`NpcApproachRulesTests`). Expose the

@@ -139,7 +139,7 @@ namespace Game.Editor.World
         internal static bool Run(GameObject root, bool applyEdits, out string problem, string onlyLine = null)
         {
             problem = null;
-            Terrain terrain = Terrain.activeTerrain;
+            Terrain terrain = Area1Terrain.Valley;
             Material timber = AssetDatabase.LoadAssetAtPath<Material>(TIMBER);
             if (terrain == null || root == null || timber == null)
             {
@@ -207,7 +207,7 @@ namespace Game.Editor.World
         /// </summary>
         internal static bool RebuildLine(GameObject root, string line, out string problem)
         {
-            Terrain terrain = Terrain.activeTerrain;
+            Terrain terrain = Area1Terrain.Valley;
             Material timber = AssetDatabase.LoadAssetAtPath<Material>(TIMBER);
             Transform edge = root != null ? root.transform.Find(CAMP_EDGE) : null;
             if (terrain == null || edge == null || timber == null)

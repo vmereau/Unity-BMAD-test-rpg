@@ -83,6 +83,7 @@ town guard early should be a mistake, as in Gothic.
 | Ox / Cow (passive) | T1 | 3 | 90 / 70 | 0 | 0 | 0 |
 | Beaten Worker (Fabien) | T0* | 2 | 75 | 8 | 0 | 20 |
 | Darkness Spider / Grunt | T1 | 3 | 45 / 50 | 15 | 5 | 30 |
+| Goblin (not placed) | T1 | 3 | 40 | 12 | 5 | 30 |
 | Giant Viper | T1 | 4 | 50 | 20 | 5 | 40 |
 | Wolf | T1 | 5 | 70 | 18 | 10 | 50 |
 | Civilians (Cook, Storekeeper, TentMate, FarmReeve, StashOwner, TimberBoss, QuarryOverseer, HumanoidNPC template) | T1 | 5 | 80 | 12 + weapon | 10 | 50 |

@@ -52,7 +52,7 @@ namespace Game.Editor.World
                 return;
             }
 
-            Terrain terrain = Terrain.activeTerrain;
+            Terrain terrain = Area1Terrain.Valley;
             if (terrain == null || terrain.name != TERRAIN_NAME)
             {
                 GameLog.Error(TAG, $"Need {TERRAIN_NAME} as the active terrain; nothing changed.");

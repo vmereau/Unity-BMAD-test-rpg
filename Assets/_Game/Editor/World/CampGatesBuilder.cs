@@ -177,7 +177,7 @@ namespace Game.Editor.World
         /// </summary>
         internal static bool LevelTowerGround()
         {
-            Terrain terrain = Terrain.activeTerrain;
+            Terrain terrain = Area1Terrain.Valley;
             if (terrain == null)
             {
                 GameLog.Error(TAG, "No active terrain; nothing levelled.");
@@ -247,7 +247,7 @@ namespace Game.Editor.World
         /// </summary>
         internal static bool CaptureGround()
         {
-            Terrain terrain = Terrain.activeTerrain;
+            Terrain terrain = Area1Terrain.Valley;
             if (terrain == null)
             {
                 GameLog.Error(TAG, "No active terrain; nothing captured.");

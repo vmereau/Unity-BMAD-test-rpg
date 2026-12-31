@@ -417,6 +417,12 @@ namespace Game.Core
             _player.ApplyOrigin(_originCatalog.Find(originId), _hadBelongingsFact);
         }
 
+        /// <summary>An autosave as soon as saving is allowed (a story sequence at a point worth coming back to).</summary>
+        public void RequestAutosave()
+        {
+            if (!IsLoading) _autosavePending = true;
+        }
+
         private void HandleQuestCompleted(QuestSO _)
         {
             if (!IsLoading) _autosavePending = true;

@@ -458,7 +458,7 @@ namespace Game.Editor.World
             }
             GameObject root = GameObject.Find(SCENE_ROOT);
             GameObject areas = GameObject.Find(AREAS);
-            Terrain terrain = Terrain.activeTerrain;
+            Terrain terrain = Area1Terrain.Valley;
             var guard = AssetDatabase.LoadAssetAtPath<ScriptableObject>(GUARD);
             if (root == null || areas == null || terrain == null || guard == null || LayerMask.NameToLayer("Ignore Raycast") < 0)
             {
@@ -640,7 +640,7 @@ namespace Game.Editor.World
             }
             // Over a terrain hole (the cellar's) no ray meets the ground: its heights are still there, and the
             // model is fitted to them (Ground.raw in the script), so the capture reads them from the height map.
-            Terrain terrain = Terrain.activeTerrain;
+            Terrain terrain = Area1Terrain.Valley;
             if (terrain != null)
             {
                 Vector3 corner = terrain.transform.position, size = terrain.terrainData.size;

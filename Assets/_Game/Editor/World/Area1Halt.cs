@@ -42,7 +42,7 @@ namespace Game.Editor.World
         {
             if (EditorApplication.isPlaying) { GameLog.Error(TAG, "Leave play mode first; nothing changed."); return; }
             GameObject blockout = GameObject.Find(Area1SitesBuilder.BLOCKOUT_ROOT);
-            Terrain terrain = Terrain.activeTerrain;
+            Terrain terrain = Area1Terrain.Valley;
             if (blockout == null || terrain == null) { GameLog.Error(TAG, $"Need {Area1SitesBuilder.BLOCKOUT_ROOT} and an active terrain; nothing changed."); return; }
             if (!Area1BlockoutBuilder.TryReadLayout(out Dictionary<string, JObject> features, out string problem)) { GameLog.Error(TAG, $"{problem}; nothing changed."); return; }
             var warnings = new List<string>();

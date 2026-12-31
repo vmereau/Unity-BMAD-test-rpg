@@ -294,6 +294,13 @@ namespace Game.Player
             _cameraTarget.rotation = Quaternion.Euler(_pitch, _yaw, 0f);
         }
 
+        /// <summary>Turns the view at once (a story sequence that places the player).</summary>
+        public void Face(float yaw, float pitch)
+        {
+            _yaw = yaw;
+            _pitch = Mathf.Clamp(pitch, _pitchMin, _pitchMax);
+        }
+
         // Teleports (load, spawn, story sequences) move the player in one frame: tell Cinemachine, so the rig
         // damping doesn't sweep the camera across the whole distance (and through the geometry on the way).
         private bool DetectWarp()

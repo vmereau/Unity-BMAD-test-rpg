@@ -301,7 +301,7 @@ namespace Game.Editor.World
         internal static bool Dig()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode) return Refuse("Leave Play mode first");
-            Terrain terrain = Terrain.activeTerrain;
+            Terrain terrain = Area1Terrain.Valley;
             if (!TryPlan(terrain, out float[,] heights, out bool captured, out int changed, out string problem)) return Refuse(problem);
             if (changed == 0)
             {

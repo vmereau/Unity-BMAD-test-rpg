@@ -118,7 +118,7 @@ namespace Game.Editor.World
         public static void ScatterMenu()
         {
             if (EditorApplication.isPlaying) { GameLog.Error(TAG, "Leave play mode first; nothing changed."); return; }
-            if (!TryScatter(Terrain.activeTerrain, out string problem)) GameLog.Error(TAG, $"{problem}; nothing changed.");
+            if (!TryScatter(Area1Terrain.Valley, out string problem)) GameLog.Error(TAG, $"{problem}; nothing changed.");
         }
 
         [MenuItem("Tools/World/Capture Area 1 Camp Clutter Hand Edits")]
@@ -312,7 +312,7 @@ namespace Game.Editor.World
         {
             if (!CampClutterEdits.TryLoad(out CampClutterEdits edits, out problem)) return false;
             if (edits == null) { problem = $"{CampClutterEdits.FILE} has no last scatter to compare with: run Tools/World/Scatter Area 1 Camp Clutter first"; return false; }
-            if (!TryFindRoot(Terrain.activeTerrain, out GameObject root, out problem)) return false;
+            if (!TryFindRoot(Area1Terrain.Valley, out GameObject root, out problem)) return false;
             if (root == null) { problem = $"There is no {ROOT} in the scene"; return false; }
             if (!InStep(root, edits, out problem)) return false;
             if (!TryReadLive(root, out List<CampClutterEdits.Piece> live, out problem)) return false;
@@ -507,7 +507,7 @@ namespace Game.Editor.World
         private static void SceneManagerSetActive(GameObject root)
         {
             // New objects land in the active scene; the clutter belongs to the terrain's scene.
-            Terrain terrain = Terrain.activeTerrain;
+            Terrain terrain = Area1Terrain.Valley;
             if (terrain != null && root.scene != terrain.gameObject.scene) UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(root, terrain.gameObject.scene);
         }
 

@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0642b44ce47cb5f488f22608b96ea366, type: 3}
+  m_Name: EnemyType_Goblin
+  m_EditorClassIdentifier: Game::Game.AI.EnemyTypeSO
+  entityName: Goblin
+  _faction: {fileID: 11400000, guid: 332572146a19a2a41ad097d395d1e813, type: 2}
+  _aidGroup: {fileID: 0}
+  _level: 3
+  _defense:
+    slash: 5
+    blunt: 5
+    pierce: 5
+  _baseHealth: 40
+  _attackDamage: 12
+  _detectionRange: 8
+  _disengageRange: 9
+  _warningRange: 3
+  _warningEngageTime: 5
+  _closeWarningTime: 2
+  _warningTurnSpeed: 540
+  _warningCue: {fileID: 11400000, guid: 437a564734ddb04448cb2520330cf2a2, type: 2}
+  _viewAngle: 110
+  _eyeHeight: 1.15
+  _proximityRadius: 2
+  _walkHearingRadius: 4
+  _runHearingRadius: 8
+  _awarenessFillTime: 0.3
+  _loseSightTime: 1.5
+  _searchDuration: 5
+  _engageStoppingDistance: 1.05
+  _baseSpeed: 1.2
+  _engageSpeed: 4.4
+  _xpOnKill: -1
+  _waypointArrivalThreshold: 0.5
+  _patrolWaitTime: 6
+  _attackRange: 1.35
+  _attackCooldown: 2.4
+  _comboHitsMin: 1
+  _comboHitsMax: 1
+  _attackCue: {fileID: 11400000, guid: 46125a8fcf6ca2743b96c2d015eea861, type: 2}
+  _maxStance: 100
+  _staggerThreshold: 0.5
+  _stanceRegenDelay: 2
+  _stanceRegenRate: 20
+  _attackStanceResistance: 0
+  _perfectBlockStanceDamage: 80
+  _staggerDuration: 0.6
+  _knockdownDuration: 1.5
+  _attackStanceDamage: 10
+  _attackCanKnockDown: 0
+  _animatorOverride: {fileID: 22100000, guid: d35084982aebe714e841ddb2b6ad09bf, type: 2}
+  _combatStyle: {fileID: 11400000, guid: 7115bcd2c672d2844803ef65fec9ee7c, type: 2}
+  _idleWanderRadius: 1.5

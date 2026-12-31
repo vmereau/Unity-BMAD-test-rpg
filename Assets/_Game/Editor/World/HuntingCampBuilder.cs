@@ -55,7 +55,7 @@ namespace Game.Editor.World
         [MenuItem("Tools/World/Capture Hunting Camp Ground")]
         internal static void CaptureGround()
         {
-            Terrain terrain = Terrain.activeTerrain;
+            Terrain terrain = Area1Terrain.Valley;
             if (terrain == null || GameObject.Find("/Area1_Blockout") == null)
             {
                 GameLog.Error(TAG, "Open StartingTown first: no terrain or no Area1_Blockout; nothing written.");
@@ -99,7 +99,7 @@ namespace Game.Editor.World
             GameObject area = GameObject.Find("/Area1_Blockout"), camp = GameObject.Find(CAMP);
             var bed = AssetDatabase.LoadAssetAtPath<GameObject>(BED_PATH);
             var seat = AssetDatabase.LoadAssetAtPath<GameObject>(SEAT_PATH);
-            if (area == null || camp == null || Terrain.activeTerrain == null) problem = "open StartingTown first (Area1_Blockout, Camp and the terrain are needed)";
+            if (area == null || camp == null || Area1Terrain.Valley == null) problem = "open StartingTown first (Area1_Blockout, Camp and the terrain are needed)";
             else if (bed == null || seat == null) problem = $"missing {(bed == null ? BED_PATH : SEAT_PATH)}";
             else if (!Area1BlockoutBuilder.TryReadLayout(out Dictionary<string, JObject> features, out problem)) { }
             else if (!FarmBuilder.CanSeat(Camp, features, out problem)) { }
@@ -170,7 +170,7 @@ namespace Game.Editor.World
                 snares = new GameObject(LEAD_SNARES).transform;
                 Undo.RegisterCreatedObjectUndo(snares.gameObject, "Place Hunting Camp");
                 snares.SetParent(spot.transform.parent, false);
-                snares.SetPositionAndRotation(Area1Wilds.At(SnaresAt, Area1BlockoutBuilder.Ground(Terrain.activeTerrain, SnaresAt)), Quaternion.Euler(0f, 255f, 0f));
+                snares.SetPositionAndRotation(Area1Wilds.At(SnaresAt, Area1BlockoutBuilder.Ground(Area1Terrain.Valley, SnaresAt)), Quaternion.Euler(0f, 255f, 0f));
             }
             var day = new (string label, int from, int to, NpcActivity what, string place, Object at)[]
             {
@@ -211,7 +211,7 @@ namespace Game.Editor.World
                 made.name = name;
                 thing = made.transform;
             }
-            at.y = Area1BlockoutBuilder.Ground(Terrain.activeTerrain, new Vector2(at.x, at.z)) + 0.01f;
+            at.y = Area1BlockoutBuilder.Ground(Area1Terrain.Valley, new Vector2(at.x, at.z)) + 0.01f;
             thing.SetPositionAndRotation(at, turn);
             PrefabUtility.RecordPrefabInstancePropertyModifications(thing);
         }

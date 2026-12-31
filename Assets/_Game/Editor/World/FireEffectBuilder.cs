@@ -491,7 +491,7 @@ namespace Game.Editor.World
             return system;
         }
 
-        private static void Fade(this ParticleSystem.ColorOverLifetimeModule fade, float full, float fromFull)
+        internal static void Fade(this ParticleSystem.ColorOverLifetimeModule fade, float full, float fromFull)
         {
             fade.enabled = true;
             var gradient = new Gradient();

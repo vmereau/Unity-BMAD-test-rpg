@@ -993,7 +993,7 @@ namespace Game.Editor.World
         }
 
         /// <summary>A generated mesh as a piece of dressing: drawn, never collided with, left out of the bake, casting no shadow.</summary>
-        private static void MeshPiece(string name, Transform parent, Mesh mesh, Material material)
+        internal static void MeshPiece(string name, Transform parent, Mesh mesh, Material material)
         {
             Transform piece = Group(name, parent);
             piece.gameObject.AddComponent<MeshFilter>().sharedMesh = mesh;

@@ -10,6 +10,7 @@ No two rows may give the same answer.
 |---|---|---|---|---|
 | [Giant rat](GiantRat.md) | T0 | Keep your back covered: five come at once | a slope or a rock behind you | standing in the open |
 | [Wolf](Wolf.md) | T1 | Never take a bite unready: it knocks you down, and the second one is behind you | block, coming from above | crossing the straw in the open |
+| [Goblin](Goblin.md) | T1 | Leave when it warns you, or draw one away from the other | sneaking, following it when it steps back | fighting both at once |
 | [Darkness spider](DarknessSpider.md) | T1 | *Nothing of its own yet* | any | |
 | [Ox, cow, calf](Ox.md) | T1 / T0 | Nothing: it is not an opponent. It never fights and never runs | | |
 
@@ -19,6 +20,7 @@ Data without a creature: `EnemyType_GiantViper` (T1, level 4) has stats and an o
 brood mother is a marker in the spider cave (`Enemies/WildsMarkers`). Each needs a sheet before it is built.
 
 Planned group, not placed: three `Marker_Rats` in `Enemies/WildsMarkers` stand for giant rats near the hollow. They are not in the XP below.
+Nor are the two goblins (60 XP) meant for the roofed room in the ruins across the gorge: built, not placed.
 
 ## Creatures and XP per area (R17)
 

@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
+  m_Name: Text_Lorenz_Load_River
+  m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
+  text: I used to put everything on a barge down at the lake, and I sat on it and slept. Then the storm came. Now the river's blocked, the docks at the camp are empty, and I'm walking next to an ox.
+  nextNode: {fileID: 11400000, guid: a565573e54e62a640a64e73fe6314b0c, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
+  _id: 6096b52a0aaaad148b317f612672fe79

@@ -7,11 +7,12 @@ Usage (from the repo root; needs `pip install UnityPy numpy matplotlib`):
     python3 Tools/World/area_views.py scan X0 X1 Z0 Z1 [EYE]  # best viewpoints in a box (8 m grid)
     python3 Tools/World/area_views.py --plan FILE check  # any command, with the trees FILE's wood regions would plant (FILE: wilds.json or a draft)
                                                          # (wood_plan.py: right numbers, not the same single trees)
+    python3 Tools/World/area_views.py --pass check       # any command, on the ground pass.json plans, the pass's own terrain included
     python3 Tools/World/area_views.py map OUT.png [X0 X1 Z0 Z1]  # relief map with features, vistas, sightlines
 
 Model and limits (read before trusting a result):
 - Ground = StartingTownTerrain.asset heightmap (1025^2, 1000 m, origin (-500, -30, -500), height 600).
-  Terrain holes (cellar, basement) are ignored.
+  Terrain holes (cellar, basement) are ignored. West of x -500 lies the mountain pass's terrain: only --pass knows it so far.
 - Trees = the terrain's tree instances, each as tall as its model (tree_sizes.json, measured in Unity) times
   its height scale. A tree hides a line that passes within TREE_R m of its trunk, below its top: a crown's
   thin outer part is not counted, so a line marked clear can still brush leaves. A model missing from
@@ -41,6 +42,7 @@ DEFAULT_CLEAR = 8.0
 DAY_FOG = 0.003
 
 _H = _TREES = _SLOPE = None
+_WEST = None  # the pass's heights, x -1500 to -500, same spacing; its last column is the valley's first
 
 
 def _guid(external):
@@ -88,7 +90,8 @@ def _idx(v):
 
 def ground(x, z):
     load()
-    return _H[_idx(z), _idx(x)]
+    east = _H[_idx(z), _idx(x)]
+    return east if _WEST is None else np.where(np.asarray(x) < -SIZE / 2, _WEST[_idx(z), _idx(np.asarray(x) + SIZE)], east)
 
 
 def slope(x, z):
@@ -292,6 +295,12 @@ def use_plan(path):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
+    if a[:1] == ["--pass"]:
+        # The module that runs is __main__: the planner fills area_views, so hand its ground over.
+        import pass_plan
+        pass_plan.use()
+        _H, _WEST, _TREES, _SLOPE = (getattr(pass_plan.a, k) for k in ("_H", "_WEST", "_TREES", "_SLOPE"))
+        a = a[1:]
     if a[:1] == ["--plan"]:
         use_plan(a[1])
         a = a[2:]

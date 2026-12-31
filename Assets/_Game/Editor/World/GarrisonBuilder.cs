@@ -368,7 +368,7 @@ namespace Game.Editor.World
         /// </summary>
         internal static bool CaptureGround()
         {
-            Terrain terrain = Terrain.activeTerrain;
+            Terrain terrain = Area1Terrain.Valley;
             if (terrain == null || GameObject.Find("/Area1_Blockout") == null)
             {
                 GameLog.Error(TAG, "Open StartingTown first: no terrain or no Area1_Blockout; nothing written.");
@@ -683,7 +683,7 @@ namespace Game.Editor.World
                 if (prop == null || new Vector2(prop.transform.position.x - x, prop.transform.position.z - z).magnitude > 0.3f) continue;
                 float[] at = facts.Anchor(anchor);
                 Vector3 to = barracks.TransformPoint(new Vector3(at[0], 0f, at[1]));
-                Terrain terrain = Terrain.activeTerrain;
+                Terrain terrain = Area1Terrain.Valley;
                 float lift = terrain == null ? 0f : Ground(terrain, to) - Ground(terrain, prop.transform.position);
                 prop.transform.position = new Vector3(to.x, prop.transform.position.y + lift, to.z);
                 EditorUtility.SetDirty(prop.transform);

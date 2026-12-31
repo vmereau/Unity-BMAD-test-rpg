@@ -1,0 +1,85 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed9b9959b21dfe74e99540e88bd5b5d5, type: 3}
+  m_Name: PassOpening_Event000
+  m_EditorClassIdentifier: Game::Game.World.PassOpeningSO
+  doneFact: {fileID: 11400000, guid: 7d670c08f8524454e988db7b53805a30, type: 2}
+  sawFallFact: {fileID: 11400000, guid: a04f13f002b717e4cbc37686e569f094, type: 2}
+  begunFact: {fileID: 11400000, guid: 3fe8e68ecca157742869c0dadc9d7367, type: 2}
+  sergeantMetFact: {fileID: 11400000, guid: 3d23c4ea0d229ff46aa4c2c08638b61b, type: 2}
+  offerReadyFact: {fileID: 11400000, guid: 4b7d4923fba88ca488f095e5f2d150ad, type: 2}
+  fallenFact: {fileID: 11400000, guid: f13cfbd2419d7334991b2993fa370fb9, type: 2}
+  foughtFact: {fileID: 11400000, guid: 72690b5cab06087479de45292ae0a0e9, type: 2}
+  wonFact: {fileID: 11400000, guid: d7f5182564ee43c42b007972fa98f749, type: 2}
+  morningFact: {fileID: 11400000, guid: d1665cc4fb442e143b6df953ce7236bc, type: 2}
+  rollCallDoneFact: {fileID: 11400000, guid: 11b2e416785e78742a452ccec0351c39, type: 2}
+  knownFact: {fileID: 11400000, guid: d4b8c4ef7bfaf8f44be12f7631a1d2bf, type: 2}
+  ateFact: {fileID: 11400000, guid: ed977f13a3df9504c903a12dd4896149, type: 2}
+  comeFact: {fileID: 11400000, guid: c55f502d015cdd743a49970f640c37b8, type: 2}
+  skipFact: {fileID: 11400000, guid: 7d0c8baa2be2b644caecdef800d39054, type: 2}
+  eveningTalkFacts:
+  - {fileID: 11400000, guid: 7946a0c112d9e7c4988ca7576c631559, type: 2}
+  - {fileID: 11400000, guid: f2218bf64a73c4e44b3519fe670111ca, type: 2}
+  - {fileID: 11400000, guid: 21a6412c343ee7d4dadeecbc7071afbf, type: 2}
+  - {fileID: 11400000, guid: 171a680ff7d58b6469fdf1cc50e32660, type: 2}
+  - {fileID: 11400000, guid: fc27763a6459a4e4486ad98f9faa803d, type: 2}
+  - {fileID: 11400000, guid: e8317678e75b8f14d9d7f07c1d6c2e87, type: 2}
+  welcome: {fileID: 11400000, guid: f44f06449b948574e9f650133eb749cf, type: 2}
+  rollCall: {fileID: 11400000, guid: 63b5aa3106965e14d85c660ca8ce0a84, type: 2}
+  comeInBarks: {fileID: 11400000, guid: 892b9112534a2614e9e7c1a55a73aa54, type: 2}
+  followMeBarks: {fileID: 11400000, guid: 837a552bb955c7746a1a8a93bcb0b4a3, type: 2}
+  beforeJumpBarks: {fileID: 11400000, guid: 888cac2a7faf42146b536dd33884d36b, type: 2}
+  fallBarks: {fileID: 11400000, guid: 9cb2ea159c6e7a1429340d9ce45c1ef0, type: 2}
+  rollCallBarks: {fileID: 11400000, guid: 6c8b220519370cf4fbe48b396e35c110, type: 2}
+  keepUpBarks: {fileID: 11400000, guid: 2b8352f298a6bc04d8eb0376e2008213, type: 2}
+  farewellBarks: {fileID: 11400000, guid: 3059454de3f315f4d94824c76313a2bb, type: 2}
+  beats:
+  - point: 1
+    speaker: 0
+    barks: {fileID: 11400000, guid: f285233f68d01b141ae975fb76aea768, type: 2}
+    hold: 0
+  - point: 19
+    speaker: 0
+    barks: {fileID: 11400000, guid: 2bfa58274d0e280488220267372c0e60, type: 2}
+    hold: 9
+  - point: 19
+    speaker: 1
+    barks: {fileID: 11400000, guid: 16114c993ddd5894783cc37d7b249c5a, type: 2}
+    hold: 0
+  - point: 28
+    speaker: 0
+    barks: {fileID: 11400000, guid: 947da9f96511a484d944514e14435a25, type: 2}
+    hold: 8
+  - point: 45
+    speaker: 0
+    barks: {fileID: 11400000, guid: 9775565d1ce22d049b34e84904136879, type: 2}
+    hold: 0
+  bubbleDuration: 4.5
+  eveningHour: 19
+  eveningMinute: 20
+  wakeHour: 5
+  rollCallHour: 7
+  gateHour: 8
+  welcomeDistance: 5
+  gateShutDistance: 14
+  offerPatience: 150
+  followDistance: 9
+  jumpSeconds: 0.75
+  jumpHeight: 1.1
+  jumpPause: 3.5
+  slabHolds: 0.7
+  rollCallDistance: 7
+  marchFollowDistance: 18
+  marchArriveDistance: 4
+  keepUpCooldown: 14
+  gateDistance: 9
+  leaveDistance: 45

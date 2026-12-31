@@ -251,7 +251,7 @@ namespace Game.Editor.World
         internal static bool Place(string district)
         {
             if (!Ready(district, out string problem)) return Refuse(problem);
-            Terrain terrain = Terrain.activeTerrain;
+            Terrain terrain = Area1Terrain.Valley;
             JObject parts = GuardPostBuilder.ReadParts(PARTS_PATH);
             Plot[] plots = Plots.Where(p => p.District == district).ToArray();
             int swapped = 0, carried = 0;
@@ -293,7 +293,7 @@ namespace Game.Editor.World
         {
             problem = null;
             if (Busy()) problem = "Leave Play mode and close Prefab Mode first";
-            else if (Terrain.activeTerrain == null || GameObject.Find(CAMP.TrimEnd('/')) == null) problem = "Open StartingTown first";
+            else if (Area1Terrain.Valley == null || GameObject.Find(CAMP.TrimEnd('/')) == null) problem = "Open StartingTown first";
             else if (!TryRead(GuardPostBuilder.ReadParts(PARTS_PATH), out string wrong)) problem = $"{PARTS_PATH}: {wrong}";
             if (problem != null) return false;
             foreach (Plot plot in Plots.Where(p => p.District == district))

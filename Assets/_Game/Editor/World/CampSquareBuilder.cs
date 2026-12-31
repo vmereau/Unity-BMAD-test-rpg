@@ -91,7 +91,7 @@ namespace Game.Editor.World
         /// </summary>
         internal static bool CaptureGround()
         {
-            Terrain terrain = Terrain.activeTerrain;
+            Terrain terrain = Area1Terrain.Valley;
             if (terrain == null) return Refuse("No active terrain: open StartingTown first");
             var rows = new JArray();
             for (int i = 0; i < GRID_COUNT_X; i++)

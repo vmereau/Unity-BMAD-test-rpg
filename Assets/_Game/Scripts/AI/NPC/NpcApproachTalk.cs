@@ -30,6 +30,8 @@ namespace Game.AI
         [SerializeField] private StartDialogueNode _topic;
         [Tooltip("The player must be this close (flat metres) and in the NPC's sight for it to walk up.")]
         [SerializeField, Min(1f)] private float _noticeRadius = 8f;
+        [Tooltip("Off: the NPC knows where the player is (they share a camp) and needs no line of sight.")]
+        [SerializeField] private bool _needsSight = true;
         [Tooltip("The NPC stops and talks at this distance.")]
         [SerializeField, Min(0.5f)] private float _talkDistance = 1.8f;
         [Tooltip("Seconds the NPC tries to reach the player before giving up.")]
@@ -101,7 +103,7 @@ namespace Game.AI
             // Sight (a raycast) last, only once every cheap gate passed.
             if (!NpcApproachRules.ShouldApproach(wsm.GetFact(_condition), wsm.GetFact(_played), _armed, CursorManager.IsLocked,
                     playerUp, playerFighting, npcFree, hostile, true, true)) return;
-            if (!_brain.SeesTheftBy(player)) return;
+            if (_needsSight && !_brain.SeesTheftBy(player)) return;
 
             if (!_brain.BeginIntercept(player, _talkDistance, _timeout)) return;
             _phase = Phase.Approaching;

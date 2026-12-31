@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
+  m_Name: Text_Hartmann_RollCall_Wanted
+  m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
+  text: I know. My guard looked over the edge as soon as it was light. He's lying at the bottom, next to the stream.
+  nextNode: {fileID: 11400000, guid: ac4794c39129b414b9032ce2bb50fd3c, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
+  _id: 901dce779c45d7240bf5f7db1d50ea04

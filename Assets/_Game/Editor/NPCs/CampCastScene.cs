@@ -129,7 +129,7 @@ namespace Game.Editor.NPCs
 
         // ------------------------------------------------------------------------------------------------------------------- men
 
-        private static Transform Body(CampCast.Member man, NPCEntity npc, GameObject prefab, Transform group, Transform at)
+        internal static Transform Body(CampCast.Member man, NPCEntity npc, GameObject prefab, Transform group, Transform at)
         {
             var body = (GameObject)PrefabUtility.InstantiatePrefab(prefab, group);
             Undo.RegisterCreatedObjectUndo(body, "Settle Camp Cast");
@@ -173,7 +173,7 @@ namespace Game.Editor.NPCs
             return block.Spot != null ? spots[block.Spot] : block.Route != null ? routes[block.Route][0] : seats[block.Seat].Approach;
         }
 
-        private static void Day(CampCast.Member man, GameObject body, Dictionary<string, Transform> spots, Dictionary<string, Transform[]> routes,
+        internal static void Day(CampCast.Member man, GameObject body, Dictionary<string, Transform> spots, Dictionary<string, Transform[]> routes,
             Dictionary<string, Bed> beds, Dictionary<string, Seat> seats, GameEventSO_Float skipped, DayNightConfigSO dayNight, List<string> report)
         {
             bool isNew = !body.TryGetComponent(out NpcRoutine routine);

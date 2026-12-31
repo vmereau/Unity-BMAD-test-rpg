@@ -64,7 +64,7 @@ namespace Game.Editor.World
         public static void PlaceMenu()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode) { GameLog.Error(TAG, "Leave Play mode first; the scene is unchanged."); return; }
-            if (!TryPlace(Terrain.activeTerrain, out string problem)) GameLog.Error(TAG, $"{problem}; the scene is unchanged.");
+            if (!TryPlace(Area1Terrain.Valley, out string problem)) GameLog.Error(TAG, $"{problem}; the scene is unchanged.");
         }
 
         public static bool TryPlace(Terrain terrain, out string problem)

@@ -47,6 +47,16 @@ Copy of the wolf variant with the pack's giant rat, `CreatureVisual` scale **0.9
 - Loot: `Item_RawRatMeat` ×1 (`Data/Items/monsters/giant_rat/`), roasted with `Recipe_RoastedRatMeat`.
 - Placed: `/Enemies/ShoreRats` (five), each with its own `KilledFact`.
 
+### Monster_Goblin Variant (sheet: `docs/World/Creatures/Goblin.md`; first pass, not placed, not played)
+
+Copy of the rat variant with the pack's goblin (two daggers), `CreatureVisual` scale **0.86** (1.29 m), agent r 0.35, h 1.3.
+- **Own controller** `Art/Characters/Monsters/Goblin/Goblin.controller`, a copy of `EntityBase.controller` with the same clip slots: a change to `EntityBase` must be made there too.
+  It adds `BackStep` (Speed 1.9–3.2) and `Plunge` (attack triggered with Speed > 2.6; slower = the `Attack` state, the double cut). Walk, run and back step play at `Speed` / the clip's
+  own pace at scale 0.86 (1.04, 3.51, 1.46 m/s): change the scale, change these.
+- Clips in `Art/Characters/Monsters/Goblin/Animations/`, written once by script from the pack's (not in `MonsterBiteBuilder`): windows `DaggerR` 0.47–0.63 s and `DaggerL` 0.80–0.95 s
+  (double cut), `DaggerR` 0.54–0.69 s (plunge). Blade tips reach 1.04–1.17 m, so `AttackRange` 1.35, `EngageStoppingDistance` 1.05.
+- `EntityCombatTactics` + `CombatStyle_Goblin`: the only monster that circles and backs off. `MonsterRest` is there but **off**: enable it on the instance that must sleep.
+
 ### Livestock: Monster_Ox, OxStalled, Cow, Calf Variant (spec-ox-livestock)
 
 Passive farm animals. `Livestock` (`Scripts/AI`) replaces the brain: **removed** from the variants are `EntityBrain`, `NavMeshAgent`,

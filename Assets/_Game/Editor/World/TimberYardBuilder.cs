@@ -266,7 +266,7 @@ namespace Game.Editor.World
         /// </summary>
         internal static bool CaptureGround()
         {
-            Terrain terrain = Terrain.activeTerrain;
+            Terrain terrain = Area1Terrain.Valley;
             if (terrain == null || GameObject.Find("/Area1_Blockout") == null)
             {
                 GameLog.Error(TAG, "Open StartingTown first: no terrain or no Area1_Blockout; nothing written.");
@@ -590,7 +590,7 @@ namespace Game.Editor.World
                 Need(spot);
                 Need(npc);
             }
-            Terrain terrain = Terrain.activeTerrain;
+            Terrain terrain = Area1Terrain.Valley;
             if (terrain == null) missing.Add("an active terrain");
             var company = AssetDatabase.LoadAssetAtPath<ScriptableObject>(COMPANY);
             if (company == null) missing.Add(COMPANY);

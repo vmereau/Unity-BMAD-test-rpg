@@ -349,7 +349,7 @@ namespace Game.Editor.World
         [MenuItem("Tools/World/Capture Farm Ground")]
         internal static void CaptureGround()
         {
-            Terrain terrain = Terrain.activeTerrain;
+            Terrain terrain = Area1Terrain.Valley;
             if (terrain == null || GameObject.Find("/Area1_Blockout") == null)
             {
                 GameLog.Error(TAG, "Open StartingTown first: no terrain or no Area1_Blockout; nothing written.");
@@ -745,7 +745,7 @@ namespace Game.Editor.World
             if (farm == null) missing.Add("/Area1_Blockout/" + PARENT);
             if (areas == null) missing.Add(AREAS);
             if (camp == null) missing.Add(CAMP_FARM);
-            if (Terrain.activeTerrain == null) missing.Add("the terrain (switched off?)");
+            if (Area1Terrain.Valley == null) missing.Add("the terrain (switched off?)");
             var company = Load<ScriptableObject>(COMPANY, missing);
             var door = Load<GameObject>(DOOR_PATH, missing);
             var latch = Load<Material>(MATERIALS + "M_Camp_HutShellDark.mat", missing);
@@ -785,7 +785,7 @@ namespace Game.Editor.World
             if (facts.ContainsKey(Yard) && farm.transform.Find(HERD) == null)
             {
                 Vector2 At(string piece) => new Vector2(Pieces(farm.transform, Yard).Find(piece).position.x, Pieces(farm.transform, Yard).Find(piece).position.z);
-                Area1Farm.BuildHerd(At("OxByre"), At("OxPaddock"), Terrain.activeTerrain, farm.transform);
+                Area1Farm.BuildHerd(At("OxByre"), At("OxPaddock"), Area1Terrain.Valley, farm.transform);
             }
             if (facts.ContainsKey(Barn)) HangHatch(camp.transform, Pieces(farm.transform, Barn).Find(BARN_PIECE), facts[Barn], door, latch);
             int built = 0, kept = 0;

@@ -69,6 +69,17 @@ namespace Game.Core
             return density > 0f ? density : 0f;
         }
 
+        /// <summary>
+        /// What a haze area does to the density at <paramref name="outside"/> metres from its box: its whole <paramref name="factor"/> inside,
+        /// smoothly back to 1 over <paramref name="ease"/> metres. Never negative.
+        /// </summary>
+        public static float HazeFactor(float factor, float outside, float ease)
+        {
+            float t = 1f - Clamp01(outside / (ease > 0.01f ? ease : 0.01f));
+            t = t * t * (3f - 2f * t);
+            return 1f + ((factor > 0f ? factor : 0f) - 1f) * t;
+        }
+
         // NaN → 0 (a degenerate day must never reach a light rotation).
         private static float Clamp01(float value) => !(value > 0f) ? 0f : value > 1f ? 1f : value;
     }

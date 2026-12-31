@@ -90,7 +90,7 @@ namespace Game.Editor.World
                 GameLog.Error(TAG, "Leave play mode first; nothing changed.");
                 return;
             }
-            if (!TryPaint(Terrain.activeTerrain, out string problem)) GameLog.Error(TAG, $"{problem}; nothing changed.");
+            if (!TryPaint(Area1Terrain.Valley, out string problem)) GameLog.Error(TAG, $"{problem}; nothing changed.");
         }
 
         /// <summary>Stores the zones' hand-painted cells and grass changes, so later paints and terrain runs keep them.</summary>
@@ -102,7 +102,7 @@ namespace Game.Editor.World
                 GameLog.Error(TAG, "Leave play mode first; nothing changed.");
                 return;
             }
-            if (!TryCapture(Terrain.activeTerrain, out string problem)) GameLog.Error(TAG, $"{problem}; nothing changed.");
+            if (!TryCapture(Area1Terrain.Valley, out string problem)) GameLog.Error(TAG, $"{problem}; nothing changed.");
         }
 
         /// <summary>Loads the eight layers; null and a problem when one is missing.</summary>

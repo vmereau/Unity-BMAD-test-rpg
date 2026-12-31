@@ -308,7 +308,7 @@ namespace Game.Editor.World
         /// </summary>
         internal static bool CaptureGround()
         {
-            Terrain terrain = Terrain.activeTerrain;
+            Terrain terrain = Area1Terrain.Valley;
             if (terrain == null || GameObject.Find(ZONE) == null)
             {
                 GameLog.Error(TAG, $"Open StartingTown first: no terrain or no {ZONE}; nothing written.");
@@ -545,7 +545,7 @@ namespace Game.Editor.World
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PREFAB_PATH);
             if (prefab == null) missing.Add($"{PREFAB_PATH} (run Tools/World/Build Wretches Shelves Prefab)");
             GameObject zone = GameObject.Find(ZONE), playersZone = GameObject.Find(PLAYERS_ZONE);
-            Terrain terrain = Terrain.activeTerrain;
+            Terrain terrain = Area1Terrain.Valley;
             if (zone == null) missing.Add(ZONE);
             if (playersZone == null) missing.Add(PLAYERS_ZONE);
             if (terrain == null) missing.Add("a terrain");

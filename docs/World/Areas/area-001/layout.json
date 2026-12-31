@@ -109,11 +109,11 @@
         "master-2",
         "arrival"
       ],
-      "note": "Follows the south bank and enters facing the fort.",
+      "note": "Follows the south bank and enters facing the fort. It starts where the pass road comes down (pass.json).",
       "points": [
         [
-          -500,
-          92
+          -262,
+          91
         ],
         [
           -250,
@@ -3993,6 +3993,294 @@
         ]
       ],
       "note": "Short spur off the woods path to the lookout over the quarry floor. Trodden earth, graded by valley.json. spec-area-1-reshape-valley."
+    },
+    {
+      "id": "pass-road-west",
+      "kind": "road",
+      "name": "Pass road: passage to bridge",
+      "width": 5.0,
+      "art": [],
+      "note": "Drawn from pass.json, which rules: move it there. spec-area-1-design-mountain-pass.",
+      "points": [
+        [
+          -762,
+          160
+        ],
+        [
+          -735,
+          164
+        ],
+        [
+          -705,
+          172
+        ],
+        [
+          -665,
+          172
+        ],
+        [
+          -635,
+          162
+        ],
+        [
+          -614,
+          146
+        ],
+        [
+          -606,
+          130
+        ]
+      ]
+    },
+    {
+      "id": "pass-road-upper",
+      "kind": "road",
+      "name": "Pass road: bridge to corner",
+      "width": 5.0,
+      "art": [],
+      "note": "Drawn from pass.json, which rules: move it there. spec-area-1-design-mountain-pass.",
+      "points": [
+        [
+          -590,
+          86
+        ],
+        [
+          -575,
+          66
+        ],
+        [
+          -545,
+          48
+        ],
+        [
+          -500,
+          34
+        ],
+        [
+          -440,
+          28
+        ],
+        [
+          -380,
+          26
+        ],
+        [
+          -342,
+          26
+        ],
+        [
+          -337.8,
+          26.8
+        ],
+        [
+          -334.2,
+          29.2
+        ],
+        [
+          -331.8,
+          32.8
+        ],
+        [
+          -331,
+          37
+        ],
+        [
+          -331.8,
+          41.2
+        ],
+        [
+          -334.2,
+          44.8
+        ],
+        [
+          -337.8,
+          47.2
+        ],
+        [
+          -342,
+          48
+        ]
+      ]
+    },
+    {
+      "id": "pass-road-middle",
+      "kind": "road",
+      "name": "Pass road: corner to hairpin",
+      "width": 5.0,
+      "art": [],
+      "note": "Drawn from pass.json, which rules: move it there. spec-area-1-design-mountain-pass.",
+      "points": [
+        [
+          -342,
+          48
+        ],
+        [
+          -380,
+          51
+        ],
+        [
+          -430,
+          54.5
+        ],
+        [
+          -450,
+          56
+        ],
+        [
+          -474,
+          57
+        ],
+        [
+          -478,
+          57.8
+        ],
+        [
+          -481.4,
+          60.1
+        ],
+        [
+          -483.7,
+          63.5
+        ],
+        [
+          -484.5,
+          67.5
+        ],
+        [
+          -483.7,
+          71.5
+        ],
+        [
+          -481.4,
+          74.9
+        ],
+        [
+          -478,
+          77.2
+        ],
+        [
+          -474,
+          78
+        ]
+      ]
+    },
+    {
+      "id": "pass-road-lower",
+      "kind": "road",
+      "name": "Pass road: hairpin to valley",
+      "width": 5.0,
+      "art": [],
+      "note": "Drawn from pass.json, which rules: move it there. spec-area-1-design-mountain-pass.",
+      "points": [
+        [
+          -474,
+          78
+        ],
+        [
+          -440,
+          82
+        ],
+        [
+          -380,
+          86
+        ],
+        [
+          -300,
+          90
+        ],
+        [
+          -262,
+          91
+        ],
+        [
+          -244,
+          90.5
+        ]
+      ]
+    },
+    {
+      "id": "pass-ledge",
+      "kind": "road",
+      "name": "Ledge path to the ruins",
+      "width": 1.8,
+      "art": [],
+      "note": "Drawn from pass.json, which rules: move it there. spec-area-1-design-mountain-pass.",
+      "points": [
+        [
+          -588,
+          80
+        ],
+        [
+          -600,
+          70
+        ],
+        [
+          -615,
+          65
+        ],
+        [
+          -645,
+          59
+        ],
+        [
+          -658,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "pass-mouth",
+      "kind": "point",
+      "name": "Passage mouth",
+      "x": -762,
+      "z": 160,
+      "art": [],
+      "note": "Drawn from pass.json, which rules: move it there. spec-area-1-design-mountain-pass."
+    },
+    {
+      "id": "pass-night-camp",
+      "kind": "point",
+      "name": "Night camp",
+      "x": -665,
+      "z": 174,
+      "art": [],
+      "note": "Drawn from pass.json, which rules: move it there. spec-area-1-design-mountain-pass."
+    },
+    {
+      "id": "pass-ruins",
+      "kind": "point",
+      "name": "Ruins across the gorge",
+      "x": -673,
+      "z": 60,
+      "art": [],
+      "note": "Drawn from pass.json, which rules: move it there. spec-area-1-design-mountain-pass."
+    },
+    {
+      "id": "pass-corner",
+      "kind": "point",
+      "name": "The corner (V8)",
+      "x": -330,
+      "z": 37,
+      "art": [],
+      "note": "Drawn from pass.json, which rules: move it there. spec-area-1-design-mountain-pass."
+    },
+    {
+      "id": "pass-slide",
+      "kind": "point",
+      "name": "Landslide",
+      "x": -471,
+      "z": 128,
+      "art": [],
+      "note": "Drawn from pass.json, which rules: move it there. spec-area-1-design-mountain-pass."
+    },
+    {
+      "id": "pass-fallen-worker",
+      "kind": "point",
+      "name": "Where the worker lies",
+      "x": -667,
+      "z": 112,
+      "art": [],
+      "note": "Drawn from pass.json, which rules: move it there. spec-area-1-design-mountain-pass."
     }
   ],
   "decisions": [

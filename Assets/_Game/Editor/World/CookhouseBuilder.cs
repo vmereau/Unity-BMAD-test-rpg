@@ -334,7 +334,7 @@ namespace Game.Editor.World
         }
 
         /// <summary>A kit lantern on the model's bracket, with a clock-driven light and glow (dark by day).</summary>
-        private static void BuildLantern(Transform root, JObject point, GameObject kit, DayNightConfigSO dayNight, Material glowMaterial)
+        internal static void BuildLantern(Transform root, JObject point, GameObject kit, DayNightConfigSO dayNight, Material glowMaterial)
         {
             var lantern = (GameObject)PrefabUtility.InstantiatePrefab(kit, root);
             PrefabUtility.UnpackPrefabInstance(lantern, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);

@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
+  m_Name: Choice_Hartmann_Welcome
+  m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
+  text: That's the last of you, and the gate behind you is shut for the night. I'm Sergeant Hartmann. We sleep here and go down to the camp in the morning. Take a free bedroll, and get some stew from Lorenz while there's still some left.
+  nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
+  _id: 47fa356f2c96e8048b4a29e0e6bcafb8
+  choices:
+  - text: Where are my things?
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: 99623f58627f1de44b02dc8b9c627098, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    requiredCount: 0
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    hideGoodsLabel: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: How far is it to the camp?
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: 91f9597c7b34b494b9d746a26a9fbf8c, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    requiredCount: 0
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    hideGoodsLabel: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: I'd rather go on tonight.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: 3fb45a483bf130d41950541b83ad9ac9, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    requiredCount: 0
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    hideGoodsLabel: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: I know this road. Wake me when we're at the camp gate.
+    requiredMemory: {fileID: 11400000, guid: f27645916e71d2b499a20da5a8a5112d, type: 2}
+    nextNode: {fileID: 11400000, guid: 80fde14c3516cbc46b865a71dec1f810, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 11400000, guid: 7d0c8baa2be2b644caecdef800d39054, type: 2}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    requiredCount: 0
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    hideGoodsLabel: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: All right.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: 8439e3218ce95624bab5dcbd407a7a0a, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    requiredCount: 0
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    hideGoodsLabel: 0
+    signal: {fileID: 0}
+    factionActs: []

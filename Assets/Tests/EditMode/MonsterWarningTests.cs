@@ -22,7 +22,7 @@ public class MonsterWarningTests
     private const string GAME = "Assets/_Game";
     private const string CHANNEL = "Assets/_Game/Data/Events/OnSfxRequested.asset";
 
-    private static readonly string[] Creatures = { "FantasyWolf", "GiantRat", "DarknessSpider" };
+    private static readonly string[] Creatures = { "FantasyWolf", "GiantRat", "DarknessSpider", "Goblin" };
 
     private static AnimationClip StateClip(string state)
     {

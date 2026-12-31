@@ -48,5 +48,6 @@ promotes the `Moon` to main light — it has soft shadows and the procedural sky
 from `DayNightConfig` (`fogEnabled`, `day/nightFogColor`, `day/nightFogDensity`; density through the pure
 `DayNightMath.FogDensity`). The mode is the code constant `FOG_MODE` (Exponential) and **must match Core.unity's
 Lighting fog (on, Exponential)**: build-time stripping keeps only the fog variants the build's scenes use, and every
-scene saves fog off — turn Core's off and fog vanishes in builds while the editor still shows it. No per-region fog yet
-(placeholder until the volumetric fog spike).
+scene saves fog off — turn Core's off and fog vanishes in builds while the editor still shows it. **Local haze**
+(spec-area-1-design-mountain-pass): `HazeArea` boxes (scale = size) multiply the density while the camera is in or near one
+(`FactorAt`, eased through `DayNightMath.HazeFactor`). Placeholder until the volumetric fog spike.

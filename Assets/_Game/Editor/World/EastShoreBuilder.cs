@@ -61,7 +61,7 @@ namespace Game.Editor.World
             GameObject bank = GameObject.Find(EAST_BANK), warehouse = GameObject.Find(WAREHOUSE_SHORE);
             if (bank == null) missing.Add(EAST_BANK);
             if (warehouse == null) missing.Add(WAREHOUSE_SHORE);
-            Terrain terrain = Terrain.activeTerrain;
+            Terrain terrain = Area1Terrain.Valley;
             if (terrain == null) missing.Add("an active terrain");
             if (missing.Count > 0) return Refuse($"Missing (is StartingTown open?): {string.Join(", ", missing)}");
 

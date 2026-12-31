@@ -13,6 +13,17 @@ namespace Tests.EditMode
         private const float TWILIGHT = 1f;
         private const float EPS = 0.0001f;
 
+        [TestCase(0.5f, 0f, 40f, 0.5f)]
+        [TestCase(0.5f, 20f, 40f, 0.75f)]
+        [TestCase(0.5f, 40f, 40f, 1f)]
+        [TestCase(2f, 500f, 40f, 1f)]
+        [TestCase(2f, -1f, 0f, 2f)]
+        [TestCase(-3f, 0f, 10f, 0f)]
+        public void HazeFactor_IsWholeInsideAndGoneAfterTheEase(float factor, float outside, float ease, float expected)
+        {
+            Assert.AreEqual(expected, DayNightMath.HazeFactor(factor, outside, ease), 1e-4f);
+        }
+
         [Test]
         public void HourOfDay_WrapsAcrossDays()
         {

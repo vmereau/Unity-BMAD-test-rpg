@@ -30,6 +30,7 @@ namespace Game.Core
         // active again still points at its copy, and the shared asset is never edited.
         private readonly Dictionary<Material, Material> _skyboxCopies = new Dictionary<Material, Material>();
         private Material _skybox;
+        private Camera _camera;
         private bool _valid;
         private bool _warnedInvalidDay;
 
@@ -127,6 +128,8 @@ namespace Game.Core
             {
                 RenderSettings.fogColor = Color.Lerp(_config.nightFogColor, _config.dayFogColor, daylight);
                 RenderSettings.fogDensity = DayNightMath.FogDensity(daylight, _config.dayFogDensity, _config.nightFogDensity);
+                if (_camera == null) _camera = Camera.main;
+                if (_camera != null) RenderSettings.fogDensity *= HazeArea.FactorAt(_camera.transform.position);
             }
             if (_skybox != null)
                 _skybox.SetFloat(EXPOSURE_ID, Mathf.Lerp(_config.nightSkyExposure, _config.daySkyExposure, daylight));
