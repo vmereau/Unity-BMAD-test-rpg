@@ -10,7 +10,7 @@
       "art": [
         "master-2"
       ],
-      "note": "Seals the valley. The gap on the west side lets the river and road through.",
+      "note": "Seals the valley. The gap on the west side lets the pass road and its stream in; the river leaves by the gap in the north (north-arm).",
       "points": [
         [
           -425,
@@ -47,7 +47,7 @@
         "master-2",
         "freedom"
       ],
-      "note": "Rises as a spring or waterfall in the eastern mountains, runs through the lake and leaves by the western pass.",
+      "note": "Rises as a spring or waterfall in the eastern mountains, runs through the lake and, joined by the pass's stream from the west, leaves by the north arm.",
       "points": [
         [
           -500,
@@ -3392,7 +3392,7 @@
       "name": "Wilds: high loop",
       "width": 2,
       "art": [],
-      "note": "Hunting camp, split beech, watchtower, down the river scarp, hunter's fire, wilderness trail. Trodden earth, graded nowhere. The old-beeches region of wilds.json paints it; the snares stand along it. spec-area-1-design-old-beeches.",
+      "note": "Hunting camp, split beech, watchtower, down the river scarp, across the north arm (log bridge in the north, two landings in the south), hunter's fire, wilderness trail. Trodden earth, graded nowhere. The old-beeches region of wilds.json paints it; the snares stand along it. spec-area-1-design-old-beeches.",
       "points": [
         [
           16,
@@ -3403,8 +3403,12 @@
           234
         ],
         [
-          -62,
-          244
+          -58.5,
+          243.5
+        ],
+        [
+          -88,
+          249
         ],
         [
           -104,
@@ -3476,15 +3480,19 @@
         ],
         [
           -100,
-          139
+          141
         ],
         [
-          -76,
+          -74,
           137
         ],
         [
-          -52,
-          128
+          -58,
+          131
+        ],
+        [
+          -44,
+          127.5
         ],
         [
           -34,
@@ -3572,55 +3580,39 @@
       "name": "Wilds: beech run",
       "width": 1.2,
       "art": [],
-      "note": "Terrain shape, not a road: a run to step over, from a spring at the plateau's foot to the river. Bed heights in wilds.json. spec-area-1-design-old-beeches.",
+      "note": "Terrain shape, not a road: a run to step over, from a spring at the plateau's foot, down the bank into the north arm. Bed heights in wilds.json. spec-area-1-design-old-beeches.",
       "points": [
         [
           -92,
           214
         ],
         [
+          -88,
+          207
+        ],
+        [
           -84,
           200
         ],
         [
+          -82,
+          196.5
+        ],
+        [
+          -80,
+          193
+        ],
+        [
+          -78.5,
+          190
+        ],
+        [
+          -77,
+          187
+        ],
+        [
           -76,
-          188
-        ],
-        [
-          -70,
-          176
-        ],
-        [
-          -64,
-          164
-        ],
-        [
-          -60,
-          152
-        ],
-        [
-          -56,
-          140
-        ],
-        [
-          -52,
-          128
-        ],
-        [
-          -50,
-          118
-        ],
-        [
-          -50,
-          110
-        ],
-        [
-          -50,
-          106.5
-        ],
-        [
-          -50,
-          101
+          185
         ]
       ]
     },
@@ -4235,13 +4227,13 @@
       "note": "Drawn from pass.json, which rules: move it there. spec-area-1-design-mountain-pass."
     },
     {
-      "id": "pass-slide",
+      "id": "pass-rapids",
       "kind": "point",
-      "name": "Landslide",
-      "x": -471,
-      "z": 128,
+      "name": "Rapids",
+      "x": -478,
+      "z": 133,
       "art": [],
-      "note": "Drawn from pass.json, which rules: move it there. spec-area-1-design-mountain-pass."
+      "note": "No boat gets up here; a walker does. Drawn from pass-dressing.json. spec-area-1-design-north-arm."
     },
     {
       "id": "pass-fallen-worker",
@@ -4251,6 +4243,233 @@
       "z": 105.2,
       "art": [],
       "note": "Drawn from pass.json, which rules: move it there. spec-area-1-design-mountain-pass."
+    },
+    {
+      "id": "north-arm",
+      "kind": "river",
+      "name": "North arm (the river's way out)",
+      "width": 16,
+      "art": [],
+      "note": "Leaves the river west of the docks, through the old beeches, out by a gap in the mountain wall. Drawn from north-arm.json, which rules: move it there. spec-area-1-design-north-arm.",
+      "points": [
+        [
+          -60,
+          93
+        ],
+        [
+          -65,
+          112
+        ],
+        [
+          -66,
+          135
+        ],
+        [
+          -65,
+          165
+        ],
+        [
+          -66,
+          200
+        ],
+        [
+          -69,
+          226
+        ],
+        [
+          -72,
+          240
+        ],
+        [
+          -74,
+          252
+        ],
+        [
+          -80,
+          264
+        ],
+        [
+          -100,
+          288
+        ],
+        [
+          -114,
+          314
+        ],
+        [
+          -132,
+          338
+        ],
+        [
+          -150,
+          364
+        ],
+        [
+          -160,
+          396
+        ],
+        [
+          -148,
+          430
+        ],
+        [
+          -152,
+          466
+        ],
+        [
+          -176,
+          500
+        ]
+      ]
+    },
+    {
+      "id": "north-slide",
+      "kind": "point",
+      "name": "Landslide on the north arm",
+      "x": -157,
+      "z": 396,
+      "art": [],
+      "note": "Closes the boats' way out; water seeps through. Replaces the landslide at the pass. Drawn from north-arm.json, which rules: move it there. spec-area-1-design-north-arm."
+    },
+    {
+      "id": "north-log-bridge",
+      "kind": "road",
+      "name": "Log bridge",
+      "width": 1.4,
+      "art": [],
+      "note": "A fallen beech over the narrows, on the hunters' path. Barges pass under it. Drawn from north-arm.json, which rules: move it there. spec-area-1-design-north-arm.",
+      "points": [
+        [
+          -58.5,
+          243.5
+        ],
+        [
+          -88,
+          249
+        ]
+      ]
+    },
+    {
+      "id": "north-rubble-way",
+      "kind": "road",
+      "name": "Rough way over the rubble",
+      "width": 3.2,
+      "art": [],
+      "note": "The dry way round the head of the water, on the valley side of the landslide. Drawn from north-arm.json, which rules: move it there. spec-area-1-design-north-arm.",
+      "points": [
+        [
+          -140,
+          299
+        ],
+        [
+          -147,
+          314
+        ],
+        [
+          -152,
+          325
+        ],
+        [
+          -161,
+          337
+        ],
+        [
+          -163,
+          350
+        ],
+        [
+          -163,
+          361
+        ],
+        [
+          -158,
+          370
+        ],
+        [
+          -146,
+          370
+        ],
+        [
+          -134,
+          366
+        ],
+        [
+          -124,
+          358
+        ]
+      ]
+    },
+    {
+      "id": "north-landing-1",
+      "kind": "road",
+      "name": "North arm: landing south-east",
+      "width": 6,
+      "art": [],
+      "note": "Gravel way out of the water. Drawn from north-arm.json, which rules: move it there. spec-area-1-design-north-arm.",
+      "points": [
+        [
+          -58,
+          131
+        ],
+        [
+          -34,
+          125
+        ]
+      ]
+    },
+    {
+      "id": "north-landing-2",
+      "kind": "road",
+      "name": "North arm: landing south-west",
+      "width": 6,
+      "art": [],
+      "note": "Gravel way out of the water. Drawn from north-arm.json, which rules: move it there. spec-area-1-design-north-arm.",
+      "points": [
+        [
+          -74,
+          137
+        ],
+        [
+          -98,
+          142
+        ]
+      ]
+    },
+    {
+      "id": "north-landing-3",
+      "kind": "road",
+      "name": "North arm: landing north-east",
+      "width": 6,
+      "art": [],
+      "note": "Gravel way out of the water. Drawn from north-arm.json, which rules: move it there. spec-area-1-design-north-arm.",
+      "points": [
+        [
+          -93,
+          292
+        ],
+        [
+          -72,
+          304
+        ]
+      ]
+    },
+    {
+      "id": "north-landing-4",
+      "kind": "road",
+      "name": "North arm: landing north-west",
+      "width": 6,
+      "art": [],
+      "note": "Gravel way out of the water. Drawn from north-arm.json, which rules: move it there. spec-area-1-design-north-arm.",
+      "points": [
+        [
+          -108,
+          285
+        ],
+        [
+          -127,
+          276
+        ]
+      ]
     }
   ],
   "decisions": [
@@ -4286,5 +4505,5 @@
       "value": "Something else"
     }
   ],
-  "notes": "Valley layout, camp interior still open.\n- River rises as a spring or waterfall in the eastern mountains, runs through the lake and leaves by the western pass. No exit through the mountains.\n- Fight Pit: a raised bank hides it from the fort; the Company knows and tolerates it.\n- Ruins ridge must read from the tents at about 200 m.\n- Ruins 2: extra ruins in and hidden around the quarry; the sealed passage connects to them.\n- Quarry and wood roads join the camp at the current centre; revisit with the camp layout.\n- Hand-sculpted heights live in terrain-sculpt.bin next to this file: Tools/World/Capture Area 1 Terrain Sculpt saves them, and the terrain tool reapplies them.\n- Valley grown to 1000 m (2026-11-04): the mountain wall moved out to a 700 m valley and the quarry, Ruins 2, wood camp, hunting grounds and river ends moved out; the camp and the sites near it did not move. Quarry Road Wilds (2026-12-09, spec-area-1-design-quarry-road-wilds): the cave moved from (85, -45) to (120, -112); the wild-* features are terrain shapes and massing sites, with their heights and depths in wilds.json."
+  "notes": "Valley layout, camp interior still open.\n- River rises as a spring or waterfall in the eastern mountains, runs through the lake and leaves by the north arm, through a gap in the mountain wall that a landslide closes to boats (2027-01-01).\n- Fight Pit: a raised bank hides it from the fort; the Company knows and tolerates it.\n- Ruins ridge must read from the tents at about 200 m.\n- Ruins 2: extra ruins in and hidden around the quarry; the sealed passage connects to them.\n- Quarry and wood roads join the camp at the current centre; revisit with the camp layout.\n- Hand-sculpted heights live in terrain-sculpt.bin next to this file: Tools/World/Capture Area 1 Terrain Sculpt saves them, and the terrain tool reapplies them.\n- Valley grown to 1000 m (2026-11-04): the mountain wall moved out to a 700 m valley and the quarry, Ruins 2, wood camp, hunting grounds and river ends moved out; the camp and the sites near it did not move. Quarry Road Wilds (2026-12-09, spec-area-1-design-quarry-road-wilds): the cave moved from (85, -45) to (120, -112); the wild-* features are terrain shapes and massing sites, with their heights and depths in wilds.json."
 }

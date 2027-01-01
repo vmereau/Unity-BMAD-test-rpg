@@ -56,6 +56,7 @@ This area serves as the game's tutorial, first demo, and prologue. It ends with 
   - **Fort hoists** — one timber crane at the foot of the Company cliff and one on the outcrop, roped to the rim. Scenery for now, with space kept for a later route up.
   - **Ox pen** — against the south-east wall. The oxen have a better roof than the workers.
   - **Rubble tip** — waste stone outside the east wall, north of the quarry road.
+- **River's way out** — north, through a gap in the mountain wall. A landslide closed it in the last storm: no barge comes or goes, and the docks are on hold until it is cleared. (`spec-area-1-design-north-arm`)
 - **Docks** — company-maintained fishing docks on the river. Off-limits at night officially. They stand inside the Company compound, so they are reached through the warehouse, the compound gate on the delivery road, or the bridge path's dock gate. Both gates stand open in the blockout and will be restricted.
 - **Company compound** — the north bank, closed on the west by a fence and on the north by the river. A staging yard with a cart shed, smokehouse, net racks and a gutting table stands by the delivery road.
 - **Dock guard post** — a small enterable guard house in the palisade corner by the compound gate, with a lockup cage, a tally shed where goods are counted, and an alarm bell. It watches the gate and the delivery road, and with fishing moved away, workers have no reason to be at the docks at night.

@@ -85,9 +85,12 @@ namespace Game.Editor.World
             if (laid && old.GetLength(0) != n) { GameLog.Error(TAG, $"{LAID} is not for this terrain; nothing changed."); return; }
             if (!Area1PassGround.TryLoad(out Area1PassGround pass, out string problem)) { GameLog.Error(TAG, $"{problem}; nothing changed."); return; }
 
+            if (!Area1NorthArm.TryLoad(out Area1NorthArm arm, out problem)) { GameLog.Error(TAG, $"{problem}; nothing changed."); return; }
+
             float[,] heights = data.GetHeights(0, 0, n, n), heightsBefore = (float[,])heights.Clone();
             float[,,] paintBefore = data.GetAlphamaps(0, 0, data.alphamapResolution, data.alphamapResolution);
             TreeInstance[] treesBefore = data.treeInstances;
+            int[][,] coverBefore = Cover(data);
             bool captured = Area1TerrainSculpt.TryLoad(out Area1TerrainSculpt sculpt) && Area1TerrainBuilder.HeightHash(heights) == sculpt.BuiltHash;
             int moved = 0;
             for (int z = 0; z < n; z++)
@@ -105,7 +108,7 @@ namespace Game.Editor.World
             try
             {
                 data.SetHeights(0, 0, heights);
-                firs = moved == 0 ? 0 : Dress(data, heights, pass, raise);
+                firs = moved == 0 ? 0 : Dress(data, heights, pass, arm, raise);
                 // Last: the file must say what stands in the terrain, or the next run adds the same metres twice.
                 File.Copy(Area1TerrainSculpt.PathOf(CRESTS), Area1TerrainSculpt.PathOf(LAID), true);
             }
@@ -114,6 +117,7 @@ namespace Game.Editor.World
                 data.SetHeights(0, 0, heightsBefore);
                 data.SetAlphamaps(0, 0, paintBefore);
                 data.SetTreeInstances(treesBefore, false);
+                for (int l = 0; l < coverBefore.Length; l++) data.SetDetailLayer(0, 0, l, coverBefore[l]);
                 GameLog.Error(TAG, $"{e.Message}; the terrain was put back as it was.");
                 return;
             }
@@ -140,8 +144,9 @@ namespace Game.Editor.World
             int n = data.heightmapResolution;
             if (!TryRead(LAID, out short[,] laid) || laid.GetLength(0) != n) { GameLog.Error(TAG, $"{LAID} can't be read; nothing changed."); return; }
             if (!Area1PassGround.TryLoad(out Area1PassGround pass, out string problem)) { GameLog.Error(TAG, $"{problem}; nothing changed."); return; }
-            if (!EditorUtility.DisplayDialog("Dress the mountain crests", "Paint and trees on the raised walls are made anew. Anything painted or planted there by hand is lost.", "Dress", "Cancel")) return;
-            int firs = Dress(data, data.GetHeights(0, 0, n, n), pass, laid);
+            if (!Area1NorthArm.TryLoad(out Area1NorthArm arm, out problem)) { GameLog.Error(TAG, $"{problem}; nothing changed."); return; }
+            if (!EditorUtility.DisplayDialog("Dress the mountain crests", "Paint and trees on the raised walls are made anew, and paint, grass and trees along the north arm. Anything painted or planted there by hand is lost.", "Dress", "Cancel")) return;
+            int firs = Dress(data, data.GetHeights(0, 0, n, n), pass, arm, laid);
             valley.Flush();
             EditorUtility.SetDirty(data);
             EditorSceneManager.MarkSceneDirty(valley.gameObject.scene);
@@ -149,10 +154,29 @@ namespace Game.Editor.World
             GameLog.Info(TAG, $"Crests dressed: {firs} firs on the walls, {data.treeInstanceCount} trees in all.");
         }
 
-        private static int Dress(TerrainData data, float[,] heights, Area1PassGround pass, short[,] raised)
+        private static int Dress(TerrainData data, float[,] heights, Area1PassGround pass, Area1NorthArm arm, short[,] raised)
         {
-            Paint(data, heights, p => pass.InValley(p) ? 0f : Math.Ramp(Metres(raised, p), MOVED, MOVED + 1.5f));
-            return Plant(data, heights, p => !pass.InValley(p) && Metres(raised, p) > MOVED);
+            Paint(data, heights, p => pass.InValley(p) ? 0f : Mathf.Max(Math.Ramp(Metres(raised, p), MOVED, MOVED + 1.5f), arm.Share(p)), arm);
+            Clear(data, arm);
+            return Plant(data, heights, p => !pass.InValley(p) && Metres(raised, p) > MOVED, arm);
+        }
+
+        private static int[][,] Cover(TerrainData data) =>
+            Enumerable.Range(0, data.detailPrototypes.Length).Select(l => data.GetDetailLayer(0, 0, data.detailResolution, data.detailResolution, l)).ToArray();
+
+        // No grass or fern in the north arm's water, nor on its raw banks and ways.
+        private static void Clear(TerrainData data, Area1NorthArm arm)
+        {
+            int res = data.detailResolution;
+            int[][,] cover = Cover(data);
+            for (int z = 0; z < res; z++)
+                for (int x = 0; x < res; x++)
+                {
+                    var p = new Vector2(((x + 0.5f) / res - 0.5f) * SIZE, ((z + 0.5f) / res - 0.5f) * SIZE);
+                    if (!arm.Near(p) || arm.BedDistance(p) > 9f && !(arm.WayDistance(p) < 0.5f) && arm.SlideDistance(p) > 16f) continue;
+                    foreach (int[,] layer in cover) layer[z, x] = 0;
+                }
+            for (int l = 0; l < cover.Length; l++) data.SetDetailLayer(0, 0, l, cover[l]);
         }
 
         private static float Metres(short[,] steps, Vector2 p)
@@ -176,7 +200,7 @@ namespace Game.Editor.World
         private static float Fbm(Vector2 p, float size, float shift) =>
             (Mathf.PerlinNoise(p.x / size + 400f + shift, p.y / size + 400f + shift) * 2f + Mathf.PerlinNoise(p.x / size * 2.3f + 900f + shift, p.y / size * 2.3f + 900f)) / 3f;
 
-        private static void Paint(TerrainData data, float[,] heights, Func<Vector2, float> share)
+        private static void Paint(TerrainData data, float[,] heights, Func<Vector2, float> share, Area1NorthArm arm)
         {
             int res = data.alphamapResolution, layers = data.alphamapLayers;
             float[,,] alpha = data.GetAlphamaps(0, 0, res, res);
@@ -193,6 +217,7 @@ namespace Game.Editor.World
                     Math.BlendLayer(w, Area1TerrainBuilder.TRODDEN_LAYER, 0.25f + 0.4f * patch);
                     Math.BlendLayer(w, Area1TerrainBuilder.STONY_LAYER, Math.Ramp(fine + slope * 0.008f, 0.62f, 0.9f) * 0.8f);
                     Math.BlendLayer(w, Area1TerrainBuilder.ROCK_LAYER, Mathf.Max(Math.Ramp(slope, 34f, 45f), Math.Ramp(height + patch * 25f, 110f, 160f) * 0.8f));
+                    arm.Weigh(p, height, slope, patch, fine, (layer, amount) => Math.BlendLayer(w, layer, amount));
                     float total = w.Sum();
                     for (int l = 0; l < layers; l++) alpha[z, x, l] = Mathf.Lerp(alpha[z, x, l], w[l] / total, mine);
                 }
@@ -200,10 +225,10 @@ namespace Game.Editor.World
         }
 
         // What stood on ground that moved goes; firs climb the ledges up to the tree line, small and few at the top.
-        private static int Plant(TerrainData data, float[,] heights, Func<Vector2, bool> moved)
+        private static int Plant(TerrainData data, float[,] heights, Func<Vector2, bool> moved, Area1NorthArm arm)
         {
             Vector2 At(TreeInstance t) => new Vector2((t.position.x - 0.5f) * SIZE, (t.position.z - 0.5f) * SIZE);
-            List<TreeInstance> trees = data.treeInstances.Where(t => !moved(At(t))).ToList();
+            List<TreeInstance> trees = data.treeInstances.Where(t => !moved(At(t)) && !arm.TreeFree(At(t))).ToList();
             int[] kinds = Firs.Select(f => Array.FindIndex(data.treePrototypes, p => p.prefab != null && p.prefab.name == f)).ToArray();
             if (kinds.Any(k => k < 0)) { GameLog.Warn(TAG, "the valley's terrain lacks a fir; none on the walls"); return 0; }
             var random = new System.Random(SEED);
@@ -214,7 +239,7 @@ namespace Game.Editor.World
                 {
                     var p = new Vector2(Mathf.Min(cx + Roll() * TREE_CELL, 499f), Mathf.Min(cz + Roll() * TREE_CELL, 499f));
                     float roll = Roll(), kind = Roll(), size = 0.7f + Roll() * 0.5f, spin = Roll() * Mathf.PI * 2f;
-                    if (!moved(p)) continue;
+                    if (!moved(p) || arm.TreeFree(p)) continue;
                     float height = Height(heights, p), up = Math.Ramp(height, 60f, TREE_LINE);
                     if (height > TREE_LINE || Slope(heights, p) > TREE_STEEPEST || roll > (Fbm(p, 38f, 20f) > 0.5f ? 0.85f : 0.25f) * (1f - 0.8f * up)) continue;
                     int index = kinds[kind < 0.3f - 0.3f * up ? 0 : kind < 0.6f - 0.5f * up ? 1 : kind < 0.85f - 0.4f * up ? 2 : 3];

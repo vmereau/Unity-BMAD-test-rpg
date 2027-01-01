@@ -1,0 +1,40 @@
+{
+ "_about": "The river's way out, north through the valley's wall, and the landslide that closes it (spec-area-1-design-north-arm). Tools/World/north_arm_plan.py holds the shapes; pass_plan.py --export puts them into the crests' file, which Raise Area 1 Mountain Crests lays. Area1NorthArm paints it and keeps trees off. Metres, world x / z and y. Slopes are height over run.",
+ "water": -2,
+ "arm": {
+  "_about": "points: x, z, half width of the bed, slope of the sides. bed: height. Narrow and steep at the log bridge, so that one beech spans it; steep from z 365 on, where it cuts the mountain. steepen: from so many metres past the bed on, the sides rise by this much more a metre: the cut stays a cut, or its sides would shave every top within 200 m. rough: spacing, metres aside, seed: the sides wander by this much, more with height, least in the valley. It bends twice in the wall: nobody sees the end of its water. Above y 46 the gap opens on what lies beyond the terrain.",
+  "bed": -6,
+  "steepen": [26, 3.2],
+  "rough": [[26, 5.5, 611], [9, 2.2, 612], [4, 0.8, 613]],
+  "points": [[-60, 93, 9, 1.0], [-65, 112, 9, 1.0], [-66, 135, 8, 1.1], [-65, 165, 8, 1.15], [-66, 200, 8, 1.15], [-69, 226, 7, 1.6], [-72, 240, 6, 3.2], [-74, 252, 6, 3.2], [-80, 264, 7, 1.6], [-100, 288, 8, 1.15], [-114, 314, 8, 1.15], [-132, 338, 8, 1.3], [-150, 364, 8, 2.2], [-160, 396, 8, 2.6], [-148, 430, 8, 2.6], [-152, 466, 8, 2.6], [-176, 500, 8, 2.6]]
+ },
+ "brook": {
+  "_about": "The beech run's bed down the arm's bank: x, z, y, the same as wild-stream-beeches in layout.json and wilds.json. Level from side to side over half, then side: on the bare 45 degree bank its water hung in the air on one side and sank in on the other.",
+  "half": 1.2, "side": 2.0,
+  "points": [[-88, 207, 8.84], [-84, 200, 5.26], [-82, 196.5, 3.13], [-80, 193, 1.15], [-78.5, 190, -0.97], [-77, 187, -1.96], [-76, 185, -3.02]]
+ },
+ "bridge": {
+  "_about": "The fallen beech over the narrows, on the hunters' path: from, to, height of its walked top, thickness of the trunk. Barges must pass under it.",
+  "from": [-58.5, 243.5], "to": [-88, 249], "y": 7.6, "thick": 1.4
+ },
+ "slide": {
+  "_about": "It lies at the back of the bowl in the wall, where the gap is narrowest: farther south it is walked round. crest: x, z, y of the rubble's ridge, wall to wall; its west end stands well over y 62, as high as a player gets on the hillside there. steep: its sides (at 2.6, or with the bench at z 384, a player climbs it by the ledges beside it: tested). bench: the one way over, a shelf on the valley side, under the crest, and down the west bank to the landing there: nobody gets from it to the gorge side, where there would be no way back. fall: how steeply it falls to the water, and to the trough under the crest, which one must be able to walk out of.",
+  "crest": [[-192, 396, 72], [-186, 396, 66], [-176, 396, 49], [-166, 396, 32], [-148, 396, 32], [-136, 396, 48], [-120, 396, 72]], "half": 3, "steep": 3.2,
+  "bench": {"half": 1.6, "fall": [1.1, 0.8], "points": [[-140, 299, 7.6], [-147, 314, 10.8], [-152, 325, 12.4], [-161, 337, 13.8], [-163, 350, 14.6], [-163, 361, 13.4], [-158, 370, 11.5], [-146, 370, 11.5], [-134, 366, 13], [-124, 358, 13.6]]},
+  "scar": {"_about": "Fresh bare rock on the gap's sides: x, z, lowest and highest y, half width.", "at": [[-112, 396], [-204, 388]], "y": [46, 146], "half": 26}
+ },
+ "landings": {
+  "_about": "Gravel ways out of the water, one on each bank: from the water's edge to the land. start: their height at the first point, low enough that they meet the bed's steep bank below a swimmer's feet (y -3.45). Without them a swimmer finds only steep banks.",
+  "half": 3, "start": -4.8, "slope": 0.48, "side": 1.3,
+  "lines": [[[-58, 131], [-34, 125]], [[-74, 137], [-98, 142]], [[-93, 292], [-72, 304]], [[-108, 285], [-127, 276]]]
+ },
+ "moves": {
+  "_about": "What stands in the way or is cut off, and where it goes.",
+  "wild-high-loop": "over the log bridge in the north; in the south down one landing, across the water, up the other",
+  "wild-stream-beeches": "ends in the arm near (-76, 185) instead of the river",
+  "Snare_Empty_1": [-95.8, 249.1], "Snare_Empty_2": [-111.1, 254.1],
+  "Hare_HuntingGrounds_2": [-106, 264],
+  "fallen giant at (-56, 196)": "removed: it becomes the log bridge",
+  "pass-slide": "replaced by north-slide; pass-rapids stands there"
+ }
+}

@@ -3282,3 +3282,10 @@ Values fitted while the arms were held too close (2026-11-24 to 2026-12-29), lef
 - **The valley's lower walls still show upright folds** in slanting light. More crags, or a mesh skin like `PalisadeFoot/Banks`, would break them up.
 - **The way back up the road is open**: the user designs what stops the player there.
 - **Not tried by hand:** looting a hare, roasting its meat, the balance of the mountain sounds.
+
+## North arm (2027-01-01, `spec-area-1-design-north-arm.md`)
+
+- **The valley map in the game still shows the river without its way out north** (`Tools/UI/build_map_art.py`, `RIVER` and the mountains' outline; `Item_MapOfTheValley`).
+- **`pass-crags.json` was corrected by hand** where the gorge bed rose: `pass_crags.py` was not run again. A fresh run may place some rocks of the pass differently.
+- **The arm has no sound of its own** and its water stands still: the one `Water_Volume` has no current there.
+- **The docks' barge talk** (about 20 texts) is still the open point of `docs/World/Story/introduction.md`.

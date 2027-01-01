@@ -23,6 +23,7 @@ import numpy as np
 
 import area_views as a
 import mountains as mt
+import north_arm_plan as arm
 
 FILE = a.ROOT + "/docs/World/Areas/area-001/pass.json"
 P = json.load(open(FILE, encoding="utf-8"))
@@ -98,8 +99,8 @@ def rect(X, Z, r):
 
 
 def shape(H, X, Z):
-    """The pass over ground H. Order: gorge, slide, then what is walked on."""
-    g, s = P["gorge"], P["slide"]
+    """The pass over ground H. Order: gorge, scar, then what is walked on."""
+    g, s = P["gorge"], P["rapids"]
     rough = noise(X, Z, 9, 211)
     # The gorge.
     d, v, _ = along(X, Z, g["points"])
@@ -109,33 +110,32 @@ def shape(H, X, Z):
     walls = bed + (lip - bed) * np.where(t < 1, t ** hollow, 1 + (t - 1) * 4.5)
     enter = ss((-500 - X) / g["enter"])
     H = H + (np.minimum(H, walls) - H) * enter
-    # The slide: scar first, then the mound.
+    # The bare face over the rapids.
     k = s["scar"]
     scar = k["y"] + np.maximum(Z - k["z"], 0) * k["steep"] + np.maximum(np.abs(X - k["x"]) - k["half"], 0) * 2.4 + 1.5 * rough
     H = np.where(Z > k["z"] - 4, np.minimum(H, scar), H)
-    d, v, _ = along(X, Z, [p + [h] for p, h in zip(s["line"], s["heights"])])
-    H = np.maximum(H, v[..., 0] + 1.2 * rough - np.maximum(d - s["crest"], 0) * s["steep"])
+    k = s["crown"]
+    d, v, _ = along(X, Z, k["points"])
+    crown = v[..., 0] + np.maximum(d - k["half"], 0) * k["slope"]
+    H = np.where(crown > k["from"], np.minimum(H, crown), H)
     # What is walked on: first every cut, then every bank, then the level beds.
     top, bank = np.full(X.shape, 1e9), np.full(X.shape, -1e9)
     beds = []
-    way = dict(s["way"], open="both", cut=1.5, fill=1.5)
-    for w in WAYS + [way]:
+    for w in WAYS:
         d, v, side = along(X, Z, w["points"])
         y, out = v[..., 0], np.maximum(d - w["half"], 0)
-        wall = np.maximum(out + (.8 * rough if w is not way else 0) * ss(out / 5) - .6, 0) * w["cut"]
+        wall = np.maximum(out + .8 * rough * ss(out / 5) - .6, 0) * w["cut"]
         # The open side falls away past a verge, so the road runs on a ledge; a way beyond it brings its own bank.
         verge, far = (1.2, 8) if w["half"] < 2 else (3 + .6 * rough, 20)
         level = np.where(out < far, -np.maximum(out - verge, 0) * 1.3, -(far - 3) * 1.3 + (out - far) * w["cut"])
         is_open = (side > 0) if w["open"] == "left" else (side < 0) if w["open"] == "right" else np.ones(X.shape, bool)
-        if w is way:
-            level = wall
         if w.get("ledge"):
             # A way that starts on a shelf digs nothing behind its first point.
             p, q = (np.array(c[:2], float) for c in w["points"][:2])
             behind = ((p[0] - X) * (q - p)[0] + (p[1] - Z) * (q - p)[1]) / np.hypot(*(q - p))
             level = level + np.maximum(behind, 0) * 3.5
         # Low down, the drop stops at the river's own bank instead of digging under its bed.
-        top = np.minimum(top, np.where(is_open & (w is not way), np.maximum(y + level, np.minimum(y, 2.2)), y + np.where(is_open, level, wall)))
+        top = np.minimum(top, np.where(is_open, np.maximum(y + level, np.minimum(y, 2.2)), y + np.where(is_open, level, wall)))
         bank = np.maximum(bank, y - np.maximum(out - .7, 0) * w["fill"])
         beds.append((out, y))
     for q in SHELVES:
@@ -170,6 +170,14 @@ def past(X, Z, o):
         j = i - 1
         hit ^= ((z[i] > Z) != (z[j] > Z)) & (X < (x[j] - x[i]) * (Z - z[i]) / (z[j] - z[i] + 1e-12) + x[i])
     return np.where(hit, -d, d)
+
+
+def rapids(H, X, Z):
+    """The gorge's floor filled up with gravel, falling to the river's bed at its mouth. Ground that stands higher is left alone."""
+    k = P["rapids"]
+    d, v, _ = along(X, Z, k["points"])
+    y = v[..., 0] + .12 * noise(X, Z, 9, 211) * ss((v[..., 0] + 6) / 3) + .5 * ss((d - 5) / 8)      # a shallow trough for the stream
+    return np.where(d < k["fill"], np.maximum(H, y), H)
 
 
 def hollow(H, X, Z):
@@ -236,7 +244,7 @@ def relief_on(G, i, j, X, Z, today):
     out = np.min([along(X, Z, p)[0] - h for p, h in zip(*ways)] + [rect(X, Z, q["rect"]) for q in SHELVES], 0)
     d, v, _ = along(X, Z, P["gorge"]["points"])
     out = np.minimum(out, d - v[..., 1])
-    out = np.minimum(out, along(X, Z, [p + [0] for p in P["slide"]["way"]["points"]])[0] - P["slide"]["way"]["half"])
+    out = np.minimum(out, along(X, Z, [p for p in P["rapids"]["points"] if p[0] > -505])[0] - P["rapids"]["half"])
     for q in [m["points"] + [m["width"] / 2] for m in P["marks"] if "points" in m] + k["keep"]:
         out = np.minimum(out, along(X, Z, [c + [0] for c in q[:2]])[0] - q[2] - 3)       # what is built was fitted to the ground
     share = ss((out - k["clear"]) / k["ease"]) * np.where(X < -500, 1, ss(np.abs(H - today) / 3))
@@ -291,6 +299,7 @@ def build(valley):
     X, Z = np.meshgrid(xs, zs)
     seen = walked(valley)
     crest = mt.crests(valley.astype(float), X[:, EDGE:], Z[:, EDGE:], seen, mt.spread(seen, C, sum(mt.M["valley"]["clear"]) + 2))
+    arm.cut(crest, X[:, EDGE:], Z[:, EDGE:])
     hill = mt.strips(lambda x, z: mt.west(x, z, off_pass(x, z)), X[:, :EDGE], Z[:, :EDGE])
     blend = ss((-500 - X[:, :EDGE]) / r["blend"])
     H = np.concatenate([crest[:, :1] * (1 - blend) + hill * blend, crest], 1).astype(float)
@@ -303,6 +312,7 @@ def build(valley):
     if "relief" in P:
         rough = relief_on(H, i, j, x, z, before)
         H[i, j] += (rough - H[i, j]) * fade
+    H[i, j] = rapids(H[i, j], x, z)
     i, j = slice(*np.searchsorted(zs, CAMP_Z)), slice(*np.searchsorted(xs, CAMP_X))
     H[i, j] = hollow(H[i, j], X[i, j], Z[i, j])
     return H, xs, zs
@@ -356,7 +366,7 @@ XS, ZS = -1500 + np.arange(2 * a.RES - 1) * C, -500 + np.arange(a.RES) * C
 def built():
     """build(TODAY), kept in Temp/ until the data, the scripts or the valley's ground change."""
     key = hashlib.sha1(TODAY.astype("<f4").tobytes())
-    for path in (FILE, mt.FILE, __file__, mt.__file__):
+    for path in (FILE, mt.FILE, arm.FILE, __file__, mt.__file__, arm.__file__):
         key.update(open(path, "rb").read())
     kept = a.ROOT + f"/Temp/pass-plan-{key.hexdigest()[:16]}.npy"
     if os.path.exists(kept):
@@ -412,7 +422,7 @@ def check_trees():
             print(*key, " ".join(f"({T[i, 0]:.0f},{T[i, 1]:.0f})" for i in n))
 
 
-# ---- road, slide, fall ----------------------------------------------------------------------------------------------------
+# ---- road, rapids, fall ----------------------------------------------------------------------------------------------------
 
 def dense(pts, step=1.0):
     pts, out = np.array(pts, float), []
@@ -488,7 +498,7 @@ def inside(seen, x, z):
 
 FIRST_STEP = 74             # the camp's first rock step is walked on, nothing above it
 SPOTS = {"road up, before the bend": (-820, 151), "road up, past the bend": (-890, 225), "night camp": (-665, 174), "sleeping shelf": (-675, 192), "lookout": (-694.5, 180.5), "first step": (-650, 204.5), "bridge, camp end": (-607, 132), "bridge, far end": (-589, 85), "ruins": (-673, 60),
-         "corner": (-332, 34), "hairpin": (-487, 67), "arrival road": (-255, 92), "worker's spot": (-660, 112), "slide, top of the way": (-470, 122)}
+         "corner": (-332, 34), "hairpin": (-487, 67), "arrival road": (-255, 92), "worker's spot": (-660, 112), "rapids, top": (-482, 133)}
 
 
 def check_walk():
@@ -500,10 +510,6 @@ def check_walk():
         high = f & (x < -340) & (NEW[I, J] > np.where((x > CAMP_X[0]) & (x < CAMP_X[1]) & (z > 185), FIRST_STEP, 68))
         rim = f[0].any() or f[-1].any() or f[:, 0].any()
         print(f"      highest ground west of x -340: {NEW[I, J][f & (x < -340)].max():.0f} m{'; LEAVES the pass at ' + str([(int(x[k]), int(z[k])) for k in zip(*np.nonzero(high))][:3]) if high.any() else ''}{'; reaches the edge of the test' if rim and name != 'arrival road' else ''}")
-    w = P["slide"]["way"]
-    d = along(x, z, w["points"])[0]
-    f = flood(NEW, [SPOTS["arrival road"]], block=(d < 2.6) & (x < -462) & (x > -484))
-    print(f"  the slide with its way blocked: the worker's spot is {'STILL REACHED' if inside(f, *SPOTS["worker's spot"]) else 'cut off'}")
     f = flood(NEW, [SPOTS["night camp"], SPOTS["bridge, far end"]], fall=True)
     high = f & (x < -340) & (NEW[I, J] > np.where((x > CAMP_X[0]) & (x < CAMP_X[1]) & (z > 185), FIRST_STEP, 68))
     print(f"  letting the player fall anywhere: {'LEAVES the pass' if high.any() else 'never above the pass'}")
@@ -545,7 +551,7 @@ def check_views():
     after = run()
     use(trees=TREES)
     uncut = run()
-    new = ("V8", "O13", "O14", "S24", "S25", "S26", "S27", "S28")
+    new = ("V8", "O13", "O14", "S24", "S25", "S26", "S27")
     print("== Views: the pass, planned ground; [ ] what it is with no tree felled")
     for k, (ok, why) in after.items():
         if k.split(" ")[0] in new:
@@ -594,8 +600,8 @@ def picture(x, z, yaw, eye=1.7, fov=75, W=760, HH=340, up=0, y=None):
 
 VIEWS = [("The corner (V8), looking at the camp", -330, 37, 92, dict(up=-60)), ("Night camp's edge, looking at the ruins", -668, 163, 180, dict(up=0)),
          ("Stone bridge, looking down the gorge", -598, 108, 85, dict(y=58, up=-70)), ("Cornice before the corner, looking east", -470, 31, 75, dict(up=-60)),
-         ("Hairpin, looking at the slide", -486, 68, 15, dict(up=-90)), ("Where the worker lies, looking up at the gap", -640, 111, 270, dict(up=110)),
-         ("Valley side of the slide", -415, 104, 288, dict(up=20)), ("Night camp, looking up the road to the passage", -690, 171, 262, dict(up=30))]
+         ("Hairpin, looking at the rapids", -486, 68, 15, dict(up=-90)), ("Where the worker lies, looking up at the gap", -640, 111, 270, dict(up=110)),
+         ("Valley side of the rapids", -415, 104, 288, dict(up=20)), ("Night camp, looking up the road to the passage", -690, 171, 262, dict(up=30))]
 
 
 def draw(out):
@@ -610,7 +616,7 @@ def draw(out):
     for w, c in (("view", "red"), ("ground", "orange"), ("way", "magenta")):
         ax.scatter(TREES[why == w, 0], TREES[why == w, 1], s=9, c=c, lw=0, label=f"felled: {w} ({(why == w).sum()})")
     ax.scatter(TREES[why == "", 0], TREES[why == "", 1], s=1.5, c="#0c300c", alpha=.5, lw=0)
-    for w in WAYS + [P["slide"]["way"]]:
+    for w in WAYS:
         ax.plot(*np.array(w["points"])[:, :2].T, color="w", lw=2.2 if w["half"] > 2 else 1.2, ls="-" if w["half"] > 2 else ":")
     for m in P["marks"]:
         if "points" in m:
@@ -620,7 +626,7 @@ def draw(out):
     for q in SHELVES:
         ax.add_patch(plt.Rectangle((q["rect"][0] - q["rect"][2] / 2, q["rect"][1] - q["rect"][3] / 2), *q["rect"][2:], fill=False, ec="w"))
         ax.annotate(f"{q['name']}, y {q['y']:g}", (q["rect"][0], q["rect"][1] - 26), fontsize=9, ha="center", bbox=dict(fc="w", alpha=.85, lw=0, pad=1.5))
-    ax.annotate("Landslide", (-474, 150), fontsize=9, ha="center", bbox=dict(fc="w", alpha=.85, lw=0, pad=1.5))
+    ax.annotate("Rapids", (-474, 138), fontsize=9, ha="center", bbox=dict(fc="w", alpha=.85, lw=0, pad=1.5))
     ax.axvline(-500, color="k", ls="--", lw=1)
     ax.set_xlim(-830, 30)
     ax.set_ylim(-90, 290)

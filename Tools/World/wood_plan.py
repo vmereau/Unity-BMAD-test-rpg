@@ -59,6 +59,8 @@ class Free:
     def __init__(self, layout, wilds, ground, slope):
         self.f = {f["id"]: f for f in layout["features"]}
         self.w, self.ground, self.slope = wilds, ground, slope
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../docs/World/Areas/area-001/north-arm.json"), encoding="utf-8") as f:
+            self.north = json.load(f)
 
     def _rect(self, p, name, grow):
         f = self.f[name]
@@ -72,6 +74,15 @@ class Free:
             return True
         return any(name in self.f and name != "wild-stream" and _polyline(p, self.f[name]["points"]) < s["width"] / 2 + s["bank"] + s["tree_free"]
                    for name, s in self.w["stream"].items() if isinstance(s, dict))
+
+    def _arm(self, p):
+        """The north arm's water, ways and landslide, with the margins of Area1NorthArm.TreeFree."""
+        a = self.north
+        pts = a["arm"]["points"]
+        bed = min(_polyline(p, [q[:2], r[:2]]) - max(q[2], r[2]) for q, r in zip(pts, pts[1:]))
+        land, bench = a["landings"], a["slide"]["bench"]
+        way = min(_polyline(p, [q[:2] for q in bench["points"]]) - bench["half"], min(_polyline(p, l) for l in land["lines"]) - land["half"])
+        return bed < 4 + 8 * min(max((p[1] - 372) / 20, 0), 1) or way < 1 or _polyline(p, [q[:2] for q in a["slide"]["crest"]]) < 14
 
     def _kept_view(self, p):
         """The hunting camp's clearing, the hunter's fire and the three corridors of the terrain tool."""
@@ -96,7 +107,7 @@ class Free:
             return False
         if _polyline(p, self.f["wild-stream"]["points"]) < 6 or _polyline(p, self.f["path-goat-track"]["points"]) < 3.5:
             return False
-        if self._wet(p) or self._kept_view(p):
+        if self._wet(p) or self._kept_view(p) or self._arm(p):
             return False
         for name, r in self.w["clearings"].items():
             if name in self.f and math.hypot(p[0] - self.f[name]["x"], p[1] - self.f[name]["z"]) < r:

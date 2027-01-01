@@ -152,7 +152,7 @@ namespace Game.Editor.NPCs
             NPCMemoryEntrySO toldHim = w.Memory("RollCall_Told", null, new Fact[] { told }, new Fact[0]);
             NPCMemoryEntrySO girl = w.Memory("RollCall_Daughter", null, new Fact[] { daughter }, new Fact[0]);
             ChoiceDialogueNode after = w.Ask("After", "That's one name off my list. The Company pays for the men who arrive. Get in line, we're leaving.");
-            TextDialogueNode fetch = w.Say("Fetch", "There's no way down to that stream from up here, and I have a wagon of salt to deliver. When the river is open again, somebody can go up along the water and bury him.");
+            TextDialogueNode fetch = w.Say("Fetch", "There's no way down to that stream from up here, and I have a wagon of salt to deliver. From the valley, somebody can go up along the water and bury him.");
             TextDialogueNode clerk = w.Say("Clerk", "Then the clerk at the camp will write to her. That's his work, it isn't mine. Now get in line.");
             ChoiceOption hisGirl = Answer("He had a daughter.", clerk);
             hisGirl.requiredMemory = girl;
@@ -275,8 +275,8 @@ namespace Game.Editor.NPCs
             {
                 Beat(4, 0, 0f, Barks(SERGEANT, "Wagon", plain, "The wagon comes behind us. The ox is slow, so we don't wait for it.")),
                 Beat(17, 0, 9f, Barks(SERGEANT, "Corner", plain, "Stop here for a moment. That's the camp, down there. The stone walls above it are the Company's fort.")),
-                Beat(17, 1, 0f, Barks(FIGHTER, "Corner", plain, "I didn't think it would be that big.")),
-                Beat(24, 0, 8f, Barks(SERGEANT, "Slide", plain, "Look down at the river. That's the cliff that fell in the storm. No barge gets past it until it's cleared, so everything comes over this road.")),
+                Beat(17, 1, 4f, Barks(FIGHTER, "Corner", plain, "I didn't think it would be that big.")),
+                Beat(17, 0, 9f, Barks(SERGEANT, "Slide", plain, "Look north, at the bare rock. That cliff fell in the storm and closed the river. No barge gets out until it's cleared, so everything comes over this road.")),
                 Beat(31, 0, 0f, Barks(SERGEANT, "Guards", plain, "When we get to the gate, do what the guards say, and you'll have a bed tonight.")),
             };
         }

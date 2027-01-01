@@ -521,15 +521,20 @@ South of the quarry road, x 62..200, z −170..14 (`wilds` zone). Shapes and num
   **Keep:** the door is the only way in (no roof, crate or boulder near the rim or the gully that gives a foothold); nothing that burns at the lookout or
   higher than the rim (y 26): no vista sees the fire today; the lanes of `hollow.lanes` tree-free. The leaf is out of the bake, so agents' paths go through the shut door.
 - **Old Beeches, the north bank and the NW plateau** (terrain run and Sites, spec-area-1-design-old-beeches; look:
-  `Art/Environment/Wilds/OLD_BEECHES_CONCEPTS.md`). Tall bare beech over a leaf floor, fir from y 25 up. High loop (1.8 m, 764 m, no
-  jump, 191 s): hunting camp → split beech (−120, 262) → watchtower (−334, 218, y 40.5) → river scarp → hunter's fire → wilderness
+  `Art/Environment/Wilds/OLD_BEECHES_CONCEPTS.md`). Tall bare beech over a leaf floor, fir from y 25 up. High loop (1.8 m, 779 m, no
+  jump, 130 s at a run): hunting camp → log bridge → split beech (−120, 262) → watchtower (−334, 218, y 40.5) → river scarp → across the north arm (down one landing, 24 m of swimming, up the other) → hunter's fire → wilderness
   trail. Massing under `Area1_Blockout/OldBeeches`: `Watchtower` (door in its east wall, stair inside, platform at 12 m, top 20 m),
   `SplitBeech`, `FallenGiants`, `Snares` (only the stake holes past the split beech: the three set and three empty snares nearer the camp are
   hand-owned under `/Quests/SnareLine`, and the Sites run skips a snare that stands there). Brook to step over:
-  (−92, 214) → river at (−50, 101), `Wilds/Stream_beeches`. The hunting camp's fire burns at night. Keep clear: tower 24 m, split beech 13 m, back valley
+  (−92, 214) → north arm near (−76, 185), `Wilds/Stream_beeches`. The hunting camp's fire burns at night. Keep clear: tower 24 m, split beech 13 m, back valley
   (−296, 304) 15 m, left empty for the elite. **The camp square is not seen from the tower** until the Commons region cuts seven trees.
 - **Company hunting camp** (32, 222), spec-company-hunting-camp: `Area1_Blockout/HuntingCamp` (generated: `Prefabs/World/HuntingCamp/CLAUDE.md`), beds and
   log seats under `/Camp/HuntingCamp`, two hunters from the camp cast (`HunterSkinner`, `HunterFletcher`). **Keep:** low pieces on sightline S8.
+- **North arm** (`spec-area-1-design-north-arm`, 2027-01-01; numbers: `docs/World/Areas/area-001/north-arm.json`): the river's way out, (−60, 93) → (−176, 500), water y −2, bed y −6, banks about 12 m high.
+  Massing under `Area1_Blockout/NorthArm` (`LogBridge`, `Landslide`, `Scar`), tool-owned: `Tools/World/Place Area 1 North Arm` and every Sites run make it anew. Dry ways over: the log bridge
+  (−58.5, 243.5) → (−88, 249), and the rough way under the landslide, (−124, 358) → (−158, 370) → (−140, 299). Landings: (−58, 131), (−74, 137), (−93, 292), (−108, 285).
+  **Keep:** nothing on the landslide or its flanks that helps a player up (the crest stands at y 32 in the middle; the west flank is walked up to y 62); the gorge behind it has no way back.
+  Nothing lower than y 0.6 over the water south of z 343: barges pass there. `Snare_Empty_1` and `_2` moved west of the log.
 - **North lake shore** below the ruins (x 60–130, z 78–92): five giant rats (`/Enemies/ShoreRats`), three chewed snares (`/Quests/ShoreRats`).
   Hand-owned. The bank climbs from y 0.5 to 5 within 15 m.
 - **Hand-owned in the meadow** (a piece moved by hand does not take them along): `Enemies/MeadowWolves` at

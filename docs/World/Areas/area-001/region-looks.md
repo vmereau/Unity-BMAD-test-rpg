@@ -184,7 +184,7 @@ Three loops would end today's dead-end spokes, times at a run:
 
 | Loop | Way | Length | Notes |
 |---|---|---|---|
-| High | hunting camp → watchtower → river → hunter's fire | 790 m, 130 s | built: 764 m, 27° at most, walked both ways without a jump |
+| High | hunting camp → watchtower → river → hunter's fire | 790 m, 130 s | built; since 2027-01-01 it crosses the north arm, on the log bridge and by a 24 m swim: 779 m, 130 s at a run, both ways without a jump |
 | East | trail → ruins → source → quarry | 550 m, 90 s | needs a way over the river near (343, 81), and a detour at (256, 151) |
 | Fir | wood camp → charcoal → dark glade → wolf meadow | 450 m, 75 s | walkable as it is |
 

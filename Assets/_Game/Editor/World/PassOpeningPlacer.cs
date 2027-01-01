@@ -60,7 +60,7 @@ namespace Game.Editor.World
         };
 
         /// <summary>Where the convoy stops or speaks: a lane point is put right there. In the order of <c>PassOpeningSO.beats</c>.</summary>
-        private static readonly Vector2[] BeatPlaces = { new Vector2(-620f, 150.6f), new Vector2(-331f, 36f), new Vector2(-331f, 36f), new Vector2(-484.2f, 67.5f), new Vector2(-150f, 84.7f) };
+        private static readonly Vector2[] BeatPlaces = { new Vector2(-620f, 150.6f), new Vector2(-331f, 36f), new Vector2(-331f, 36f), new Vector2(-331f, 36f), new Vector2(-150f, 84.7f) };
 
         // Metres back along the road and to its left, in marching order.
         private static readonly (float back, float left)[] Order = { (0f, 0.4f), (2.4f, -0.8f), (4.2f, 0.9f), (6.2f, -0.6f), (9f, 0.3f) };

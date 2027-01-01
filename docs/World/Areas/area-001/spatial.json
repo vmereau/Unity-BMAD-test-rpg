@@ -146,6 +146,15 @@
       "y": 66,
       "tier": "local",
       "status": "planned"
+    },
+    {
+      "id": "L17",
+      "name": "Landslide scar",
+      "x": -96,
+      "z": 384,
+      "y": 144,
+      "tier": "secondary",
+      "status": "exists"
     }
   ],
   "vistas": [
@@ -516,10 +525,22 @@
       "above": 2
     },
     {
-      "name": "Landslide",
-      "x": -471,
-      "z": 128,
-      "y": 12
+      "name": "Landslide scar",
+      "x": -96,
+      "z": 384,
+      "y": 144
+    },
+    {
+      "name": "Gap in the north wall",
+      "x": -150,
+      "z": 430,
+      "y": 150
+    },
+    {
+      "name": "North landslide",
+      "x": -148,
+      "z": 396,
+      "y": 32.5
     }
   ],
   "sightlines": [
@@ -826,15 +847,81 @@
       "why": "The ruins draw the player and the worker from the night camp. Planned ground: --pass."
     },
     {
-      "id": "S28",
+      "id": "S29",
       "from": [
-        -479,
-        80
+        -330,
+        37
       ],
       "eye": 1.7,
-      "to": "Landslide",
-      "status": "planned",
-      "why": "Why the convoy took the road: the river is blocked. Planned ground: --pass."
+      "to": "Landslide scar",
+      "status": "exists",
+      "why": "The corner shows why the convoy took the road: Hartmann's line moves here."
+    },
+    {
+      "id": "S30",
+      "from": [
+        -330,
+        37
+      ],
+      "eye": 1.7,
+      "to": "Gap in the north wall",
+      "status": "exists",
+      "why": "The river's way out, from the arrival road."
+    },
+    {
+      "id": "S31",
+      "from": [
+        -42,
+        38
+      ],
+      "eye": 1.7,
+      "to": "Landslide scar",
+      "status": "exists",
+      "why": "The blocked way out can be pointed at from the arrival gate."
+    },
+    {
+      "id": "S32",
+      "from": [
+        1.5,
+        25
+      ],
+      "eye": 1.7,
+      "to": "Gap in the north wall",
+      "status": "exists",
+      "why": "The notch in the skyline from the camp square."
+    },
+    {
+      "id": "S33",
+      "from": [
+        -100,
+        70
+      ],
+      "eye": 1.7,
+      "to": "Gap in the north wall",
+      "status": "exists",
+      "why": "Seen on the last stretch of the arrival road."
+    },
+    {
+      "id": "S34",
+      "from": [
+        0.8,
+        -31
+      ],
+      "eye": 22.1,
+      "to": "Landslide scar",
+      "status": "exists",
+      "why": "The Company watches the landslide from the fort tower."
+    },
+    {
+      "id": "S35",
+      "from": [
+        -73,
+        246.2
+      ],
+      "eye": 15.3,
+      "to": "North landslide",
+      "status": "exists",
+      "why": "The first close sight of the rubble, from the log bridge."
     }
   ],
   "hidden": [

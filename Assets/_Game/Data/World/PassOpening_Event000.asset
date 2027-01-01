@@ -55,11 +55,11 @@ MonoBehaviour:
   - point: 19
     speaker: 1
     barks: {fileID: 11400000, guid: 16114c993ddd5894783cc37d7b249c5a, type: 2}
-    hold: 0
-  - point: 28
+    hold: 4
+  - point: 19
     speaker: 0
     barks: {fileID: 11400000, guid: 947da9f96511a484d944514e14435a25, type: 2}
-    hold: 8
+    hold: 9
   - point: 45
     speaker: 0
     barks: {fileID: 11400000, guid: 9775565d1ce22d049b34e84904136879, type: 2}

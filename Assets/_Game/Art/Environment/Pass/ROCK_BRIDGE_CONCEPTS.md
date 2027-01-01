@@ -154,7 +154,7 @@ World x, z; heights are the world's. Placeholder places are good to about 1 m, t
 - **Jumps.** Player's running reach: 6.1 m on the flat, 5.6 at +0.4 m, 4.9 at +0.8; walking 3.1. With the loose rock gone the first gap is
   about 4 m, then 2–2.5 m twice, both ways. Check them with the real player body.
 - **Falls.** From the ledge at z 82–85 the ground is 25–29 m below, which kills a new player (40 health). Keep z ≥ 82 between x −696 and −688.
-- **Where Theo ends:** from x −698 and east a body slides to the gorge bed at (−682, −5, 104), which the valley reaches on foot. From x −702 and
+- **Where Theo ends:** from x −698 and east a body slides to the gorge bed at (−682, −1, 104) (y −5 before the rapids raised the bed, 2027-01-01), which the valley reaches on foot. From x −702 and
   west it stays on the fallen rock, where nobody can reach it.
 - **Nothing else leads to the ruins.** The side path to the stone bridge becomes steep cliff; no foothold under 45° within 1.2 m of another.
 - **The ledge in the captures** (second set, kit rocks) is a look, not the sizes: its gaps measure about 5.5, 2.5 and 4 m, wider than the jumps
@@ -261,6 +261,6 @@ Captures: `Art/Artworks/Starting area/Rock bridge/built/` (09:00, 13:00, 19:30 a
 - **Falls:** 21 to 28 m in the three gaps, 30 m and more over the ledge's edge. The first 15 m of the arch stand over its own foot: 1 to 17 m there.
 - **Small stones:** walk and jump. A running jump (6.1 m) overshoots them.
 - **The way in** stands behind eight kit rocks. From the west and from the camp's side no floor shows between them. The first ones were kit `SM_Rock_06`, whose colour texture is plain black: never use that piece. Clue: flat stones trodden into its floor, one gap 2.5 m wide.
-- **Theo lands** at (−680.5, −5, 105.2), 3 m from the planned place: a boulder of the gorge bed stood there.
+- **Theo lands** at (−680.5, −1.1, 105.2) (the bed was raised on 2027-01-01), 3 m from the planned place: a boulder of the gorge bed stood there.
 - **Gone from the night camp:** the lantern at (−664.8, 157.5) and four edge stones that stood in the way in.
 - **Light:** the gorge's south wall is in shadow most of the day, and nothing is lit at 23:00, so the ledge is much darker than in R7. By day two things lighten it: a paler tint on the pass's own rock materials, and the box `Haze_Ledge` (`pass.json` → `water.haze`, `sky` 1.5), which raises the daytime shade while the camera is near the arch, the ledge or the way in. The cliff behind stays darker and bluer than in the artworks. In the opening Theo goes in the evening, by daylight.

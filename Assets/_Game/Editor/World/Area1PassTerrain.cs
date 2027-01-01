@@ -144,7 +144,7 @@ namespace Game.Editor.World
 
         /// <summary>
         /// The pass's paint at one spot, over what lies there: rock walls with soil on their ledges, a stony stream bed with wet
-        /// edges, the slide's raw earth, trodden shelves, then the road. In the valley (<paramref name="own"/>) its own paint stays
+        /// edges, the rapids' stones and wet edges, trodden shelves, then the road. In the valley (<paramref name="own"/>) its own paint stays
         /// between them.
         /// </summary>
         internal static void Weigh(Area1PassGround pass, Vector2 p, float height, float slope, Action<int, float> blend, bool own)
@@ -165,12 +165,11 @@ namespace Game.Editor.World
                 blend(Area1TerrainBuilder.STONY_LAYER, 1f - Math.Ramp(slope, 40f, 55f));
                 blend(Area1TerrainBuilder.WET_LAYER, (1f - Math.Ramp(gorge, 2f, 7f)) * (0.35f + 0.5f * patch));
             }
-            float slide = pass.SlideDistance(p);
-            if (slide < 44f && p.x > -540f)
+            float rapids = pass.RapidsDistance(p);
+            if (rapids < 10f && height < 3f)
             {
-                float raw = 1f - Math.Ramp(slide, 26f, 44f);
-                blend(Area1TerrainBuilder.MUD_LAYER, raw * 0.9f);
-                blend(Area1TerrainBuilder.STONY_LAYER, raw * Math.Ramp(fine, 0.42f, 0.6f) * 0.85f);
+                blend(Area1TerrainBuilder.STONY_LAYER, 1f - Math.Ramp(rapids, 3f, 10f));
+                blend(Area1TerrainBuilder.WET_LAYER, (1f - Math.Ramp(rapids, -3f, 2f)) * (0.35f + 0.5f * patch));
             }
 
             float shelf = pass.ShelfDistance(p, out string id);

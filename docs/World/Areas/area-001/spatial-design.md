@@ -125,6 +125,7 @@ How the general level-design ideas apply to this valley. Each pass checks its si
 | L12 | Charcoal smoke | (−135, −85), to y 40 | exists (placeholder clamp) | Secondary. A thin pale smoke over the Black Firs: the wood road's landmark from x −120 to −180, and the wood camp's; a red glow at night |
 | L13 | Split beech | (−120, 262), top 27 (its open wood aimed at, 14) | exists | Local. A giant split by lightning, both halves standing: the first thing the high loop comes to |
 | L14 | The Halt's fall | (−42, −356.5), y 12 → 22 | exists (massing) | Local. White water in the rock at the head of the firs' stream: seen from its last bend, it says the way goes on |
+| L17 | Landslide scar | (−96, 384), y 46 → 146 | exists (massing, 2027-01-01) | Secondary. Pale fresh rock beside the gap in the north wall: why no barge leaves. Hartmann points at it from the corner of the arrival road |
 
 **L3 waterfall:** the layout already says the river "rises as a spring or waterfall in the eastern mountains". A fall
 about 30 m high on the wall face is in line with the arrival road all the way, visible from the square, the docks and
@@ -259,6 +260,9 @@ Full list with coordinates in `spatial.json` (`sightlines`). Checked by `area_vi
 | S19 | Wood camp (−224, −8) → charcoal smoke | clear | The camp sees who works beyond the line |
 | S20, S21 | Arrival road (−300, 92) and (−160, 85.5) → old watchtower | clear | The arrival road had no landmark by day before the fort is revealed |
 | S22 | Last bend of the Halt's stream (−59, −328) → the Halt's fall | clear (lane in `wilds.json` → `hollow`) | The way up shows before the door does |
+| S29, S31, S34 | Corner of the arrival road (−330, 37), outside the arrival gate (−42, 38), fort tower's top → landslide scar | clear (S31 is measured outside the gateway: in it, the palisade hides the scar) | The blocked way out can be pointed at |
+| S30, S32, S33 | The same corner, the camp square, the arrival road's last stretch (−100, 70) → the gap in the north wall | clear | The notch in the skyline: the river's way out |
+| S35 | Log bridge (−73, 246) → the landslide | clear | The rubble's first close sight |
 
 ---
 
@@ -294,6 +298,9 @@ Rules for later passes:
 
 ## Paths and loops
 
+- **North arm (terrain and massing 2027-01-01, `spec-area-1-design-north-arm`, numbers in `north-arm.json`):** the river leaves the valley through the old beeches and a gap in the north wall, where a
+  landslide closes it to boats. The hunters' high loop crosses it on a fallen beech (30 m, 8 m over the water). Second dry way: the rough way round the head of the water, under the landslide
+  (rough way end to end: 24 s at a run). In the south the loop goes down one landing, swims 24 m and comes up the other. Two landings on each bank let out whoever falls in.
 - **Camp loops (exist):** daily path (hut, canteen, latrine), morning commute (hut, square, inner gate), night path (pit,
   wilderness opening, bank, docks). Each skirts the square; keep it so.
 - **Company yard (built 2026-12-29):** the crossroads of the Company half, outside the inner gate: store, tavern lane, fort road, quarry road and the fort's foot
@@ -363,6 +370,9 @@ levels in `wilds.json` and `layout.json`), each ready for `/world:build-site <si
   and snares are final): ~~`hunting-camp` (32, 222)~~ built 2026-12-26 (`spec-company-hunting-camp`); `old-watchtower` (−334, 218), cleared 24 m round, top
   20 m, platform 12 m, must stay in S8, S20 and S21; `back-valley` (−296, 304), cleared 15 m round and left empty, after the
   elite's spec; `hunters-fire` (−24, 109).
+- **North arm queue** (massing 2027-01-01, `spec-area-1-design-north-arm`; terrain, water and trees are final): `landslide-and-scar` ((−150, 396) and (−96, 384); the rubble fills the gap wall to wall, its
+  crest and both flanks were searched for climbs: nothing may be added that helps up, search again after the build); `log-bridge` ((−58.5, 243.5) → (−88, 249), top y 7.6, a barge 2.6 m high passes under it);
+  `rapids` ((−478, 133), at the pass's foot).
 - **The Halt queue** (massing 2026-12-26, `spec-area-1-design-the-halt`; terrain, stream and paths are final): `the-halt`. Must stay hidden from every vista, its fire below the rim. The plateau lies
   in the wall's shade all day and reads very dark: its look needs light of its own that no vista sees. The 75 m back wall is stretched texture until rock covers it.
 - `lake-shore` (built 2026-12-10, `spec-area-1-wilds-lake-shore`, `Art/Environment/Wilds/LAKE_SHORE_CONCEPTS.md` →

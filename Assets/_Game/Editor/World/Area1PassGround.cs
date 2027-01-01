@@ -75,8 +75,8 @@ namespace Game.Editor.World
         private readonly List<(string id, Vector2 center, Vector2 size)> _shelves = new List<(string, Vector2, Vector2)>();
         private int _boxX, _boxZ;
         private float[,] _box;
-        private Vector2[] _gorge, _slide, _slideWay;
-        private float _slideWayHalf;
+        private Vector2[] _gorge, _rapids;
+        private float _rapidsHalf;
         private Vector2 _eye, _bearings;
         private float _eyeY, _viewTo, _viewAim, _wayClear, _shelfClear;
 
@@ -140,9 +140,8 @@ namespace Game.Editor.World
                 West = (float)hollow["west"], WestEase = (float)hollow["ease"], East = (float)hollow["east"], EastEase = (float)hollow["eastEase"],
             };
             _gorge = Points(data["gorge"]["points"]);
-            _slide = Points(data["slide"]["line"]);
-            _slideWay = Points(data["slide"]["way"]["points"]);
-            _slideWayHalf = (float)data["slide"]["way"]["half"];
+            _rapids = Points(data["rapids"]["points"]);
+            _rapidsHalf = (float)data["rapids"]["half"];
             JToken trees = data["trees"], view = trees["view"];
             (_wayClear, _shelfClear) = ((float)trees["ways"], (float)trees["shelves"]);
             _eye = new Vector2((float)view["from"][0], (float)view["from"][1]);
@@ -168,8 +167,8 @@ namespace Game.Editor.World
         /// <summary>Metres past the edge of the nearest cart road (negative on it).</summary>
         public float RoadDistance(Vector2 p) => Distance(p, w => w.Road);
 
-        /// <summary>Metres past the edge of the nearest way, the path over the slide included.</summary>
-        public float WayDistance(Vector2 p) => Mathf.Min(Distance(p, _ => true), Math.PolylineDistance(p, _slideWay, out _) - _slideWayHalf);
+        /// <summary>Metres past the edge of the nearest way.</summary>
+        public float WayDistance(Vector2 p) => Distance(p, _ => true);
 
         private float Distance(Vector2 p, Func<Way, bool> which)
         {
@@ -194,12 +193,14 @@ namespace Game.Editor.World
         }
 
         public float GorgeDistance(Vector2 p) => p.x > -500f ? float.PositiveInfinity : Math.PolylineDistance(p, _gorge, out _);
-        public float SlideDistance(Vector2 p) => Math.PolylineDistance(p, _slide, out _);
 
-        /// <summary>True where no tree may stand: on the ways and shelves, on the slide, and in the corner's view of the camp.</summary>
+        /// <summary>Metres past the edge of the raised bed where the stream runs down into the river.</summary>
+        public float RapidsDistance(Vector2 p) => Math.PolylineDistance(p, _rapids, out _) - _rapidsHalf;
+
+        /// <summary>True where no tree may stand: on the ways and shelves, on the rapids, and in the corner's view of the camp.</summary>
         public bool TreeFree(Vector2 p, float ground, float tall = VIEW_TREE)
         {
-            if (p.x < -200f && (WayDistance(p) < _wayClear || ShelfDistance(p, out _) < _shelfClear || SlideDistance(p) < 26f
+            if (p.x < -200f && (WayDistance(p) < _wayClear || ShelfDistance(p, out _) < _shelfClear || RapidsDistance(p) < 6f
                                 || Camp.StreamDistance(p) < 2.4f || Camp.ClimbDistance(p) < 1.5f)) return true;
             Vector2 to = p - _eye;
             float far = to.magnitude, bearing = Mathf.Atan2(to.y, to.x) * Mathf.Rad2Deg;

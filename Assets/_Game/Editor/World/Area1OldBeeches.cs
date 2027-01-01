@@ -26,7 +26,7 @@ namespace Game.Editor.World
         public static readonly (Vector2 at, float yaw)[] Giants =
         {
             (new Vector2(-44f, 226f), 75f), (new Vector2(-78f, 296f), 150f), (new Vector2(-22f, 306f), 0f),
-            (new Vector2(-196f, 304f), 15f), (new Vector2(-56f, 196f), 30f), (new Vector2(-22f, 172f), 255f),
+            (new Vector2(-196f, 304f), 15f), (new Vector2(-22f, 172f), 255f),
         };
 
         /// <summary>
@@ -36,7 +36,7 @@ namespace Game.Editor.World
         public static readonly (string name, float along, float side, string prefab)[] Snares =
         {
             ("Snare_Set_0", 12f, 2.2f, "Wood_Snare_Set"), ("Snare_Set_1", 25f, -2.4f, "Wood_Snare_Set"), ("Snare_Set_2", 38f, 2.3f, "Wood_Snare_Set"),
-            ("Snare_Empty_0", 62f, -2.3f, "Wood_Snare_Empty"), ("Snare_Empty_1", 88f, 2.2f, "Wood_Snare_Empty"), ("Snare_Empty_2", 116f, 2.4f, "Wood_Snare_Empty"),
+            ("Snare_Empty_0", 62f, -2.3f, "Wood_Snare_Empty"), ("Snare_Empty_1", 114f, -2.2f, "Wood_Snare_Empty"), ("Snare_Empty_2", 130f, 2.4f, "Wood_Snare_Empty"),
             ("Snare_Gone_0", 150f, -2.0f, "Wood_Snare_Gone"), ("Snare_Gone_1", 200f, 1.9f, "Wood_Snare_Gone"), ("Snare_Gone_2", 250f, -2.0f, "Wood_Snare_Gone"),
             ("Snare_Gone_3", 300f, 1.9f, "Wood_Snare_Gone"),
         };

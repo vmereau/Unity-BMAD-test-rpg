@@ -10,7 +10,7 @@ using UnityEngine;
 namespace Game.Editor.World
 {
     /// <summary>
-    /// The water on both sides of the landslide (spec-area-1-design-mountain-pass): the river, deep enough to swim, ends at the slide,
+    /// The water on both sides of the rapids (spec-area-1-design-mountain-pass): the river, deep enough to swim, ends at the rapids,
     /// and west of it a mountain river comes down the ravine in two falls and runs thin over the gorge's bed (no water volume: the player wades). Run it again after the
     /// fort dungeon's place command, which cuts the river's boxes and surfaces anew, and after a change of the gorge.
     /// </summary>
@@ -22,6 +22,20 @@ namespace Game.Editor.World
         private const string BED = "Assets/_Game/Art/Environment/Wilds/Materials/M_Stream_Bed.mat";
         private const string MIST = "Assets/_Game/Art/Environment/Wilds/Materials/M_Wilds_ClampSmoke.mat";
 
+        private const float FOOT = 20f;   // a river piece that starts within so many metres east of the rapids' foot is drawn out to it
+
+        /// <summary>
+        /// True for a piece of the river (its west and east ends, world x) whose west end belongs at the rapids' foot and isn't there. The piece
+        /// east of the fort dungeon's dry pocket starts far from it and stays: drawn out, it would flood the dungeon.
+        /// </summary>
+        internal static bool EndsAtFoot(float west, float east, float foot) => west <= foot + FOOT && Mathf.Abs(west - foot) > 0.01f && east > foot;
+
+        private static bool Overlap(BoxCollider a, BoxCollider b)
+        {
+            bool Over(float ca, float sa, float cb, float sb) => (sa + sb) * 0.5f - Mathf.Abs(ca - cb) > 1e-3f;
+            return Over(a.center.x, a.size.x, b.center.x, b.size.x) && Over(a.center.z, a.size.z, b.center.z, b.size.z);
+        }
+
         [MenuItem("Tools/World/Place Mountain Pass Water")]
         public static void Place()
         {
@@ -31,13 +45,14 @@ namespace Game.Editor.World
             Terrain valley = Area1Terrain.Valley, pass = Area1Terrain.Pass;
             if (volume == null || valley == null || pass == null) { GameLog.Error(TAG, $"needs {VOLUME} and both terrains"); return; }
 
-            // The river stops at the slide.
-            float west = volume.transform.InverseTransformPoint(new Vector3((float)water["from"], 0f, 0f)).x;
+            // The river stops at the foot of the rapids.
+            float foot = (float)water["from"], west = volume.transform.InverseTransformPoint(new Vector3(foot, 0f, 0f)).x;
+            float World(float x) => volume.transform.TransformPoint(new Vector3(x, 0f, 0f)).x;      // the volume is scaled by its size: its own x isn't metres
             int cut = 0;
             foreach (BoxCollider box in volume.GetComponents<BoxCollider>())
             {
                 float left = box.center.x - box.size.x * 0.5f, right = box.center.x + box.size.x * 0.5f;
-                if (left > west - 1e-4f || right < west) continue;
+                if (!EndsAtFoot(World(left), World(right), foot)) continue;
                 Undo.RecordObject(box, "Pass water");
                 box.center = new Vector3((west + right) * 0.5f, box.center.y, box.center.z);
                 box.size = new Vector3(right - west, box.size.y, box.size.z);
@@ -47,12 +62,18 @@ namespace Game.Editor.World
             {
                 if (!surface.TryGetComponent(out MeshRenderer _)) continue;
                 float left = surface.localPosition.x - surface.localScale.x * 0.5f, right = surface.localPosition.x + surface.localScale.x * 0.5f;
-                if (left > west - 1e-4f || right < west) continue;
+                if (!EndsAtFoot(World(left), World(right), foot)) continue;
                 Undo.RecordObject(surface, "Pass water");
                 surface.localPosition = new Vector3((west + right) * 0.5f, surface.localPosition.y, surface.localPosition.z);
                 surface.localScale = new Vector3(right - west, surface.localScale.y, surface.localScale.z);
                 cut++;
             }
+
+            // The pieces lie round the fort dungeon's dry pocket and never over one another: one that does has water in the dungeon.
+            BoxCollider[] pieces = volume.GetComponents<BoxCollider>();
+            for (int i = 0; i < pieces.Length; i++)
+                for (int j = i + 1; j < pieces.Length; j++)
+                    if (Overlap(pieces[i], pieces[j])) GameLog.Error(TAG, $"two pieces of {VOLUME} lie over each other: the fort dungeon is under water. Don't save; reload the scene.");
 
             // The stream over the gorge's bed.
             GameObject old = GameObject.Find(ROOT);
@@ -94,7 +115,7 @@ namespace Game.Editor.World
             foreach (JObject h in water["haze"]?.OfType<JObject>() ?? Enumerable.Empty<JObject>()) Haze(root.transform, h);
             if (water["mist"] is JObject mist) Mist(root.transform, mist);
             EditorSceneManager.MarkSceneDirty(root.scene);
-            GameLog.Info(TAG, $"Done: {cut} river pieces cut at x {(float)water["from"]:F0}, stream {stream.Length:F0} m long.");
+            GameLog.Info(TAG, $"Done: {cut} river pieces end at x {(float)water["from"]:F0}, stream {stream.Length:F0} m long.");
 
             float Ground(Vector2 p) => Area1BlockoutBuilder.Ground(p.x < -500f ? pass : valley, p);
         }

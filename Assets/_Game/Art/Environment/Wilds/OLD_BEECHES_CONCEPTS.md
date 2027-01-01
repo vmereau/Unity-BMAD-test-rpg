@@ -110,7 +110,7 @@ World coordinates (x east, z north).
 | Old watchtower (L7, V4) | (−334, 218), y 40.6 | Trees cleared 24 m round; platform about 12 m up, top 20 m |
 | Split beech (L13) | (−120, 262), y 6.7 | Trees cleared 13 m round |
 | Back valley | (−296, 304), y 6.7 | Trees cleared 15 m round, left empty |
-| Fallen giants | (−44, 226), (−78, 296), (−22, 306), (−196, 304), (−56, 196), (−22, 172) | Gaps of 11 m; trunks 18 to 20 m |
+| Fallen giants | (−44, 226), (−78, 296), (−22, 306), (−196, 304), (−22, 172); the one at (−56, 196) became the log bridge (north arm) | Gaps of 11 m; trunks 18 to 20 m |
 | Brook | (−92, 214) → (−50, 101) | 1.2 m wide, 8 cm of water |
 | High loop | hunting camp → split beech → tower → scarp → hunter's fire → trail | 764 m, 1.8 m wide, 27° at most |
 

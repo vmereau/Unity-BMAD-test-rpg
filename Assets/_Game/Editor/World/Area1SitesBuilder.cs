@@ -556,6 +556,8 @@ namespace Game.Editor.World
             }
             Area1BlackFirs.Build(features, terrain, timber, stone, glow, dayNight, NewRoot(root.transform, Area1BlackFirs.ROOT));
             Area1OldBeeches.Build(features, terrain, stone, NewRoot(root.transform, Area1OldBeeches.ROOT));
+            if (Area1NorthArmBuilder.CanBuild(out string armProblem)) Area1NorthArmBuilder.Build(terrain, NewRoot(root.transform, Area1NorthArmBuilder.ROOT));
+            else GameLog.Error(TAG, $"The north arm is not rebuilt: {armProblem}.");
             var hollowWarnings = new List<string>();
             Area1HollowRules halt = Area1HollowRules.Load(features, hollowWarnings).FirstOrDefault(h => h.Id == Area1Halt.SITE);
             foreach (string warning in hollowWarnings) GameLog.Warn(TAG, $"{Area1WildsRules.FILE}: {warning}.");

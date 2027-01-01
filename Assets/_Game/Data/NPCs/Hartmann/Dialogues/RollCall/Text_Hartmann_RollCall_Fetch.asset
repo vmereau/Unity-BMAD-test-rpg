@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Hartmann_RollCall_Fetch
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: There's no way down to that stream from up here, and I have a wagon of salt to deliver. When the river is open again, somebody can go up along the water and bury him.
+  text: There's no way down to that stream from up here, and I have a wagon of salt to deliver. From the valley, somebody can go up along the water and bury him.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

@@ -34,7 +34,7 @@ namespace Game.Editor.World
         // Name, middle (x, z), birds.
         private static readonly (string name, float x, float z, int birds)[] FLOCKS =
         {
-            ("Ravens_Bridge", -600f, 106f, 5), ("Ravens_Corner", -334f, 24f, 4), ("Ravens_Slide", -471f, 122f, 5), ("Ravens_UpperBend", -884f, 182f, 4),
+            ("Ravens_Bridge", -600f, 106f, 5), ("Ravens_Corner", -334f, 24f, 4), ("Ravens_Slide", -120f, 350f, 5), ("Ravens_UpperBend", -884f, 182f, 4),
             ("Ravens_DarkGlade", -20f, -222f, 4), ("Ravens_Watchtower", -334f, 218f, 5), ("Ravens_WolfMeadow", 70f, -130f, 4),
             ("Ravens_Fields", 24f, -134f, 6), ("Ravens_Quarry", 226f, -104f, 4), ("Ravens_Felling", -190f, 4f, 5),
         };
@@ -50,7 +50,7 @@ namespace Game.Editor.World
         {
             ("Hare_PassUpper", -520f, 42f, 4f), ("Hare_PassMiddle", -430f, 58f, 4f), ("Hare_PassLower", -345f, 90f, 5f), ("Hare_PassBend", -889f, 230f, 4f),
             ("Hare_WestFoot", -262f, 72f, 8f), ("Hare_Felling_1", -236f, 22f, 8f), ("Hare_Felling_2", -150f, -28f, 8f), ("Hare_Fields_1", 4f, -158f, 7f),
-            ("Hare_Fields_2", 48f, -160f, 7f), ("Hare_HuntingGrounds_1", 6f, 262f, 8f), ("Hare_HuntingGrounds_2", -88f, 250f, 8f),
+            ("Hare_Fields_2", 48f, -160f, 7f), ("Hare_HuntingGrounds_1", 6f, 262f, 8f), ("Hare_HuntingGrounds_2", -106f, 264f, 8f),
             ("Hare_BackValley_1", -290f, 296f, 8f), ("Hare_BackValley_2", -312f, 318f, 8f), ("Hare_Knoll", 150f, -28f, 7f),
         };
 

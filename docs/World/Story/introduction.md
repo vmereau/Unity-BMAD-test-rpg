@@ -19,16 +19,17 @@
 - It turns like a mountain road, but carts can use it: never too steep.
 - The first corner is a vista point over the camp and the valley.
 - The terrain is extended to the west by a second one. That work has its own session.
-- **Why the road and not the river:** people and goods normally take the river. A recent storm brought down a landslide that blocks it and has to be
-  cleared, so this convoy takes the road. The player sees the slide from the road.
+- **Why the road and not the river:** people and goods normally take the river. The river leaves the valley to the north, through a gap in
+  the mountains. A recent storm brought down a landslide that closes the gap and has to be cleared, so this convoy takes the road. The player sees the bare rock of the
+  slide from the corner with the view. (Until 2027-01-01 it lay in the pass's gorge, whose stream no boat could ever climb.)
 - **Until the slide is cleared, the docks are on hold** and goods go by the road, which stays the camp's supply route after the introduction.
 - **A cinematic before the gameplay** explains the storm, the blocked river and why the convoy takes the road (the user, 2026-12-31). Sergeant Hartmann no longer
   does. Not made yet: until then only Lorenz and one bark on the road say it.
 - **The workers' belongings travel with them** on the convoy's wagon (the user, 2026-12-31). At the camp it goes to the docks to be unloaded, and the belongings
   quest starts there, not on the pass.
-- **The plan of the pass is agreed** (map: `../Areas/area-001/mountain-pass-plan.png`, spec: `spec-area-1-design-mountain-pass.md`, approved, nothing built).
+- **The plan of the pass is agreed** (map: `../Areas/area-001/mountain-pass-plan.png`, drawn while the landslide still lay in the gorge, spec: `spec-area-1-design-mountain-pass.md`, approved, nothing built).
   In the convoy's order: a mountain road that comes round a bend out of the snow (the tunnel first planned was dropped by the user, 2026-12-31), the night camp, one stone bridge built by the Company on far older footings,
-  the corner with the view, a hairpin above the landslide, the valley, the camp's gate. 1,136 m, about 6 min at a walk.
+  the corner with the view, a hairpin above the rapids, the valley, the camp's gate. 1,136 m, about 6 min at a walk.
 - The ruins stand across the gorge. **One way there and back** (the user, 2026-12-31): a way in hidden behind rocks by the road, a natural rock arch over the
   gorge, then a ledge the storm broke, crossed by jumping from stone to stone. It replaces the old broken bridge, its gallery and the ledge from the stone
   bridge (`spec-area-1-rock-bridge.md`).
@@ -55,8 +56,8 @@
 - **If the player comes, he falls.** He jumps first, over the drop, the stone gives way, and he falls into the gorge.
 - **The goblins are left for the player.** The player can turn back, or jump the gap the rock has left and go on to the loot, which two or three goblins guard. They can be
   avoided or fought.
-- **His body can be found after the introduction,** in every case: below the broken ledge, reached on foot from the valley, over the landslide and
-  up the bed of the gorge. He carries some basic loot and maybe a note with a touching story about him. Nobody sends the player there.
+- **His body can be found after the introduction,** in every case: below the broken ledge, reached on foot from the valley, up the rapids and
+  the bed of the gorge. He carries some basic loot and maybe a note with a touching story about him. Nobody sends the player there.
 - To keep it fair: the stone shows cracks before he jumps, and a player who jumps at the same place runs the same risk.
 
 **What the camp is** (decided earlier the same day)
@@ -68,7 +69,7 @@
 
 *From the terrain asset with `Tools/World/area_views.py`, 2026-12-30. Buildings and rocks are not modelled.*
 
-- The valley's terrain ends at x = −500. The road leaves it at (−500, 92), 5.7 m high, and is nearly flat from there to the camp. The river leaves at
+- The valley's terrain ends at x = −500. The road leaves it at (−500, 92), 5.7 m high, and is nearly flat from there to the camp. The pass's stream comes in at
   (−500, 135), water at −2 m. The arrival gate is about 460 m from the edge.
 - **The vista doesn't exist yet.** Tested at the edge and up to 70 m inside it, 15 to 80 m high: the forest hides the camp square and the arrival
   gate from every point. Above about 45 to 60 m only trees are in the way, so the view needs that height and a cut through the forest.

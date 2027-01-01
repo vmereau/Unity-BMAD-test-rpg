@@ -374,10 +374,27 @@ The ground west of x −500 (`Terrain_MountainPass`) has one source, `docs/World
 - **A stream's line must run downhill all the way.** The surface fills every dip up to its outflow, which is right for a pool, but over a rib on an open slope the water hangs in the air.
 - **Check a climb with the player's own movement, not with ground samples.** A search over points every 0.5 m found nothing above y 74, while the player got to y 112 over one rock and a few small flat
   triangles of a steep wall. A plain `CharacterController` is wrong the other way: it jumps off any slope, the player slides. In Play, by reflection on `PlayerController`: `ApplyGravity(dt)` and
-  `MoveBody(velocity, dt)`, a jump (`_verticalVelocity` = `jumpForce`, `_slope.NotifyJump()`) wherever he is grounded and not `_slope.IsSliding`, twelve headings from every new spot until none is left.
+  `MoveBody(velocity, dt)`, a jump (`_verticalVelocity` = `jumpForce`, `_slope.NotifyJump()`) wherever he is grounded and not `_slope.IsSliding`, twelve headings from every new spot where he *stands* until none is left.
   Slices of 20 s: a call that blocks Unity for 45 s loses the MCP connection.
 - The camp's stream takes its pebbles from the pool to the last point on the floor, both read from the data: points can be added.
 - `PassDressing` and `PassCamp`: who owns what is in `Art/Environment/Pass/PASS_CONCEPTS.md` and `NIGHT_CAMP_CONCEPTS.md`.
+
+#### North arm (the river's way out, its landslide)
+
+`docs/World/Areas/area-001/north-arm.json` rules; `Tools/World/north_arm_plan.py` holds the shapes, which `pass_plan.py` cuts into the valley **after** the crests, so the arm travels in the crests' file: no terrain run.
+**After a terrain run, do 2 and 3 again:** the crests' file holds differences to the ground as it was, and the valley's shapes now move the ground where the old beech run lay (estimated: up to 2 m of the arm's bed near (−71, 159)).
+
+1. `python Tools/World/north_arm_plan.py check` (ways, barge, landings), `views`, `map OUT.png`. 2. `python Tools/World/pass_plan.py --export`. 3. `Raise Area 1 Mountain Crests` (moves only what changed).
+4. `Place Area 1 North Arm` (log bridge, blocks, scar: **tool-owned**, Sites makes them too) → bake → save. Tests: `Area1NorthArmTests`.
+
+- `brook` is the beech run's bed down the arm's bank: same points and heights as `wild-stream-beeches` in `layout.json` and `wilds.json`; change all three, then rebuild its `Stream_beeches`.
+- `Area1NorthArm` reads the same file for paint, grass and trees (`Weigh`, `TreeFree`).
+- **The plan's checks only walk a height grid.** They called the landslide closed while a jumping player got onto its crest from the hillside beside it, and a landing good that no swimmer could leave: a ramp must
+  meet the bank below a swimmer's feet (y −3.45). After any change to `slide` or `landings`, search again with the player's body (*Check a climb*).
+- A way that must be walked may not cross ground over 45° in **any** direction, not only along the way.
+- Between the rough way and the crest lies a trough: `bench.fall`'s second number keeps its side walkable, or whoever drops in is stuck but for a lucky jump.
+- **`Water_Volume` is scaled by its size (×1000):** its boxes' own x isn't metres. `Place Mountain Pass Water` once drew the piece east of the fort dungeon's dry pocket over the dungeon; compare in world metres,
+  and after any change to the volume look that the dungeon (20, −5, −50) lies in no box.
 
 #### Mountains (look: `Art/Environment/Pass/NORDIC_MOUNTAINS_CONCEPTS.md`)
 

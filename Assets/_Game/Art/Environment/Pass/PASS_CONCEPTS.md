@@ -1,6 +1,6 @@
 # PASS_CONCEPTS.md — the mountain pass's sites
 
-> Read when touching the look of a site on the mountain pass (night camp, stone bridge, first corner, landslide, gorge bed). Spec: `spec-area-1-design-mountain-pass`. Rules it follows: `Art/ART_DIRECTION.md`, `../Camp/CLAUDE.md`.
+> Read when touching the look of a site on the mountain pass (night camp, stone bridge, first corner, rapids, gorge bed). Spec: `spec-area-1-design-mountain-pass`. Rules it follows: `Art/ART_DIRECTION.md`, `../Camp/CLAUDE.md`.
 > **The ruins are not here: the user designs them himself.** The old broken bridge that led to them is gone.
 > A natural rock arch and a broken ledge replace that bridge: `ROCK_BRIDGE_CONCEPTS.md` (built 2026-12-31).
 > The mountains themselves (rock, snow, plants, torrent, sky): `NORDIC_MOUNTAINS_CONCEPTS.md`. The passage mouth went with its tunnel on 2026-12-31.
@@ -22,7 +22,7 @@ verdicts below are Claude's.
 | K1 night camp (replaced) | yes | patched awning against the cliff over the bedrolls, knee-high dry wall, two old ash rings, picket line with hay, barrel, boulders and scree at the cliff's foot, stones along the drop | — |
 | B1 stone bridge | yes | rubble and ferns at the near end, spare stones by the gate, mist under the arch | iron fire basket (the gate has its lantern) |
 | G1 gorge bed | yes | boulders, gravel banks, driftwood jammed between them, mist at the far end | pale broken masonry on the right bank: it is the ancients', the user's to design |
-| L1 landslide | yes | half-buried boulders on raw earth, torn-out trees with a root plate across it | the trickle of water above |
+| L1 landslide (moved to the north arm 2027-01-01, `north-arm.json`; rapids took its place) | for the new one | half-buried boulders on raw earth, torn-out trees with a root plate across it | the trickle of water above |
 | C1 first corner | yes | cairn, crooked post with rag strips, cold fire ring, wind-bent dead pine, rock at the road's inside | rebuilt cliffs and valley in the background |
 | P1 passage mouth (removed) | yes | fallen rubble at the portal's feet, wheel-guard stones, broken cart wheel, ferns | ivy, rubble texture on the retaining wall (the model's own stone stays) |
 

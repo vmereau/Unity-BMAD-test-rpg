@@ -26,11 +26,27 @@ namespace Game.Editor.World
             ["N4"] = (new Vector3(20f, 9f, 45f), new Vector3(-400f, 90f, 70f), 60f),
             ["N5"] = (new Vector3(60f, 2f, 20f), new Vector3(20f, 70f, 400f), 60f),
             ["N6"] = (new Vector3(-560f, 165f, 10f), new Vector3(-720f, 55f, 125f), 55f),
-            ["N7"] = (new Vector3(-610f, -2.6f, 109f), new Vector3(-700f, 22f, 106f), 60f),
+            ["N7"] = (new Vector3(-610f, 0.4f, 109f), new Vector3(-700f, 22f, 106f), 60f),
             ["N8"] = (new Vector3(-520f, 57.8f, 41f), new Vector3(-620f, 70f, 95f), 60f),
             ["N9"] = (new Vector3(100f, 14f, -60f), new Vector3(360f, 80f, 60f), 60f),
             ["N10"] = (new Vector3(-775f, 66.6f, 159f), new Vector3(-868f, 80f, 170f), 60f),
             ["N11"] = (new Vector3(-655f, 63.4f, 176f), new Vector3(-690f, 66f, 205f), 60f),        // the night camp
+            // the north arm (spec-area-1-design-north-arm)
+            ["A1"] = (new Vector3(-330f, 50.3f, 37f), new Vector3(-100f, 100f, 390f), 60f),        // from the corner
+            ["A2"] = (new Vector3(-42f, 5.4f, 38f), new Vector3(-96f, 110f, 384f), 60f),        // the arrival gate
+            ["A3"] = (new Vector3(5f, 2.2f, 20f), new Vector3(-110f, 110f, 384f), 60f),        // the camp square
+            ["A4"] = (new Vector3(0.8f, 27.5f, -31f), new Vector3(-120f, 60f, 390f), 60f),        // the fort tower
+            ["A5"] = (new Vector3(-73f, 9.3f, 246.2f), new Vector3(-148f, 33f, 396f), 60f),        // on the log bridge
+            ["A6"] = (new Vector3(-46f, 9.8f, 239f), new Vector3(-85f, 6.5f, 249f), 60f),        // the bridge, from the camp's side
+            ["A7"] = (new Vector3(-134f, 1.5f, 340f), new Vector3(-155f, 22f, 396f), 60f),        // on the water, before the landslide
+            ["A8"] = (new Vector3(-171f, 24f, 352f), new Vector3(-140f, 12f, 372f), 60f),        // the rough way
+            ["A9"] = (new Vector3(-34f, 7f, 126f), new Vector3(-95f, 0f, 145f), 60f),        // the south landings
+            ["A10"] = (new Vector3(-441f, 4f, 113f), new Vector3(-490f, 2f, 136f), 60f),        // the rapids, from the valley
+            ["A11"] = (new Vector3(-655f, 1f, 112f), new Vector3(-600f, 3f, 109f), 60f),        // the gorge, downstream of where the worker lies
+            ["A12"] = (new Vector3(-44f, 3.5f, 78f), new Vector3(-66f, 2f, 130f), 60f),        // the arm's mouth
+            ["A13"] = (new Vector3(-10f, 75f, 130f), new Vector3(-105f, 0f, 300f), 60f),        // from the air
+            ["A14"] = (new Vector3(-50f, 2f, 129f), new Vector3(-150f, 60f, 430f), 60f),        // out of the south landing, to the gap
+            ["A15"] = (new Vector3(-334f, 54.2f, 218f), new Vector3(-110f, 90f, 390f), 60f),        // the old watchtower
         };
 
         private static List<string> _left;

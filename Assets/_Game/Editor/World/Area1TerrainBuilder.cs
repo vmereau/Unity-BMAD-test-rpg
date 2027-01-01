@@ -191,6 +191,7 @@ namespace Game.Editor.World
             public Area1ValleyRules Valley;       // never null; a part that can't be read is left out
             public bool ValleyLeftOut;            // ... and then a capture would store its missing shape as a hand edit
             public List<Area1HollowRules> Hollows = new List<Area1HollowRules>();   // hidden plateaus cut into the wall (wilds.json), after the valley
+            public Area1NorthArm Arm;            // the river's way out: its ground comes with the mountain crests, this keeps trees off it
             public Area1PassGround Pass;          // the mountain pass's ground, last of all: absolute heights west of x -232
             public bool HollowLeftOut;            // one can't be read: a capture would store its missing cut as a hand edit
         }
@@ -369,7 +370,7 @@ namespace Game.Editor.World
                 return x >= 0 && z >= 0 && x < n && z < n && !holes[z, x];
             }
             Area1WoodPlanter.Plant(terrain, woods, woodCovers, p => roadDistance[Grid(p).y, Grid(p).x],
-                p => layout.Wilds.InStream(p) || layout.Valley.OnTrail(p) || layout.Hollows.Any(h => h.Bare(p)) || Hole(p) || layout.Pads.Any(pad => Math.RectDistance(p, Position(layout.Features[pad.id]), Size(layout.Features[pad.id])) < 1f)
+                p => layout.Wilds.InStream(p) || layout.Valley.OnTrail(p) || layout.Arm.TreeFree(p) || layout.Hollows.Any(h => h.Bare(p)) || Hole(p) || layout.Pads.Any(pad => Math.RectDistance(p, Position(layout.Features[pad.id]), Size(layout.Features[pad.id])) < 1f)
                     || (camp != null && camp.Zones.Any(zone => p.x > zone.Min.x && p.x < zone.Max.x && p.y > zone.Min.y && p.y < zone.Max.y)));
 
             EditorUtility.SetDirty(data);
@@ -651,6 +652,7 @@ namespace Game.Editor.World
         private static bool TryLoadUnderlay(Layout layout, out string problem)
         {
             if (!Area1PassGround.TryLoad(out layout.Pass, out problem)) return false;
+            if (!Area1NorthArm.TryLoad(out layout.Arm, out problem)) return false;
             if (File.Exists(Area1TerrainSculpt.PathOf(Area1TerrainSculpt.BASE_FILE))
                 && !Area1TerrainSculpt.TryLoad(Area1TerrainSculpt.BASE_FILE, out layout.BaseSculpt))
             {
@@ -1119,7 +1121,7 @@ namespace Game.Editor.World
                 if (Vector2.Distance(p, center) < radius) return false;
 
             if (layout.Wilds != null && layout.Wilds.TreeFree(p)) return false;
-            if (layout.Valley.TreeFree(p) || layout.Pass.TreeFree(p, height)) return false;
+            if (layout.Valley.TreeFree(p) || layout.Pass.TreeFree(p, height) || layout.Arm.TreeFree(p)) return false;
             foreach (Area1HollowRules hollow in layout.Hollows) if (hollow.TreeFree(p)) return false;
 
             return Vector2.Distance(p, layout.Fire) >= 7f;
