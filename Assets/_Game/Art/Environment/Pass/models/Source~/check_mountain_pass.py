@@ -131,7 +131,7 @@ def along(way, step=0.08, shift=0.0):
 
 
 def walk(world, name, way, shift=0.0, only=None):
-    foot, steep, jump, last = way[0][1] + 0.3, 1.0, 0.0, None
+    foot, steep, jump, last, where = way[0][1] + 0.3, 1.0, 0.0, None, None
     for x, y, z in along(way, shift=shift):
         s = world.stand(x, z, foot, down=1.2 if last is None else 0.6)
         if s is None:
@@ -141,9 +141,10 @@ def walk(world, name, way, shift=0.0, only=None):
         if last is not None:
             jump = max(jump, abs(s[0] - last))
         foot = last = s[0]
-        steep = min(steep, s[1])
+        if s[1] < steep:
+            steep, where = s[1], (round(x, 2), round(foot, 2), round(z, 2))
     end = abs(foot - way[-1][1])
-    say(end < 0.6 and steep > 0.708, "walk: " + name, "steepest %.0f deg, ends at y %.2f" % (math.degrees(math.acos(min(steep, 1))), foot))
+    say(end < 0.6 and steep > 0.708, "walk: " + name, "steepest %.0f deg at %s, ends at y %.2f" % (math.degrees(math.acos(min(steep, 1))), where, foot))
 
 
 def flood(world, start, region, jump=1.25, leap=4.6, drop=6.0, s=0.25, stop=None):
@@ -243,7 +244,6 @@ def walks(m, solids, west, w, all_open):
     walk(World(list(solids.values()) + [corner]), "vistaRock", w["vistaRock"])
     for d in (-0.75, 0.75):
         walk(all_open, "over the arch, %+.2f m aside" % d, w["wayIn"][2:-3], d)
-        walk(all_open, "ruins lane, %+.2f m aside" % d, w["ruinsSide"][-3:-1], d)
 
     # the decks meet the ground: the surface along each end, every 2 cm, on what is drawn and on what is stood on
     seen = World([v for k, v in m.items() if not k.endswith("_Solid") and "Leaf" not in k] + [west])
@@ -251,7 +251,7 @@ def walks(m, solids, west, w, all_open):
     rim = B["way"](((-709, 146), (-709, 130)))
     joins = {"stone bridge, north end": (f, -7, 3, (-2.0, 0, 2.0), 58, 0.05), "stone bridge, south end": (f, 43, 48.4, (-2.0, 0, 2.0), 58, 0.05), "road to the gate": (r, 2.5, 16, (-1.4, 0, 1.4), 57.6, 0.05),
              "way in to the arch": (rim, 0, 8, (-0.8, 0, 0.8), 57, 0.2), "arch to the ledge": (B["way"](((-709, 90), (-709, 84))), 0, 5, (-0.6, 0, 0.6), 60, 0.2),
-             "ledge to the ruins' shelf": (B["way"](((-681.5, 79.0), (-681.5, 73))), 0, 6, (-0.6, 0, 0.6), 60, 0.2)}
+             "ledge to the ruins' terrace": (B["way"](((-681.5, 79.0), (-681.5, 74))), 0, 5, (-0.6, 0, 0.6), 60, 0.2)}
     for name, (fr, c0, c1, across, level, most) in joins.items():
         worst = {}
         for label, world in (("stood on", all_open), ("drawn", seen)):
@@ -327,11 +327,12 @@ def ruins(solids, west, w):
     for name, start in (("the way in", (-709, 58.7, 150)), ("the stone bridge's far end", w["stoneBridge"][3])):
         got = flood(world, start, region, leap=5.5, drop=20.0, s=0.5, stop=there)
         say(got is not None and got[0] is None, "without the stones: no way to the ruins from " + name, "start does not fit" if got is None else "%d places reached" % len(got[1]) if got[0] is None else "reached, last places first: %s" % (got[0],))
-    got = flood(world, (-673, 60, 58), region, leap=5.5, drop=20.0, s=0.5, stop=lambda x, y, z: y > 55 and (x < -699 or z > 92))
+    got = flood(world, (-676, 60, 75), region, leap=5.5, drop=20.0, s=0.5, stop=lambda x, y, z: y > 55 and (x < -699 or z > 92))
     say(got is not None and got[0] is None, "without the stones: no way out of the ruins but falling", "" if got is None or got[0] is None else "reached, last places first: %s" % (got[0],))
 
 
-main()
-sys.stdout.flush()
-if FAILED:
-    os._exit(1)
+if __name__ == "__main__":
+    main()
+    sys.stdout.flush()
+    if FAILED:
+        os._exit(1)

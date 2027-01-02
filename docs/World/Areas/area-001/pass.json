@@ -27,7 +27,7 @@
  "shelves": [
   {"_about": "Level places: centre x and z, width, depth, y."},
   {"id": "pass-night-camp", "name": "Night camp", "rect": [-665, 174, 46, 28], "y": 60, "cut": 1.9},
-  {"id": "pass-ruins", "name": "Ruins across the gorge", "rect": [-673, 60, 34, 32], "y": 60, "cut": 2.0},
+  {"id": "pass-ruins", "name": "Ruins across the gorge", "rect": [-669, 65.5, 38, 23], "y": 60, "cut": 1.2, "worn": [[-681.5, 76], [-679, 74.6], [-674, 73.6]]},
   {"id": "pass-corner", "name": "The corner", "rect": [-331, 34, 12, 14], "y": 48.9, "cut": 1.9}
  ],
  "hollow": {

@@ -3289,3 +3289,12 @@ Values fitted while the arms were held too close (2026-11-24 to 2026-12-29), lef
 - **`pass-crags.json` was corrected by hand** where the gorge bed rose: `pass_crags.py` was not run again. A fresh run may place some rocks of the pass differently.
 - **The arm has no sound of its own** and its water stands still: the one `Water_Volume` has no current there.
 - **The docks' barge talk** (about 20 texts) is still the open point of `docs/World/Story/introduction.md`.
+
+## Pass ruins (2027-01-02, `spec-area-1-pass-ruins.md`)
+
+- **The broken ledge's gaps can be walked round:** from the arch's foot the player finds steps onto the crest of `LedgeFace` (about (−698, 61.6, 84.2), then along y 62.5 to 65.5) and hops past the missing stones, both ways.
+  Older than the ruins, and the same with them switched off. Raising the rib's west end in `pass_rocks.py` would close it: a change to the ledge, so the user decides.
+- **Old saves:** the old den (z 46 to 54) lies under the mountain now. A save made in there loads the player under the ground (`PlayerSaveAdapter.Teleport` checks nothing), and a goblin killed there gets its
+  body back inside the rock (`SaveableObject.PlaceAt`).
+- **The mountains round the night camp** can be climbed by patient jumping, to y 147, with or without the ruins.
+- **The interior** is the user's: the hall's blocked back door (x −673, z 57) is where more rooms can start.

@@ -70,8 +70,8 @@ class Rock:
         self.f += [tuple(b + i for i in range(n)), tuple(b + (len(rings) - 1) * n + i for i in range(n))]
 
     def skin(self, voxel, triangles, rough, ways, sheer=None, under=None):
-        """World vertices and triangles. rough: how far beds stand in and out; ways: (points x, z), half width, height(x, z): what is walked on.
-        sheer: up to this height the face has no foothold: it bends from side to side but not with height. under: below this height nothing stands out, or it would catch a fall."""
+        """World vertices and triangles. rough: how far beds stand in and out (metres, or a function of the points); ways: (points x, z), half width, height(x, z): what is walked on.
+        sheer: up to this height (or a function of the points) the face has no foothold: it bends from side to side but not with height. under: below this height nothing stands out, or it would catch a fall."""
         me = bpy.data.meshes.new("rock")
         me.from_pydata([(x, -z, y) for x, y, z in self.v], [], self.f)      # right-handed: x, -z, y
         o = bpy.data.objects.new("rock", me)
@@ -84,8 +84,10 @@ class Rock:
         me.vertices.foreach_get("normal", n)
         p, n = p.reshape(-1, 3), n.reshape(-1, 3)
         q = np.stack([p[:, 0], p[:, 2], -p[:, 1]], 1)                       # world x, y, z
+        rough = rough(q) if callable(rough) else rough
         free = np.ones(len(p))
         if sheer is not None:
+            sheer = sheer(q) if callable(sheer) else sheer
             q[:, 1] = np.maximum(q[:, 1], sheer)
             free = np.clip((p[:, 2] - sheer) / 1.5, 0, 1)                   # 0 where a foot could find a hold
         flat = np.clip((np.abs(n[:, 2]) - .35) / .4, 0, 1)                  # tops and undersides keep their place
@@ -284,5 +286,5 @@ def build(p, rock, fresh):
 def ways():
     line = [list(arch_axis(k / 8)) for k in range(9)]
     near = [[x, TOP, z] for x, z in NEAR[1:-1]] + [[NEAR_END - .5, TOP, 85.8]]
-    far = [[FAR_END + .5, TOP, 85.8]] + [[x, TOP, z] for x, z in FAR[1:]] + [[-681.5, 60, 70.5], [-676.5, 60, 71.6], [-673, 60, 68.4], [-673, 60, 60], [-673, 60, 48.5]]
+    far = [[FAR_END + .5, TOP, 85.8]] + [[x, TOP, z] for x, z in FAR[1:]] + [[-681.5, 60, 76.0], [-679.0, 60, 74.6], [-676.2, 60, 74.3], [-674.0, 60, 74.1]]
     return {"wayIn": [[-701.5, 61.3, 167.0], [-709, 60.2, 159.5], [-709, 58.7, 150], [-709, 57.4, 141.6]] + line + near, "ruinsSide": far}

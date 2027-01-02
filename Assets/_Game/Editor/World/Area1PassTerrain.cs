@@ -44,6 +44,8 @@ namespace Game.Editor.World
             string[] lacking = Lacking(from);
             if (lacking.Length > 0) { GameLog.Error(TAG, $"Missing plants: {string.Join(", ", lacking)} (run Build Area 1 Mountain Plants, or a terrain run for the valley's own); nothing changed."); return; }
 
+            if (!PassRuinsBuilder.TryGround(out Func<Vector2, bool> onFloor, out Func<Vector2, bool> inCliff)) return;
+
             var data = AssetDatabase.LoadAssetAtPath<TerrainData>(ASSET);
             if (data == null)
             {
@@ -68,7 +70,7 @@ namespace Game.Editor.World
             EditorUtility.SetDirty(from);
             data.terrainLayers = from.terrainLayers;
             data.SetAlphamaps(0, 0, Paint(pass, from.terrainLayers.Length));
-            Plant(pass, data, from);
+            Plant(pass, data, from, onFloor, inCliff);
 
             Terrain terrain = Area1Terrain.Pass;
             if (terrain == null)
@@ -177,6 +179,7 @@ namespace Game.Editor.World
             {
                 float worn = 1f - Math.Ramp(shelf + patch * 2f, 0.5f, 3f);
                 blend(id == "pass-ruins" ? Area1TerrainBuilder.STONY_LAYER : Area1TerrainBuilder.TRODDEN_LAYER, worn * (0.45f + 0.5f * patch));
+                blend(Area1TerrainBuilder.TRODDEN_LAYER, (1f - Math.Ramp(pass.ShelfWornDistance(p) + (fine - 0.5f) * 1.2f, 0.5f, 1.6f)) * 0.9f);
                 if (id == Area1PassGround.Hollow.SHELF) blend(Area1TerrainBuilder.MUD_LAYER, worn * Math.Ramp(fine, 0.45f, 0.65f) * 0.7f);
             }
             float hollow = own ? float.PositiveInfinity : pass.Camp.Past(p);
@@ -246,7 +249,7 @@ namespace Game.Editor.World
                 .Concat(MountainPlantBuilder.Larches.Concat(MountainPlantBuilder.Clumps).Select(n => MountainPlantBuilder.PLANTS + n).Concat(Dead.Select(n => Area1WoodPlanter.TREES + n))
                     .Where(path => AssetDatabase.LoadAssetAtPath<GameObject>(path + ".prefab") == null)).ToArray();
 
-        private static void Plant(Area1PassGround pass, TerrainData data, TerrainData from)
+        private static void Plant(Area1PassGround pass, TerrainData data, TerrainData from, Func<Vector2, bool> onFloor, Func<Vector2, bool> inCliff)
         {
             string[] names = Firs.Concat(Stones).ToArray();
             data.SetTreeInstances(Array.Empty<TreeInstance>(), false);
@@ -265,7 +268,7 @@ namespace Game.Editor.World
                     var p = new Vector2(Mathf.Min(cx + Roll() * TREE_CELL, -502f), cz + Roll() * TREE_CELL);
                     float roll = Roll(), kind = Roll(), size = 0.75f + Roll() * 0.45f, spin = Roll() * Mathf.PI * 2f;
                     float height = Height(pass.West, p), slope = Slope(pass.West, p), way = pass.WayDistance(p);
-                    if (way > TREE_REACH || slope > TREE_STEEPEST || height > 158f || pass.TreeFree(p, height, 0f) || underRock(p)) continue;
+                    if (way > TREE_REACH || slope > TREE_STEEPEST || height > 158f || pass.TreeFree(p, height, 0f) || underRock(p) || inCliff(p)) continue;
                     if (height < 12f && pass.GorgeDistance(p) < 24f) continue;   // the stream's bed stays open
                     float clump = Fbm(p, 38f, 20f);
                     if (roll > (clump > 0.52f ? 0.8f : 0.2f)) continue;
@@ -288,7 +291,7 @@ namespace Game.Editor.World
                     float roll = Roll(), kind = Roll(), size = Roll(), spin = Roll() * Mathf.PI * 2f, way = pass.WayDistance(p);
                     if (way < 1.5f || way > NEAR_REACH || roll > (Fbm(p, 17f, 130f) > 0.5f ? 0.42f : 0.10f)) continue;
                     float height = Height(pass.West, p), slope = Slope(pass.West, p);
-                    if (slope > NEAR_STEEPEST || height < 10f || pass.TreeFree(p, height, 0f) || underRock(p)) continue;
+                    if (slope > NEAR_STEEPEST || height < 10f || pass.TreeFree(p, height, 0f) || underRock(p) || inCliff(p)) continue;
                     size = Mathf.Lerp(0.35f, slope > 38f ? 0.8f : 1.25f, size);
                     trees.Add(new TreeInstance
                     {
@@ -339,7 +342,7 @@ namespace Game.Editor.World
                     {
                         Vector2 p = At(x + 0.5f, z + 0.5f, step);
                         float height = Height(pass.West, p);
-                        if (height < 2f || height > 128f || pass.WayDistance(p) < 0.6f || Slope(pass.West, p) > (cover[layer].StartsWith("Mountain_") ? 43f : 36f) || underRock(p)) continue;
+                        if (height < 2f || height > 128f || pass.WayDistance(p) < 0.6f || Slope(pass.West, p) > (cover[layer].StartsWith("Mountain_") ? 43f : 36f) || underRock(p) || onFloor(p)) continue;      // the ruins' rooms stand on this ground: no grass through their flags
                         if (cover[layer] == "Under_Needles" && (!underTree[z, x] || pass.ShelfDistance(p, out _) < 3f || pass.Camp.Past(p) < 40f && pass.Camp.Share(p) > 0f)) continue;
                         float past = pass.Camp.Past(p);
                         if (past < 30f && (pass.Camp.StreamDistance(p) < 1.4f || pass.Camp.WornDistance(p) < 1f || past < 0f && pass.Camp.PastBench(p) < 0.5f)) continue;

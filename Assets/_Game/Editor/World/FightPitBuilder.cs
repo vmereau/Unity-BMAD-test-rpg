@@ -338,11 +338,11 @@ namespace Game.Editor.World
         /// The parts of the scene instance at <paramref name="root"/> that differ from the prefab, by path. Saving the prefab again can drop such
         /// overrides without a word: Unity renumbers objects that share a name, and every piece has a "Props".
         /// </summary>
-        internal static Dictionary<string, Pose> HandEdits(string root)
+        internal static Dictionary<string, Pose> HandEdits(string root, string holder = PIECES)
         {
             var edits = new Dictionary<string, Pose>();
             GameObject instance = GameObject.Find(root);
-            Transform pieces = instance == null ? null : instance.transform.Find(PIECES);
+            Transform pieces = instance == null ? null : instance.transform.Find(holder);
             if (pieces == null) return edits;
             foreach (Transform part in pieces.GetComponentsInChildren<Transform>(true))
             {
@@ -358,10 +358,10 @@ namespace Game.Editor.World
             return edits;
         }
 
-        internal static void Restore(Dictionary<string, Pose> edits, string root)
+        internal static void Restore(Dictionary<string, Pose> edits, string root, string holder = PIECES)
         {
             if (edits.Count == 0) return;
-            Transform pieces = GameObject.Find(root).transform.Find(PIECES);
+            Transform pieces = GameObject.Find(root).transform.Find(holder);
             foreach (KeyValuePair<string, Pose> edit in edits)
             {
                 Transform part = pieces.Find(edit.Key);

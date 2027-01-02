@@ -3,7 +3,7 @@
 > Read when generating or judging a rock bridge artwork (R1–R7), or before building the hidden way in, the rock arch or the broken
 > ledge that lead to the ruins of the mountain pass. Art rules these prompts follow: `Art/ART_DIRECTION.md`; the pass's other sites:
 > `PASS_CONCEPTS.md` (this folder); image route: `.claude/rules/tripo-studio.md`. Spec: `spec-area-1-rock-bridge`.
-> **The ruins stay the user's to design**: every prompt keeps them exactly as they are.
+> The ruins these prompts keep as they were have been rebuilt since: `RUINS_CONCEPTS.md`.
 
 The site is the gorge between the Company road and the ruins' shelf, x −725..−680, z 74..168. Before this pack an ancient broken bridge
 crossed it further east (x −664..−669), with a hidden gallery beside its gap, and a side path along the cliff led from the ruins to the

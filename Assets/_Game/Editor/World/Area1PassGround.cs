@@ -73,6 +73,7 @@ namespace Game.Editor.World
 
         private readonly List<Way> _ways = new List<Way>();
         private readonly List<(string id, Vector2 center, Vector2 size)> _shelves = new List<(string, Vector2, Vector2)>();
+        private readonly List<Vector2[]> _shelfWorn = new List<Vector2[]>();
         private int _boxX, _boxZ;
         private float[,] _box;
         private Vector2[] _gorge, _rapids;
@@ -128,6 +129,7 @@ namespace Game.Editor.World
             foreach (JToken way in data["ways"]) if (way["id"] != null) _ways.Add(new Way((string)way["id"], Points(way["points"]), (float)way["half"]));
             foreach (JToken shelf in data["shelves"])
                 if (shelf["id"] != null) _shelves.Add(((string)shelf["id"], new Vector2((float)shelf["rect"][0], (float)shelf["rect"][1]), new Vector2((float)shelf["rect"][2], (float)shelf["rect"][3])));
+            foreach (JToken shelf in data["shelves"]) if (shelf["worn"] is JArray worn) _shelfWorn.Add(Points(worn));
             JToken hollow = data["hollow"] ?? throw new FormatException("pass.json has no 'hollow'"), stream = hollow["stream"];
             Camp = new Hollow
             {
@@ -189,6 +191,14 @@ namespace Game.Editor.World
                 if (d >= best) continue;
                 (best, id) = (d, shelf);
             }
+            return best;
+        }
+
+        /// <summary>Metres from the nearest line that is walked on a level place (a shelf's <c>worn</c> points).</summary>
+        public float ShelfWornDistance(Vector2 p)
+        {
+            float best = float.PositiveInfinity;
+            foreach (Vector2[] line in _shelfWorn) best = Mathf.Min(best, Math.PolylineDistance(p, line, out _));
             return best;
         }
 

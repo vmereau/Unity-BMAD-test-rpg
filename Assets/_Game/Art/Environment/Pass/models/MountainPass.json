@@ -1,7 +1,7 @@
 {
  "version": 1,
- "total": 30193,
- "solidTriangles": 24458,
+ "total": 26987,
+ "solidTriangles": 21746,
  "triangles": {
   "StoneBridge_Floor": 22,
   "StoneBridge_Masonry": 162,
@@ -22,13 +22,6 @@
   "LedgeStone_1_Rock": 1300,
   "LedgeStone_2_Rock": 1300,
   "LedgeFar_Rock": 1898,
-  "RuinsArch_Stone": 384,
-  "RuinsHall_Stone": 1286,
-  "RuinsHall_Floor": 280,
-  "RuinsDen_Stone": 984,
-  "RuinsDen_Roof": 60,
-  "RuinsDen_Floor": 140,
-  "RuinsSlabs_Stone": 72,
   "RetainingWall_A_Parapet": 410,
   "RetainingWall_B_Parapet": 540,
   "RetainingWall_C_Parapet": 430,
@@ -438,129 +431,6 @@
    ]
   },
   {
-   "name": "RuinsArch",
-   "position": [
-    -669.467,
-    60.0,
-    71.084
-   ],
-   "yaw": 0.0,
-   "walk": [],
-   "colliders": [],
-   "notWalkable": [],
-   "lanterns": [],
-   "lights": [],
-   "goods": [],
-   "meshes": [
-    {
-     "object": "RuinsArch_Stone",
-     "part": "Stone",
-     "nav": "walk"
-    },
-    {
-     "object": "RuinsArch_Solid",
-     "part": "Solid",
-     "nav": "walk"
-    }
-   ]
-  },
-  {
-   "name": "RuinsHall",
-   "position": [
-    -673.0,
-    60.0,
-    59.0
-   ],
-   "yaw": 0.0,
-   "walk": [],
-   "colliders": [],
-   "notWalkable": [],
-   "lanterns": [],
-   "lights": [],
-   "goods": [],
-   "meshes": [
-    {
-     "object": "RuinsHall_Stone",
-     "part": "Stone",
-     "nav": "walk"
-    },
-    {
-     "object": "RuinsHall_Solid",
-     "part": "Solid",
-     "nav": "walk"
-    },
-    {
-     "object": "RuinsHall_Floor",
-     "part": "Floor",
-     "nav": "walk"
-    }
-   ]
-  },
-  {
-   "name": "RuinsDen",
-   "position": [
-    -673.0,
-    60.0,
-    48.6
-   ],
-   "yaw": 0.0,
-   "walk": [],
-   "colliders": [],
-   "notWalkable": [],
-   "lanterns": [],
-   "lights": [],
-   "goods": [],
-   "meshes": [
-    {
-     "object": "RuinsDen_Stone",
-     "part": "Stone",
-     "nav": "walk"
-    },
-    {
-     "object": "RuinsDen_Solid",
-     "part": "Solid",
-     "nav": "walk"
-    },
-    {
-     "object": "RuinsDen_Roof",
-     "part": "Roof",
-     "nav": "notWalkable"
-    },
-    {
-     "object": "RuinsDen_Floor",
-     "part": "Floor",
-     "nav": "walk"
-    }
-   ]
-  },
-  {
-   "name": "RuinsSlabs",
-   "position": [
-    -673.0,
-    60.0,
-    62.0
-   ],
-   "yaw": 0.0,
-   "walk": [],
-   "colliders": [],
-   "notWalkable": [],
-   "lanterns": [],
-   "lights": [],
-   "goods": [],
-   "meshes": [
-    {
-     "object": "RuinsSlabs_Stone",
-     "part": "Stone",
-     "nav": "walk"
-    },
-    {
-     "object": "RuinsSlabs_Solid",
-     "part": "Solid",
-     "nav": "walk"
-    }
-   ]
-  },
-  {
    "name": "RetainingWall_A",
    "position": [
     -573.02,
@@ -862,27 +732,22 @@
    [
     -681.5,
     60,
-    70.5
+    76.0
    ],
    [
-    -676.5,
+    -679.0,
     60,
-    71.6
+    74.6
    ],
    [
-    -673,
+    -676.2,
     60,
-    68.4
+    74.3
    ],
    [
-    -673,
+    -674.0,
     60,
-    60
-   ],
-   [
-    -673,
-    60,
-    48.5
+    74.1
    ]
   ],
   "vistaRock": [

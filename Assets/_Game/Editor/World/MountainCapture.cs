@@ -47,6 +47,22 @@ namespace Game.Editor.World
             ["A13"] = (new Vector3(-10f, 75f, 130f), new Vector3(-105f, 0f, 300f), 60f),        // from the air
             ["A14"] = (new Vector3(-50f, 2f, 129f), new Vector3(-150f, 60f, 430f), 60f),        // out of the south landing, to the gap
             ["A15"] = (new Vector3(-334f, 54.2f, 218f), new Vector3(-110f, 90f, 390f), 60f),        // the old watchtower
+            // the pass ruins (RUINS_CONCEPTS.md)
+            ["U1"] = (new Vector3(-679f, 66f, 101f), new Vector3(-673.5f, 65f, 72f), 58f),        // the front, from over the gorge
+            ["U2"] = (new Vector3(-668f, 61.7f, 163f), new Vector3(-677f, 67f, 72f), 38f),        // from the night camp's side
+            ["U3"] = (new Vector3(-698f, 78f, 130f), new Vector3(-680f, 63f, 72f), 50f),        // with the rock arch and the ledge
+            ["U4"] = (new Vector3(-682.3f, 61.7f, 82.5f), new Vector3(-671.5f, 64.5f, 71f), 70f),        // coming off the ledge
+            ["U5"] = (new Vector3(-672.9f, 61.9f, 67.4f), new Vector3(-673.8f, 61.6f, 57f), 75f),        // the hall
+            ["U6"] = (new Vector3(-678f, 112f, 118f), new Vector3(-676f, 63f, 68f), 45f),        // from the air
+            ["U7"] = (new Vector3(-660.2f, 61.8f, 61.8f), new Vector3(-657.6f, 61.6f, 71f), 75f),        // the window room
+            ["U8"] = (new Vector3(-674.3f, 61.7f, 77.2f), new Vector3(-674f, 62.2f, 66f), 75f),        // the gate
+            ["U9"] = (new Vector3(-651f, 61.7f, 70.7f), new Vector3(-652.2f, 62f, 78f), 75f),        // the chamber over the gorge
+            ["U10"] = (new Vector3(-655f, 64f, 92f), new Vector3(-656f, 63f, 75f), 60f),        // the buried end
+            ["U11"] = (new Vector3(-668.9f, 61.9f, 58f), new Vector3(-675f, 61.8f, 64f), 75f),        // the hall, its crack
+            ["U12"] = (new Vector3(-680.6f, 61.7f, 61.2f), new Vector3(-685f, 61.2f, 61f), 75f),        // the room the rock took
+            ["U13"] = (new Vector3(-690f, 92f, 138f), new Vector3(-698f, 66f, 72f), 50f),       // the cliff west of the ruins, where it joins the mountain
+            ["U14"] = (new Vector3(-738f, 92f, 112f), new Vector3(-710f, 69f, 70f), 55f),       // the same from the west
+            ["U15"] = (new Vector3(-706f, 61.7f, 86f), new Vector3(-698f, 68f, 77f), 65f),      // the same from the ledge
         };
 
         private static List<string> _left;

@@ -1,4 +1,5 @@
-"""Area 1, the mountain pass: its bridges, gate, ruins and dry stone walls, built piece by piece.
+"""Area 1, the mountain pass: its bridge, gate, rock arch, broken ledge and dry stone walls, built piece by piece.
+The ruins at the ledge's end have a model of their own (`../pass ruins/Source~/build_pass_ruins.py`), which uses this script as its library.
 
 Run in Blender (5.x):  blender -b --factory-startup -P build_mountain_pass.py
 Reads   docs/World/Areas/area-001/pass-ground.bin (Tools/World/pass_plan.py --export): the heights Unity's own terrain tool writes.
@@ -42,14 +43,11 @@ NOT_WALKABLE = ("Parapet", "Roof", "Kerbs", "Frame")          # what a bake must
 # --- Sizes the game depends on --------------------------------------------------------------------
 BRIDGE = ((-606.0, 130.0), (-590.0, 86.0), 58.0)              # the Company's bridge: ends (x, z), roadway
 ROADWAY, PARAPET = 2.6, (0.6, 1.0)                            # half the roadway; a parapet's thickness and height
-OLD = ((-664.0, 152.0), (-669.0, 78.0), 60.0)                 # where the ancient bridge stood: the ruins' arch stands on its line
+OLD = ((-664.0, 152.0), (-669.0, 78.0), 60.0)                 # where the ancient bridge stood
 GATE_T = 11.0                                                 # the bridge gate, along the road from the bridge's end
 GATE_HALF = 1.8
 CELL = 1000.0 / 1024
 HOLES = []                                                    # none since the passage mouth went: x, z from, x, z to; what a bake sinks it to
-DEN = (-676.5, -669.5, 45.6, 51.6)                            # inside: x, x, z, z
-DEN_DOOR = (-673.9, -672.1)
-Y_RUIN = 60.0
 
 
 class Ground:
@@ -542,99 +540,6 @@ class Pass:
                     self.box(part, fr, *box, worn if worn is not None and rng.random() < 0.22 else mat, skip=())
                     self.solid(fr, *((a, b, va, vb, c0, c1) if along == 0 else (a0, a1, va, vb, a, b)))
 
-    def ruins(self):
-        W, Y, y = Frame(0.0, 0.0, (0.0, 1.0)), Y_RUIN, Y_RUIN + 0.04
-        fr, rng = self.old, self.rng
-        steps = lambda pts: (lambda s: next((h for e, h in pts if s <= e), pts[-1][1]))
-        base = Y - 0.7
-
-        # the broken arch at the bridge's end
-        c0, c1, spring = 80.3, 82.0, Y + 6.6
-        self.piece("RuinsArch", *(lambda p: (p[0], Y, p[1]))(fr.w(0, 81.1)))
-        for a0, a1, h in ((-4.2, -2.6, Y + 8.4), (2.6, 4.3, Y + 11.6)):
-            self.blocks("Stone", fr, a0, a1, c0, c1, base, steps([(1e9, h)]), WORN, row=(0.95, 1.35), size=(1.6, 1.8), worn=CRACKED)
-        across = fr_side(fr)
-        self.ring("Stone", across, 0.0, spring, 2.6, 1.0, c0 - 0.0, c1 + 0.0, 9, ANCIENT, 0.0, 104.0, across=1, proud=0.05)
-        self.ring("Stone", across, 0.0, spring, 2.6, 1.0, c0 - 0.0, c1 + 0.0, 3, ANCIENT, 146.0, 180.0, across=1, proud=0.05)
-        self.arch_cap(across, spring, 2.6, 1.0, c0, c1, 0.0, 104.0, 9)
-        self.arch_cap(across, spring, 2.6, 1.0, c0, c1, 146.0, 180.0, 3)
-        self.box("Stone", fr, 2.6, 3.9, Y + 11.6, Y + 12.5, c0 + 0.1, c1 - 0.3, CRACKED, skip=(), jitter=0.05, tilt=0.05)
-
-        # the hall, open to the sky
-        dx0, dx1, dz0, dz1 = DEN
-        t = 0.9
-        hx0, hx1, hz1 = -678.0, -668.0, 66.0
-        zb = dz1 + t                                          # the den's front wall is the hall's back wall
-        self.piece("RuinsHall", -673.0, Y, 59.0)
-        west = steps([(54.5, Y + 5.2), (57, Y + 4.3), (60, Y + 2.6), (62.5, Y + 3.4), (64.5, Y + 1.8), (99, Y + 3.0)])
-        east = steps([(54.5, Y + 3.6), (56.8, Y + 2.6), (58.6, Y + 1.9), (62.4, Y + 1.0), (64.3, Y + 2.7), (99, Y + 3.5)])
-        north = steps([(-676.5, Y + 3.0), (-674.5, Y + 4.4), (-670, Y + 3.7), (-668.8, Y + 1.7), (99, Y + 3.5)])
-        self.blocks("Stone", W, hx0 - t, hx0, zb, hz1 + t, base, west, WORN, worn=CRACKED)
-        self.blocks("Stone", W, hx1, hx1 + t, zb, hz1 + t, base, east, WORN, holes=[(58.6, 61.4, base, Y + 9)], worn=CRACKED)
-        self.blocks("Stone", W, hx0, hx1, hz1, hz1 + t, base, north, WORN, along=0, holes=[(-674.6, -671.4, base, Y + 9)], worn=CRACKED)
-        for x, z, h in ((-675.7, 55.4, 4.8), (-670.3, 55.4, 2.1), (-675.7, 59.3, 1.1), (-675.7, 63.2, 4.8), (-670.3, 63.2, 3.3)):
-            self.pillar(W, x, z, h)
-        for x0, x1, z0, z1 in ((-674.8, -671.2, 52.6, 66.4), (-671.2, -667.4, 58.4, 61.6), (-677.8, -674.8, 60.6, 65.6), (-677.6, -674.8, 53.0, 57.0)):
-            self.ashlar("Floor", self.flat(W, y - 0.005, 1), z0, z1, [x0 + (x1 - x0) * k / 2 for k in range(3)], ANCIENT, size=(1.4, 2.4), jitter=0.01, groove=0.04, depth=0.09, worn=WORN)
-        self.solid(W, -674.8, -671.2, Y - 0.4, y, 52.5, 66.4)
-        self.solid(W, -671.2, -667.4, Y - 0.4, y, 58.4, 61.6)
-        self.solid(W, -677.8, -674.8, Y - 0.4, y, 60.6, 65.6)
-        self.solid(W, -677.6, -674.8, Y - 0.4, y, 53.0, 57.0)
-        for x, z, s in ((-669.6, 57.0, 0.9), (-669.0, 64.9, 0.7), (-677.0, 58.3, 0.8), (-664.9, 63.2, 1.1), (-680.6, 61.5, 1.2), (-676.0, 69.4, 0.9)):
-            self.box("Stone", W, x - s * 0.75, x + s * 0.75, Y - 0.2, Y + s * 0.62, z - s * 0.5, z + s * 0.5, CRACKED, skip=(), jitter=0.08, tilt=rng.uniform(-0.12, 0.12), turn=rng.uniform(-0.7, 0.7))
-            self.solid(W, x - s * 0.6, x + s * 0.6, Y - 0.2, Y + s * 0.58, z - s * 0.5, z + s * 0.5)
-
-        # the den: the one roof left, over the back room
-        self.piece("RuinsDen", (dx0 + dx1) / 2, Y, (dz0 + dz1) / 2)
-        head, lid = Y + 2.45, Y + 3.5
-        wall = steps([(1e9, lid)])
-        self.blocks("Stone", W, dx0 - t, dx0, dz0 - t, dz1 + t, base, wall, WORN, worn=CRACKED)
-        self.blocks("Stone", W, dx1, dx1 + t, dz0 - t, dz1 + t, base, wall, WORN, worn=CRACKED)
-        self.blocks("Stone", W, dx0, dx1, dz0 - t, dz0, base, wall, WORN, along=0, worn=CRACKED)
-        back = steps([(-676.8, Y + 6.2), (-674.4, Y + 5.4), (-671.6, Y + 4.6), (99, Y + 3.5)])
-        self.blocks("Stone", W, dx0, dx1, dz1, dz1 + t, base, back, WORN, along=0, holes=[(*DEN_DOOR, base, head), (DEN_DOOR[0] - 0.6, DEN_DOOR[1] + 0.6, head, head + 0.75)], worn=CRACKED)
-        self.box("Stone", W, DEN_DOOR[0] - 0.6, DEN_DOOR[1] + 0.6, head, head + 0.74, dz1 - 0.08, dz1 + t + 0.1, ANCIENT, skip=())
-        self.solid(W, DEN_DOOR[0] - 0.6, DEN_DOOR[1] + 0.6, head, head + 0.75, dz1, dz1 + t)
-        x = dx0 - t + 0.1
-        for k, wide in enumerate((1.75, 1.7, 1.8, 1.65, 1.6)):
-            z1 = dz1 + (t if k > 5 else 0.02)
-            z0 = dz0 - t + (0.95 if k == 3 else 0.1)          # one has slid: daylight comes in over the back wall
-            self.box("Roof", W, x + 0.015, x + wide - 0.015, lid, lid + 0.55 + rng.uniform(-0.05, 0.05), z0, z1, CRACKED if k == 3 else ANCIENT, skip=())
-            self.solid(W, x, x + wide, lid, lid + 0.55, z0, z1)
-            x += wide
-        self.ashlar("Floor", self.flat(W, y, 1), dz0, dz1 + t, [dx0 + (dx1 - dx0) * k / 4 for k in range(5)], ANCIENT, size=(1.4, 2.4), jitter=0.01, groove=0.04, depth=0.07, worn=WORN)
-        self.solid(W, dx0, dx1, Y - 0.4, y, dz0, dz1 + t)
-
-        # slabs left standing, away from the lanes
-        self.piece("RuinsSlabs", -673.0, Y, 62.0)
-        for x, z, h, w, turn, lean in ((-685.0, 70.5, 4.6, 1.5, 0.3, 0.05), (-687.2, 63.5, 5.6, 1.7, 1.2, -0.04), (-684.0, 56.5, 3.3, 1.4, 0.8, 0.09), (-659.6, 69.5, 4.1, 1.4, -0.4, -0.06),
-                                      (-660.6, 52.5, 5.0, 1.6, 0.9, 0.04), (-679.5, 72.8, 2.4, 1.3, -0.2, -0.1)):
-            self.box("Stone", W, x - w / 2, x + w / 2, Y - 0.9, Y + h, z - 0.26, z + 0.26, CRACKED if h < 4 else ANCIENT, skip=(), jitter=0.05, tilt=lean, turn=turn)
-            f = Frame(x, z, (-math.sin(turn), math.cos(turn)))
-            self.solid(f, -w / 2, w / 2, Y - 0.9, Y + h, -0.26, 0.26)
-
-    def arch_cap(self, fr, spring, r, t, a0, a1, th0, th1, n):
-        """The outside of a free-standing ring, and its body."""
-        for k in range(n):
-            q = [math.radians(th0 + (th1 - th0) * (k + e) / n) for e in (0, 1)]
-            pts = [self._up(fr, a, spring + (r + t) * math.sin(th), (r + t) * math.cos(th)) for a, th in ((a0, q[0]), (a1, q[0]), (a1, q[1]), (a0, q[1]))]
-            m = sum(q) / 2
-            self.poly("Stone", pts, [(0, k * 0.4), (0.8, k * 0.4), (0.8, k * 0.4 + 0.5), (0, k * 0.4 + 0.5)], ANCIENT, (fr.az[0] * math.cos(m), math.sin(m), fr.az[1] * math.cos(m)))
-            self.shexa([self._up(fr, a1 if i & 1 else a0, spring + (r + t if (i >> 1) & 1 else r) * math.sin(q[(i >> 2) & 1]), (r + t if (i >> 1) & 1 else r) * math.cos(q[(i >> 2) & 1])) for i in range(8)])
-
-    def pillar(self, fr, x, z, h):
-        rng, y, w = self.rng, Y_RUIN - 0.4, 0.46
-        self.box("Stone", fr, x - 0.62, x + 0.62, y, Y_RUIN + 0.3, z - 0.62, z + 0.62, ANCIENT)
-        self.solid(fr, x - 0.62, x + 0.62, y, Y_RUIN + 0.3, z - 0.62, z + 0.62)
-        self.solid(fr, x - w, x + w, y, Y_RUIN + h, z - w, z + w)
-        y = Y_RUIN + 0.3
-        while y < Y_RUIN + h - 0.05:
-            n = min(rng.uniform(1.0, 1.5), Y_RUIN + h - y)
-            self.box("Stone", fr, x - w, x + w, y + 0.006, y + n - 0.006, z - w, z + w, WORN if rng.random() < 0.6 else CRACKED, skip=(), turn=rng.uniform(-0.05, 0.05))
-            y += n
-        if h > 4.5:
-            self.box("Stone", fr, x - 0.66, x + 0.66, y, y + 0.4, z - 0.6, z + 0.6, ANCIENT, skip=(), turn=rng.uniform(-0.06, 0.06))
-
     # ================================================================================ 5. the road's walls and the corner
     def walls(self):
         road = [((-590, 86), (-575, 66)), ((-545, 48), (-500, 34)), ((-380, 26), (-342, 26))]
@@ -692,7 +597,6 @@ class Pass:
         self.approach()
         self.bridge_gate()
         _R["build"](self, ROCK, FRESH)
-        self.ruins()
         self.walls()
 
     def ways(self):
@@ -704,14 +608,6 @@ class Pass:
             **{k: [[round(v, 3) for v in q] for q in line] for k, line in _R["ways"]().items()},
             "vistaRock": [[-331, 48.8, 34.9], [-326.7, 48.9, 35.0], [-324.6, 49.5, 35.0], [-322.4, 49.5, 35.0]],
         }
-
-
-def fr_side(fr):
-    """The same place looked at across: its `c` is the frame's a, its `a` the frame's c (for an arch that spans the way)."""
-    turned = Frame(fr.o[0], fr.o[1], fr.ax)
-    turned.ax = fr.az
-    turned.rx = fr.az
-    return turned
 
 
 def materials():

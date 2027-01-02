@@ -1,7 +1,7 @@
 # PASS_CONCEPTS.md — the mountain pass's sites
 
 > Read when touching the look of a site on the mountain pass (night camp, stone bridge, first corner, rapids, gorge bed). Spec: `spec-area-1-design-mountain-pass`. Rules it follows: `Art/ART_DIRECTION.md`, `../Camp/CLAUDE.md`.
-> **The ruins are not here: the user designs them himself.** The old broken bridge that led to them is gone.
+> The ruins are not here: `RUINS_CONCEPTS.md` (built 2027-01-02; their rooms are the user's to design). The old broken bridge that led to them is gone.
 > A natural rock arch and a broken ledge replace that bridge: `ROCK_BRIDGE_CONCEPTS.md` (built 2026-12-31).
 > The mountains themselves (rock, snow, plants, torrent, sky): `NORDIC_MOUNTAINS_CONCEPTS.md`. The passage mouth went with its tunnel on 2026-12-31.
 > The night camp was rebuilt on 2026-12-31 as a rounded hollow with a stream: `NIGHT_CAMP_CONCEPTS.md` replaces K1 below.

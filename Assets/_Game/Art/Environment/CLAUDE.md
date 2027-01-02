@@ -19,7 +19,7 @@
 | `RUINS_LOOK_TEST.md` | Generating or judging look-test batch 1 (M1–M3, P1–P3), filling the verdict log |
 | `Cave/CAVE_CONCEPTS.md` | Generating or judging a spider cave artwork (V1–V7), or before building the cave (captures, prompts, build brief, verdicts, as built) |
 | `Wilds/STREAM_CONCEPTS.md` | Generating or judging a wilds stream artwork (S1–S5), or before building the cave stream, its ford and footbridge (captures, prompts, build brief, verdicts) |
-| `Pass/RUINS_CONCEPTS.md` | Generating or judging a mountain pass ruins artwork (U1–U7), or before building the ruins in the cliff (user decisions, captures, prompts, verdicts) |
+| `Pass/RUINS_CONCEPTS.md` | Generating or judging a mountain pass ruins artwork (U1–U7), or before touching the ruins in the cliff (user decisions, captures, prompts, verdicts, as built) |
 | `Wilds/LAKE_SHORE_CONCEPTS.md` | Generating or judging a lake shore artwork (B1–B7), or before building the stream's inlet, the night fishing cove, the stele row and the banks (captures, prompts, build brief, verdicts) |
 | `Wilds/WOLF_MEADOW_CONCEPTS.md` | Generating or judging a wolf meadow artwork (M1–M6), or before building the wolves' bowl, den, drag trail and the first patch of designed forest (captures, prompts, build brief, verdicts) |
 | `Wilds/BLACK_FIRS_CONCEPTS.md` | Generating or judging an artwork of the Felling or the Black Firs (B1–B5), or before building the wood camp, the charcoal clamp or the dark glade (captures, prompts, build brief, as built) |

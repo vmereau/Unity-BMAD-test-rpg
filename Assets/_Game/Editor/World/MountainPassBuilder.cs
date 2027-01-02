@@ -11,7 +11,7 @@ namespace Game.Editor.World
 {
     /// <summary>
     /// The structures of the mountain pass west of the valley (spec-area-1-design-mountain-pass): the Company's stone bridge and its gate,
-    /// the natural rock arch and the broken ledge that lead to the ruins, the ruins and the road's dry stone walls. The prefab is built
+    /// the natural rock arch and the broken ledge that lead to the ruins (<see cref="PassRuinsBuilder"/>) and the road's dry stone walls. The prefab is built
     /// from the Blender model (<c>Art/Environment/Pass/models</c>), and the place command stands it as the scene root <c>MountainPass</c> and
     /// opens the terrain where the parts file lists <c>holes</c> (none today). The root and its pieces are unturned, the root at the world's origin. Contract:
     /// <c>Prefabs/World/MountainPass/CLAUDE.md</c>.
@@ -32,7 +32,7 @@ namespace Game.Editor.World
         public const int VERSION = 1;
 
         /// <summary>The model's slots and the materials they wear. The two rocks are the pass's own; the others belong to the fort, the cave and the camp.</summary>
-        private static readonly (string slot, string material)[] SlotMaterials =
+        internal static readonly (string slot, string material)[] SlotMaterials =
         {
             ("Ps_Masonry", FORT + "M_Fort_Masonry.mat"), ("Ps_Dressed", FORT + "M_Fort_Dressed.mat"), ("Ps_Ancient", FORT + "M_Fort_Ancient.mat"),
             ("Ps_Worn", FORT + "M_Fort_AncientWorn.mat"), ("Ps_Cracked", FORT + "M_Fort_DungeonStone.mat"), ("Ps_Cut", CAVE + "M_Cave_CutStone.mat"),
@@ -106,7 +106,7 @@ namespace Game.Editor.World
             if (!File.Exists(MODEL_PATH)) return Refuse($"{MODEL_PATH} is missing (run {SCRIPT})");
 
             AssetDatabase.ImportAsset(MODEL_PATH, ImportAssetOptions.ForceSynchronousImport);
-            string absent = Remap();
+            string absent = Remap(MODEL_PATH, SlotMaterials);
             if (absent != null) return Refuse($"{absent} is missing");
             var model = AssetDatabase.LoadAssetAtPath<GameObject>(MODEL_PATH);
             if (model == null) return Refuse($"{MODEL_PATH} did not import");
@@ -149,7 +149,7 @@ namespace Game.Editor.World
         }
 
         /// <summary>Turns a piece's body from a drawn mesh into its collider.</summary>
-        private static void MakeCollider(GameObject solid)
+        internal static void MakeCollider(GameObject solid)
         {
             var filter = solid.GetComponent<MeshFilter>();
             Mesh mesh = filter.sharedMesh;
@@ -178,12 +178,12 @@ namespace Game.Editor.World
         }
 
         /// <summary>Puts the materials on the model's slots. The path of the first material that does not exist, or null.</summary>
-        private static string Remap()
+        internal static string Remap(string modelPath, IEnumerable<(string slot, string path)> slots)
         {
-            if (!(AssetImporter.GetAtPath(MODEL_PATH) is ModelImporter importer)) return MODEL_PATH;
+            if (!(AssetImporter.GetAtPath(modelPath) is ModelImporter importer)) return modelPath;
             Dictionary<AssetImporter.SourceAssetIdentifier, Object> have = importer.GetExternalObjectMap();
             bool changed = false;
-            foreach ((string slot, string path) in SlotMaterials)
+            foreach ((string slot, string path) in slots)
             {
                 var wanted = AssetDatabase.LoadAssetAtPath<Material>(path);
                 if (wanted == null) return path;

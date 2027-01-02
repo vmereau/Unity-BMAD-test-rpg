@@ -366,8 +366,12 @@ The ground west of x −500 (`Terrain_MountainPass`) has one source, `docs/World
 1. `python Tools/World/pass_plan.py --export`: works out the heights, writes `pass-ground.bin`. `--only road`, `--only walk` and `--only views` check without writing.
 2. `python Tools/World/pass_camp_rocks.py` if the night camp's walls changed: slab poses, `pass-camp-rocks.json`. Then delete the `Rock_*` groups under `PassDressing/NightCamp`, or the old ones stay.
 3. `Build Mountain Pass Ground` (heights, paint, firs, grass; about 40 s, and an MCP call reports a lost connection while it goes on: wait for `[Area1PassTerrain] Done` in `Logs/Editor.log`).
-4. `Place Mountain Pass` → `Place Mountain Pass Water` → `Place Pass Camp` → `Place Pass Dressing`.
-5. Bake `Terrain_StartingArea` alone → `Place Pass Opening` → save. Tests: `PassHollowTests`, `PassOpeningRulesTests`.
+4. `Place Mountain Pass` → `Place Pass Ruins` → `Place Mountain Pass Water` → `Place Pass Camp` → `Place Pass Dressing`.
+5. Bake `Terrain_StartingArea` alone → `Place Pass Opening` → save. Tests: `PassHollowTests`, `PassOpeningRulesTests`, `PassRuinsPrefabTests`.
+
+- **The ruins** (`PassRuins`, `Prefabs/World/PassRuins/CLAUDE.md`) are a generated prefab. Step 3 reads their parts file: no grass on their floors, no tree in their rock; without the file it refuses.
+- **A shelf's change moves ground far round it.** The ruins' shelf raised the mountain behind it and sank the gorge's wall by up to 20 m, and two crags hung in the air. Compare `pass-ground.bin` with the committed one
+  and lower only the crags whose ground moved: a fresh run of `pass_crags.py` shuffles nearly all of them.
 
 - **A shape laid in a window must fade out at every side of it.** The night camp's hollow (`hollow`) once faded in the west only: at the east end the mountain stood 18 m high in a dead-straight cliff,
   which no walk, view or road check noticed. `west` / `ease` and `east` / `eastEase` now rule ground and paint alike (`Hollow.Share`); `PassHollowTests.Ends_JoinTheMountain_WithoutAStep` guards it.

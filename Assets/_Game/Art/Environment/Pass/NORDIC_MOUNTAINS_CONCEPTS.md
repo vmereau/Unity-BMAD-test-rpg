@@ -2,7 +2,7 @@
 
 > Read when touching the look of the pass's cliffs, gorge, plants, snow or sky, or the crests round the valley. Spec: `spec-area-1-nordic-mountains`.
 > Rules it follows: `Art/ART_DIRECTION.md` (snow is allowed here, on the user's request). Tools and run order: `Editor/World/CLAUDE.md` → Mountain pass → Mountains.
-> Sites on the pass: `PASS_CONCEPTS.md`, `NIGHT_CAMP_CONCEPTS.md`, `ROCK_BRIDGE_CONCEPTS.md`. **The ruins shelf (−673, 60) is the user's to design: nothing was changed there.**
+> Sites on the pass: `PASS_CONCEPTS.md`, `NIGHT_CAMP_CONCEPTS.md`, `ROCK_BRIDGE_CONCEPTS.md`. The ruins and the cliff round them: `RUINS_CONCEPTS.md` (built 2027-01-02).
 
 ## The place (decided by the user, 2026-12-31)
 

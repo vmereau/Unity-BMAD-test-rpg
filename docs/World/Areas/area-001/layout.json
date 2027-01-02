@@ -4213,7 +4213,7 @@
       "kind": "point",
       "name": "Ruins across the gorge",
       "x": -673,
-      "z": 60,
+      "z": 72,
       "art": [],
       "note": "Drawn from pass.json, which rules: move it there. spec-area-1-design-mountain-pass."
     },

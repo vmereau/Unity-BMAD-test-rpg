@@ -62,9 +62,9 @@ On a new player (40 HP, armor 3) a cut or a plunge takes 9 HP: five hits kill. F
 
 | Group | Place | Count | Why there | XP |
 |---|---|---|---|---|
-| *not placed* | the roofed room in the ruins across the gorge | 2 | live there, keep what they picked up | 60 |
+| `PassGoblins` | the ruins across the gorge: one on the terrace, one asleep in the window room | 2 | live there, keep what they picked up | 60 |
 
-Seen or heard from where, and the way round: to decide with the room. One sits asleep with its back to the way in, one stands awake.
+The one on the terrace stands awake and is met first; a fight with it does not wake the sleeper, two rooms further in beside the chest (tried in Play, 2027-01-02). The way round: to decide with the interior.
 
 ## World
 

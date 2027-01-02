@@ -1,8 +1,8 @@
 # Pass Ruins Concepts — reference captures, prompts and build brief
 
-> Read when generating or judging a pass ruins artwork (U1–U7), or before building the ruins in the cliff west of Area 1.
+> Read when generating or judging a pass ruins artwork (U1–U7), or before changing the ruins in the cliff west of Area 1.
 > Art rules: `Art/ART_DIRECTION.md`; the way in (arch, ledge, jumps): `ROCK_BRIDGE_CONCEPTS.md`; image route:
-> `.claude/rules/tripo-studio.md`. Spec: `spec-area-1-pass-ruins`. Status: **build plan approved by the user (2027-01-01)**, nothing built.
+> `.claude/rules/tripo-studio.md`. Spec: `spec-area-1-pass-ruins`. Status: **built 2027-01-02** (*As built*, at the end; pipeline: `Prefabs/World/PassRuins/CLAUDE.md`).
 > This is a **look test for this site only** (2027-01-01): the ancients' look stays open in `Environment/ANCIENT_CIVILIZATION.md`.
 
 ## Decided by the user
@@ -181,3 +181,21 @@ big uneven beds.
 
 **Order:** the north-arm work is committed first (it shares `pass.json`, the pass terrain and the scene) → ground → model and its check → old ruins out → prefab, place, chest and
 goblins → tests → rebake → captures by day and at 23:00 in Play → **pause**.
+
+---
+
+## As built (2027-01-02)
+
+Pictures: `Artworks/Starting area/Pass ruins/built/` (U1–U15, by day and with a torch at 23:00). The user accepted the look on 2027-01-02, after having the cliff west of the ledge beech redone.
+
+**Differs from the build plan**
+
+- 71,446 triangles, split otherwise: cliff 21,000 (the cliff now runs west to x −737, past the ledge), roots outside 27,900, roots in the hall 9,800.
+- The chamber over the gorge is smaller, x −654..−650.2, z 69.6..74.9. No fallen leaves or puddle in the hall.
+- Cliff west of the ledge beech: gullies, ribs and uneven benches, rough only in patches, and it sinks under the mountain's real slope.
+- After the look was accepted, to close three ways up it that the play test found: its lowest 8 m are sheer and the gullies hang above them, its west end is a slanting buttress, and a mat of roots lies over the hall's crack.
+- The mountain round the shelf moved with it: 4 to 10 m higher to the south, the gorge's wall east of the ruins (x −656..−620, z 48..80) up to 20 m lower. Two crags there were lowered onto it.
+
+**Left as they are, seen in the pictures:** trunks a little darker than their roots, a bright wall in the passage by day, plain boxes for fallen blocks.
+
+**For the interior's design:** rooms, spots and doorways are in `PassRuins.json`; the hall's blocked back door (x −673, z 57) is where more rooms can start. Without a lamp the rooms are black at night but for the torch.

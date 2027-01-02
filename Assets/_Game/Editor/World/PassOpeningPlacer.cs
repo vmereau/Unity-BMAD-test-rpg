@@ -25,6 +25,7 @@ namespace Game.Editor.World
     public static class PassOpeningPlacer
     {
         private const string TAG = "[PassOpeningPlacer]", CAMP = "PassCamp", OPENING = "PassOpening", PASS = "MountainPass", CHESTS = "PassChests";
+        internal const string RUINS_CHEST = CHESTS + "/RuinsChest";
         private const int FALL_POINTS = 8;   // between the ledge and the bed
         private const string BEDS = "Assets/_Game/Prefabs/World/Beds/", SEATS = "Assets/_Game/Prefabs/World/Seats/", EVENTS = "Assets/_Game/Data/Events/";
         private const string OX = "Assets/_Game/Prefabs/Entities/Monsters/Monster_OxStalled Variant.prefab";
@@ -76,6 +77,8 @@ namespace Game.Editor.World
             var ox = AssetDatabase.LoadAssetAtPath<GameObject>(OX);
             var roll = AssetDatabase.LoadAssetAtPath<GameObject>(BEDS + "Bed_FloorPallet_Light.prefab");
             if (dayNight == null || wagon == null || ox == null || roll == null || Area1Terrain.Pass == null) { GameLog.Error(TAG, "needs the pass's terrain, the Company yard's wagon, the ox, the light bedroll and the day's config"); return; }
+
+            if (!PassRuinsBuilder.TrySpot("Chest", out Vector3 chestAt, out float chestYaw)) return;
 
             GameObject old = GameObject.Find(CAMP);
             if (old != null) Undo.DestroyObjectImmediate(old);
@@ -163,7 +166,7 @@ namespace Game.Editor.World
             ContainerPlacer.Place(stores.transform, "LorenzBox", "Container_WorkerBox_A", OnGround(new Vector3(-653.6f, 60f, 183.3f)), 178f,
                 new[] { ("Item_Beer", 2), ("Item_SaltPork", 1), ("Item_Health_Potion", 1), ("Item_Gold", 14) }, owner: carter,
                 ownedFactPath: $"{CampCast.NPCS}/{PassCast.CARTER}/Facts/KilledFact_LorenzBox.asset", nameTag: "Wooden box");
-            ContainerPlacer.Place(stores.transform, "RuinsChest", "Container_Strongbox", new Vector3(-674.6f, 60.05f, 46.6f), 20f,
+            ContainerPlacer.Place(stores.transform, "RuinsChest", "Container_Strongbox", chestAt, chestYaw,
                 new[] { ("Item_Gold", 35), ("Item_Health_Potion", 1), ("Item_Lockpick", 3) }, nameTag: "Old chest");
             Trample(Bedrolls.Select(b => (new Vector2(b.x, b.z), 1.6f)).Append((new Vector2(Fire.x, Fire.z), 9f)).Append((new Vector2(-667f, 165f), 4f)).Append((new Vector2(-650f, 181f), 4.5f)).Append((new Vector2(-676f, 176f), 3f)).ToArray());
             EditorSceneManager.MarkSceneDirty(camp.gameObject.scene);
@@ -247,6 +250,7 @@ namespace Game.Editor.World
                 GameLog.Error(TAG, $"needs {CAMP} (Place Pass Camp), {PASS} (Place Mountain Pass), NPCs, the convoy's assets (Create Pass Cast) and the arrival sequence");
                 return;
             }
+            if (!PassRuinsBuilder.TrySpot("Terrace", out _, out _) || !PassRuinsBuilder.TrySpot("Den", out _, out _)) return;      // the goblins' places, before anything goes
 
             GameObject old = GameObject.Find(OPENING);
             if (old != null) Undo.DestroyObjectImmediate(old);
@@ -395,7 +399,7 @@ namespace Game.Editor.World
             GameLog.Info(TAG, $"Opening placed: {brains.Count} people, {points.Count} road points, beats at {string.Join(", ", config.beats.Select(b => b.point))}, {warnings.Count} warning(s).");
         }
 
-        /// <summary>One wanders under the arch, one sleeps by the chest in the den with its back to the way in: too far apart to wake each other. Kept once placed.</summary>
+        /// <summary>One wanders before the ruins' gate, one sleeps in the window room by the chest with its back to the way in: too far apart to wake each other. Kept once placed (the names are older than these ruins).</summary>
         private static void Goblins(List<string> warnings)
         {
             Transform holder = Root(GOBLINS);
@@ -405,8 +409,9 @@ namespace Game.Editor.World
                 Undo.RegisterCreatedObjectUndo(holder.gameObject, "Place Pass Opening");
             }
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(GOBLIN);
-            foreach ((string name, Vector3 at, float yaw, bool asleep) in new[] { ("Goblin_Arch", new Vector3(-672.5f, 60f, 66f), 20f, false), ("Goblin_Den", new Vector3(-672.2f, 60f, 46.4f), 180f, true) })
+            foreach ((string name, string spot, bool asleep) in new[] { ("Goblin_Arch", "Terrace", false), ("Goblin_Den", "Den", true) })
             {
+                if (!PassRuinsBuilder.TrySpot(spot, out Vector3 at, out float yaw)) { warnings.Add($"{name}: the ruins have no spot '{spot}'"); continue; }
                 Transform body = holder.Find(name);
                 if (body == null)
                 {

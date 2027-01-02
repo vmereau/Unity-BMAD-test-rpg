@@ -21,7 +21,7 @@ Data without a creature: `EnemyType_GiantViper` (T1, level 4) has stats and an o
 brood mother is a marker in the spider cave (`Enemies/WildsMarkers`). Each needs a sheet before it is built.
 
 Planned group, not placed: three `Marker_Rats` in `Enemies/WildsMarkers` stand for giant rats near the hollow. They are not in the XP below.
-Nor are the two goblins (60 XP) meant for the roofed room in the ruins across the gorge: built, not placed.
+Nor are the two goblins (60 XP) of the ruins across the gorge (`PassGoblins`): they stand on the mountain pass, outside Area 1's valley.
 
 ## Creatures and XP per area (R17)
 

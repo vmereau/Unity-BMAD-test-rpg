@@ -497,7 +497,7 @@ def inside(seen, x, z):
 
 
 FIRST_STEP = 74             # the camp's first rock step is walked on, nothing above it
-SPOTS = {"road up, before the bend": (-820, 151), "road up, past the bend": (-890, 225), "night camp": (-665, 174), "sleeping shelf": (-675, 192), "lookout": (-694.5, 180.5), "first step": (-650, 204.5), "bridge, camp end": (-607, 132), "bridge, far end": (-589, 85), "ruins": (-673, 60),
+SPOTS = {"road up, before the bend": (-820, 151), "road up, past the bend": (-890, 225), "night camp": (-665, 174), "sleeping shelf": (-675, 192), "lookout": (-694.5, 180.5), "first step": (-650, 204.5), "bridge, camp end": (-607, 132), "bridge, far end": (-589, 85), "ruins": (-673, 73),
          "corner": (-332, 34), "hairpin": (-487, 67), "arrival road": (-255, 92), "worker's spot": (-660, 112), "rapids, top": (-482, 133)}
 
 
