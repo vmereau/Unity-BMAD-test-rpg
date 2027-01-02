@@ -7,7 +7,7 @@ namespace Game.Core
     {
         /// <summary>Today's behaviour: the open scenes play, the scene's own dev settings apply.</summary>
         OpenScenes = 0,
-        /// <summary>Start in MainMenu; the arrival runs normally after New Game.</summary>
+        /// <summary>Start in MainMenu; the mountain pass, then the arrival, run normally after New Game.</summary>
         MainMenu = 1,
         /// <summary>Start in Core as a Wretch, the arrival plays from the gate.</summary>
         Arrival = 2,
@@ -15,6 +15,8 @@ namespace Game.Core
         AfterArrival = 3,
         /// <summary>Start in Core, which loads the Sandbox test region instead of the startup region.</summary>
         Sandbox = 4,
+        /// <summary>Start in Core as a Wretch, the whole game's start plays: the mountain pass, then the arrival.</summary>
+        MountainPass = 5,
     }
 
     /// <summary>How a play scenario overrides <c>ArrivalSequence</c>'s serialized dev start.</summary>
@@ -60,7 +62,7 @@ namespace Game.Core
             {
 #if UNITY_EDITOR
                 int value = UnityEditor.EditorPrefs.GetInt(PrefsKey, (int)PlayScenario.OpenScenes);
-                return value >= (int)PlayScenario.OpenScenes && value <= (int)PlayScenario.Sandbox
+                return value >= (int)PlayScenario.OpenScenes && value <= (int)PlayScenario.MountainPass
                     ? (PlayScenario)value
                     : PlayScenario.OpenScenes;
 #else
@@ -82,6 +84,7 @@ namespace Game.Core
             {
                 case PlayScenario.MainMenu:
                 case PlayScenario.Arrival:
+                case PlayScenario.MountainPass:
                     return ArrivalStartOverride.Play;
                 case PlayScenario.AfterArrival:
                     return ArrivalStartOverride.SkipAll;
@@ -92,7 +95,11 @@ namespace Game.Core
 
         /// <summary>The origin a scenario forces on the new-game boot (null = none forced).</summary>
         public static string OriginFor(PlayScenario scenario) =>
-            scenario == PlayScenario.Arrival || scenario == PlayScenario.AfterArrival ? WretchOriginId : null;
+            scenario == PlayScenario.Arrival || scenario == PlayScenario.AfterArrival || scenario == PlayScenario.MountainPass ? WretchOriginId : null;
+
+        /// <summary>True when a new game of this scenario starts on the mountain pass (<c>PassOpening</c>), false when it is skipped.</summary>
+        public static bool PlaysMountainPass(PlayScenario scenario) =>
+            scenario == PlayScenario.OpenScenes || scenario == PlayScenario.MainMenu || scenario == PlayScenario.MountainPass;
 
         /// <summary>The region a scenario loads instead of <c>SceneLoader</c>'s startup region (null = no override).</summary>
         public static string StartupSceneFor(PlayScenario scenario) =>

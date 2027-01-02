@@ -38,8 +38,9 @@ Art`, `Editor/UI/MainMenuKeyArtCapture`, opens Core + StartingTown); a repaint r
 Scenario/...`; `Editor/PlayScenarios/PlayScenarioToolbar`) picks what Play starts, saved per machine in EditorPrefs:
 
 - **Open Scenes** (default: no start scene, the scene's `ArrivalSequence._devStart` applies)
-- **Main Menu** (`playModeStartScene` = MainMenu, arrival forced to play)
-- **Arrival (Wretch)** / **After Arrival (Wretch)** (start scene Core, origin Wretch, arrival forced to play / `SkipAll`)
+- **Main Menu** (`playModeStartScene` = MainMenu, mountain pass then arrival forced to play)
+- **Mountain Pass (Wretch)** (start scene Core, origin Wretch: the same start as a new game, without the menu and the origin pick)
+- **Arrival (Wretch)** / **After Arrival (Wretch)** (start scene Core, origin Wretch, the pass skipped, arrival forced to play / `SkipAll`)
 - **Test Sandbox** (start scene Core; `SceneLoader.StartupScene` loads `Sandbox` instead of `_startupScene` through
   `PlayScenarios.ActiveStartupScene`, falling back with a warning when Sandbox isn't in the build settings)
 

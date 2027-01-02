@@ -73,5 +73,5 @@ facts are written by `Editor/NPCs/PassCast`, people and places by `Editor/World/
 - **Morning:** any hour from `wakeHour` starts the roll call; the clock then skips to `rollCallHour` (07:00), because the road lies in the dark before it.
 - **End of the road:** the player within `gateDistance` of the gate spot, or beside the leader once the convoy has arrived.
 - **Skip:** `PlayerPrefs "Opening.PlayedOnce"` gives later games the answer "I know this road": the night passes and he stands at the gate at `gateHour`.
-- **Dev:** every play scenario but Open Scenes and Main Menu skips it, and so does `_devSkip`. Scripts recompiled before Play clear
+- **Dev:** play scenarios Open Scenes, Main Menu and Mountain Pass play it, the others skip it (`PlayScenarios.PlaysMountainPass`), and so does `_devSkip`. Scripts recompiled before Play clear
   `EditorSceneManager.playModeStartScene`: without Core.unity there is no player.

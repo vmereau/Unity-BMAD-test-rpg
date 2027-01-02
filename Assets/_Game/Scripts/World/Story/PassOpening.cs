@@ -172,8 +172,7 @@ namespace Game.World
         private bool DevSkips()
         {
             if (!Application.isEditor && !Debug.isDebugBuild) return false;
-            PlayScenario scenario = PlayScenarios.Active;
-            return _devSkip || (scenario != PlayScenario.OpenScenes && scenario != PlayScenario.MainMenu);
+            return _devSkip || !PlayScenarios.PlaysMountainPass(PlayScenarios.Active);
         }
 
         private void Begin()
