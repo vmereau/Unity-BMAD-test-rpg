@@ -26,6 +26,7 @@
 | `Wilds/OLD_BEECHES_CONCEPTS.md` | Generating or judging an artwork of the Old Beeches (O1–O4), or before building the hunting camp, the old watchtower or the back valley (captures, prompts, build brief, as built) |
 | `Pass/ROCK_BRIDGE_CONCEPTS.md` | Generating or judging a rock bridge artwork (R1–R7), or before building the hidden way in, the rock arch or the broken ledge to the pass's ruins (captures, prompts, build brief, verdicts) |
 | `Pass/NORDIC_MOUNTAINS_CONCEPTS.md` | Touching the look of the pass's cliffs, gorge, plants, snow or sky, or the crests round the Area 1 valley (artworks, verdicts, as built) |
+| `Pass/OUTPOST_CONCEPTS.md` | Generating or judging an outpost artwork (T1–T8), or before building the pass's gates, barracks, office or training ground (captures, prompts, build brief, verdicts) |
 | `Pass/NIGHT_CAMP_CONCEPTS.md` | Generating or judging a night camp artwork (N1–N6), or before building the pass's hollow, its stream or its dressing (captures, prompts, build brief, verdicts) |
 
 ---

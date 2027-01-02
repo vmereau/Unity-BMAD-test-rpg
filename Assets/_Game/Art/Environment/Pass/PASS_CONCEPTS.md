@@ -5,6 +5,7 @@
 > A natural rock arch and a broken ledge replace that bridge: `ROCK_BRIDGE_CONCEPTS.md` (built 2026-12-31).
 > The mountains themselves (rock, snow, plants, torrent, sky): `NORDIC_MOUNTAINS_CONCEPTS.md`. The passage mouth went with its tunnel on 2026-12-31.
 > The night camp was rebuilt on 2026-12-31 as a rounded hollow with a stream: `NIGHT_CAMP_CONCEPTS.md` replaces K1 below.
+> A Company post with two gates is planned round that camp: `OUTPOST_CONCEPTS.md` (concept pack, 2027-01-02).
 
 ## The places
 
